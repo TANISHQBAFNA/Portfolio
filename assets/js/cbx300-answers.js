@@ -130,8 +130,8 @@ window.Cbx300Answers = (function () {
       pointers: [
         { worry: 'What needs me right now?', does: 'Nothing waits in a chat thread.', shot: 'task', deskShot: 'queue', rect: { x: 5, y: 34, w: 90, h: 28 }, device: 'phone', a: 'c', off: 0 },
         { worry: 'I’m out meeting a client.', does: 'Her team isn’t stuck waiting for her.', shot: 'slide', deskShot: 'queue', rect: { x: 8, y: 88, w: 84, h: 8 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 36, y: 69 }, device: 'desk', a: 'c', off: 0 },
-        { worry: 'What kind of request is this?', does: 'She can see each kind and its count.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 17.5, y: 24 }, device: 'desk', a: 'c', off: 0 }
+        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 34, y: 76.8 }, device: 'desk', a: 'c', off: 0 },
+        { worry: 'What kind of request is this?', does: 'She can see each kind and its count.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 20.5, y: 24.2 }, device: 'desk', a: 'c', off: 0 }
       ],
       outro: [
         { shot: 'maker', kicker: 'Submitted for approval.' },

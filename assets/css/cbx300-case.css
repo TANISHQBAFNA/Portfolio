@@ -3372,7 +3372,18 @@ html.is-light-home.is-dark .device-iphone {
   inset: 0;
 }
 .device-iphone__island {
-  display: none;
+  position: absolute;
+  z-index: 6;
+  left: 37.5204%;
+  top: 2.7537%;
+  width: 25.4486%;
+  height: 3.5405%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: url('../img/cbx300/frame-iphone-island.png') center / 100% 100% no-repeat;
+  pointer-events: none;
+  font-style: normal;
 }
 .device-iphone__btn {
   display: none;
@@ -3723,29 +3734,34 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
 .cbx-end__card .work-card__caption { display: block; position: static; }
 .cbx-end__card .work-card__title { font-size: 32px; line-height: 1.1; }
 .cbx-end__card .work-card__caption { font-size: 22px; line-height: 1.35; }
+.device-iphone__screen:has(picture.is-sheet) {
+  background: #fff;
+}
 .cbx-ans__stack .cbx-ans__frame.is-sheet,
 .device-iphone__screen > picture.is-sheet {
   inset: auto;
-  left: 50%;
+  left: 0;
+  right: 0;
   top: 50%;
-  width: 88%;
+  width: 100%;
   height: auto;
-  aspect-ratio: 912 / 1072;
-  transform: translate(-50%, -50%);
-  background: transparent;
-  overflow: visible;
+  aspect-ratio: 844 / 988;
+  transform: translateY(-50%);
+  background: #fff;
+  overflow: hidden;
+  border-radius: 4.74% / 4.05%;
 }
-picture.is-sheet img {
-  position: relative;
+.device-iphone__screen picture.is-sheet img {
+  position: absolute;
   display: block;
-  width: 108.31%;
-  height: auto;
-  aspect-ratio: 912 / 1072;
-  left: -4.6%;
-  top: 0;
+  width: 108.057%;
+  height: 108.502%;
+  left: -4.976%;
+  top: -4.251%;
   max-width: none;
   object-fit: fill;
-  clip-path: inset(4.6% 4.6% 4.2% 4.6%);
+  clip-path: none;
+  aspect-ratio: auto;
 }
 
 @media (max-width: 859px) {

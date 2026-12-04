@@ -42,7 +42,7 @@ window.Cbx300Finish = (function () {
           does: 'The list is in two groups, Active Users and Pending Approval, each person with a role.',
           shot: 'users',
           rect: { x: 8, y: 26, w: 84, h: 58 },
-          dot: { x: 14, y: 28 },
+          dot: { x: 50, y: 50.5 },
           device: 'phone'
         },
         {
