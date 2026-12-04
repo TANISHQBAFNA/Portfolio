@@ -14,34 +14,10 @@ window.Cbx300Finish = (function () {
 
   var motion = { triggers: [], tweens: [], reduce: false };
 
-  var STRIP = [
-    { src: 's04-grow-1-home-min.png', alt: 'CBX300 phone · Day one', cap: 'On her own: one card, nothing to set up', num: '01', name: 'Freelancer' },
-    { src: 's04-grow-2-home.png', alt: 'CBX300 phone · Home', cap: 'First hire: pay people, bills on autopay', num: '02', name: 'Shop of two' },
-    { src: 's04-grow-3-multi-entity.png', alt: 'CBX300 phone · Every entity', cap: 'A team and more than one business: one switch, every entity', num: '03', name: 'Mid-size' }
-  ];
-
-  var PAIRS = [
-    {
-      chosen: 's04-pair1-chosen-min-dashboard.png',
-      dropped: 's04-pair1-dropped-empty-widgets.png',
-      chose: 'Show only what exists. A new account opens on one card.',
-      drop: 'The full dashboard with every widget empty.',
-      why: 'A screen of empty boxes tells a new business it is behind.'
-    },
-    {
-      chosen: 's04-pair2-chosen-status-first.png',
-      dropped: 's04-pair2-dropped-status-hidden.png',
-      chose: 'Paid / Overdue on every row, in the same place.',
-      drop: 'A plain list, with status inside each invoice.',
-      why: 'She shouldn’t have to open five invoices to answer one question.'
-    },
-    {
-      chosen: 's04-pair3-chosen-slide-to-approve.png',
-      dropped: 's04-pair3-dropped-shrunk-table.png',
-      chose: 'One payment, one slide.',
-      drop: 'The desktop approvals table squeezed onto a phone.',
-      why: 'Approvals happen between meetings, with one thumb.'
-    }
+  var STEPS = [
+    { src: 's04-grow-1-home-min.png', alt: 'CBX300 phone · Add beneficiary', cap: 'Under Cashflow there is only Add Beneficiary, plus DEWA, SEWA and the card offer.' },
+    { src: 's04-grow-2-home.png', alt: 'CBX300 phone · Send money', cap: 'Send Money reaches saved people, with DEWA Autopay and SEWA.' },
+    { src: 's04-grow-3-multi-entity.png', alt: 'CBX300 phone · More than one business', cap: 'The next business peeks beside Cashflow, and My Task shows Oliver Davis.' }
   ];
 
   var TRUST = [
@@ -49,49 +25,38 @@ window.Cbx300Finish = (function () {
       id: 'trust',
       hero: 'phone',
       noDesk: true,
-      kicker: 'Trust and team',
-      people: ['aisha', 'lina'],
-      ask: 'Eight people. Most of them need her yes.',
-      focus: 'Team',
+      kicker: '',
+      people: [],
+      ask: 'Who is on my team?',
+      focus: '',
       openShot: 'users',
       phoneShots: [
         { id: 'users', src: IMG + 's05-user-management.png', alt: 'CBX300 phone · User management' },
         { id: 'roles', src: IMG + 's05-access-roles.png', alt: 'CBX300 phone · Access and roles' },
-        { id: 'limits', src: IMG + 's05-limits.png', alt: 'CBX300 phone · Limits' },
-        { id: 'over', src: IMG + 's03-ch3-phone-approve-list.png', alt: 'CBX300 phone · Over the limit' }
+        { id: 'limits', src: IMG + 's05-limits.png', alt: 'CBX300 phone · Limits' }
       ],
       region: { phone: '[data-ans-device="phone"]', desk: null },
       pointers: [
         {
           worry: 'Who is on my team?',
-          does: 'Everyone is in one list, split into active and waiting for approval, each with their role.',
-          why: ['A new person is visible before they can move money.', 'Waiting for approval means they cannot act yet.'],
-          not: 'We didn’t let new users act before someone approves them.',
-          gain: 'No stranger can move money.',
+          does: 'The list is in two groups, Active Users and Pending Approval, each person with a role.',
           shot: 'users',
-          rect: { x: 4, y: 22, w: 92, h: 56 },
+          rect: { x: 5, y: 18, w: 90, h: 58 },
           device: 'phone'
         },
         {
-          worry: 'What can Lina do?',
-          does: 'Adding a user is a short form: role, group and how they sign in, before any limits.',
-          why: ['Roles come before limits, so access follows the job, not the person.', 'Sign-in strength is chosen per user.'],
-          not: 'We didn’t start from a blank permissions matrix.',
-          gain: 'Setting up a new hire takes minutes.',
+          worry: 'What can a new person do?',
+          does: 'The form sets the role, the group, and how they sign in.',
           shot: 'roles',
-          rect: { x: 4, y: 33, w: 92, h: 36 },
+          rect: { x: 5, y: 28, w: 90, h: 40 },
           device: 'phone'
         },
         {
           worry: 'What if someone pays too much?',
-          does: 'Each user has limits per day and per payment. A payment above the limit is flagged before approval and left out of the batch.',
-          why: ['The rule is set once and applied every time.', 'The warning appears where she approves, not in a report.'],
-          not: 'We didn’t rely on someone noticing a big number.',
-          gain: 'Big calls stay with Aisha.',
+          does: 'Each person has a limit per day and per payment.',
           shot: 'limits',
-          rect: { x: 4, y: 34, w: 92, h: 32 },
-          device: 'phone',
-          after: { shot: 'over', rect: { x: 4, y: 37, w: 92, h: 12 }, device: 'phone' }
+          rect: { x: 5, y: 30, w: 90, h: 36 },
+          device: 'phone'
         }
       ]
     }
@@ -104,8 +69,8 @@ window.Cbx300Finish = (function () {
   ];
 
   var Qs = [
-    { illo: 'assets/img/aisha-growth/illo-d2-1.svg', q: 'Did the client pay yet?', a: 'Paid shows on every row.' },
-    { illo: 'assets/img/aisha-growth/illo-d2-2.svg', q: 'Can I afford her salary?', a: 'Safe to spend, and payday covered.' },
+    { illo: 'assets/img/aisha-growth/illo-d2-1.svg', q: 'Did the client pay yet?', a: 'Earnings sits under her balance.' },
+    { illo: 'assets/img/aisha-growth/illo-d2-2.svg', q: 'Can I afford her salary?', a: 'She can see what is really hers, and a payment can repeat monthly.' },
     { illo: 'assets/img/aisha-growth/illo-d2-3.svg', q: 'Who’s waiting on me?', a: 'One list, one slide.' }
   ];
 
@@ -159,7 +124,6 @@ window.Cbx300Finish = (function () {
       var pic = picture(IMG + item.src, item.alt, 440, 956);
       pic.setAttribute('data-pair', String(i));
       if (i) pic.style.opacity = '0';
-      pfMark(pic, item.src);
       screen.appendChild(pic);
     });
     dev.appendChild(screen);
@@ -230,64 +194,6 @@ window.Cbx300Finish = (function () {
     section._cbxBeats = times;
   }
 
-  function buildStrip() {
-    var strip = el('div', 'cbx-s04__strip');
-    var hand = phone('s03-ch3-phone-approved.png', 'CBX300 phone · Approved');
-    hand.classList.add('cbx-s04__hand');
-    strip.appendChild(hand);
-    STRIP.forEach(function (item, i) {
-      var col = el('div', 'cbx-s04__col');
-      col.setAttribute('data-slot', String(i));
-      col.appendChild(phone(item.src, item.alt));
-      var rule = el('span', 'cbx-s04__rule');
-      var rail = el('p', 'cbx-growth__step is-on');
-      rail.appendChild(el('span', 'cbx-growth__step-num', item.num));
-      rail.appendChild(el('span', 'cbx-growth__step-name', item.name));
-      var cap = el('p', 'cbx-s04__cap', item.cap);
-      col.appendChild(rule);
-      col.appendChild(rail);
-      col.appendChild(cap);
-      strip.appendChild(col);
-    });
-    var sweep = el('span', 'cbx-s04__sweep');
-    strip.appendChild(sweep);
-    return strip;
-  }
-
-  function buildPairs() {
-    var wrap = el('div', 'cbx-s04__pairs');
-    var phones = el('div', 'cbx-s04__duo');
-    var chosen = el('div', 'cbx-s04__chosen');
-    var dropped = el('div', 'cbx-s04__dropped');
-    chosen.appendChild(phoneGroup(PAIRS.map(function (pair) {
-      return { src: pair.chosen, alt: 'CBX300 phone · Chosen' };
-    })));
-    dropped.appendChild(phoneGroup(PAIRS.map(function (pair) {
-      return { src: pair.dropped, alt: 'CBX300 phone · Dropped' };
-    })));
-    var tag = el('p', 'cbx-s04__drop-lab', 'Dropped');
-    dropped.appendChild(tag);
-    var col = el('div', 'cbx-s04__ncol');
-    PAIRS.forEach(function (pair, i) {
-      var block = el('div', 'cbx-s04__lines');
-      block.setAttribute('data-pair', String(i));
-      block.appendChild(el('p', 'cbx-s04__line', pair.chose));
-      block.appendChild(el('p', 'cbx-s04__line is-drop', pair.drop));
-      block.appendChild(el('p', 'cbx-s04__why', pair.why));
-      if (i) block.style.opacity = '0';
-      col.appendChild(block);
-    });
-    var ticks = el('div', 'cbx-ans__ticks');
-    ticks.setAttribute('aria-hidden', 'true');
-    PAIRS.forEach(function () { ticks.appendChild(el('i', 'cbx-ans__tick')); });
-    phones.appendChild(chosen);
-    phones.appendChild(dropped);
-    wrap.appendChild(phones);
-    wrap.appendChild(col);
-    wrap.appendChild(ticks);
-    return wrap;
-  }
-
   function buildGrow() {
     var section = el('section', 'cbx-s04');
     section.setAttribute('data-cbx-section', '04');
@@ -300,10 +206,21 @@ window.Cbx300Finish = (function () {
     if (document.documentElement.classList.contains('is-multiverse')) {
       h2.classList.add('glitch');
       h2.setAttribute('data-text', h2.textContent);
+      h2.setAttribute('data-latin', h2.textContent);
     }
+    var device = phoneGroup(STEPS.map(function (item) {
+      return { src: item.src, alt: item.alt };
+    }));
+    device.classList.add('cbx-s04__phone');
+    var caps = el('div', 'cbx-s04__caps');
+    STEPS.forEach(function (item, i) {
+      var cap = el('p', 'cbx-s04__cap' + (i ? '' : ' is-on'), item.cap);
+      cap.setAttribute('data-cap', String(i));
+      caps.appendChild(cap);
+    });
     stage.appendChild(h2);
-    stage.appendChild(buildStrip());
-    stage.appendChild(buildPairs());
+    stage.appendChild(device);
+    stage.appendChild(caps);
     section.appendChild(stage);
     return section;
   }
@@ -320,6 +237,7 @@ window.Cbx300Finish = (function () {
     if (document.documentElement.classList.contains('is-multiverse')) {
       h2.classList.add('glitch');
       h2.setAttribute('data-text', h2.textContent);
+      h2.setAttribute('data-latin', h2.textContent);
     }
     beat.appendChild(h2);
     var row = el('div', 'cbx-s06__illos cbx-ink');
@@ -346,7 +264,7 @@ window.Cbx300Finish = (function () {
       line.appendChild(el('p', 'cbx-s06__text', item.text));
       rows.appendChild(line);
     });
-    rows.appendChild(el('p', 'cbx-s06__note', 'Lisa Charlie is a demo brand. Aisha is a representative story. All names and amounts are hidden.'));
+    rows.appendChild(el('p', 'cbx-s06__note', 'Lisa Charlie is a demo brand. Aisha is a representative story.'));
     role.appendChild(phoneSlot);
     role.appendChild(rows);
     stage.appendChild(beat);
@@ -365,6 +283,7 @@ window.Cbx300Finish = (function () {
     if (document.documentElement.classList.contains('is-multiverse')) {
       title.classList.add('glitch');
       title.setAttribute('data-text', 'Next project');
+      title.setAttribute('data-latin', 'Next project');
     }
     var card = el('button', 'cbx-end__card work-card');
     card.type = 'button';
@@ -407,68 +326,42 @@ window.Cbx300Finish = (function () {
     });
   }
 
+  function showGrow(section, index) {
+    var pics = section.querySelectorAll('.cbx-s04__phone .cbx-fin__pic');
+    var caps = section.querySelectorAll('.cbx-s04__cap');
+    Array.prototype.forEach.call(pics, function (pic, i) {
+      pic.style.opacity = i === index ? '1' : '0';
+    });
+    Array.prototype.forEach.call(caps, function (cap, i) {
+      cap.classList.toggle('is-on', i === index);
+    });
+  }
+
   function bindGrow(section) {
     var gsap = window.gsap;
-    var ScrollTrigger = window.ScrollTrigger;
     section.dataset.bound = motion.reduce ? 'reduce' : (gsap ? 'motion' : 'nogsap');
     fit(section);
+    showGrow(section, 0);
     if (motion.reduce || !gsap) {
       section.classList.add('is-static');
-      explodePairs(section);
       return;
     }
-    var narrow = window.matchMedia('(max-width: 859px)').matches;
-    if (narrow) {
-      bindGrowNarrow(section);
-      return;
-    }
-    var cols = section.querySelectorAll('.cbx-s04__col');
+    var pics = section.querySelectorAll('.cbx-s04__phone .cbx-fin__pic');
     var caps = section.querySelectorAll('.cbx-s04__cap');
-    var hand = section.querySelector('.cbx-s04__hand');
-    var sweep = section.querySelector('.cbx-s04__sweep');
-    var pairs = section.querySelector('.cbx-s04__pairs');
-    var chosen = section.querySelectorAll('.cbx-s04__chosen .cbx-fin__pic');
-    var dropped = section.querySelectorAll('.cbx-s04__dropped .cbx-fin__pic');
-    var lines = section.querySelectorAll('.cbx-s04__lines');
-    var ticks = section.querySelectorAll('.cbx-s04__pairs .cbx-ans__tick');
-    gsap.set(cols[0], { y: 40, opacity: 0 });
-    gsap.set(cols[1], { y: 40, opacity: 0 });
-    gsap.set(hand, { opacity: 1, scale: 1.08, y: 0 });
-    gsap.set(cols[2], { opacity: 0 });
-    gsap.set(caps, { opacity: 0 });
-    gsap.set(sweep, { scaleX: 0, transformOrigin: '0 50%' });
-    gsap.set(pairs, { opacity: 0 });
-    gsap.set(dropped, { x: 120, opacity: 0 });
+    if (pics.length < 3 || caps.length < 3) return;
     var tl = gsap.timeline({ paused: true });
-    tl.to(hand, { scale: 1, y: 0, duration: 1.2, ease: 'power2.inOut' }, 0);
-    tl.to(cols[0], { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.15);
-    tl.to(cols[1], { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.3);
-    tl.to(hand, { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, 0.9);
-    tl.to(cols[2], { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 0.9);
-    tl.to({}, { duration: 2.0 }, 1.4);
-    tl.to(sweep, { scaleX: 1, duration: 1.6, ease: 'sine.inOut' }, 3.4);
-    tl.to(cols, { y: -12, duration: 0.5, ease: 'power3.out', stagger: 0.15 }, 3.5);
-    tl.to(caps, { opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.15 }, 3.6);
-    tl.to({}, { duration: 3.0 }, 5.2);
-    tl.to([cols[0], cols[1]], { x: -120, opacity: 0, duration: 0.45, ease: 'power2.inOut' }, 8.2);
-    tl.to(cols[2], { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, 8.7);
-    tl.to(pairs, { opacity: 1, duration: 0.45 }, 9.2);
-    tl.fromTo(dropped[0], { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.85, ease: 'power3.out' }, 9.2);
-    tl.fromTo(lines[0], { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, ease: 'power3.out' }, 9.35);
-    var t = 9.2 + 5.3;
-    var i;
-    for (i = 1; i < PAIRS.length; i += 1) {
-      tl.to(chosen[i - 1], { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, t);
-      tl.to(dropped[i - 1], { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, t);
-      tl.to(lines[i - 1], { y: -26, opacity: 0, duration: 0.6, ease: 'power2.inOut' }, t);
-      tl.to(chosen[i], { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, t + 0.2);
-      tl.fromTo(dropped[i], { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.85, ease: 'power3.out' }, t + 0.2);
-      tl.fromTo(lines[i], { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, ease: 'power3.out' }, t + 0.35);
-      t += 5.0;
-    }
-    tl.to({}, { duration: 5.3 }, t - 5.0);
-    tl.to([dropped[2], lines[2], section.querySelector('.cbx-s04__kicker')], { opacity: 0, duration: 0.6 }, t);
-    var st = ScrollTrigger.create({
+    tl.to({}, { duration: 1.4 }, 0);
+    tl.to(pics[0], { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, 1.5);
+    tl.to(pics[1], { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 1.5);
+    tl.to(caps[0], { opacity: 0, duration: 0.35, ease: 'sine.inOut' }, 1.45);
+    tl.to(caps[1], { opacity: 1, duration: 0.45, ease: 'power3.out' }, 1.65);
+    tl.to({}, { duration: 2.2 }, 2.1);
+    tl.to(pics[1], { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, 4.4);
+    tl.to(pics[2], { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 4.4);
+    tl.to(caps[1], { opacity: 0, duration: 0.35, ease: 'sine.inOut' }, 4.35);
+    tl.to(caps[2], { opacity: 1, duration: 0.45, ease: 'power3.out' }, 4.55);
+    tl.to({}, { duration: 2.2 }, 5.0);
+    var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
       end: function () { return '+=' + Math.round(tl.duration() * PX); },
@@ -482,44 +375,8 @@ window.Cbx300Finish = (function () {
       snap: beatSnap(section),
       onToggle: function (self) { pinOn(self.isActive); }
     });
-    markBeats(section, tl.duration(), [2.0, 6.0, 11.0, 16.2, 21.2].filter(function (t) {
-      return t < tl.duration() - 0.15;
-    }));
+    markBeats(section, tl.duration(), [0.7, 3.1, 5.8]);
     motion.tweens.push(tl);
-    motion.triggers.push(st);
-    ticks.forEach(function (tick, n) { tick.style.opacity = n === 0 ? '1' : '0.35'; });
-  }
-
-  function bindGrowNarrow(section) {
-    var steps = section.querySelectorAll('.cbx-s04__col, .cbx-s04__lines');
-    var shown = -1;
-    function show(i) {
-      if (i === shown) return;
-      shown = i;
-      Array.prototype.forEach.call(steps, function (node, n) {
-        node.classList.toggle('is-on', n === i);
-      });
-    }
-    show(0);
-    var nBeats = Math.max(1, steps.length);
-    var narrowBeats = [];
-    var bi;
-    for (bi = 0; bi < nBeats; bi += 1) narrowBeats.push((bi + 0.45) / nBeats);
-    markBeats(section, 1, narrowBeats);
-    var st = window.ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: function () { return '+=' + Math.round(window.innerHeight * 6); },
-      pin: true,
-      pinSpacing: true,
-      pinType: 'fixed',
-      refreshPriority: -2,
-      snap: beatSnap(section),
-      onToggle: function (self) { pinOn(self.isActive); },
-      onUpdate: function (self) {
-        show(Math.max(0, Math.min(steps.length - 1, Math.floor(self.progress * steps.length))));
-      }
-    });
     motion.triggers.push(st);
   }
 

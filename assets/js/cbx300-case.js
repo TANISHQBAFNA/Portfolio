@@ -607,8 +607,10 @@ window.Cbx300Case = (function () {
   }
 
   function burstSafe(iris, node, reduce) {
-    if (!iris || !iris.burstGlitch) return;
-    /* Letter-swap rewrites textContent. Nested chrome (01 / 02) must keep its spans. */
+    if (!node) return;
+    /* Colour plates only. Letter-swap rewrites textContent and was
+       leaving foreign glyphs once the page was still. Nested chrome
+       (01 / 02) must keep its spans, and so must every other word. */
     if (node.children && node.children.length) {
       node.classList.remove('is-glitching', 'is-slam');
       void node.offsetWidth;
@@ -618,7 +620,19 @@ window.Cbx300Case = (function () {
       }, 720);
       return;
     }
-    iris.burstGlitch(node, reduce);
+    if (reduce && reduce.matches) return;
+    if (iris && iris.armGlitchTarget) {
+      var latin = node.getAttribute('data-latin') || (node.textContent || '');
+      node.textContent = latin;
+    }
+    node.classList.remove('is-glitching', 'is-slam');
+    void node.offsetWidth;
+    node.classList.add('is-glitching', 'is-slam');
+    window.setTimeout(function () {
+      node.classList.remove('is-glitching', 'is-slam');
+      var back = node.getAttribute('data-latin');
+      if (back) node.textContent = back;
+    }, 720);
   }
 
   function armGlitch(world, opts) {
@@ -1017,6 +1031,10 @@ window.Cbx300Case = (function () {
 
   function tickMorph(pin, morphP, riseTarget, self) {
     applyBeat(pin, beatIndexFromProgress(morphP));
+    if (!pin.classList.contains('is-shifting')) {
+      var settled = stageCenterIndex(morphP);
+      if (settled >= 0) poseSettledBeat(pin, settled);
+    }
     if (motion.reduce) {
       posePersist(pin, beatIndexFromProgress(morphP));
     } else {
@@ -1266,24 +1284,62 @@ window.Cbx300Case = (function () {
     if (flat.length) gsap.set(flat, { clearProps: 'transform,will-change' });
   }
 
+  function poseSettledBeat(pin, index) {
+    var gsap = window.gsap;
+    if (!gsap || !pin || index < 0) return;
+    var beats = pin.querySelectorAll('[data-cbx-beat]');
+    Array.prototype.forEach.call(beats, function (beat, i) {
+      var bits = copyBits(beat);
+      if (bits.length) gsap.set(bits, { opacity: i === index ? 1 : 0, y: 0 });
+      var rule = beat.querySelector('.cbx-growth__rule');
+      if (rule) gsap.set(rule, { scaleX: i === index ? 1 : 0, opacity: i === index ? 1 : 0 });
+      gsap.set(beat, { opacity: i === index ? 1 : 0 });
+    });
+    var s;
+    for (s = 0; s < STAGE_TOPS.length; s += 1) {
+      var tops = stageNodes(pin, s, STAGE_TOPS);
+      if (tops.length) gsap.set(tops, { opacity: s === index ? 1 : 0, y: 0 });
+    }
+    for (s = 0; s < STAGE_BITS.length; s += 1) {
+      var cards = stageNodes(pin, s, STAGE_BITS);
+      if (cards.length) gsap.set(cards, { opacity: s === index ? 1 : 0, y: 0 });
+    }
+    showStageBits(pin, index);
+    posePersist(pin, index);
+    var ink = pin.querySelector('[data-cbx-rail-ink]');
+    if (ink) gsap.set(ink, { xPercent: index * 100 });
+    applyBeat(pin, index);
+  }
+
+  function stageCenterIndex(morphP) {
+    var t = Math.max(0, morphP) * MORPH_VH;
+    var centers = [
+      STAGE_HOLD * 0.5,
+      STAGE_HOLD + TRANS_12 + STAGE_HOLD * 0.5,
+      STAGE_HOLD + TRANS_12 + STAGE_HOLD + TRANS_23 + STAGE_HOLD * 0.5
+    ];
+    var i;
+    for (i = 0; i < centers.length; i += 1) {
+      if (Math.abs(t - centers[i]) <= 0.05) return i;
+    }
+    if (morphP >= 1) return centers.length - 1;
+    return -1;
+  }
+
   function syncScrubPose() {
     var tl = motion.tween;
-    if (!tl || !tl.render) return;
-    /* Same time still has to re-apply. A plain time() set no-ops when
-       the playhead has not moved, and the shift tweens would linger. */
+    var pin = motion.pin;
+    if (!tl || !tl.render || !pin) return;
+    /* Force the resting chapter. Rewinding future tweens to time 0
+       painted the next chapter's words on top of the settled tab. */
     tl.render(tl.time(), true, true);
-    /* A leave tween that has already played renders its start values at
-       progress 0, which covers the earlier beat. Replay future tweens
-       from the latest start so the resting beat wins. */
-    var now = tl.time();
-    var kids = tl.getChildren(true, true, false);
-    var pending = [];
-    var i;
-    for (i = 0; i < kids.length; i += 1) {
-      if (kids[i].startTime() > now) pending.push(kids[i]);
+    var dur = tl.duration() || 1;
+    var morphStart = RISE_DUR / dur;
+    var morphP = 0;
+    if (tl.progress() > morphStart) {
+      morphP = (tl.progress() - morphStart) / Math.max(0.0001, 1 - morphStart);
     }
-    pending.sort(function (a, b) { return b.startTime() - a.startTime(); });
-    for (i = 0; i < pending.length; i += 1) pending[i].totalTime(0);
+    poseSettledBeat(pin, beatIndexFromProgress(morphP));
   }
 
   function resumeIdle() {

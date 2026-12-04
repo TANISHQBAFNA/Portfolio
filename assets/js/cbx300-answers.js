@@ -56,59 +56,58 @@ window.Cbx300Answers = (function () {
   var CHAPTERS = [
     {
       id: 'solo',
-      hero: 'phone',
-      kicker: 'On her own · 1 person',
-      people: ['aisha'],
+      hero: 'both',
+      kicker: '',
+      people: [],
       ask: 'Did the client pay yet?',
-      focus: 'Invoices',
+      focus: '',
       phoneShots: [
-        { id: 'home', src: IMG + 's03-ch1-phone-home.png', alt: 'CBX300 phone · Home' },
-        { id: 'invoices', src: IMG + 's03-ch1-phone-invoices.png', alt: 'CBX300 phone · Invoices' }
+        { id: 'home', src: IMG + 's03-ch1-phone-home.png', alt: 'CBX300 phone · Home' }
       ],
       openShot: 'home',
+      deskShots: [
+        { id: 'dash', src: IMG + 's03-ch1-web-dashboard.png', alt: 'CBX300 web · Dashboard' }
+      ],
+      openDesk: 'dash',
       deskShot: IMG + 's03-ch1-web-dashboard.png',
       deskAlt: 'CBX300 web · Dashboard',
       deskTitle: 'Dashboard',
-      region: { phone: '[data-ans-device="phone"]', desk: null },
+      region: {
+        phone: '[data-ans-device="phone"] [data-ans-screen]',
+        desk: '[data-ans-device="desk"] [data-ans-screen]'
+      },
       pointers: [
-        { worry: 'Did Client A pay?', does: 'Status is the first thing on every row, as a coloured pill that turns to ‘Paid’ the moment money lands.', why: ['Green means done and red means act, so one glance replaces reading.', 'It sits in the same place on every row, so her eye learns where to look.'], not: 'We didn’t bury status inside each invoice. She would have to open every one to find out.', gain: 'No awkward call to the client.', shot: 'invoices', rect: { x: 4, y: 21.5, w: 92, h: 9 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Which invoice was that for?', does: 'The payment arrives with a ‘Matched to invoice’ badge, tied to its invoice by the bank, not by her.', why: ['The badge names the exact invoice, so there is nothing left to cross-check.', 'It sits on the same row as the client, so the proof is where she already looks.'], not: 'We didn’t list bank credits in a separate feed. She would be matching amounts to bills herself.', gain: 'Books that balance without a spreadsheet.', shot: 'invoices', rect: { x: 4, y: 21.5, w: 92, h: 12 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Who still owes me?', does: 'The oldest overdue invoice is tagged in red and sits first among the unpaid ones.', why: ['Order and colour say the same thing, so she knows where to start without sorting.', 'The word ‘oldest’ answers ‘who first?’, so she doesn’t compare dates.'], not: 'We didn’t sort by amount or client name. The most overdue one would sink into the list.', gain: 'She knows who to chase, and who to leave alone.', shot: 'invoices', rect: { x: 4, y: 33, w: 92, h: 9 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Chasing feels rude.', does: 'A ‘Nudge’ button sits on every overdue row, with a polite reminder already written behind it.', why: ['One tap is all it takes, so chasing becomes a small task, not a dreaded one.', 'The wording is already kind, so she never has to find the right tone.'], not: 'We didn’t hand her a blank email. A blank box is what makes people put it off.', gain: 'The money comes in. The relationship stays warm.', shot: 'invoices', rect: { x: 4, y: 33, w: 92, h: 14 }, device: 'phone', a: 'c', off: 0 }
+        { worry: 'Did the client pay yet?', does: 'Earnings sits under her balance, beside what she has spent.', shot: 'home', deskShot: 'dash', rect: { x: 6, y: 44, w: 88, h: 9 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'What’s in the business today?', does: 'On the laptop, today’s cash is the first number she sees.', shot: 'home', deskShot: 'dash', rect: { x: 16, y: 28, w: 34, h: 12 }, device: 'desk', a: 'c', off: 0 }
       ]
     },
     {
       id: 'hire',
       hero: 'phone',
-      kicker: 'First hire · 2 people',
-      people: ['aisha', 'lina'],
+      kicker: '',
+      people: [],
       ask: 'Can I afford her salary this month?',
-      focus: 'Cash plan',
+      focus: '',
+      noDesk: true,
       phoneShots: [
         { id: 'liq', src: IMG + 's03-ch2-phone-liquidity.png', alt: 'CBX300 phone · Liquidity' },
-        { id: 'aside', src: IMG + 's03-ch2-phone-set-aside.png', alt: 'CBX300 phone · Cash plan' },
-        { id: 'payday', src: IMG + 's03-ch2-phone-payday.png', alt: 'CBX300 phone · Payday' }
+        { id: 'recur', src: IMG + 's03-ch2-phone-recurring.png', alt: 'CBX300 phone · Recurring payment' }
       ],
       openShot: 'liq',
-      inset: { src: IMG + 's03-ch2-phone-recurring.png', alt: 'CBX300 phone · Salary repeats' },
-      deskShot: IMG + 's03-ch2-web-bulk-upload.png',
-      deskAlt: 'CBX300 web · Salary file upload',
-      deskTitle: 'Bulk payments',
       region: { phone: '[data-ans-device="phone"]', desk: null },
       pointers: [
-        { worry: 'Is this money really mine?', does: 'The total is split by where the money sits: the current account, the overdraft limit she can borrow, and deposits, each with the days until it frees up.', why: ['Borrowed money sits in its own line, so it is never mistaken for hers.', '‘Maturing in 7 days’ tells her when locked money becomes usable.'], not: 'We didn’t show one balance with the overdraft folded in. It looks like savings and hides what is borrowed.', gain: 'One honest picture of what she can use.', shot: 'liq', rect: { x: 5.7, y: 41.8, w: 88, h: 16.8 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Will GST and rent eat into it?', does: 'Money for bills that are certain, like GST and rent, is set aside as its own labelled block.', why: ['A separate colour and name keep it out of ‘Safe to spend’, so it can’t be spent by accident.', 'It says ‘Set aside’ in plain words, not an accounting term.'], not: 'We didn’t leave upcoming bills in a list further down. They would look like part of the balance.', gain: 'No bill ambushes payday.', shot: 'aside', rect: { x: 4, y: 45, w: 92, h: 21 }, device: 'phone', a: 'l', off: 16 },
-        { worry: 'What if a client pays late?', does: 'Money that hasn’t arrived yet is shown as ‘Coming in’ and kept out of the safe number.', why: ['The label says expected, not here, so it reads as a maybe.', 'A late client changes ‘Coming in’ and leaves ‘Safe to spend’ exactly where it was.'], not: 'We didn’t add expected payments to the balance. One late invoice would make the safe number wrong.', gain: 'She never spends money that hasn’t arrived.', shot: 'aside', rect: { x: 4, y: 67, w: 92, h: 16 }, device: 'phone', a: 'l', off: 16 },
-        { worry: 'Can I pay Lina on Friday?', does: 'Friday is marked on the week, with Lina’s salary and a single ‘Covered’ badge that says yes or no.', why: ['The answer sits on the day she is asking about, so there is no sum to do.', 'A green tick and one word is quicker to trust than a column of figures.', 'The salary repeats monthly once it is set, so payday is never a new task.'], not: 'We didn’t make her compare the balance to the salary. That is a sum the app can do.', gain: 'She says yes to her first hire, calmly.', shot: 'payday', inset: true, rect: { x: 4, y: 25.5, w: 92, h: 15 }, device: 'phone', a: 'l', off: 18 }
+        { worry: 'Is this money really mine?', does: 'One honest picture of what she can use.', shot: 'liq', rect: { x: 5, y: 50, w: 90, h: 14 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'When does the rest free up?', does: 'She can see when locked money becomes usable.', shot: 'liq', rect: { x: 5, y: 68, w: 90, h: 16 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Can a payment repeat so she is not setting it up again?', does: 'She sets it once, to repeat monthly.', shot: 'recur', rect: { x: 8, y: 18, w: 84, h: 12 }, device: 'phone', a: 'c', off: 0 }
       ]
     },
     {
       id: 'team',
       hero: 'both',
-      kicker: 'With a team · 8 people',
-      people: ['aisha', 'lina', 'dev', 'mira', 'arjun'],
+      kicker: '',
+      people: [],
       ask: 'Who’s waiting on me today?',
-      focus: 'Approvals',
+      focus: '',
       phoneShots: [
         { id: 'task', src: IMG + 's03-ch3-phone-mytask.png', alt: 'CBX300 phone · My Task' },
         { id: 'slide', src: IMG + 's03-ch3-phone-slide-to-approve.png', alt: 'CBX300 phone · Slide to approve' },
@@ -129,14 +128,14 @@ window.Cbx300Answers = (function () {
         desk: '[data-ans-device="desk"] [data-ans-screen]'
       },
       pointers: [
-        { worry: 'What needs me right now?', does: 'Everything waiting for her is one list in My Task, grouped by day, each with a Pending Approval tag, and filters by kind (Payments, Beneficiary, Payroll).', why: ['One list means one place to look, so nothing hides in a chat thread.', 'Filters by kind keep payments, beneficiaries and payroll from mixing.'], not: 'We didn’t send approvals as messages. Requests scatter across chats and the oldest get lost.', gain: 'Nothing gets lost in a chat thread.', shot: 'task', deskShot: 'queue', rect: { x: 4, y: 28, w: 92, h: 28 }, device: 'phone', a: 'l', off: 18 },
-        { worry: 'I’m out meeting a client.', does: 'On the phone, approving is a slide across the bottom of the payment, with Reject as a separate red button.', why: ['A slide can’t happen by accident in a pocket or mid-meeting.', 'Reject sits apart in its own colour, so the two are never confused.'], not: 'We didn’t shrink the desktop table onto the phone. Tiny buttons turn a five-second job into ‘later’.', gain: 'Her team isn’t stuck waiting for her.', shot: 'slide', deskShot: 'queue', rect: { x: 4, y: 87, w: 92, h: 10 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Who approved that?', does: 'Each payment carries its own trail: who started it, who approves it, and what happens next, with names and dates.', why: ['The trail sits on the payment itself, so she doesn\'t open another page.', 'Names make it personal: Lina approved, Dev paid.'], not: 'We didn’t hide history in a separate report. By the time she needs it, she would be hunting.', gain: 'Clear answers when the accountant asks.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 76, w: 50, h: 15 }, device: 'desk', a: 'l', off: 12 },
-        { worry: 'Should everyone see everything?', does: 'Requests are split by kind (single payments, bulk, service requests), each with its own count, and each role only sees the kinds it handles.', why: ['The tag shows whose job the request is, so she sees the owner at a glance.', 'Limits follow the role, so people see what they need and no more.'], not: 'We didn’t give everyone the same view. A shared view of everything is where mistakes happen.', gain: 'Lina runs payments. The big calls stay with Aisha.', shot: 'slide', deskShot: 'queue', rect: { x: 23, y: 21, w: 76, h: 13 }, device: 'desk', a: 'l', off: 12 }
+        { worry: 'What needs me right now?', does: 'Nothing waits in a chat thread.', shot: 'task', deskShot: 'queue', rect: { x: 5, y: 34, w: 90, h: 28 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'I’m out meeting a client.', does: 'Her team isn’t stuck waiting for her.', shot: 'slide', deskShot: 'queue', rect: { x: 8, y: 88, w: 84, h: 8 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.', shot: 'slide', deskShot: 'detail', rect: { x: 16, y: 70, w: 46, h: 14 }, device: 'desk', a: 'c', off: 0 },
+        { worry: 'What kind of request is this?', does: 'She can see each kind and its count.', shot: 'slide', deskShot: 'queue', rect: { x: 14, y: 22, w: 74, h: 14 }, device: 'desk', a: 'c', off: 0 }
       ],
       outro: [
-        { shot: 'maker', kicker: 'Lina sends it.' },
-        { shot: 'approved', kicker: 'Aisha approves it, between meetings.' }
+        { shot: 'maker', kicker: 'Submitted for approval.' },
+        { shot: 'approved', kicker: 'Approved successfully.' }
       ]
     }
   ];
@@ -242,86 +241,14 @@ window.Cbx300Answers = (function () {
       '</div></div>';
   }
 
-  function deskMain(ch) {
-    if (ch.id === 'solo') {
-      return '<div class="view v1">' +
-        '<section class="card c-inv" data-ans-region>' +
-          '<header><h4>Invoices</h4><div class="seg"><span class="on is-on">All</span><span>Unpaid</span><span>Paid</span></div></header>' +
-          '<div class="thead"><span>Client</span><span>Amount</span><span>Status</span><span></span></div>' +
-          '<div class="row hi is-hi">' + ini('M', '#E8A96B') + '<div class="who cbx-who"><b>Client A</b><span>INV ——</span></div><span class="amt cbx-amt">₹ ——</span><span class="st paid cbx-st is-paid">Paid</span><div class="act"><span class="match"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg>Matched to INV ——</span></div></div>' +
-          '<div class="row">' + ini('K', '#C8664A') + '<div class="who cbx-who"><b>Client B</b><span>INV ——</span></div><span class="amt cbx-amt">₹ ——</span><span class="st late cbx-st is-late">Overdue · oldest</span><div class="act"><span class="btn nudge cbx-btn">Nudge</span></div></div>' +
-          '<div class="row">' + ini('R', '#7F95B0') + '<div class="who cbx-who"><b>Client C</b><span>INV ——</span></div><span class="amt cbx-amt">₹ ——</span><span class="st late cbx-st is-late">Overdue</span><div class="act"><span class="btn nudge cbx-btn">Nudge</span></div></div>' +
-          '<div class="row">' + ini('S', '#8FA58A') + '<div class="who cbx-who"><b>Client D</b><span>INV ——</span></div><span class="amt cbx-amt">₹ ——</span><span class="st due cbx-st is-due">Due Fri</span><div class="act"><span class="muted">Sent Mon</span></div></div>' +
-        '</section>' +
-        '<section class="card c-log"><header><h4>Today</h4><span class="pill soft">Money in</span></header>' +
-          '<div class="tl"><div class="ev"><i class="e1"></i><b>Payment received</b><span>Client A · matched to INV ——</span></div></div>' +
-        '</section></div>';
-    }
-    if (ch.id === 'hire') {
-      return '<div class="view v2">' +
-        '<section class="card c-bal" data-ans-region>' +
-          '<header><h4>Balance</h4><span class="pill soft">This month</span></header>' +
-          '<div class="bigamt cbx-bigamt">₹ ——</div>' +
-          '<div class="sbar cbx-sbar"><i class="s1 is-safe"></i><i class="s2 is-aside"></i><i class="s3 is-in"></i></div>' +
-          '<div class="legend cbx-legend"><div><i class="s1"></i><b>Safe to spend</b><span>₹ ——</span></div><div><i class="s2"></i><b>Set aside</b><span>₹ ——</span></div><div><i class="s3"></i><b>Coming in</b><span>₹ ——</span></div></div>' +
-        '</section>' +
-        '<section class="card c-week">' +
-          '<header><h4>This week</h4></header>' +
-          '<div class="days7 cbx-days7"><div class="day"><span>Mon</span></div><div class="day"><span>Tue</span></div><div class="day"><span>Wed</span></div><div class="day"><span>Thu</span></div><div class="day pay"><span class="is-pay">Fri</span></div><div class="day"><span>Sat</span></div><div class="day"><span>Sun</span></div></div>' +
-          '<div class="paychip cbx-paychip">' + av('lina') + '<div><b>Lina’s salary</b><span>Payday · Friday</span></div><span class="ok cbx-ok">Covered <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg></span></div>' +
-        '</section></div>';
-    }
-    return '<div class="view v3">' +
-      '<section class="card c-appr" data-ans-region>' +
-        '<header><h4 data-ans-t="waiting">Waiting on you</h4><span class="cnt">4</span><span class="pill soft">Today</span></header>' +
-        '<div class="row">' + av('lina') + '<div class="who cbx-who"><b>Lina · Vendor payment</b><span>Print shop</span></div><span class="role r-payments cbx-role" data-ans-t="role">Payments</span><span class="amt cbx-amt">₹ ——</span><span class="btn x cbx-btn is-ghost">Decline</span><span class="btn ok cbx-btn is-ok">Approve</span></div>' +
-        '<div class="row">' + av('dev') + '<div class="who cbx-who"><b>Dev · Reimbursement</b><span>Client travel</span></div><span class="role r-approver cbx-role">Approver</span><span class="amt cbx-amt">₹ ——</span><span class="btn x cbx-btn is-ghost">Decline</span><span class="btn ok cbx-btn is-ok">Approve</span></div>' +
-        '<div class="row">' + av('mira') + '<div class="who cbx-who"><b>Mira · New vendor</b><span>Packaging supplier</span></div><span class="role r-ops cbx-role">Ops</span><span class="amt cbx-amt">₹ ——</span><span class="btn x cbx-btn is-ghost">Decline</span><span class="btn ok cbx-btn is-ok">Approve</span></div>' +
-        '<div class="row">' + av('arjun') + '<div class="who cbx-who"><b>Arjun · Subscription</b><span>Design software</span></div><span class="role r-design cbx-role">Design</span><span class="amt cbx-amt">₹ ——</span><span class="btn x cbx-btn is-ghost">Decline</span><span class="btn ok cbx-btn is-ok">Approve</span></div>' +
-        '<div class="alog cbx-alog" data-ans-t="log"><span class="lbl">Earlier today</span>' + av('lina', 's is-s') + '<b>Lina approved</b><span>Courier invoice</span><i></i>' + av('dev', 's is-s') + '<b>Dev paid</b><span>Office rent</span></div>' +
-      '</section></div>';
+  function deskMain() {
+    return '';
   }
 
-  function matchMark() {
-    return '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg>';
+  function phoneScreen() {
+    return '';
   }
 
-  function phoneScreen(ch) {
-    if (ch.id === 'solo') {
-      return '<div class="phd cbx-ph__head"><div><span class="crumb">Home</span><h3>Invoices</h3></div>' + av('aisha', 's is-s') + '</div>' +
-        '<div class="cbx-ph__body" data-ans-screen><div class="card c-inv" data-ans-region>' +
-          '<header><h4>Invoices</h4><div class="seg"><span class="on">All</span><span>Unpaid</span><span>Paid</span></div></header>' +
-          '<div class="thead"><span>Client</span><span>Amount</span><span>Status</span><span></span></div>' +
-          '<div class="row hi">' + ini('M', '#E8A96B') + '<div class="who cbx-who"><b>Client A</b><span>INV ——</span></div><span class="amt">₹ ——</span><span class="st paid" data-ans-t="paid">Paid</span><div class="act"><span class="match" data-ans-t="match">' + matchMark() + 'Matched to INV ——</span></div></div>' +
-          '<div class="row">' + ini('K', '#C8664A') + '<div class="who cbx-who"><b>Client B</b><span>INV ——</span></div><span class="amt">₹ ——</span><span class="st late" data-ans-t="owe">Overdue · oldest</span><div class="act"><span class="btn nudge cbx-btn" data-ans-t="nudge">Nudge</span></div></div>' +
-          '<div class="row">' + ini('R', '#7F95B0') + '<div class="who cbx-who"><b>Client C</b><span>INV ——</span></div><span class="amt">₹ ——</span><span class="st late">Overdue</span><div class="act"><span class="btn nudge">Nudge</span></div></div>' +
-          '<div class="row">' + ini('S', '#8FA58A') + '<div class="who cbx-who"><b>Client D</b><span>INV ——</span></div><span class="amt">₹ ——</span><span class="st due">Due Fri</span><div class="act"><span class="muted">Sent Mon</span></div></div>' +
-        '</div></div>';
-    }
-    if (ch.id === 'hire') {
-      return '<div class="phd cbx-ph__head"><div><span class="crumb">Planning</span><h3>Cash plan</h3></div>' + av('aisha', 's is-s') + '</div>' +
-        '<div class="cbx-ph__body" data-ans-screen><div class="card c-bal">' +
-          '<header><h4>Balance</h4><span class="pill soft">This month</span></header>' +
-          '<div class="bigamt">₹ ——</div>' +
-          '<div class="sbar"><i class="s1" data-ans-t="safe"></i><i class="s2"></i><i class="s3"></i></div>' +
-          '<div class="legend">' +
-            '<div><i class="s1"></i><b>Safe to spend</b><span>₹ ——</span></div>' +
-            '<div data-ans-t="aside"><i class="s2"></i><b>Set aside</b><span>₹ ——</span></div>' +
-            '<div data-ans-t="coming"><i class="s3"></i><b>Coming in</b><span>₹ ——</span></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="card c-week">' +
-          '<header><h4>This week</h4></header>' +
-          '<div class="days7"><div class="day"><span>Mon</span></div><div class="day"><span>Tue</span></div><div class="day"><span>Wed</span></div><div class="day"><span>Thu</span></div><div class="day pay"><span>Fri</span></div><div class="day"><span>Sat</span></div><div class="day"><span>Sun</span></div></div>' +
-          '<div class="paychip">' + av('lina') + '<div><b>Lina’s salary</b><span>Payday · Friday</span></div><span class="ok" data-ans-t="payday">Covered <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6"/></svg></span></div>' +
-        '</div></div>';
-    }
-    return '<div class="phd cbx-ph__head"><div><span class="crumb">Team</span><h3>Waiting on you</h3></div><span class="cnt">1</span></div>' +
-      '<div class="cbx-ph__body" data-ans-screen><div class="card c-appr">' +
-        '<div class="row">' + av('lina') + '<div class="who cbx-who"><b>Lina · Vendor payment</b><span>Print shop</span></div></div>' +
-        '<div class="ph-cta"><span class="btn ok is-ok cbx-btn is-lg" data-ans-t="approve">Approve</span><span class="btn x cbx-btn is-ghost is-lg">Decline</span></div>' +
-      '</div></div>';
-  }
 
   function pfMark(pic, src) {
     if (!src || (src.indexOf('s03-ch1-phone-home') === -1 && src.indexOf('s04-grow-2-home') === -1)) return;
@@ -345,10 +272,21 @@ window.Cbx300Answers = (function () {
     return bar;
   }
 
+  function mountMac(screen) {
+    var wrap = el('div', 'cbx-desk device-browser device-mac');
+    var lid = el('div', 'device-mac__lid');
+    lid.appendChild(el('i', 'device-mac__cam'));
+    screen.classList.add('device-mac__screen');
+    lid.appendChild(screen);
+    var base = el('div', 'device-mac__base');
+    base.appendChild(el('i'));
+    wrap.appendChild(lid);
+    wrap.appendChild(el('div', 'device-mac__hinge'));
+    wrap.appendChild(base);
+    return wrap;
+  }
+
   function buildDesk(ch) {
-    var wrap = el('div', 'cbx-desk device-browser');
-    wrap.setAttribute('data-slot', 'desk');
-    wrap.setAttribute('data-ans-device', 'desk');
     var screen = el('div', 'device-browser__screen');
     screen.setAttribute('data-ans-screen', '');
     var shots = ch.deskShots;
@@ -365,11 +303,14 @@ window.Cbx300Answers = (function () {
       frame.setAttribute('data-shot', 'desk');
       screen.appendChild(frame);
     } else {
-      wrap.innerHTML = deskChrome(ch, deskMain(ch));
-      return wrap;
+      var wrapEmpty = el('div', 'cbx-desk device-browser device-mac');
+      wrapEmpty.setAttribute('data-slot', 'desk');
+      wrapEmpty.setAttribute('data-ans-device', 'desk');
+      return wrapEmpty;
     }
-    wrap.appendChild(browserBar());
-    wrap.appendChild(screen);
+    var wrap = mountMac(screen);
+    wrap.setAttribute('data-slot', 'desk');
+    wrap.setAttribute('data-ans-device', 'desk');
     return wrap;
   }
 
@@ -386,7 +327,6 @@ window.Cbx300Answers = (function () {
         var frame = picture(s.src, s.alt, 440, 956);
         frame.setAttribute('data-shot', s.id);
         if (s.id !== openId) frame.style.opacity = '0';
-        pfMark(frame, s.src);
         stack.appendChild(frame);
       });
       if (ch.inset) {
@@ -404,7 +344,6 @@ window.Cbx300Answers = (function () {
       var screenOne = el('div', 'device-iphone__screen');
       screenOne.setAttribute('data-ans-screen', '');
       var one = picture(ch.phoneShot, 'CBX300 phone · ' + ch.focus, 440, 956);
-      pfMark(one, ch.phoneShot);
       screenOne.appendChild(one);
       wrap.appendChild(screenOne);
       iphoneButtons(wrap);
@@ -459,25 +398,24 @@ window.Cbx300Answers = (function () {
 
     var spot = el('div', 'cbx-ans__spot');
     spot.innerHTML = '<i class="cbx-vf vf is-tl tl"></i><i class="cbx-vf vf is-tr tr"></i><i class="cbx-vf vf is-bl bl"></i><i class="cbx-vf vf is-br br"></i>' +
-      '<span class="cbx-vfl vfl"><b></b>In focus · ' + ch.focus + '</span>';
+      '<span class="cbx-vfl vfl" hidden></span>';
 
     var note = el('div', 'cbx-ans__note');
     var col = el('div', 'cbx-ans__ncol ncol');
     col.style.left = NCOL.left + 'px';
     col.style.width = NCOL.width + 'px';
-    var sline = html('div', 'cbx-ans__sline nsline', '<span class="sline cbx-sline">' + peopleRow(ch.people) + '<span>' + ch.kicker + '</span></span>');
+    var sline = ch.kicker
+      ? html('div', 'cbx-ans__sline nsline', '<span class="sline cbx-sline">' + peopleRow(ch.people) + '<span>' + ch.kicker + '</span></span>')
+      : el('div', 'cbx-ans__sline nsline is-quiet');
     var ask = el('h2', 'cbx-ans__ask q serif', '“' + ch.ask + '”');
     var wrap = el('div', 'cbx-ans__panel');
     wrap.setAttribute('aria-live', 'polite');
     var head = el('div', 'cbx-ans__phead');
-    var counts = el('div', 'cbx-ans__count');
     var ticks = el('div', 'cbx-ans__ticks');
     ticks.setAttribute('aria-hidden', 'true');
-    ch.pointers.forEach(function (p, i) {
-      counts.appendChild(html('span', 'cbx-ans__cn', '<b>' + (i + 1) + '</b> of ' + ch.pointers.length));
+    ch.pointers.forEach(function () {
       ticks.appendChild(html('i', 'cbx-ans__tick', '<b></b>'));
     });
-    head.appendChild(counts);
     head.appendChild(ticks);
     wrap.appendChild(head);
     var body = el('div', 'cbx-ans__pbody');
@@ -487,11 +425,7 @@ window.Cbx300Answers = (function () {
       ptr.setAttribute('data-device', p.device);
       ptr.innerHTML =
         '<p class="cbx-ans__pw pw cbx-ans__ln">“' + p.worry + '”</p>' +
-        '<div class="cbx-ans__blk cbx-ans__ln"><h4 class="cbx-ans__lab2">The design decision</h4><p class="cbx-ans__pd pd">' + p.does + '</p></div>' +
-        '<div class="cbx-ans__blk cbx-ans__ln"><h4 class="cbx-ans__lab2">Why it works</h4><ul class="cbx-ans__why">' +
-          p.why.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>' +
-        '<div class="cbx-ans__blk cbx-ans__ln"><h4 class="cbx-ans__lab2">What we didn’t do</h4><p class="cbx-ans__not">' + p.not + '</p></div>' +
-        '<p class="cbx-ans__pg pg cbx-ans__ln"><i>↳</i><span>' + p.gain + '</span></p>';
+        '<p class="cbx-ans__pd pd cbx-ans__ln">' + p.does + '</p>';
       body.appendChild(ptr);
     });
     wrap.appendChild(body);
@@ -836,7 +770,7 @@ window.Cbx300Answers = (function () {
     var counts = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__cn'));
     var fills = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__tick b'));
     var lines = steps.map(function (st, i) {
-      var ls = [counts[i]].concat(Array.prototype.slice.call(st.querySelectorAll('.cbx-ans__ln')));
+      var ls = Array.prototype.slice.call(st.querySelectorAll('.cbx-ans__ln'));
       gsap.set(ls, { opacity: 0, y: IN_DY, scale: 0.985, transformOrigin: '0 50%' });
       return ls;
     });
@@ -1053,8 +987,12 @@ window.Cbx300Answers = (function () {
       tl.fromTo(l.stepCam, { x: swap ? l.Z.tx : cur.x, y: swap ? l.Z.ty : cur.y, scale: swap ? l.Z.s : cur.s },
         { x: q.pose.x, y: q.pose.y, scale: q.pose.s, duration: GLIDE, ease: 'power2.inOut', immediateRender: false }, push);
       var deskEl = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
+      var phoneEl = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-phone');
       if (deskEl) {
-        tl.to(deskEl, { opacity: p.device === 'phone' ? 0.15 : 1, duration: 0.45, ease: 'sine.inOut' }, push);
+        tl.to(deskEl, { opacity: p.device === 'phone' ? 0 : 1, duration: 0.45, ease: 'sine.inOut' }, push);
+      }
+      if (phoneEl) {
+        tl.to(phoneEl, { opacity: p.device === 'desk' ? 0 : 1, duration: 0.45, ease: 'sine.inOut' }, push);
       }
       /* previous marker and shade hand over gently */
       if (i) {
@@ -1185,7 +1123,11 @@ window.Cbx300Answers = (function () {
           tl.set(n.scene.querySelectorAll('.cbx-ans__dim, .cbx-ans__nbg'), { opacity: 0 }, W);
           T = W + 1.2;
         } else if (l.ch.outro && l.ch.outro.length) {
-          tl.to(l.cams, { x: Z.tx, y: Z.ty, scale: Z.s, duration: BACK, ease: 'power2.inOut' }, B);
+          var outPhone = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-phone');
+          var outDesk = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
+          if (outPhone) tl.to(outPhone, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, B);
+          if (outDesk) tl.to(outDesk, { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, B);
+          tl.to(l.cams, { x: Z.tx, y: Z.ty - 70, scale: Z.s * 0.72, duration: BACK, ease: 'power2.inOut' }, B);
           var beat = B + BACK - 0.2;
           l.ch.outro.forEach(function (o, i) {
             var kick = l.scene.querySelector('[data-kicker="' + i + '"]');
@@ -1463,14 +1405,12 @@ window.Cbx300Answers = (function () {
         }
         if (!src) return;
         var fig = picture(src, alt, p.device === 'desk' ? 1440 : 440, p.device === 'desk' ? 900 : 956);
-        pfMark(fig, src);
         var framed;
         if (p.device === 'desk') {
-          framed = el('div', 'device-browser cbx-ans__flowshot');
           var dscreen = el('div', 'device-browser__screen');
           dscreen.appendChild(fig);
-          framed.appendChild(browserBar());
-          framed.appendChild(dscreen);
+          framed = mountMac(dscreen);
+          framed.classList.add('cbx-ans__flowshot');
         } else {
           framed = el('div', 'device-iphone cbx-ans__flowshot');
           var pscreen = el('div', 'device-iphone__screen');
@@ -1543,7 +1483,7 @@ window.Cbx300Answers = (function () {
       var counts = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__cn'));
       var fills = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__tick b'));
       var lines = steps.map(function (st, i) {
-        var ls = [counts[i]].concat(Array.prototype.slice.call(st.querySelectorAll('.cbx-ans__ln')));
+        var ls = Array.prototype.slice.call(st.querySelectorAll('.cbx-ans__ln'));
         gsap.set(ls, { opacity: 0, y: IN_DY * 0.7, scale: 0.985, transformOrigin: '0 50%' });
         return ls;
       });
@@ -1587,6 +1527,37 @@ window.Cbx300Answers = (function () {
            only once the next is fully in (no dip through empty) */
         tl.set(l.scene, { opacity: 0 }, E + 1.55);
         T = E + 1.0;
+      } else if (l.ch.outro && l.ch.outro.length) {
+        var sharpN = l.scene.querySelector('.cbx-ans__cam.is-sharp');
+        if (sharpN) sharpN.style.clipPath = 'none';
+        if (l.swap && l.swap.phone) {
+          l.swap.phone.style.position = 'absolute';
+          l.swap.phone.style.top = '78px';
+          l.swap.phone.style.left = '50%';
+          l.swap.phone.style.width = '168px';
+          l.swap.phone.style.height = 'auto';
+          l.swap.phone.style.transform = 'translateX(-50%)';
+          l.swap.phone.style.zIndex = '6';
+        }
+        var beatN = E + 1.8;
+        l.ch.outro.forEach(function (o, i) {
+          var kick = l.scene.querySelector('[data-kicker="' + i + '"]');
+          var fromShot = i ? l.ch.outro[i - 1].shot : (l.ch.pointers[l.ch.pointers.length - 1].shot || l.ch.openShot);
+          if (fromShot) tl.to(shotNodes(l.scene, fromShot), { opacity: 0, duration: 0.4, ease: 'sine.inOut' }, beatN);
+          tl.to(shotNodes(l.scene, o.shot), { opacity: 1, duration: 0.4, ease: 'sine.inOut' }, beatN);
+          if (l.swap) {
+            tl.to(l.swap.phone, { opacity: 1, duration: 0.4, ease: 'sine.inOut' }, beatN);
+            tl.to(l.swap.desk, { opacity: 0, duration: 0.4, ease: 'sine.inOut' }, beatN);
+          }
+          if (l.panel) tl.to(l.panel, { opacity: 0, duration: 0.35, ease: 'sine.inOut' }, beatN);
+          if (kick) {
+            tl.fromTo(kick, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', immediateRender: false }, beatN + 0.15);
+          }
+          snapWins.push([beatN + 0.9, beatN + 1.4]);
+          if (i < l.ch.outro.length - 1 && kick) tl.to(kick, { opacity: 0, y: -12, duration: 0.35, ease: 'sine.inOut' }, beatN + 3.1);
+          beatN += 3.5;
+        });
+        T = beatN;
       } else {
         T = E + 0.8;
       }

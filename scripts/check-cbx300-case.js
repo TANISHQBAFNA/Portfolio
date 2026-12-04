@@ -72,16 +72,16 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s111') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s92') !== -1, 'index.html missing growth js cache-bust');
-  assert.ok(index.indexOf('cbx300-answers.js?v=s30') !== -1, 'index.html missing answers module');
-  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv14') !== -1, 'index.html must load the Multiverse case skin');
-  assert.ok(index.indexOf('cbx300-finish.js?v=s4') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s111') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s92') !== -1, 'multiverse missing growth cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s30') !== -1, 'multiverse missing answers module');
-  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv14') !== -1, 'multiverse missing case skin');
-  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s4') !== -1, 'multiverse missing finish module');
+  assert.ok(index.indexOf('cbx300-case.css?v=s112') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s93') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-answers.js?v=s31') !== -1, 'index.html missing answers module');
+  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv15') !== -1, 'index.html must load the Multiverse case skin');
+  assert.ok(index.indexOf('cbx300-finish.js?v=s5') !== -1, 'index.html missing finish module');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s112') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s93') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s31') !== -1, 'multiverse missing answers module');
+  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv15') !== -1, 'multiverse missing case skin');
+  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s5') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
   assert.ok(index.indexOf('project-rail.js?v=hz99') !== -1, 'index.html missing rail cache-bust');
@@ -252,9 +252,11 @@ check('Section 03 camera into the screen, phone-hero then both', function () {
   assert.ok(answers.indexOf('Example UI · real screens to come') === -1, 'example UI tag must be gone');
   assert.ok(answers.indexOf('Example copy') === -1, 'example copy tag must be gone');
   assert.ok(answers.indexOf('Mehta') === -1 && answers.indexOf('Kapoor') === -1, 'invented client names must be gone');
-  assert.ok(answers.indexOf('₹ ——') !== -1, 'amounts must stay blank');
-  assert.ok(answers.indexOf('Payment received') !== -1, 'Ch1 payment alert missing');
-  assert.ok(answers.indexOf('Payday') !== -1, 'Ch2 payday chip missing');
+  assert.ok(answers.indexOf('₹ ——') === -1, 'invented rupee amounts must be gone');
+  assert.ok(answers.indexOf('Payment received') === -1, 'invented payment alert must be gone');
+  assert.ok(answers.indexOf('Payday') === -1, 'invented payday chip must be gone');
+  assert.ok(answers.indexOf('s03-ch1-phone-invoices') === -1, 'invented invoices screen must be gone');
+  assert.ok(answers.indexOf('s03-ch2-phone-set-aside') === -1 && answers.indexOf('s03-ch2-phone-payday') === -1, 'invented cash-plan screens must be gone');
   assert.ok(answers.indexOf('PX_PER_SEC') !== -1, 'prototype timing missing');
   assert.ok(answers.indexOf('var ZOOM = 2.1') !== -1, 'zoom duration must match prototype');
   assert.ok(answers.indexOf('var HOLD = 5.3') !== -1, 'hold duration must match prototype');
@@ -321,35 +323,34 @@ function loadChapters() {
   return win.Cbx300Answers.CHAPTERS;
 }
 
-check('Section 03 presents twelve pointers one at a time, each a structured UX explanation', function () {
+check('Section 03 presents one question and one short line per pointer', function () {
   var chapters = loadChapters();
   assert.strictEqual(chapters.length, 3, 'three chapters');
-  var pts = [];
-  chapters.forEach(function (c) {
-    assert.strictEqual(c.pointers.length, 4, 'four pointers per chapter');
-    c.pointers.forEach(function (p) { pts.push(p); });
-  });
-  assert.strictEqual(pts.length, 12, 'twelve steps in total');
+  assert.deepStrictEqual(chapters.map(function (c) { return c.pointers.length; }), [2, 3, 4], '2, 3 and 4 pointers');
   var worries = [
-    'Did Client A pay?', 'Which invoice was that for?', 'Who still owes me?', 'Chasing feels rude.',
-    'Is this money really mine?', 'Will GST and rent eat into it?', 'What if a client pays late?', 'Can I pay Lina on Friday?',
-    'What needs me right now?', 'I’m out meeting a client.', 'Who approved that?', 'Should everyone see everything?'
+    'Did the client pay yet?', 'What’s in the business today?',
+    'Is this money really mine?', 'When does the rest free up?', 'Can a payment repeat so she is not setting it up again?',
+    'What needs me right now?', 'I’m out meeting a client.', 'Who started this, and who is next?', 'What kind of request is this?'
   ];
-  var gains = [
-    'No awkward call to the client.', 'Books that balance without a spreadsheet.', 'She knows who to chase, and who to leave alone.', 'The money comes in. The relationship stays warm.',
-    'One honest picture of what she can use.', 'No bill ambushes payday.', 'She never spends money that hasn’t arrived.', 'She says yes to her first hire, calmly.',
-    'Nothing gets lost in a chat thread.', 'Her team isn’t stuck waiting for her.', 'Clear answers when the accountant asks.', 'Lina runs payments. The big calls stay with Aisha.'
+  var gets = [
+    'Earnings sits under her balance, beside what she has spent.',
+    'On the laptop, today’s cash is the first number she sees.',
+    'One honest picture of what she can use.',
+    'She can see when locked money becomes usable.',
+    'She sets it once, to repeat monthly.',
+    'Nothing waits in a chat thread.',
+    'Her team isn’t stuck waiting for her.',
+    'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.',
+    'She can see each kind and its count.'
   ];
+  var pts = [];
+  chapters.forEach(function (c) { c.pointers.forEach(function (p) { pts.push(p); }); });
   pts.forEach(function (p, i) {
-    assert.strictEqual(p.worry, worries[i], 'worry ' + (i + 1) + ' must stay verbatim');
-    assert.strictEqual(p.gain, gains[i], 'outcome ' + (i + 1) + ' must stay verbatim');
-    assert.ok(p.does && p.does.length > 40 && p.does.length < 240, 'decision ' + (i + 1) + ' must be one clear sentence');
-    assert.ok(Array.isArray(p.why) && p.why.length >= 2 && p.why.length <= 3, 'why ' + (i + 1) + ' must be two or three short lines');
-    p.why.forEach(function (w) { assert.ok(w.length > 20 && w.length < 140, 'why line too long/short at ' + (i + 1)); });
-    assert.ok(p.not && /^We didn’t /.test(p.not) && p.not.length < 160, 'what-we-didn’t-do ' + (i + 1) + ' must be one line');
-    assert.ok(!/\d+\s?%/.test([p.does, p.not].concat(p.why).join(' ')), 'no invented stats at ' + (i + 1));
+    assert.strictEqual(p.worry, worries[i], 'worry ' + (i + 1));
+    assert.strictEqual(p.does, gets[i], 'gets ' + (i + 1));
+    assert.ok(!p.why && !p.not && !p.gain, 'essay fields must be gone at ' + (i + 1));
   });
-  assert.ok(answers.indexOf('The design decision') !== -1 && answers.indexOf('Why it works') !== -1 && answers.indexOf('What we didn’t do') !== -1, 'panel labels missing');
+  assert.ok(answers.indexOf('The design decision') === -1 && answers.indexOf('Why it works') === -1 && answers.indexOf('What we didn’t do') === -1, 'essay labels must be gone');
   assert.ok(answers.indexOf('function addSteps') !== -1, 'one shared step sequencer');
   assert.ok(/var STEP = 5/.test(answers), 'about one screen of scroll per point');
   assert.ok(answers.indexOf('stagger: 0.07') !== -1, 'new text lines stagger in');
@@ -388,10 +389,10 @@ check('Section 03 old four-card copy is gone', function () {
   ].forEach(function (line) {
     assert.ok(answers.indexOf(line) === -1, 'old application does-line leaked: ' + line);
   });
-  assert.ok(answers.indexOf("worry: 'Did Client A pay?'") !== -1, 'Ch1 worry 1 must name Client A');
-  assert.ok(answers.indexOf("gain: 'No awkward call to the client.'") !== -1, 'Ch1 gain 1 must stay');
-  assert.ok(answers.indexOf("worry: 'Can I pay Lina on Friday?'") !== -1, 'Ch2 worry 4 must stay');
-  assert.ok(answers.indexOf("gain: 'Lina runs payments. The big calls stay with Aisha.'") !== -1, 'Ch3 gain 4 must stay');
+  assert.ok(answers.indexOf("worry: 'Did Client A pay?'") === -1, 'Client A must be gone');
+  assert.ok(answers.indexOf('Can I pay Lina on Friday?') === -1, 'Lina Friday must be gone');
+  assert.ok(answers.indexOf('Lina runs payments') === -1, 'Lina runs payments must be gone');
+  assert.ok(answers.indexOf("worry: 'Did the client pay yet?'") !== -1, 'Ch1 worry must stay');
   assert.ok(/\.cbx-ans__pd \{[\s\S]{0,140}font-size: 22px/.test(css), 'decision line must stay 22px on the 1440 stage');
   assert.ok(/rgba\(244, 239, 230, \.94\)/.test(cssBlock(css, '.cbx-ans__pd')), 'decision line must keep readable cream contrast');
 });
@@ -1067,7 +1068,7 @@ check('wheel-up through coffee is hysteresis-free; one notch stays put', functio
 
 check('390 hold shows one point at a time as a bottom sheet over a pushed-in phone', function () {
   assert.ok(answers.indexOf('function bindNarrow') !== -1 && answers.indexOf('addSteps(tl, l, bars[k]') !== -1,
-    'narrow timeline must run the same twelve beats');
+    'narrow timeline must run the same beats');
   assert.ok(css.indexOf('border-radius: 18px 18px 0 0') !== -1,
     'the current point sits in a bottom sheet over the phone');
   assert.ok(/\.cbx-ans__pd \{ font-size: 22px/.test(css) && /\.cbx-ans__why li \{ font-size: 22px/.test(css),
