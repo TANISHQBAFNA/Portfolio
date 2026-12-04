@@ -78,7 +78,7 @@ window.Cbx300Answers = (function () {
       },
       pointers: [
         { worry: 'Did the client pay yet?', does: 'Earnings sits under her balance, beside what she has spent.', shot: 'home', deskShot: 'dash', rect: { x: 6, y: 40, w: 40, h: 8 }, dot: { x: -1.5, y: 40.5 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'What’s in the business today?', does: 'On the laptop, today’s cash is the first number she sees.', shot: 'home', deskShot: 'dash', rect: { x: 22, y: 24, w: 28, h: 10 }, dot: { x: 34, y: 21 }, device: 'desk', a: 'c', off: 0 }
+        { worry: 'What’s in the business today?', does: 'On the laptop, today’s cash is the first number she sees.', shot: 'home', deskShot: 'dash', rect: { x: 22, y: 24, w: 28, h: 10 }, dot: { x: 60, y: 23 }, device: 'desk', a: 'c', off: 0 }
       ]
     },
     {
@@ -97,8 +97,8 @@ window.Cbx300Answers = (function () {
       region: { phone: '[data-ans-device="phone"]', desk: null },
       pointers: [
         { worry: 'Is this money really mine?', does: 'One honest picture of what she can use.', shot: 'liq', rect: { x: 5, y: 50, w: 90, h: 14 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'When does the rest free up?', does: 'She can see when locked money becomes usable.', shot: 'liq', rect: { x: 5, y: 68, w: 90, h: 16 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Can a payment repeat so she is not setting it up again?', does: 'She sets it once, to repeat monthly.', shot: 'recur', rect: { x: 8, y: 12, w: 70, h: 8 }, dot: { x: 22, y: 46 }, device: 'phone', a: 'c', off: 0 }
+        { worry: 'When does the rest free up?', does: 'She can see when locked money becomes usable.', shot: 'liq', rect: { x: 5, y: 68, w: 90, h: 16 }, dot: { x: 78, y: 64 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Can a payment repeat so she is not setting it up again?', does: 'She sets it once, to repeat monthly.', shot: 'recur', rect: { x: 8, y: 12, w: 70, h: 8 }, dot: { x: 78, y: 47 }, device: 'phone', a: 'c', off: 0 }
       ]
     },
     {
@@ -130,8 +130,8 @@ window.Cbx300Answers = (function () {
       pointers: [
         { worry: 'What needs me right now?', does: 'Nothing waits in a chat thread.', shot: 'task', deskShot: 'queue', rect: { x: 5, y: 34, w: 90, h: 28 }, device: 'phone', a: 'c', off: 0 },
         { worry: 'I’m out meeting a client.', does: 'Her team isn’t stuck waiting for her.', shot: 'slide', deskShot: 'queue', rect: { x: 8, y: 88, w: 84, h: 8 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 32, y: 82 }, device: 'desk', a: 'c', off: 0 },
-        { worry: 'What kind of request is this?', does: 'She can see each kind and its count.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 38, y: 22 }, device: 'desk', a: 'c', off: 0 }
+        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 36, y: 69 }, device: 'desk', a: 'c', off: 0 },
+        { worry: 'What kind of request is this?', does: 'She can see each kind and its count.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 17.5, y: 24 }, device: 'desk', a: 'c', off: 0 }
       ],
       outro: [
         { shot: 'maker', kicker: 'Submitted for approval.' },
@@ -655,9 +655,9 @@ window.Cbx300Answers = (function () {
     };
     /* Mac base hangs past the border box. Keep that chin inside the frame. */
     if (mode !== 'phone' && deskEl && !ch.noDesk) {
-      R.x -= 46;
-      R.r += 52;
-      R.b += 10;
+      R.x -= 10;
+      R.r += 12;
+      R.b += 8;
     }
     if (mode !== 'desk' && phoneEl) {
       R.x -= 8;
@@ -1411,40 +1411,55 @@ window.Cbx300Answers = (function () {
     var availW = Math.max(140, win.W - 12);
     var availH = Math.max(160, win.H - 8);
     var top0 = win.Y + 4;
-    function placePhone(node) {
-      if (!node) return;
-      var w = Math.min(availW / 1.1, availH / 2.28);
-      var h = w * 2.28;
+    var focus = { phone: null, desk: null };
+    if (phone) {
+      var pw = Math.min(availW / 1.1, availH / 2.28);
+      focus.phone = {
+        left: Math.max(8, (win.W - pw * 613 / 564) / 2) + 'px',
+        top: (top0 + Math.max(0, (availH - pw * 1271 / 564) / 2)) + 'px',
+        width: (pw * 613 / 564) + 'px',
+        '--dw': pw + 'px'
+      };
+    }
+    if (desk && !ch.noDesk) {
+      var dw = Math.min(availW / 1.18, availH / 0.78);
+      var dOuter = dw * 2563 / 2189;
+      var dH = dOuter * 1539 / 2563;
+      focus.desk = {
+        left: Math.max(2, (win.W - dOuter) / 2) + 'px',
+        top: (top0 + Math.max(0, (availH - dH) / 2)) + 'px',
+        width: dOuter + 'px',
+        '--dw': dw + 'px'
+      };
+    }
+    if (phone && desk && !ch.noDesk && scene.classList.contains('is-both')) {
+      var macOuter = Math.min(availW, availH * 2563 / 1539);
+      var macH = macOuter * 1539 / 2563;
+      var macLeft = Math.max(0, (availW - macOuter) / 2);
+      var lid = macH * 0.14;
+      var phoneMaxH = Math.max(160, availH - lid - 6);
+      var phoneOuter = Math.min(availW * 0.74, phoneMaxH * 613 / 1271);
+      var phoneLeft = Math.max(0, availW - phoneOuter - 2);
+      placeBox(desk, macLeft, top0, macOuter, macOuter * 2189 / 2563);
+      placeBox(phone, phoneLeft, top0 + lid, phoneOuter, phoneOuter * 564 / 613);
+    } else {
+      if (phone && focus.phone) placeBox(phone, parseFloat(focus.phone.left), parseFloat(focus.phone.top), parseFloat(focus.phone.width), parseFloat(focus.phone['--dw']));
+      if (desk && !ch.noDesk && focus.desk) placeBox(desk, parseFloat(focus.desk.left), parseFloat(focus.desk.top), parseFloat(focus.desk.width), parseFloat(focus.desk['--dw']));
+      else if (desk) desk.style.opacity = '0';
+    }
+    return focus;
+    function placeBox(node, left, top, width, dw) {
       node.style.position = 'absolute';
-      node.style.width = w + 'px';
+      node.style.width = width + 'px';
       node.style.height = 'auto';
-      node.style.left = Math.max(8, (win.W - w) / 2) + 'px';
-      node.style.top = (top0 + Math.max(0, (availH - h) / 2)) + 'px';
+      node.style.left = left + 'px';
+      node.style.top = top + 'px';
       node.style.right = 'auto';
       node.style.transform = 'none';
       node.style.margin = '0';
       node.style.maxHeight = 'none';
-      node.style.setProperty('--dw', w + 'px');
+      node.style.setProperty('--dw', dw + 'px');
     }
-    function placeDesk(node) {
-      if (!node) return;
-      var w = Math.min(availW / 1.18, availH / 0.76);
-      var h = w * 0.74;
-      var visualW = w * 1.13;
-      node.style.position = 'absolute';
-      node.style.width = w + 'px';
-      node.style.height = 'auto';
-      node.style.left = Math.max(2, (win.W - visualW) / 2 + w * 0.065) + 'px';
-      node.style.top = (top0 + Math.max(0, (availH - h) / 2)) + 'px';
-      node.style.right = 'auto';
-      node.style.transform = 'none';
-      node.style.margin = '0';
-      node.style.maxHeight = 'none';
-      node.style.setProperty('--dw', w + 'px');
-    }
-    if (phone) placePhone(phone);
-    if (desk && !ch.noDesk) placeDesk(desk);
-    else if (desk) desk.style.opacity = '0';
   }
 
   function bindNarrow(section) {
@@ -1471,7 +1486,7 @@ window.Cbx300Answers = (function () {
       var sharp = scene.querySelector('.cbx-ans__cam.is-sharp');
       sharp.style.clipPath = 'inset(' + Z.Y + 'px 0 ' + (vh - Z.Y - Z.H) + 'px 0)';
       var chK = chaptersOf(section)[k];
-      placeNarrowDevices(scene, chK, Z);
+      var narrowFocus = placeNarrowDevices(scene, chK, Z);
       var swap = null;
       if (scene.classList.contains('is-both')) {
         var sharpRoot = scene.querySelector('.cbx-ans__cam.is-sharp');
@@ -1510,7 +1525,7 @@ window.Cbx300Answers = (function () {
       }
       gsap.set(scene, { opacity: k ? 0 : 1 });
       if (k) scene.setAttribute('hidden', '');
-      return { swap: swap, scene: scene, ch: chaptersOf(section)[k], cams: cams, stepCam: cams[0], poses: poses, mk: mk, rg: rg, mp: mp, panel: panel, lines: lines, fills: fills, Z: Z, afterPose: [] };
+      return { swap: swap, scene: scene, ch: chaptersOf(section)[k], cams: cams, stepCam: cams[0], poses: poses, mk: mk, rg: rg, mp: mp, panel: panel, lines: lines, fills: fills, Z: Z, afterPose: [], narrowFocus: narrowFocus };
     });
     var tl = gsap.timeline({ paused: true, defaults: { force3D: true } });
     var chWin = scenes.map(function () { return { appear: 0, gone: 1e6 }; });

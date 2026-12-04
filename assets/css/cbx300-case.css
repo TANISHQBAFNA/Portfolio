@@ -2774,7 +2774,12 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
     overflow: visible;
     text-overflow: clip;
   }
-  .cbx-ans__mkr {
+  .cbx-ans__mkr,
+  .cbx-ans__mpulse {
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    font-size: 9px;
     z-index: 12;
   }
   .cbx-ans__rpulse {
@@ -3325,32 +3330,30 @@ html.is-light-home.is-dark .study__curtain-name { color: #f4efe6; }
 .device-iphone {
   --dw: 340px;
   position: relative;
-  box-sizing: content-box;
-  width: var(--dw);
-  aspect-ratio: 440 / 956;
-  padding: calc(var(--dw) * 0.0295);
-  border-radius: calc(var(--dw) * 0.165);
-  background: #0a0b0b;
-  box-shadow:
-    inset 0 0 0 calc(var(--dw) * 0.006) #4a4d50,
-    inset 0 0 0 calc(var(--dw) * 0.011) #1a1c1d,
-    0 0 0 calc(var(--dw) * 0.004) #8a8e93;
+  box-sizing: border-box;
+  width: calc(var(--dw) * 613 / 564);
+  aspect-ratio: 613 / 1271;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url('../img/cbx300/frame-iphone.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-shadow: none;
   overflow: visible;
 }
 html.is-light-home.is-dark .device-iphone {
-  box-shadow:
-    inset 0 0 0 calc(var(--dw) * 0.0045) #3a3d3b,
-    inset 0 0 0 calc(var(--dw) * 0.009) #121413,
-    0 calc(var(--dw) * 0.11) calc(var(--dw) * 0.14) calc(var(--dw) * -0.05) rgba(0, 0, 0, 0.60),
-    0 calc(var(--dw) * 0.03) calc(var(--dw) * 0.05) rgba(0, 0, 0, 0.35),
-    0 0 calc(var(--dw) * 0.3) rgba(46, 120, 70, 0.18);
+  background-color: transparent;
+  box-shadow: none;
 }
 .device-iphone__screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  left: 4.2414%;
+  top: 1.8096%;
+  width: 92.0065%;
+  height: 96.4595%;
   overflow: hidden;
-  border-radius: calc(var(--dw) * 0.125);
+  border-radius: 11.5% / 5.3%;
   isolation: isolate;
   background: #111318;
 }
@@ -3369,23 +3372,10 @@ html.is-light-home.is-dark .device-iphone {
   inset: 0;
 }
 .device-iphone__island {
-  position: absolute;
-  z-index: 5;
-  top: calc(var(--dw) * 0.058);
-  left: 50%;
-  width: calc(var(--dw) * 0.28);
-  height: calc(var(--dw) * 0.082);
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #050606;
-  pointer-events: none;
+  display: none;
 }
 .device-iphone__btn {
-  position: absolute;
-  width: calc(var(--dw) * 0.0091);
-  border-radius: 2px;
-  background: linear-gradient(90deg, #2b2e2c, #0d0f0e);
-  pointer-events: none;
+  display: none;
 }
 .device-iphone__btn.is-action { left: calc(var(--dw) * -0.0068); top: 17%; height: 3.4%; }
 .device-iphone__btn.is-vol-up { left: calc(var(--dw) * -0.0068); top: 23%; height: 6.6%; }
@@ -3485,23 +3475,19 @@ html.is-light-home.is-dark .device-browser__url { background: #232824; }
 }
 .cbx-ans__cam.is-sharp .cbx-ans__camin .cbx-desk.device-browser,
 .cbx-ans__cam.is-blur .cbx-ans__camin .cbx-desk.device-browser {
-  border-radius: 4px;
-  box-shadow:
-    0 0 0 1px rgba(30, 21, 16, 0.10),
-    0 calc(var(--dw) * 0.042) calc(var(--dw) * 0.083) calc(var(--dw) * -0.02) rgba(30, 21, 16, 0.35);
+  border-radius: 0;
+  box-shadow: none;
 }
 html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browser {
-  box-shadow:
-    0 0 0 1px rgba(243, 238, 228, 0.12),
-    0 calc(var(--dw) * 0.042) calc(var(--dw) * 0.083) calc(var(--dw) * -0.02) rgba(0, 0, 0, 0.70),
-    0 0 calc(var(--dw) * 0.12) rgba(46, 120, 70, 0.40);
+  box-shadow: none;
+  background-color: transparent;
 }
 .cbx-desk.device-browser { overflow: visible; }
 .cbx-ans__scene.is-phone .cbx-phone.device-iphone {
   --dw: 300px;
-  left: 230px;
-  top: 118px;
-  width: var(--dw);
+  left: 200px;
+  top: 108px;
+  width: calc(var(--dw) * 613 / 564);
   height: auto;
   transform: none;
 }
@@ -3509,19 +3495,19 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
   display: none;
 }
 .cbx-ans__scene.is-both .cbx-desk.device-browser {
-  --dw: 620px;
-  left: 36px;
-  top: 128px;
-  width: var(--dw);
+  --dw: 580px;
+  left: 16px;
+  top: 112px;
+  width: calc(var(--dw) * 2563 / 2189);
   height: auto;
   opacity: 1;
   transform: none;
 }
 .cbx-ans__scene.is-both .cbx-phone.device-iphone {
-  --dw: 210px;
-  left: 520px;
-  top: 168px;
-  width: var(--dw);
+  --dw: 149px;
+  left: 621px;
+  top: 192px;
+  width: calc(var(--dw) * 613 / 564);
   height: auto;
   transform: none;
   z-index: 3;
@@ -3543,7 +3529,7 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
 .cbx-s04__dropped .cbx-fin__phone { position: relative; inset: auto; overflow: visible; }
 .cbx-s04__dropped { opacity: 1; filter: none; }
 .cbx-s04__dropped .device-iphone__screen { filter: grayscale(0.6); opacity: 0.55; }
-.cbx-s06__phone.device-iphone { --dw: 300px; width: var(--dw); max-height: none; height: auto; margin-left: auto; margin-right: auto; }
+.cbx-s06__phone.device-iphone { --dw: 280px; width: calc(var(--dw) * 613 / 564); max-height: none; height: auto; margin-left: auto; margin-right: auto; }
 .cbx-ans.is-flow .device-iphone { --dw: 280px; }
 .cbx-ans.is-flow .device-browser { --dw: min(640px, 100%); }
 
@@ -3587,28 +3573,28 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
   .cbx-ans__note { max-height: 46vh; overflow: auto; }
   .cbx-ans__scene.is-phone .cbx-desk.device-browser { display: none; }
   .cbx-ans__scene.is-phone .cbx-phone.device-iphone {
-    --dw: 236px;
+    --dw: 220px;
     top: calc(var(--study-head, 64px) + 56px);
     left: 50%;
-    width: var(--dw);
+    width: calc(var(--dw) * 613 / 564);
     height: auto;
-    margin-left: calc(var(--dw) * -0.5295);
+    margin-left: calc(var(--dw) * 613 / 564 * -0.5);
     transform: none;
   }
   .cbx-ans__scene.is-both .cbx-desk.device-browser {
-    --dw: 350px;
+    --dw: 250px;
     display: block;
-    left: 16px;
+    left: 8px;
     top: calc(var(--study-head, 64px) + 48px);
-    width: var(--dw);
+    width: calc(var(--dw) * 2563 / 2189);
     height: auto;
     opacity: 1;
   }
   .cbx-ans__scene.is-both .cbx-phone.device-iphone {
-    --dw: 200px;
-    left: calc(16px + 350px - 24px - (200px * 1.059));
-    top: calc(var(--study-head, 64px) + 48px + max(22px, 350px * 0.0236) + (350px * 900 / 1440) - 24px);
-    width: var(--dw);
+    --dw: 64px;
+    left: calc(8px + 250px * 2563 / 2189 * 0.8904);
+    top: calc(var(--study-head, 64px) + 48px + 250px * 2563 / 2189 * 1539 / 2563 * 0.1962);
+    width: calc(var(--dw) * 613 / 564);
     height: auto;
     margin-left: 0;
     transform: none;
@@ -3620,7 +3606,7 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
   .cbx-s04__dropped { width: calc(160px * 1.059); height: auto; }
   .cbx-s04__chosen .device-iphone,
   .cbx-s04__dropped .device-iphone { --dw: 160px; }
-  .cbx-s06__phone.device-iphone { --dw: 148px; width: var(--dw); max-height: none; }
+  .cbx-s06__phone.device-iphone { --dw: 140px; width: calc(var(--dw) * 613 / 564); max-height: none; }
   .cbx-ans.is-flow .device-iphone { --dw: 220px; }
 }
 
@@ -3636,39 +3622,48 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
 .cbx-ans__count { display: none; }
 .device-browser__bar { display: none; }
 .cbx-desk.device-mac {
-  background: transparent;
+  background-color: transparent;
+  background-image: url('../img/cbx300/frame-mac.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   box-shadow: none;
   border-radius: 0;
   overflow: visible;
 }
-.device-mac { position: relative; width: var(--dw, 760px); }
-.device-mac__lid {
-  position: relative;
-  padding: calc(var(--dw, 760px) * 0.012) calc(var(--dw, 760px) * 0.012) calc(var(--dw, 760px) * 0.026);
-  border-radius: calc(var(--dw, 760px) * 0.024) calc(var(--dw, 760px) * 0.024) calc(var(--dw, 760px) * 0.006) calc(var(--dw, 760px) * 0.006);
-  background: #0b0c0d;
-  box-shadow:
-    0 0 0 calc(var(--dw, 760px) * 0.0016) #5d6066,
-    0 0 0 calc(var(--dw, 760px) * 0.0028) #9fa3a9,
-    inset 0 0 0 calc(var(--dw, 760px) * 0.0015) #26282b;
-}
-.device-mac__cam {
+.cbx-ans__scene .cbx-desk.device-mac,
+.cbx-ans__scene .cbx-phone.device-iphone {
   position: absolute;
-  left: 50%;
-  top: calc(var(--dw, 760px) * 0.0072);
-  width: calc(var(--dw, 760px) * 0.0042);
-  height: calc(var(--dw, 760px) * 0.0042);
-  margin-left: calc(var(--dw, 760px) * -0.0021);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #3a4250, #0a0c10 70%);
 }
-.device-mac__screen {
+.device-mac {
   position: relative;
-  width: 100%;
-  aspect-ratio: 1440 / 900;
+  width: calc(var(--dw, 760px) * 2563 / 2189);
+  aspect-ratio: 2563 / 1539;
+  background-color: transparent;
+  background-image: url('../img/cbx300/frame-mac.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-shadow: none;
+}
+.device-mac__lid {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.device-mac__cam,
+.device-mac__hinge,
+.device-mac__base { display: none; }
+.device-mac__screen {
+  position: absolute;
+  left: 7.2571%;
+  top: 2.9239%;
+  width: 85.4077%;
+  height: 89.0188%;
   overflow: hidden;
-  border-radius: calc(var(--dw, 760px) * 0.008) calc(var(--dw, 760px) * 0.008) 0 0;
-  background: #000;
+  border-radius: 1.2% 1.2% 0 0;
+  background: #111318;
 }
 .device-mac__screen img,
 .device-mac__screen picture {
@@ -3728,19 +3723,29 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
 .cbx-end__card .work-card__caption { display: block; position: static; }
 .cbx-end__card .work-card__title { font-size: 32px; line-height: 1.1; }
 .cbx-end__card .work-card__caption { font-size: 22px; line-height: 1.35; }
-picture.is-sheet {
-  background: #121416;
-  overflow: hidden;
+.cbx-ans__stack .cbx-ans__frame.is-sheet,
+.device-iphone__screen > picture.is-sheet {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 88%;
+  height: auto;
+  aspect-ratio: 912 / 1072;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  overflow: visible;
 }
 picture.is-sheet img {
-  position: absolute;
+  position: relative;
+  display: block;
   width: 108.31%;
-  height: 100%;
-  left: -4.99%;
-  top: 2.08%;
+  height: auto;
+  aspect-ratio: 912 / 1072;
+  left: -4.6%;
+  top: 0;
   max-width: none;
   object-fit: fill;
-  clip-path: inset(3.92% 4.61% 4.1% 4.61%);
+  clip-path: inset(4.6% 4.6% 4.2% 4.6%);
 }
 
 @media (max-width: 859px) {
