@@ -197,13 +197,37 @@ window.Cbx300Finish = (function () {
     document.documentElement.classList.toggle('is-cbx-finish-pin', !!on);
   }
 
-  function snap() {
+  /* Settled frames only. A pause lands on the beat already reached,
+     never on a later one, and never on the pin start by default. */
+  function beatSnap(section) {
     return {
-      delay: 0.3,
-      duration: { min: 0.45, max: 1.0 },
-      ease: 'power2.inOut',
+      snapTo: function (value) {
+        var times = section._cbxBeats || [];
+        var dur = section._cbxDur || 1;
+        if (!times.length || !dur) return value;
+        var t = value * dur;
+        var last = times[times.length - 1];
+        var exitAt = last + Math.min(0.35, Math.max(0.12, (dur - last) * 0.45));
+        if (t > exitAt) return value;
+        var prev = null;
+        var i;
+        for (i = 0; i < times.length; i += 1) {
+          if (times[i] <= t + 0.04) prev = times[i];
+          else break;
+        }
+        if (prev == null) return value;
+        return prev / dur;
+      },
+      delay: 0.18,
+      duration: { min: 0.35, max: 0.85 },
+      ease: 'sine.inOut',
       inertia: false
     };
+  }
+
+  function markBeats(section, dur, times) {
+    section._cbxDur = dur || 1;
+    section._cbxBeats = times;
   }
 
   function buildStrip() {
@@ -455,9 +479,12 @@ window.Cbx300Finish = (function () {
       animation: tl,
       anticipatePin: 1,
       refreshPriority: -2,
-      snap: snap(),
+      snap: beatSnap(section),
       onToggle: function (self) { pinOn(self.isActive); }
     });
+    markBeats(section, tl.duration(), [2.0, 6.0, 11.0, 16.2, 21.2].filter(function (t) {
+      return t < tl.duration() - 0.15;
+    }));
     motion.tweens.push(tl);
     motion.triggers.push(st);
     ticks.forEach(function (tick, n) { tick.style.opacity = n === 0 ? '1' : '0.35'; });
@@ -474,6 +501,11 @@ window.Cbx300Finish = (function () {
       });
     }
     show(0);
+    var nBeats = Math.max(1, steps.length);
+    var narrowBeats = [];
+    var bi;
+    for (bi = 0; bi < nBeats; bi += 1) narrowBeats.push((bi + 0.45) / nBeats);
+    markBeats(section, 1, narrowBeats);
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
@@ -482,6 +514,7 @@ window.Cbx300Finish = (function () {
       pinSpacing: true,
       pinType: 'fixed',
       refreshPriority: -2,
+      snap: beatSnap(section),
       onToggle: function (self) { pinOn(self.isActive); },
       onUpdate: function (self) {
         show(Math.max(0, Math.min(steps.length - 1, Math.floor(self.progress * steps.length))));
@@ -528,9 +561,12 @@ window.Cbx300Finish = (function () {
       animation: tl,
       anticipatePin: 1,
       refreshPriority: -4,
-      snap: snap(),
+      snap: beatSnap(section),
       onToggle: function (self) { pinOn(self.isActive); }
     });
+    markBeats(section, tl.duration(), [2.6, 6.6].filter(function (t) {
+      return t < tl.duration() - 0.1;
+    }));
     motion.tweens.push(tl);
     motion.triggers.push(st);
   }
@@ -567,7 +603,7 @@ window.Cbx300Finish = (function () {
       animation: tl,
       anticipatePin: 1,
       refreshPriority: -5,
-      snap: snap(),
+      snap: beatSnap(section),
       onToggle: function (self) { pinOn(self.isActive); },
       onLeave: function (self) {
         if (jumped || self.direction < 0) return;
@@ -577,8 +613,30 @@ window.Cbx300Finish = (function () {
         window.dispatchEvent(new CustomEvent('cbx-open-next'));
       }
     });
+    markBeats(section, tl.duration(), [0.95]);
     motion.tweens.push(tl);
     motion.triggers.push(st);
+  }
+
+  function finishBeatYs() {
+    if (!window.ScrollTrigger) return null;
+    var ys = null;
+    window.ScrollTrigger.getAll().forEach(function (st) {
+      if (!st.isActive || !st.pin || !st.trigger) return;
+      var t = st.trigger;
+      if (!t._cbxBeats || !t._cbxBeats.length) return;
+      var dur = t._cbxDur || 1;
+      var span = Math.max(1, st.end - st.start);
+      var out = [];
+      var prev = -1e9;
+      t._cbxBeats.forEach(function (tm) {
+        var y = st.start + span * (tm / dur);
+        if (y - prev > 16) out.push(Math.round(y));
+        prev = y;
+      });
+      ys = out;
+    });
+    return ys;
   }
 
   function build(world) {
@@ -616,6 +674,24 @@ window.Cbx300Finish = (function () {
     if (grow) bindGrow(grow);
     if (role) bindRole(role);
     if (end) bindEnd(end);
+    if (window.Cbx300Case && window.Cbx300Case.installBeatWheel) {
+      window.Cbx300Case.installBeatWheel('finish', {
+        active: function () {
+          if (motion.reduce) return false;
+          if (document.documentElement.classList.contains('is-cbx-finish-pin')) return true;
+          var y = window.scrollY || 0;
+          var on = false;
+          if (!window.ScrollTrigger) return false;
+          window.ScrollTrigger.getAll().forEach(function (st) {
+            var t = st.trigger;
+            if (!t || !st.pin || !t._cbxBeats) return;
+            if (y >= st.start + 1 && y < st.end - 1) on = true;
+          });
+          return on;
+        },
+        beats: finishBeatYs
+      });
+    }
   }
 
   return { build: build, bind: bind, kill: kill };

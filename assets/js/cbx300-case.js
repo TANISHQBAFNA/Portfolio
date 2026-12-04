@@ -66,11 +66,12 @@ window.Cbx300Case = (function () {
      projects curtain. They are not a threshold snap. */
   var STEP_PX = 72;
   var GESTURE_QUIET = 80;
-  /* After a docked stage change, swallow the flick tail (~40ms) then
-     yield. A continuing roll must not wait for a quiet gap — pendingDir
-     carries the next stage as soon as the shift tween ends. */
+  /* After a docked stage change, swallow the flick tail. A trackpad
+     flick keeps delivering deltas for a few hundred milliseconds; those
+     must not commit the next stage. A slow roll starts a fresh threshold
+     once this cool-down ends. */
   var STEP_LOCK_MS = 40;
-  var ROLL_ARM_MS = 280;
+  var COOL_MS = 420;
   /* Idle in the curtain band, then ease to the nearer end (cover or 01). */
   var RISE_REST_MS = 220;
   var DOCK_PX = 4;
@@ -1366,6 +1367,7 @@ window.Cbx300Case = (function () {
       ctrl.locked = true;
       ctrl.lockAt = Date.now();
       ctrl.travel = 0;
+      ctrl.travelT0 = 0;
       ctrl.active = true;
       ctrl.committed = true;
       clearIdleTimers();
@@ -1393,7 +1395,12 @@ window.Cbx300Case = (function () {
           ctrl.tween = null;
           window.scrollTo(0, y);
           publishSectionStep();
-          armUnlock();
+          ctrl.coolUntil = Date.now() + COOL_MS;
+          ctrl.locked = false;
+          ctrl.travel = 0;
+          ctrl.travelT0 = 0;
+          ctrl.active = false;
+          ctrl.committed = false;
         }
       });
     }
@@ -1447,15 +1454,17 @@ window.Cbx300Case = (function () {
       /* Stage 01 sits past the dock. The curtain is already fully up
          across that band, so an upward gesture skips it and scrubs. */
       if (dy < 0 && y > hi) y = hi;
-      var next = y + dy;
+      /* Cap one event so a flick cannot dump the whole rise in a frame. */
+      var step = dy;
+      if (step > 36) step = 36;
+      else if (step < -36) step = -36;
+      var next = y + step;
       if (dy > 0 && next >= hi - 0.5) {
-        window.scrollTo(0, dock);
         ctrl.park = dock;
         ctrl.settled = 0;
         ctrl.origin = 0;
         ctrl.originY = dock;
-        lockStep();
-        armUnlock();
+        animateTo(dock);
         return;
       }
       if (next <= lo) {
@@ -1557,7 +1566,6 @@ window.Cbx300Case = (function () {
       var shiftTl = gsap.timeline({
         onComplete: function () {
           if (ctrl.tween !== shiftTl) return;
-          var dir = ctrl.pendingDir;
           ctrl.pendingDir = 0;
           ctrl.tween = null;
           pin.classList.remove('is-shifting');
@@ -1566,13 +1574,12 @@ window.Cbx300Case = (function () {
           syncScrubPose();
           resumeIdle();
           publishSectionStep();
-          if (dir) {
-            var st = pinTrigger();
-            if (st) commitStep(railStops(st), ctrl.settled, dir);
-            return;
-          }
+          /* One gesture, one stage. The flick tail is swallowed by the
+             cool-down; it is not queued into the next rail. */
+          ctrl.coolUntil = Date.now() + COOL_MS;
           ctrl.locked = false;
           ctrl.travel = 0;
+          ctrl.travelT0 = 0;
           ctrl.active = false;
           ctrl.committed = false;
           if (ctrl.unlockTimer) {
@@ -1656,10 +1663,11 @@ window.Cbx300Case = (function () {
 
     function armTravelReset() {
       if (ctrl.timer) window.clearTimeout(ctrl.timer);
-      ctrl.timer = window.setTimeout(function () {
+        ctrl.timer = window.setTimeout(function () {
         ctrl.timer = 0;
         if (ctrl.locked || ctrl.tween) return;
         ctrl.travel = 0;
+        ctrl.travelT0 = 0;
         ctrl.active = false;
       }, GESTURE_QUIET);
     }
@@ -1691,23 +1699,22 @@ window.Cbx300Case = (function () {
       if (y > last + DOCK_PX && dy > 0) return false;
       if (dockedAt(y, rails) >= rails.length - 1 && dy > 0) return false;
       if (event.cancelable) event.preventDefault();
+      /* Flick tail after a commit. Swallow it. Do not stamp lastInput,
+         or the quiet timer would keep the lock open for the whole roll. */
+      if (ctrl.coolUntil && Date.now() < ctrl.coolUntil) return true;
       if (ctrl.locked) {
-        if (ctrl.tween) {
-          /* A continuing roll (events still arriving after the flick
-             tail) queues the next stage so there is no quiet gap. */
-          if (Date.now() - (ctrl.lockAt || 0) > ROLL_ARM_MS) {
-            ctrl.pendingDir = dy > 0 ? 1 : -1;
-          }
-          return true;
-        }
+        if (ctrl.tween) return true;
         ctrl.locked = false;
         ctrl.travel = 0;
+        ctrl.travelT0 = 0;
         ctrl.active = false;
         ctrl.committed = false;
+        ctrl.coolUntil = Date.now() + COOL_MS;
         if (ctrl.unlockTimer) {
           window.clearTimeout(ctrl.unlockTimer);
           ctrl.unlockTimer = 0;
         }
+        return true;
       }
       noteInput();
       if (ctrl.tween) {
@@ -1724,14 +1731,11 @@ window.Cbx300Case = (function () {
         return true;
       }
       if (y > last + DOCK_PX && dy < 0) {
-        window.scrollTo(0, last);
-        ctrl.active = true;
+        animateTo(last);
         ctrl.kind = 'step';
         ctrl.origin = rails.length - 1;
         ctrl.originY = last;
-        ctrl.park = last;
         ctrl.settled = rails.length - 1;
-        ctrl.travel = 0;
         return true;
       }
       if (dock < 0) {
@@ -1751,9 +1755,14 @@ window.Cbx300Case = (function () {
           commitStep(rails, Math.min(rails.length - 1, prev + 1), -1);
           return true;
         }
-        var near = nearestRailIndex(y, rails);
-        if (near > 2) near = 2;
-        window.scrollTo(0, rails[near]);
+        /* Between rails, a downward tick settles onto the stage already
+           reached. It must not jump forward to a later one. */
+        var floor = 0;
+        var fi;
+        for (fi = 0; fi < rails.length; fi += 1) {
+          if (rails[fi] <= y + DOCK_PX) floor = fi;
+        }
+        animateTo(rails[floor]);
         return true;
       }
       if (!ctrl.active || ctrl.kind !== 'step' || ctrl.origin !== dock) {
@@ -1762,9 +1771,11 @@ window.Cbx300Case = (function () {
         ctrl.origin = dock;
         ctrl.originY = rails[dock];
         ctrl.travel = 0;
+        ctrl.travelT0 = 0;
         ctrl.committed = false;
       }
       ctrl.travel += dy;
+      if (!ctrl.travelT0) ctrl.travelT0 = Date.now();
       if (Math.abs(ctrl.travel) >= STEP_PX) {
         var dir = ctrl.travel >= 0 ? 1 : -1;
         if (ctrl.origin === 0 && dir < 0) {
@@ -1812,22 +1823,11 @@ window.Cbx300Case = (function () {
         if (event.cancelable) event.preventDefault();
         return;
       }
-      noteInput();
-      if (ctrl.locked) {
+      if (ctrl.locked || (ctrl.coolUntil && Date.now() < ctrl.coolUntil)) {
         if (event.cancelable) event.preventDefault();
-        if (ctrl.tween) {
-          if (motion.pin && motion.pin.classList.contains('is-shifting') && !ctrl.pendingDir) {
-            ctrl.pendingDir = dir;
-          }
-          return;
-        }
-        ctrl.locked = false;
-        ctrl.travel = 0;
-        ctrl.active = false;
-        ctrl.committed = false;
-        if (ctrl.unlockTimer) window.clearTimeout(ctrl.unlockTimer);
-        ctrl.unlockTimer = 0;
+        return;
       }
+      noteInput();
       var rails = railStops(st);
       var dock = dockedAt(y, rails);
       if (y < rails[0] - DOCK_PX) {
@@ -1836,8 +1836,12 @@ window.Cbx300Case = (function () {
         return;
       }
       if (dock < 0) {
-        dock = nearestRailIndex(y, rails);
-        if (dock > 2) dock = 2;
+        var floorK = 0;
+        var fk;
+        for (fk = 0; fk < rails.length; fk += 1) {
+          if (rails[fk] <= y + DOCK_PX) floorK = fk;
+        }
+        dock = floorK;
       }
       if (dock === 0 && dir < 0) {
         if (event.cancelable) event.preventDefault();
@@ -2195,10 +2199,115 @@ window.Cbx300Case = (function () {
     };
   }
 
+  /* One story beat per gesture for S03–S06 and the end curtain.
+     The caller supplies the settled scroll positions. A flick's extra
+     deltas are swallowed while the beat eases in; they are not queued. */
+  function installBeatWheel(key, api) {
+    if (!motion.beatApis) motion.beatApis = {};
+    motion.beatApis[key] = api;
+    if (motion.beatWheelBound) return;
+    motion.beatWheelBound = true;
+    var travel = 0;
+    var travelT0 = 0;
+    var tween = null;
+    var coolUntil = 0;
+
+    function yNow() {
+      return window.scrollY || document.documentElement.scrollTop || 0;
+    }
+
+    function pixels(event) {
+      var dy = event.deltaY || 0;
+      if (event.deltaMode === 1) dy *= 16;
+      else if (event.deltaMode === 2) dy *= (window.innerHeight || 800);
+      return dy;
+    }
+
+    function indexAt(y, beats) {
+      var i = -1;
+      var k;
+      for (k = 0; k < beats.length; k += 1) {
+        if (y + 6 >= beats[k]) i = k;
+      }
+      return i;
+    }
+
+    function go(y) {
+      var gsap = window.gsap;
+      if (tween && tween.kill) tween.kill();
+      tween = null;
+      travel = 0;
+      travelT0 = 0;
+      if (!gsap) {
+        window.scrollTo(0, y);
+        coolUntil = Date.now() + COOL_MS;
+        return;
+      }
+      var proxy = { y: yNow() };
+      var dist = Math.abs(y - proxy.y);
+      tween = gsap.to(proxy, {
+        y: y,
+        duration: Math.max(0.55, Math.min(1.15, dist / 900)),
+        ease: 'sine.inOut',
+        overwrite: true,
+        onUpdate: function () { window.scrollTo(0, proxy.y); },
+        onComplete: function () {
+          tween = null;
+          window.scrollTo(0, y);
+          coolUntil = Date.now() + COOL_MS;
+          travel = 0;
+          travelT0 = 0;
+        }
+      });
+    }
+
+    function onWheel(event) {
+      if (event.ctrlKey || event.metaKey) return;
+      if (motion.reduce) return;
+      var apis = motion.beatApis || {};
+      var beats = null;
+      var name;
+      for (name in apis) {
+        if (!Object.prototype.hasOwnProperty.call(apis, name)) continue;
+        var apiNow = apis[name];
+        if (!apiNow || !apiNow.active || !apiNow.active()) continue;
+        var found = apiNow.beats ? apiNow.beats() : null;
+        if (found && found.length) {
+          beats = found;
+          break;
+        }
+      }
+      if (!beats) return;
+      var dy = pixels(event);
+      if (!dy) return;
+      if (tween || (coolUntil && Date.now() < coolUntil)) {
+        if (event.cancelable) event.preventDefault();
+        return;
+      }
+      var y = yNow();
+      var i = indexAt(y, beats);
+      var dir = dy > 0 ? 1 : -1;
+      if (dir > 0 && i >= beats.length - 1 && y >= beats[beats.length - 1] - 8) return;
+      if (dir < 0 && i <= 0) return;
+      if (event.cancelable) event.preventDefault();
+      travel += dy;
+      if (!travelT0) travelT0 = Date.now();
+      if (Math.abs(travel) < STEP_PX) return;
+      var dest = i + (travel > 0 ? 1 : -1);
+      travel = 0;
+      travelT0 = 0;
+      if (dest < 0 || dest >= beats.length) return;
+      go(beats[dest]);
+    }
+
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+  }
+
   return {
     mount: mount,
     bind: bind,
     kill: kill,
+    installBeatWheel: installBeatWheel,
     armGlitch: armGlitch,
     applyCbxRise: applyCbxRise,
     syncCloseInk: syncCloseInk,

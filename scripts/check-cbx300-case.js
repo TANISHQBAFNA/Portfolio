@@ -73,15 +73,15 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
   assert.ok(index.indexOf('cbx300-case.css?v=s111') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s90') !== -1, 'index.html missing growth js cache-bust');
-  assert.ok(index.indexOf('cbx300-answers.js?v=s29') !== -1, 'index.html missing answers module');
+  assert.ok(index.indexOf('cbx300-case.js?v=s91') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-answers.js?v=s30') !== -1, 'index.html missing answers module');
   assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv14') !== -1, 'index.html must load the Multiverse case skin');
-  assert.ok(index.indexOf('cbx300-finish.js?v=s3') !== -1, 'index.html missing finish module');
+  assert.ok(index.indexOf('cbx300-finish.js?v=s4') !== -1, 'index.html missing finish module');
   assert.ok(mvIndex.indexOf('cbx300-case.css?v=s111') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s90') !== -1, 'multiverse missing growth cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s29') !== -1, 'multiverse missing answers module');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s91') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s30') !== -1, 'multiverse missing answers module');
   assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv14') !== -1, 'multiverse missing case skin');
-  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s3') !== -1, 'multiverse missing finish module');
+  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s4') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
   assert.ok(index.indexOf('project-rail.js?v=hz99') !== -1, 'index.html missing rail cache-bust');
@@ -987,13 +987,17 @@ check('S03 header title and labels sit on a dark scrim with solid cream ink', fu
     'phone-hero zoom must keep 12px viewport gap under the header pill');
 });
 
-check('continuous wheel steps coffee stages without a quiet pause', function () {
+check('a flick cannot queue a second coffee stage', function () {
   assert.ok(pages.indexOf('var STEP_LOCK_MS = 40') !== -1,
     'stage lock must not require a 180ms quiet gap');
-  assert.ok(pages.indexOf('var ROLL_ARM_MS = 280') !== -1,
-    'a continuing roll must arm pendingDir mid-shift');
-  assert.ok(pages.indexOf('ctrl.pendingDir = dy > 0 ? 1 : -1') !== -1,
-    'wheel must queue the next stage the way keyboard already does');
+  assert.ok(pages.indexOf('var COOL_MS = 420') !== -1,
+    'a commit must swallow the flick tail before the next stage');
+  assert.ok(pages.indexOf('ctrl.coolUntil') !== -1,
+    'cool-down must cover both the shift and the curtain dock');
+  assert.ok(pages.indexOf('ctrl.pendingDir = dy > 0 ? 1 : -1') === -1,
+    'wheel inertia must not queue the next stage');
+  assert.ok(pages.indexOf('ctrl.origin + dir') !== -1,
+    'one gesture may advance only one stage');
   var handle = pages.slice(pages.indexOf('function handleDelta'), pages.indexOf('function onWheel'));
   var noteAt = handle.indexOf('noteInput()');
   var lockAt = handle.indexOf('if (ctrl.locked)');
@@ -1001,6 +1005,12 @@ check('continuous wheel steps coffee stages without a quiet pause', function () 
     'must not stamp lastInput while the stage lock is held');
   var wheel = read('scripts/check-cbx300-wheel.js');
   assert.ok(wheel.indexOf('rollThrough') !== -1, 'wheel check must time a 70ms continuous roll');
+  var finish = read('assets/js/cbx300-finish.js');
+  assert.ok(finish.indexOf('function beatSnap') !== -1, 'S04/S06/end must snap to a beat');
+  assert.ok(finish.indexOf('snap: beatSnap(section)') !== -1, 'finish pins must use beatSnap');
+  assert.ok(finish.indexOf('inertia: false') !== -1, 'finish snap must not coast past a beat');
+  assert.ok(answers.indexOf('return a / d') !== -1, 'S03 settle must land on the current step');
+  assert.ok(answers.indexOf('dir > 0 ? b : a') === -1, 'S03 settle must not jump to the later edge');
 });
 
 check('wheel-up through coffee is hysteresis-free; one notch stays put', function () {

@@ -1352,19 +1352,25 @@ window.Cbx300Answers = (function () {
       });
     }
     return {
-      snapTo: function (value, self) {
+      snapTo: function (value) {
         if (!merged) build();
         var d = tl.duration();
+        if (!d) return value;
         var t = value * d;
-        for (var i = 0; i < merged.length; i += 1) {
+        var lastW = merged[merged.length - 1];
+        if (lastW && t > lastW[1] + 0.2) return value;
+        var prev = null;
+        var i;
+        for (i = 0; i < merged.length; i += 1) {
           var a = merged[i][0];
           var b = merged[i][1];
-          if (t > a + 0.06 && t < b - 0.06) {
-            var dir = self && self.direction ? self.direction : (t - a < b - t ? -1 : 1);
-            return (dir > 0 ? b : a) / d;
-          }
+          /* The step you are in. Never the far edge, never the next step. */
+          if (t >= a - 0.04 && t <= b + 0.02) return a / d;
+          if (t > b) prev = a;
+          else break;
         }
-        return value;
+        if (prev == null) return value;
+        return prev / d;
       },
       delay: 0.3,
       duration: { min: 0.45, max: 1.0 },
@@ -1660,6 +1666,31 @@ window.Cbx300Answers = (function () {
     motion.onStep = null;
   }
 
+  function answerBeatYs() {
+    if (!window.ScrollTrigger) return null;
+    var ys = null;
+    window.ScrollTrigger.getAll().forEach(function (st) {
+      if (!st.isActive || !st.pin || !st.trigger) return;
+      var t = st.trigger;
+      if (!t.hasAttribute('data-cbx-answers') && !t.hasAttribute('data-cbx-trust')) return;
+      var dur = parseFloat(t.dataset.dur || '0');
+      if (!dur && st.animation && st.animation.duration) dur = st.animation.duration();
+      var times = [0];
+      (t._cbxSnapWins || []).forEach(function (w) { times.push(w[0]); });
+      times.sort(function (a, b) { return a - b; });
+      var span = Math.max(1, st.end - st.start);
+      var out = [];
+      var prev = -1e9;
+      times.forEach(function (tm) {
+        var y = st.start + span * (dur ? tm / dur : 0);
+        if (y - prev > 24) out.push(Math.round(y));
+        prev = y;
+      });
+      ys = out;
+    });
+    return ys;
+  }
+
   function bind(world, opts) {
     kill();
     opts = opts || {};
@@ -1678,6 +1709,25 @@ window.Cbx300Answers = (function () {
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
+    if (window.Cbx300Case && window.Cbx300Case.installBeatWheel) {
+      window.Cbx300Case.installBeatWheel('answers', {
+        active: function () {
+          if (motion.reduce) return false;
+          if (document.documentElement.classList.contains('is-cbx-ans-pin')) return true;
+          var y = window.scrollY || 0;
+          var on = false;
+          if (!window.ScrollTrigger) return false;
+          window.ScrollTrigger.getAll().forEach(function (st) {
+            var t = st.trigger;
+            if (!t || !st.pin) return;
+            if (!t.hasAttribute('data-cbx-answers') && !t.hasAttribute('data-cbx-trust')) return;
+            if (y >= st.start + 1 && y < st.end - 1) on = true;
+          });
+          return on;
+        },
+        beats: answerBeatYs
+      });
+    }
     motion.fit = function () {
       Array.prototype.forEach.call(sections, function (node) { fitScale(node); });
     };
