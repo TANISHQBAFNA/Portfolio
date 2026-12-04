@@ -77,8 +77,8 @@ window.Cbx300Answers = (function () {
         desk: '[data-ans-device="desk"] [data-ans-screen]'
       },
       pointers: [
-        { worry: 'Did the client pay yet?', does: 'Earnings sits under her balance, beside what she has spent.', shot: 'home', deskShot: 'dash', rect: { x: 6, y: 44, w: 88, h: 9 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'What’s in the business today?', does: 'On the laptop, today’s cash is the first number she sees.', shot: 'home', deskShot: 'dash', rect: { x: 16, y: 28, w: 34, h: 12 }, device: 'desk', a: 'c', off: 0 }
+        { worry: 'Did the client pay yet?', does: 'Earnings sits under her balance, beside what she has spent.', shot: 'home', deskShot: 'dash', rect: { x: 6, y: 40, w: 40, h: 8 }, dot: { x: -1.5, y: 40.5 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'What’s in the business today?', does: 'On the laptop, today’s cash is the first number she sees.', shot: 'home', deskShot: 'dash', rect: { x: 22, y: 24, w: 28, h: 10 }, dot: { x: 34, y: 21 }, device: 'desk', a: 'c', off: 0 }
       ]
     },
     {
@@ -98,7 +98,7 @@ window.Cbx300Answers = (function () {
       pointers: [
         { worry: 'Is this money really mine?', does: 'One honest picture of what she can use.', shot: 'liq', rect: { x: 5, y: 50, w: 90, h: 14 }, device: 'phone', a: 'c', off: 0 },
         { worry: 'When does the rest free up?', does: 'She can see when locked money becomes usable.', shot: 'liq', rect: { x: 5, y: 68, w: 90, h: 16 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Can a payment repeat so she is not setting it up again?', does: 'She sets it once, to repeat monthly.', shot: 'recur', rect: { x: 8, y: 18, w: 84, h: 12 }, device: 'phone', a: 'c', off: 0 }
+        { worry: 'Can a payment repeat so she is not setting it up again?', does: 'She sets it once, to repeat monthly.', shot: 'recur', rect: { x: 8, y: 12, w: 70, h: 8 }, dot: { x: 22, y: 46 }, device: 'phone', a: 'c', off: 0 }
       ]
     },
     {
@@ -130,8 +130,8 @@ window.Cbx300Answers = (function () {
       pointers: [
         { worry: 'What needs me right now?', does: 'Nothing waits in a chat thread.', shot: 'task', deskShot: 'queue', rect: { x: 5, y: 34, w: 90, h: 28 }, device: 'phone', a: 'c', off: 0 },
         { worry: 'I’m out meeting a client.', does: 'Her team isn’t stuck waiting for her.', shot: 'slide', deskShot: 'queue', rect: { x: 8, y: 88, w: 84, h: 8 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.', shot: 'slide', deskShot: 'detail', rect: { x: 16, y: 70, w: 46, h: 14 }, device: 'desk', a: 'c', off: 0 },
-        { worry: 'What kind of request is this?', does: 'She can see each kind and its count.', shot: 'slide', deskShot: 'queue', rect: { x: 14, y: 22, w: 74, h: 14 }, device: 'desk', a: 'c', off: 0 }
+        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 32, y: 82 }, device: 'desk', a: 'c', off: 0 },
+        { worry: 'What kind of request is this?', does: 'She can see each kind and its count.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 38, y: 22 }, device: 'desk', a: 'c', off: 0 }
       ],
       outro: [
         { shot: 'maker', kicker: 'Submitted for approval.' },
@@ -209,6 +209,7 @@ window.Cbx300Answers = (function () {
     img.decoding = 'async';
     pic.appendChild(source);
     pic.appendChild(img);
+    if (src && src.indexOf('s03-ch2-phone-recurring') !== -1) pic.classList.add('is-sheet');
     return pic;
   }
 
@@ -586,37 +587,24 @@ window.Cbx300Answers = (function () {
       });
     }
     var sharp = scene.querySelector('.cbx-ans__cam.is-sharp');
-    var inner = sharp.querySelector('.cbx-ans__camin');
-    var isPhone = scene.classList.contains('is-phone');
-    var kids = Array.prototype.map.call(inner.querySelectorAll('[data-ans-device]'), function (n) { return stageRect(n, scene, scale); });
-    var wb = {
-      x: Math.min.apply(null, kids.map(function (r) { return (r.x - Z.tx) / Z.s; })),
-      y: Math.min.apply(null, kids.map(function (r) { return (r.y - Z.ty) / Z.s; })),
-      r: Math.max.apply(null, kids.map(function (r) { return (r.r - Z.tx) / Z.s; })),
-      b: Math.max.apply(null, kids.map(function (r) { return (r.btm - Z.ty) / Z.s; }))
-    };
-    var side = opts.side != null ? opts.side : 36;
-    var topIn = opts.topIn != null ? opts.topIn : (isPhone ? 112 : 44);
-    var botIn = opts.botIn != null ? opts.botIn : 36;
+    var pack = (Z && Z.phone) ? Z : { both: Z, phone: Z, desk: Z };
+    var gsap = window.gsap;
+    var camins = scene.querySelectorAll('.cbx-ans__camin');
     var out = [];
     ch.pointers.forEach(function (p, i) {
+      var Zp = p.device === 'desk' ? (pack.desk || pack.both) : (pack.phone || pack.both);
+      if (gsap && camins.length) {
+        gsap.set(camins, { x: Zp.tx, y: Zp.ty, scale: Zp.s, transformOrigin: '0 0' });
+        camins[0].offsetWidth;
+      }
       var tr = pointerRect(scene, p, scene, scale);
       if (!tr) { out.push(null); return; }
-      var wr = { x: (tr.x - Z.tx) / Z.s, y: (tr.y - Z.ty) / Z.s, w: tr.w / Z.s, h: tr.h / Z.s };
-      var capW = Z.W - 2 * side;
-      var capH = Z.H - topIn - botIn;
-      var s = Math.min(Z.W * (p.fillW || opts.fillW || 0.5) / wr.w, Z.H * (p.fillH || opts.fillH || 0.45) / wr.h);
-      s = Math.min(Math.max(s, Z.s * (p.minMul || opts.minMul || 1.45)), Z.s * (p.maxMul || opts.maxMul || 2.6));
-      s = Math.min(s, capW / wr.w, capH / wr.h);
-      if (opts.identity) s = 1;
-      var cx = Z.X + Z.W / 2;
-      var cy = Z.Y + topIn + capH / 2;
-      var tx0 = cx - (wr.x + wr.w / 2) * s;
-      var ty0 = cy - (wr.y + wr.h / 2) * s;
-      if (opts.identity) { tx0 = Z.tx; ty0 = Z.ty; }
-      var tx = fitAxis(tx0, Z.X + side - wr.x * s, Z.X + Z.W - side - (wr.x + wr.w) * s, Z.X + Z.W - wb.r * s, Z.X - wb.x * s);
-      var ty = fitAxis(ty0, Z.Y + topIn - wr.y * s, Z.Y + Z.H - botIn - (wr.y + wr.h) * s, Z.Y + Z.H - wb.b * s, Z.Y - wb.y * s);
-      if (opts.identity) { tx = Z.tx; ty = Z.ty; }
+      /* The device stays whole. A pointer moves the dot, not the camera,
+         so the cover MacBook and iPhone are never cropped into a slice. */
+      var s = Zp.s;
+      var tx = Zp.tx;
+      var ty = Zp.ty;
+      var wr = { x: (tr.x - tx) / s, y: (tr.y - ty) / s, w: tr.w / s, h: tr.h / s };
       var R = { x: tx + wr.x * s, y: ty + wr.y * s, w: wr.w * s, h: wr.h * s };
       var pad = 6;
       var ring = el('div', 'cbx-ans__ring ring');
@@ -625,8 +613,14 @@ window.Cbx300Answers = (function () {
       ring.style.width = (R.w + 2 * pad) + 'px';
       ring.style.height = (R.h + 2 * pad) + 'px';
       sharp.appendChild(ring);
-      var mx = R.x - pad;
-      var my = R.y - pad;
+      var dx = (p.dot && p.dot.x != null) ? p.dot.x : p.rect.x;
+      var dy = (p.dot && p.dot.y != null) ? p.dot.y : p.rect.y;
+      var slotW = tr.w / (p.rect.w / 100);
+      var slotH = tr.h / (p.rect.h / 100);
+      var slotX = tr.x - slotW * (p.rect.x / 100);
+      var slotY = tr.y - slotH * (p.rect.y / 100);
+      var mx = slotX + slotW * dx / 100;
+      var my = slotY + slotH * dy / 100;
       var mkr = el('div', 'cbx-ans__mkr mkr');
       mkr.textContent = String(i + 1);
       mkr.style.left = mx + 'px';
@@ -637,89 +631,60 @@ window.Cbx300Answers = (function () {
         R: R, ring: ring, mkr: mkr
       });
     });
+    if (gsap && camins.length && pack.both) {
+      gsap.set(camins, { x: pack.both.tx, y: pack.both.ty, scale: pack.both.s, transformOrigin: '0 0' });
+    }
     return out;
   }
 
-  function zoomBox(scene, ch, scale) {
+  function zoomBox(scene, ch, scale, mode) {
+    mode = mode || 'both';
     var inner = scene.querySelector('.cbx-ans__cam.is-sharp .cbx-ans__camin');
     var phoneEl = inner.querySelector('[data-ans-device="phone"]');
     var deskEl = inner.querySelector('[data-ans-device="desk"]');
-    var SHADOW = 40;
-    var COL_GAP = 30;
-    var MAX_RIGHT = NCOL.left - SHADOW - COL_GAP;
-    var d = { x: DEST.x, w: Math.min(DEST.w, MAX_RIGHT - DEST.x), cy: DEST.cy };
-    var R;
-    var s;
-    var tx;
-    var ty;
-    var hh;
-    var y0;
-    if (ch.hero === 'phone' && phoneEl) {
-      R = stageRect(phoneEl, inner, scale);
-      hh = Math.max(1, R.btm - R.y);
-      /* Header pill bottom is 74 on the 1440 stage. Keep ≥12px of
-         viewport gap under it (same as 390) so 9:41 is not covered.
-         NCOL pointers stay put; only the zoom dest drops. */
-      var minTop = 74 + 12 / Math.max(scale, 0.01) + 2 + 16;
-      var maxH = STAGE_H - 12 - minTop;
-      s = Math.min(d.w / Math.max(1, R.r - R.x), maxH / hh, (STAGE_H - 56) / hh);
-      var deskR = deskEl ? stageRect(deskEl, inner, scale) : null;
-      var worldLeft = deskR ? Math.min(R.x, deskR.x) : R.x;
-      tx = d.x - worldLeft * s;
-      var destRight = d.x + d.w;
-      var mappedPhoneRight = tx + R.r * s;
-      if (mappedPhoneRight > destRight) tx -= mappedPhoneRight - destRight;
-      var mappedPhoneLeft = tx + R.x * s;
-      if (mappedPhoneLeft < d.x) tx += d.x - mappedPhoneLeft;
-      hh *= s;
-      y0 = d.cy - hh / 2;
-      if (y0 < minTop) y0 = minTop;
-      ty = y0 - R.y * s;
-    } else {
-      var nodes = [];
-      if (ch.region.desk) {
-        var desk = inner.querySelector(ch.region.desk) || deskEl;
-        if (desk) nodes.push(desk);
-      }
-      if (ch.region.phone) {
-        var phone = inner.querySelector(ch.region.phone) || phoneEl;
-        if (phone) nodes.push(phone);
-      }
-      if (!nodes.length) nodes.push(phoneEl || inner);
-      var rs = nodes.map(function (n) { return stageRect(n, inner, scale); });
-      R = {
-        x: Math.min.apply(null, rs.map(function (r) { return r.x; })),
-        y: Math.min.apply(null, rs.map(function (r) { return r.y; })),
-        r: Math.max.apply(null, rs.map(function (r) { return r.r; })),
-        b: Math.max.apply(null, rs.map(function (r) { return r.btm; }))
-      };
-      s = d.w / Math.max(1, R.r - R.x);
-      tx = d.x - R.x * s;
-      if (phoneEl) {
-        var phoneR = stageRect(phoneEl, inner, scale);
-        var cap = (MAX_RIGHT - d.x) / Math.max(1, phoneR.r - R.x);
-        if (cap > 0 && cap < s) {
-          s = cap;
-          tx = d.x - R.x * s;
-        }
-      }
-      hh = (R.b - R.y) * s;
-      y0 = d.cy - hh / 2;
-      ty = y0 - R.y * s;
+    var nodes = [];
+    if (mode !== 'phone' && deskEl && !ch.noDesk) nodes.push(deskEl);
+    if (mode !== 'desk' && phoneEl) nodes.push(phoneEl);
+    if (!nodes.length) nodes.push(phoneEl || inner);
+    var rs = nodes.map(function (n) { return stageRect(n, inner, scale); });
+    var R = {
+      x: Math.min.apply(null, rs.map(function (r) { return r.x; })),
+      y: Math.min.apply(null, rs.map(function (r) { return r.y; })),
+      r: Math.max.apply(null, rs.map(function (r) { return r.r; })),
+      b: Math.max.apply(null, rs.map(function (r) { return r.btm; }))
+    };
+    /* Mac base hangs past the border box. Keep that chin inside the frame. */
+    if (mode !== 'phone' && deskEl && !ch.noDesk) {
+      R.x -= 46;
+      R.r += 52;
+      R.b += 10;
     }
-    var pad = 16;
-    var X = d.x - pad;
-    var Y = y0 - pad;
-    var W = d.w + 2 * pad;
-    var H = hh + 2 * pad;
-    if (X + W > MAX_RIGHT) W = MAX_RIGHT - X;
-    if (Y < 12) {
-      H += Y - 12;
-      Y = 12;
+    if (mode !== 'desk' && phoneEl) {
+      R.x -= 8;
+      R.r += 8;
     }
-    if (Y + H > STAGE_H - 12) H = STAGE_H - 12 - Y;
-    if (H < 220) H = 220;
-    return { s: s, tx: tx, ty: ty, X: X, Y: Y, W: W, H: H };
+    /* Header pill bottom is 74 on the 1440 stage. Keep ≥12px of
+       viewport gap under it so 9:41 and the Lisa Charlie logo stay clear. */
+    var minTop = 74 + 12 / Math.max(scale, 0.01) + 2 + 16;
+    var safe = { x: 20, y: Math.max(112, minTop), r: 800, b: 868 };
+    var bw = Math.max(1, R.r - R.x);
+    var bh = Math.max(1, R.b - R.y);
+    /* One device fills the column. Both stay at the CSS size so the
+       chapter open still shows the MacBook and the iPhone together. */
+    var cap = mode === 'both' ? 1 : 2.2;
+    var s = Math.min((safe.r - safe.x) / bw, (safe.b - safe.y) / bh, cap);
+    var tx = safe.x + ((safe.r - safe.x) - bw * s) / 2 - R.x * s;
+    var ty = safe.y + ((safe.b - safe.y) - bh * s) / 2 - R.y * s;
+    var clipTop = Math.max(96, minTop - 6);
+    return {
+      s: s,
+      tx: tx,
+      ty: ty,
+      X: 4,
+      Y: clipTop,
+      W: 830,
+      H: 888 - clipTop
+    };
   }
 
   function titleGlide(scene, k, scale, stage) {
@@ -741,12 +706,14 @@ window.Cbx300Answers = (function () {
   }
 
   function prepareChapter(scene, ch, k, P, stage, scale, colors) {
-    var Z = zoomBox(scene, ch, scale);
+    var Z = zoomBox(scene, ch, scale, 'both');
+    var Zphone = zoomBox(scene, ch, scale, 'phone');
+    var Zdesk = ch.noDesk ? Zphone : zoomBox(scene, ch, scale, 'desk');
     var cams = scene.querySelectorAll('.cbx-ans__camin');
     var gsap = window.gsap;
     gsap.set(cams, { x: Z.tx, y: Z.ty, scale: Z.s, transformOrigin: '0 0', force3D: false });
     if (cams[0]) cams[0].offsetWidth;
-    var poses = buildPoses(scene, ch, Z, scale);
+    var poses = buildPoses(scene, ch, { both: Z, phone: Zphone, desk: Zdesk }, scale);
     if (cams[0]) gsap.set(cams[0], { x: P.tx, y: P.ty, scale: P.s, force3D: false });
     if (cams[1]) gsap.set(cams[1], { x: P.tx, y: P.ty, scale: P.s, force3D: true });
     if (!cams[1] && cams[0]) gsap.set(cams[0], { x: P.tx, y: P.ty, scale: P.s, force3D: true });
@@ -794,7 +761,7 @@ window.Cbx300Answers = (function () {
     var afterPose = ch.pointers.map(function (p) {
       if (!p.after) return null;
       var ghost = { hero: ch.hero, pointers: [p.after] };
-      var extra = buildPoses(scene, ghost, Z, scale, { keep: true });
+      var extra = buildPoses(scene, ghost, { both: Z, phone: Zphone, desk: Zdesk }, scale, { keep: true });
       var q = extra[0];
       if (q && q.ring && q.ring.parentNode) q.ring.parentNode.removeChild(q.ring);
       if (q && q.mkr && q.mkr.parentNode) q.mkr.parentNode.removeChild(q.mkr);
@@ -810,6 +777,8 @@ window.Cbx300Answers = (function () {
       sharp: sharp,
       spot: spot,
       Z: Z,
+      Zphone: Zphone,
+      Zdesk: Zdesk,
       box: { l: P.tx, t: P.ty, r: P.tx + P.w, b: P.ty + P.h, rad: 16 * P.s },
       poses: poses,
       mk: mk,
@@ -1127,7 +1096,8 @@ window.Cbx300Answers = (function () {
           var outDesk = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
           if (outPhone) tl.to(outPhone, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, B);
           if (outDesk) tl.to(outDesk, { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, B);
-          tl.to(l.cams, { x: Z.tx, y: Z.ty - 70, scale: Z.s * 0.72, duration: BACK, ease: 'power2.inOut' }, B);
+          var zp = l.Zphone || Z;
+          tl.to(l.cams, { x: zp.tx, y: zp.ty, scale: zp.s, duration: BACK, ease: 'power2.inOut' }, B);
           var beat = B + BACK - 0.2;
           l.ch.outro.forEach(function (o, i) {
             var kick = l.scene.querySelector('[data-kicker="' + i + '"]');
@@ -1433,8 +1403,50 @@ window.Cbx300Answers = (function () {
     section.dataset.ready = '1';
   }
 
-  /* 390: same twelve beats. The camera pushes into the element inside the
-     window above the bottom sheet; the sheet swaps its text per beat. */
+  /* 390: fit the whole cover device into the window above the sheet.
+     The camera stays put. A pointer only moves the dot. */
+  function placeNarrowDevices(scene, ch, win) {
+    var phone = scene.querySelector('.cbx-ans__cam.is-sharp .cbx-phone');
+    var desk = scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
+    var availW = Math.max(140, win.W - 12);
+    var availH = Math.max(160, win.H - 8);
+    var top0 = win.Y + 4;
+    function placePhone(node) {
+      if (!node) return;
+      var w = Math.min(availW / 1.1, availH / 2.28);
+      var h = w * 2.28;
+      node.style.position = 'absolute';
+      node.style.width = w + 'px';
+      node.style.height = 'auto';
+      node.style.left = Math.max(8, (win.W - w) / 2) + 'px';
+      node.style.top = (top0 + Math.max(0, (availH - h) / 2)) + 'px';
+      node.style.right = 'auto';
+      node.style.transform = 'none';
+      node.style.margin = '0';
+      node.style.maxHeight = 'none';
+      node.style.setProperty('--dw', w + 'px');
+    }
+    function placeDesk(node) {
+      if (!node) return;
+      var w = Math.min(availW / 1.18, availH / 0.76);
+      var h = w * 0.74;
+      var visualW = w * 1.13;
+      node.style.position = 'absolute';
+      node.style.width = w + 'px';
+      node.style.height = 'auto';
+      node.style.left = Math.max(2, (win.W - visualW) / 2 + w * 0.065) + 'px';
+      node.style.top = (top0 + Math.max(0, (availH - h) / 2)) + 'px';
+      node.style.right = 'auto';
+      node.style.transform = 'none';
+      node.style.margin = '0';
+      node.style.maxHeight = 'none';
+      node.style.setProperty('--dw', w + 'px');
+    }
+    if (phone) placePhone(phone);
+    if (desk && !ch.noDesk) placeDesk(desk);
+    else if (desk) desk.style.opacity = '0';
+  }
+
   function bindNarrow(section) {
     var gsap = window.gsap;
     var ScrollTrigger = window.ScrollTrigger;
@@ -1458,16 +1470,18 @@ window.Cbx300Answers = (function () {
       var cams = scene.querySelectorAll('.cbx-ans__cam.is-sharp .cbx-ans__camin');
       var sharp = scene.querySelector('.cbx-ans__cam.is-sharp');
       sharp.style.clipPath = 'inset(' + Z.Y + 'px 0 ' + (vh - Z.Y - Z.H) + 'px 0)';
+      var chK = chaptersOf(section)[k];
+      placeNarrowDevices(scene, chK, Z);
       var swap = null;
       if (scene.classList.contains('is-both')) {
         var sharpRoot = scene.querySelector('.cbx-ans__cam.is-sharp');
         var deskN = sharpRoot.querySelector('.cbx-desk');
         var phoneN = sharpRoot.querySelector('.cbx-phone');
-        var dsc = (vw - 24) / 760;
-        deskN.style.cssText += ';left:12px;top:' + Math.round(Z.Y + Math.max(8, (Z.H - 560 * dsc) / 2)) + 'px;width:760px;height:560px;transform:scale(' + dsc + ');transform-origin:0 0;z-index:2';
-        swap = { desk: deskN, phone: phoneN, dev: chaptersOf(section)[k].pointers.map(function (q) { return q.device; }) };
+        if (phoneN) phoneN.style.zIndex = '3';
+        if (deskN) deskN.style.zIndex = '2';
+        swap = { desk: deskN, phone: phoneN, dev: chK.pointers.map(function (q) { return q.device; }) };
       }
-      var poses = buildPoses(scene, chaptersOf(section)[k], Z, 1, { side: 14, topIn: 12, botIn: 12, fillW: 0.62, fillH: 0.5, minMul: 1.25, maxMul: 2.4 });
+      var poses = buildPoses(scene, chK, Z, 1, { side: 14, topIn: 12, botIn: 12 });
       var mk = poses.map(function (q) { return q && q.mkr; });
       var rg = poses.map(function (q) { return q && q.ring; });
       var mp = mk.map(function (m) {
@@ -1491,8 +1505,8 @@ window.Cbx300Answers = (function () {
       gsap.set(cams, { x: 0, y: 0, scale: 1, transformOrigin: '0 0', force3D: true });
       gsap.set(panel, { opacity: 0, y: 14 });
       if (swap) {
-        gsap.set(swap.desk, { opacity: swap.dev[0] === 'desk' ? 1 : 0 });
-        gsap.set(swap.phone, { opacity: swap.dev[0] === 'phone' ? 1 : 0 });
+        gsap.set(swap.desk, { opacity: 1 });
+        gsap.set(swap.phone, { opacity: 1 });
       }
       gsap.set(scene, { opacity: k ? 0 : 1 });
       if (k) scene.setAttribute('hidden', '');
@@ -1528,17 +1542,6 @@ window.Cbx300Answers = (function () {
         tl.set(l.scene, { opacity: 0 }, E + 1.55);
         T = E + 1.0;
       } else if (l.ch.outro && l.ch.outro.length) {
-        var sharpN = l.scene.querySelector('.cbx-ans__cam.is-sharp');
-        if (sharpN) sharpN.style.clipPath = 'none';
-        if (l.swap && l.swap.phone) {
-          l.swap.phone.style.position = 'absolute';
-          l.swap.phone.style.top = '78px';
-          l.swap.phone.style.left = '50%';
-          l.swap.phone.style.width = '168px';
-          l.swap.phone.style.height = 'auto';
-          l.swap.phone.style.transform = 'translateX(-50%)';
-          l.swap.phone.style.zIndex = '6';
-        }
         var beatN = E + 1.8;
         l.ch.outro.forEach(function (o, i) {
           var kick = l.scene.querySelector('[data-kicker="' + i + '"]');

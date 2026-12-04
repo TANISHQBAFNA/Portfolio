@@ -41,7 +41,8 @@ window.Cbx300Finish = (function () {
           worry: 'Who is on my team?',
           does: 'The list is in two groups, Active Users and Pending Approval, each person with a role.',
           shot: 'users',
-          rect: { x: 5, y: 18, w: 90, h: 58 },
+          rect: { x: 8, y: 26, w: 84, h: 58 },
+          dot: { x: 18, y: 24 },
           device: 'phone'
         },
         {

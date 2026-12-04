@@ -279,12 +279,11 @@ html.is-multiverse .cbx-ans__hud {
 }
 
 html.is-multiverse .cbx-ans__nbg {
-  background: linear-gradient(270deg, rgba(8, 10, 16, .95) 0, rgba(8, 10, 16, .9) 30%, rgba(8, 10, 16, .5) 38%, transparent 46%);
+  background: linear-gradient(270deg, rgba(8, 10, 16, .96) 0, rgba(8, 10, 16, .9) 16%, transparent 28%);
 }
 
 html.is-multiverse .cbx-ans__dim {
-  background:
-    radial-gradient(ellipse 62% 70% at 32% 52%, transparent 0%, rgba(14, 16, 24, 0.2) 52%, rgba(14, 16, 24, 0.62) 100%);
+  background: linear-gradient(90deg, transparent 0 58%, rgba(14, 16, 24, 0.35) 76%, rgba(14, 16, 24, 0.72) 100%);
 }
 
 html.is-multiverse .cbx-ans__ask,
