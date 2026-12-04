@@ -108,6 +108,15 @@ check('Multiverse dark uses its own device still and card', function () {
   assert.ok(mvLanding.indexOf('cin-work-sme-mvdark.png') !== -1, 'multiverse dark card missing');
   assert.ok(mvLanding.indexOf('cin-work-sme-mvdark@2x.png 2x') !== -1, 'multiverse dark card must offer 2x');
   assert.ok(mvLanding.indexOf('assets/img/work/cin-work-sme.png') !== -1, 'multiverse light card must stay');
+  assert.ok(read('assets/js/folder-card.js').indexOf("link.classList.add('work-card--sme')") !== -1, 'SME card must be marked');
+  assert.ok(read('assets/js/folder-card.js').indexOf("kicker.textContent = 'SME banking'") !== -1, 'banner kicker missing');
+  assert.ok(read('assets/js/folder-card.js').indexOf("line.textContent = 'For a growing business'") !== -1, 'banner line missing');
+  assert.ok(landing.indexOf('For a growing business') === -1, 'cream landing must not own the banner copy');
+  assert.ok(mvCss.indexOf('html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner') !== -1, 'banner must be Multiverse dark only');
+  assert.ok(mvCss.indexOf('object-position: 50% 100%') !== -1, 'phone SME image must sit on the dark area');
+  assert.ok(mvCss.indexOf('flex: 0 0 300px') !== -1, 'phone SME media must be 300px');
+  assert.ok(mvCss.indexOf('flex: 0 0 190px') !== -1, 'other phone cards stay 190px');
+  assert.ok(landingCss.indexOf('work-card__banner') === -1, 'cream sheet must not carry the banner');
   ['assets/img/cbx300/header-mvdark.png',
     'assets/img/cbx300/header-mvdark@2x.png',
     'assets/img/cbx300/header-mvdark.jpg',

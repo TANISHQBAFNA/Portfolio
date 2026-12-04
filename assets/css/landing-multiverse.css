@@ -3638,6 +3638,68 @@ html.is-multiverse .work-card__img {
 html.is-multiverse .work-card:hover .work-card__img {
   transform: scale(1.06);
 }
+
+/* SME card, Multiverse dark only. The banner is real text on the photo.
+   Print, cream, and the other work cards do not get it. */
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__media {
+  position: relative;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__img {
+  position: relative;
+  z-index: 0;
+  object-position: 50% 50%;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 14px 16px 16px;
+  background: #0e1018;
+  border: 0;
+  border-top: 1px solid rgba(61, 232, 245, 0.5);
+  border-radius: 0;
+  pointer-events: none;
+  transform: none;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme:hover .work-card__banner {
+  transform: none;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner-kicker {
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: rgba(243, 238, 228, 0.72);
+  white-space: nowrap;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner-line {
+  font-family: "Syne", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #f3eee4;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner {
+    gap: 4px;
+    padding: 16px 18px 18px;
+  }
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner-kicker {
+    font-size: 18px;
+  }
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner-line {
+    font-size: 26px;
+  }
+}
 html.is-multiverse .work-card__cap {
   display: flex;
   flex-direction: column;
@@ -3808,6 +3870,13 @@ html.is-multiverse .work-card__caption {
   html.is-multiverse .work-card__media {
     flex: 0 0 190px;
     height: 190px;
+  }
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__media {
+    flex: 0 0 300px;
+    height: 300px;
+  }
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__img {
+    object-position: 50% 100%;
   }
 }
 

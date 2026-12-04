@@ -343,6 +343,7 @@
     html.classList.toggle('is-dark', !!dark);
     html.classList.toggle('is-print', !dark);
     syncWorkCards(dark);
+    if (window.FolderCard && window.FolderCard.syncSmeBanners) window.FolderCard.syncSmeBanners();
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#0e1018' : '#f3eee4');
     var btn = document.querySelector('[data-theme-toggle]');

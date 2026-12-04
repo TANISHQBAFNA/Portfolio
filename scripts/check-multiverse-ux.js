@@ -263,11 +263,11 @@ check('cream CSS file does not gain skin-pending / FOUC cover', function () {
 
 check('cache queries bumped for My Work glitch skin', function () {
   assert.ok(
-    /landing-multiverse\.css\?v=mv14/.test(index),
+    /landing-multiverse\.css\?v=mv15/.test(index),
     'index.html must bump landing-multiverse.css cache to mv14'
   );
   assert.ok(
-    /landing-multiverse\.css\?v=mv14/.test(mvIndex),
+    /landing-multiverse\.css\?v=mv15/.test(mvIndex),
     'index-multiverse.html must bump landing-multiverse.css cache to mv14'
   );
   assert.ok(
@@ -279,11 +279,11 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must bump iris-motion-multiverse.js cache to mv12'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv12/.test(index),
+    /landing-multiverse\.js\?v=mv13/.test(index),
     'index.html must bump landing-multiverse.js cache to mv10'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv12/.test(mvIndex),
+    /landing-multiverse\.js\?v=mv13/.test(mvIndex),
     'index-multiverse.html must bump landing-multiverse.js cache to mv10'
   );
   assert.ok(
@@ -429,7 +429,7 @@ check('both worlds load shared landing.css; Multiverse adds glitch sheet after',
     /landing\.css\?v=aeo35/.test(mvIndex),
     'index-multiverse.html must load shared landing.css'
   );
-  var mvLink = mvIndex.indexOf('landing-multiverse.css?v=mv14');
+  var mvLink = mvIndex.indexOf('landing-multiverse.css?v=mv15');
   var layoutLink = mvIndex.indexOf('landing.css?v=aeo35');
   assert.ok(layoutLink !== -1 && mvLink !== -1 && layoutLink < mvLink,
     'index-multiverse.html must load landing.css before landing-multiverse.css');
