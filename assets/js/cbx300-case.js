@@ -289,10 +289,34 @@ window.Cbx300Case = (function () {
 
   function coverVariant() {
     var html = document.documentElement;
-    var print = html.classList.contains('is-multiverse') && html.classList.contains('is-print');
+    var mv = html.classList.contains('is-multiverse');
+    var print = mv && html.classList.contains('is-print');
     if (print) return 'light';
+    if (mv && html.classList.contains('is-dark')) return 'mvdark';
     if (html.classList.contains('is-dark')) return 'dark';
     return 'light';
+  }
+
+  /* Cream light/dark keep cbx300-cover-*. Multiverse dark uses its own
+     MacBook + iPhone still and loop, and never overwrites those files. */
+  function coverPack(v) {
+    if (v === 'mvdark') {
+      return {
+        src: 'assets/img/cbx300/header-mvdark.png',
+        srcset: 'assets/img/cbx300/header-mvdark.png 1x, assets/img/cbx300/header-mvdark@2x.png 2x',
+        poster: 'assets/img/cbx300/header-mvdark@2x.jpg',
+        webm: 'assets/video/cbx300/header-mvdark.webm',
+        mp4: 'assets/video/cbx300/header-mvdark.mp4'
+      };
+    }
+    var file = 'cbx300-cover-' + v;
+    return {
+      src: 'assets/img/cbx300/' + file + '-poster.jpg',
+      srcset: '',
+      poster: 'assets/img/cbx300/' + file + '-poster.jpg',
+      webm: 'assets/video/cbx300/' + file + '.webm',
+      mp4: 'assets/video/cbx300/' + file + '.mp4'
+    };
   }
 
   function coverReduced() {
@@ -301,7 +325,7 @@ window.Cbx300Case = (function () {
 
   function fillCoverMedia(media) {
     var v = coverVariant();
-    var poster = 'assets/img/cbx300/cbx300-cover-' + v + '-poster.jpg';
+    var pack = coverPack(v);
     media.innerHTML = '';
     var shot = el('span', 'work-card__media');
     var img = document.createElement('img');
@@ -309,7 +333,8 @@ window.Cbx300Case = (function () {
     img.alt = '';
     img.width = 1600;
     img.height = 900;
-    img.src = poster;
+    img.src = pack.src;
+    if (pack.srcset) img.srcset = pack.srcset;
     shot.appendChild(img);
     if (!coverReduced()) {
       var video = document.createElement('video');
@@ -322,14 +347,14 @@ window.Cbx300Case = (function () {
       video.preload = 'metadata';
       video.disablePictureInPicture = true;
       video.setAttribute('disablepictureinpicture', '');
-      video.poster = poster;
+      video.poster = pack.poster;
       video.setAttribute('aria-hidden', 'true');
       var webm = document.createElement('source');
       webm.type = 'video/webm';
-      webm.src = 'assets/video/cbx300/cbx300-cover-' + v + '.webm';
+      webm.src = pack.webm;
       var mp4 = document.createElement('source');
       mp4.type = 'video/mp4';
-      mp4.src = 'assets/video/cbx300/cbx300-cover-' + v + '.mp4';
+      mp4.src = pack.mp4;
       video.appendChild(webm);
       video.appendChild(mp4);
       video.addEventListener('canplay', function () {

@@ -73,12 +73,12 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
   assert.ok(index.indexOf('cbx300-case.css?v=s111') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s91') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s92') !== -1, 'index.html missing growth js cache-bust');
   assert.ok(index.indexOf('cbx300-answers.js?v=s30') !== -1, 'index.html missing answers module');
   assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv14') !== -1, 'index.html must load the Multiverse case skin');
   assert.ok(index.indexOf('cbx300-finish.js?v=s4') !== -1, 'index.html missing finish module');
   assert.ok(mvIndex.indexOf('cbx300-case.css?v=s111') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s91') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s92') !== -1, 'multiverse missing growth cache-bust');
   assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s30') !== -1, 'multiverse missing answers module');
   assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv14') !== -1, 'multiverse missing case skin');
   assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s4') !== -1, 'multiverse missing finish module');
@@ -95,6 +95,31 @@ check('Section 01 copy matches CEO lock', function () {
   assert.ok(pages.indexOf("word: 'the Business'") !== -1, 'missing the Business word');
   assert.ok(pages.indexOf('hero__support') === -1, 'duplicate support line must be dropped');
   assert.ok(pages.indexOf('hero__role') === -1, 'hero__role must be gone');
+});
+
+check('Multiverse dark uses its own device still and card', function () {
+  assert.ok(pages.indexOf("return 'mvdark'") !== -1, 'multiverse dark cover variant missing');
+  assert.ok(pages.indexOf('header-mvdark@2x.png 2x') !== -1, 'cover still must offer the 2x poster');
+  assert.ok(pages.indexOf('assets/video/cbx300/header-mvdark.webm') !== -1, 'multiverse dark loop missing');
+  assert.ok(pages.indexOf('assets/video/cbx300/header-mvdark.mp4') !== -1, 'multiverse dark mp4 missing');
+  assert.ok(pages.indexOf("'cbx300-cover-'") !== -1, 'cream cover prefix must stay');
+  assert.ok(landing.indexOf('cin-work-sme-mvdark') === -1, 'cream home must keep its current card');
+  assert.ok(landing.indexOf('assets/img/work/cin-work-sme.png') !== -1, 'cream card path missing');
+  assert.ok(mvLanding.indexOf('cin-work-sme-mvdark.png') !== -1, 'multiverse dark card missing');
+  assert.ok(mvLanding.indexOf('cin-work-sme-mvdark@2x.png 2x') !== -1, 'multiverse dark card must offer 2x');
+  assert.ok(mvLanding.indexOf('assets/img/work/cin-work-sme.png') !== -1, 'multiverse light card must stay');
+  ['assets/img/cbx300/header-mvdark.png',
+    'assets/img/cbx300/header-mvdark@2x.png',
+    'assets/img/cbx300/header-mvdark.jpg',
+    'assets/img/cbx300/header-mvdark@2x.jpg',
+    'assets/video/cbx300/header-mvdark.webm',
+    'assets/video/cbx300/header-mvdark.mp4',
+    'assets/img/work/cin-work-sme-mvdark.png',
+    'assets/img/work/cin-work-sme-mvdark@2x.png'].forEach(function (file) {
+    assert.ok(fs.existsSync(path.join(ROOT, file)), 'missing ' + file);
+  });
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/cbx300/cbx300-cover-dark-poster.jpg')), 'cream dark poster must remain');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/video/cbx300/cbx300-cover-dark.mp4')), 'cream dark loop must remain');
 });
 
 check('image sits in the project work-card frame', function () {

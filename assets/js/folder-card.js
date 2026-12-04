@@ -38,10 +38,22 @@ window.FolderCard = (function () {
     }
 
     var image = slot.querySelector('.work-card__img');
-    var src = project.cardImage || project.cover;
+    var lightCard = project.cardImage || project.cover;
+    var darkCard = project.cardImageDark || '';
+    var html = document.documentElement;
+    var mvDark = html.classList.contains('is-multiverse')
+      && html.classList.contains('is-dark')
+      && !html.classList.contains('is-print');
+    var src = (darkCard && mvDark) ? darkCard : lightCard;
     if (image && src) {
       image.src = src;
       image.alt = '';
+      if (darkCard) {
+        image.dataset.cardLight = lightCard;
+        image.dataset.cardDark = darkCard;
+        if (project.cardSrcsetDark) image.dataset.cardDarkSet = project.cardSrcsetDark;
+        if (mvDark && project.cardSrcsetDark) image.srcset = project.cardSrcsetDark;
+      }
     }
 
     return slot;

@@ -19,6 +19,8 @@
       cardTitle: 'SME Banking',
       cardCaption: 'Intellect · Fintech · Money flows that finish',
       cardImage: 'assets/img/work/cin-work-sme.png',
+      cardImageDark: 'assets/img/work/cin-work-sme-mvdark.png',
+      cardSrcsetDark: 'assets/img/work/cin-work-sme-mvdark.png 1x, assets/img/work/cin-work-sme-mvdark@2x.png 2x',
       tone: 'cream',
       studyTemplate: 'cbx300'
     },
@@ -48,6 +50,10 @@
     found.cardCaption = spec.cardCaption;
     found.cardImage = spec.cardImage;
     found.cover = spec.cardImage;
+    if (spec.cardImageDark) {
+      found.cardImageDark = spec.cardImageDark;
+      found.cardSrcsetDark = spec.cardSrcsetDark;
+    }
     found.bentoTone = spec.tone;
     if (spec.studyTemplate) found.studyTemplate = spec.studyTemplate;
     return found;
@@ -320,9 +326,23 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 
+  function syncWorkCards(dark) {
+    var useDark = !!dark && !html.classList.contains('is-print');
+    document.querySelectorAll('[data-card-dark]').forEach(function (image) {
+      if (useDark) {
+        image.src = image.dataset.cardDark;
+        if (image.dataset.cardDarkSet) image.srcset = image.dataset.cardDarkSet;
+      } else {
+        image.src = image.dataset.cardLight;
+        image.removeAttribute('srcset');
+      }
+    });
+  }
+
   function applyTheme(dark) {
     html.classList.toggle('is-dark', !!dark);
     html.classList.toggle('is-print', !dark);
+    syncWorkCards(dark);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#0e1018' : '#f3eee4');
     var btn = document.querySelector('[data-theme-toggle]');
