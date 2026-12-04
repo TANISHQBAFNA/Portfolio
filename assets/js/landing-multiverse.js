@@ -355,11 +355,19 @@
 
   function wireTheme() {
     var themeMatch = location.search.match(/[?&]theme=(dark|light)(?:&|$)/);
+    var lockedDark = html.classList.contains('is-mv-default');
     var saved = themeMatch ? themeMatch[1] : null;
-    if (!saved) {
-      try { saved = sessionStorage.getItem('tb-world-theme'); } catch (err) { saved = null; }
+    var dark;
+    if (lockedDark) {
+      dark = true;
+    } else if (themeMatch) {
+      dark = themeMatch[1] === 'dark';
+    } else {
+      if (!saved) {
+        try { saved = sessionStorage.getItem('tb-world-theme'); } catch (err) { saved = null; }
+      }
+      dark = saved ? saved === 'dark' : systemDark();
     }
-    var dark = saved ? saved === 'dark' : systemDark();
     applyTheme(dark);
     var btn = document.querySelector('[data-theme-toggle]');
     if (btn) {
@@ -367,6 +375,7 @@
         applyTheme(!html.classList.contains('is-dark'));
       });
     }
+    if (lockedDark || themeMatch) return;
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     function onSystem(e) {
       if (saved) return;
@@ -944,6 +953,12 @@
 
     function startCurtain() {
       if (curtainEl) curtainEl.style.visibility = '';
+      var gate = window.__beyondPortal;
+      if (gate && typeof gate.release === 'function') {
+        var release = gate.release;
+        gate.release = null;
+        release();
+      }
       playCurtain(function () {
         fitHeroType();
         if (!/[?&]open=/.test(location.search)) enableHomeScroll();
@@ -952,17 +967,28 @@
 
     function afterPortal(fn) {
       var gate = window.__beyondPortal;
-      if (!gate || !gate.needed || gate.done) {
+      var waitLoad = !/[?&]open=/.test(location.search);
+      var started = false;
+      function go() {
+        if (started) return;
+        if (waitLoad && document.readyState !== 'complete') {
+          window.addEventListener('load', go, { once: true });
+          return;
+        }
+        started = true;
         fn();
+      }
+      if (!gate || !gate.needed || gate.done) {
+        go();
         return;
       }
-      gate.waiters.push(fn);
+      gate.waiters.push(go);
       window.setTimeout(function () {
         if (!gate.done) {
           gate.done = true;
-          fn();
+          go();
         }
-      }, 2200);
+      }, 8000);
     }
 
     afterPortal(startCurtain);

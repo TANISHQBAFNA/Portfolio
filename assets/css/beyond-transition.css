@@ -484,7 +484,30 @@ html.is-beyond-enter .curtain {
   .beyond-seam.is-portal-return .beyond-seam__portal {
     animation: beyond-fade 0.32s ease both;
   }
-  html.is-beyond-enter .curtain { visibility: visible; }
+  html.is-beyond-enter .curtain { visibility: hidden; }
+}
+
+.beyond-seam.is-void-hold {
+  opacity: 1;
+  visibility: visible;
+  background: #0e1018;
+  pointer-events: auto;
+}
+.beyond-seam.is-void-hold.is-void-fade {
+  transition: opacity 320ms ease;
+  opacity: 0;
+}
+.beyond-seam.is-portal-hold {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.beyond-seam.is-portal-hold .beyond-seam__void {
+  opacity: 1;
+  background: #0e1018;
+}
+html.is-portal-hold body {
+  animation: none;
 }
 
 
