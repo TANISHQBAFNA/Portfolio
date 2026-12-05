@@ -28,7 +28,7 @@ window.Cbx300Case = (function () {
       label: 'Freelancer',
       num: '01',
       kicker: 'Her worry, every morning',
-      ask: 'Did the client pay yet?',
+      ask: 'Did the client pay\u00a0yet?',
       sub: 'Just her, a laptop, and money coming in.',
       illo: 'assets/img/aisha-growth/illo-d2-1.svg',
       crop: true
@@ -435,6 +435,19 @@ window.Cbx300Case = (function () {
     display.appendChild(shout('span', 'hero__word', META.word, glitch));
     heading.appendChild(display);
     type.appendChild(heading);
+    type.appendChild(el('p', 'cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
+    var meta = el('dl', 'cbx-cover__meta');
+    [
+      ['Role', 'Lead product designer, design system and end-to-end screens'],
+      ['When', 'Jan 2026 – present'],
+      ['Scope', 'Mobile and web, design system to delivery']
+    ].forEach(function (pair) {
+      var row = el('div', 'cbx-cover__meta-row');
+      row.appendChild(el('dt', 'cbx-cover__meta-lab', pair[0]));
+      row.appendChild(el('dd', 'cbx-cover__meta-val', pair[1]));
+      meta.appendChild(row);
+    });
+    type.appendChild(meta);
 
     var media = el('figure', 'work-card cbx-cover__media');
     media.setAttribute('data-tone', 'cream');
@@ -448,8 +461,18 @@ window.Cbx300Case = (function () {
     shot.appendChild(img);
     media.appendChild(shot);
 
+    var stages = el('ol', 'cbx-cover__stages');
+    stages.setAttribute('aria-label', 'Aisha grows through three stages');
+    [['01', 'Freelancer'], ['02', 'Shop of two'], ['03', 'Mid-size']].forEach(function (pair) {
+      var item = el('li', 'cbx-cover__stage');
+      item.appendChild(el('span', 'cbx-cover__stage-num', pair[0]));
+      item.appendChild(el('span', 'cbx-cover__stage-name', pair[1]));
+      stages.appendChild(item);
+    });
+
     inner.appendChild(media);
     inner.appendChild(type);
+    inner.appendChild(stages);
     section.appendChild(inner);
     return section;
   }

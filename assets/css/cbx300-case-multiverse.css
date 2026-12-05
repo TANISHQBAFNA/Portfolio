@@ -164,6 +164,19 @@ html.is-multiverse .cbx-growth__illo [data-cbx-scan] {
   opacity: 0.28;
 }
 
+html.is-multiverse .study[data-template="cbx300"] .cbx-cover__media.work-card {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0 !important;
+}
+
+html.is-multiverse .cbx-cover__media .work-card__media {
+  border: 0;
+  background: transparent;
+  border-radius: 0 !important;
+}
+
 /* Illustration recolor. Skin and hair stay on the cream fills. */
 html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="panel"] { fill: #12141c; }
 html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="floor"] { fill: #0a0c13; }

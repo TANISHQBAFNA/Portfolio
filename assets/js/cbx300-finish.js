@@ -15,9 +15,9 @@ window.Cbx300Finish = (function () {
   var motion = { triggers: [], tweens: [], reduce: false };
 
   var STEPS = [
-    { src: 's04-grow-1-home-min.png', alt: 'CBX300 phone · Add beneficiary', cap: 'Under Cashflow there is only Add Beneficiary, plus DEWA, SEWA and the card offer.' },
-    { src: 's04-grow-2-home.png', alt: 'CBX300 phone · Send money', cap: 'Send Money reaches saved people, with DEWA Autopay and SEWA.' },
-    { src: 's04-grow-3-multi-entity.png', alt: 'CBX300 phone · More than one business', cap: 'The next business peeks beside Cashflow, and My Task shows Oliver Davis.' }
+    { src: 's04-grow-1-home-min.png', alt: 'CBX300 phone · Add beneficiary', cap: 'Just Add Beneficiary, DEWA, SEWA and a card offer.' },
+    { src: 's04-grow-2-home.png', alt: 'CBX300 phone · Send money', cap: 'Send Money shows saved people. DEWA is on Autopay.' },
+    { src: 's04-grow-3-multi-entity.png', alt: 'CBX300 phone · More than one business', cap: 'Her next business sits beside Cashflow. My Task lists Oliver Davis.' }
   ];
 
   var TRUST = [
@@ -38,8 +38,8 @@ window.Cbx300Finish = (function () {
       region: { phone: '[data-ans-device="phone"]', desk: null },
       pointers: [
         {
-          worry: 'Who is on my team?',
-          does: 'The list is in two groups, Active Users and Pending Approval, each person with a role.',
+          worry: 'Who has access?',
+          does: 'Two lists: Active Users and Pending Approval, each person with a role.',
           shot: 'users',
           rect: { x: 8, y: 26, w: 84, h: 58 },
           dot: { x: 50, y: 50.5 },
@@ -70,9 +70,9 @@ window.Cbx300Finish = (function () {
   ];
 
   var Qs = [
-    { illo: 'assets/img/aisha-growth/illo-d2-1.svg', q: 'Did the client pay yet?', a: 'Earnings sits under her balance.' },
-    { illo: 'assets/img/aisha-growth/illo-d2-2.svg', q: 'Can I afford her salary?', a: 'She can see what is really hers, and a payment can repeat monthly.' },
-    { illo: 'assets/img/aisha-growth/illo-d2-3.svg', q: 'Who’s waiting on me?', a: 'One list, one slide.' }
+    { src: 's03-ch1-phone-home.png', alt: 'CBX300 phone · Earnings under the balance', q: 'Did the client pay yet?', a: 'Earnings sits under her balance.' },
+    { src: 's03-ch2-phone-liquidity.png', alt: 'CBX300 phone · Liquidity', q: 'Can I afford her salary?', a: 'She can see what is really hers, and a payment can repeat monthly.' },
+    { src: 's03-ch3-phone-slide-to-approve.png', alt: 'CBX300 phone · Slide to approve', q: 'Who’s waiting on me?', a: 'One list, one slide.' }
   ];
 
   function el(tag, className, text) {
@@ -247,8 +247,8 @@ window.Cbx300Finish = (function () {
     var row = el('div', 'cbx-s06__illos cbx-ink');
     Qs.forEach(function (item) {
       var col = el('div', 'cbx-s06__illo');
-      var slot = el('div', 'cbx-s06__svg');
-      slot.setAttribute('data-illo', item.illo);
+      var slot = phone(item.src, item.alt);
+      slot.classList.add('cbx-s06__proof');
       col.appendChild(slot);
       var q = el('p', 'cbx-s06__q');
       q.appendChild(el('span', 'cbx-s06__q-text', item.q));

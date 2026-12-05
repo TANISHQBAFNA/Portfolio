@@ -72,16 +72,16 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s118') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s95') !== -1, 'index.html missing growth js cache-bust');
-  assert.ok(index.indexOf('cbx300-answers.js?v=s37') !== -1, 'index.html missing answers module');
-  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv19') !== -1, 'index.html must load the Multiverse case skin');
-  assert.ok(index.indexOf('cbx300-finish.js?v=s11') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s118') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s95') !== -1, 'multiverse missing growth cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s37') !== -1, 'multiverse missing answers module');
-  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv19') !== -1, 'multiverse missing case skin');
-  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s11') !== -1, 'multiverse missing finish module');
+  assert.ok(index.indexOf('cbx300-case.css?v=s119') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s96') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-answers.js?v=s38') !== -1, 'index.html missing answers module');
+  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv20') !== -1, 'index.html must load the Multiverse case skin');
+  assert.ok(index.indexOf('cbx300-finish.js?v=s12') !== -1, 'index.html missing finish module');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s119') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s96') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s38') !== -1, 'multiverse missing answers module');
+  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv20') !== -1, 'multiverse missing case skin');
+  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s12') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
   assert.ok(index.indexOf('project-rail.js?v=hz99') !== -1, 'index.html missing rail cache-bust');
@@ -244,7 +244,7 @@ check('Section 03 camera into the screen, phone-hero then both', function () {
   assert.ok(/\.cbx-ans__pg \{[\s\S]{0,220}font-size: 22px/.test(css), 'outcome line must be 22px on the 1440 stage');
   assert.ok(answers.indexOf("device: 'phone'") !== -1, 'some pointers land on the phone');
   assert.ok(answers.indexOf("device: 'desk'") !== -1, 'Ch3 pointers 1/3/4 land on desktop');
-  assert.ok(answers.indexOf('out meeting a client.') !== -1, 'Ch3 pointer 2 copy missing');
+  assert.ok(answers.indexOf('Can I approve from my phone?') !== -1, 'Ch3 pointer 2 copy missing');
   assert.ok(answers.indexOf('s03-ch3-phone-slide-to-approve.png') !== -1, 'slide-to-approve screen missing');
   assert.ok(answers.indexOf('data-slot') !== -1, 'device slots missing');
   assert.ok(answers.indexOf('phoneShot') !== -1, 'phone screenshot swap hook missing');
@@ -328,20 +328,20 @@ check('Section 03 presents one question and one short line per pointer', functio
   assert.strictEqual(chapters.length, 3, 'three chapters');
   assert.deepStrictEqual(chapters.map(function (c) { return c.pointers.length; }), [2, 3, 4], '2, 3 and 4 pointers');
   var worries = [
-    'Did the client pay yet?', 'What’s in the business today?',
-    'Is this money really mine?', 'When does the rest free up?', 'Can a payment repeat so she is not setting it up again?',
-    'What needs me right now?', 'I’m out meeting a client.', 'Who started this, and who is next?', 'What kind of request is this?'
+    '', 'What’s in the business today?',
+    'Is this money really mine?', 'When does the rest free up?', 'Can it repeat by itself?',
+    'What needs me right now?', 'Can I approve from my phone?', 'Who started this, and who is next?', 'What kind of request is this?'
   ];
   var gets = [
-    'Earnings sits under her balance, beside what she has spent.',
-    'On the laptop, today’s cash is the first number she sees.',
-    'One honest picture of what she can use.',
-    'She can see when locked money becomes usable.',
-    'She sets it once, to repeat monthly.',
-    'Nothing waits in a chat thread.',
-    'Her team isn’t stuck waiting for her.',
-    'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.',
-    'She can see each kind and its count.'
+    'Earnings sits right under her balance: 2,164,200.00 AED.',
+    'On the laptop, Cash Overview comes first: 4,369,500.50 AED.',
+    'Liquidity shows the cash she can use: 7,106,211.00 AED.',
+    'Deposits show what frees up in 7 days and in 30 days.',
+    'She sets it once. Frequency: Monthly.',
+    'My Task lists each request waiting for her yes.',
+    'She slides to approve, right in Payment Details.',
+    'Adnan Ali started the Al Futtaim Group LLC payment. Micheal J Davis is next.',
+    'Pending Approvals groups requests by kind, with a count on each.'
   ];
   var pts = [];
   chapters.forEach(function (c) { c.pointers.forEach(function (p) { pts.push(p); }); });
@@ -392,7 +392,8 @@ check('Section 03 old four-card copy is gone', function () {
   assert.ok(answers.indexOf("worry: 'Did Client A pay?'") === -1, 'Client A must be gone');
   assert.ok(answers.indexOf('Can I pay Lina on Friday?') === -1, 'Lina Friday must be gone');
   assert.ok(answers.indexOf('Lina runs payments') === -1, 'Lina runs payments must be gone');
-  assert.ok(answers.indexOf("worry: 'Did the client pay yet?'") !== -1, 'Ch1 worry must stay');
+  assert.ok(answers.indexOf("worry: 'Did the client pay yet?'") === -1, 'Ch1 must not repeat the chapter question');
+  assert.ok(answers.indexOf('pay\\u00a0yet?') !== -1, 'yet must stay with pay');
   assert.ok(/\.cbx-ans__pd \{[\s\S]{0,140}font-size: 22px/.test(css), 'decision line must stay 22px on the 1440 stage');
   assert.ok(/rgba\(244, 239, 230, \.94\)/.test(cssBlock(css, '.cbx-ans__pd')), 'decision line must keep readable cream contrast');
 });
@@ -577,14 +578,14 @@ check('light proof: D2 worry board', function () {
   assert.ok(pages.indexOf('cbx-growth__desk') === -1, 'desk surface markup must be gone');
   assert.ok(pages.indexOf('cbx-growth__lip') === -1, 'desk lip must be gone');
   assert.ok(pages.indexOf('cbx-growth__prop') === -1, 'desk props must be gone');
-  assert.ok(pages.indexOf('Meet Aisha') === -1, 'Meet Aisha must be gone');
+  assert.ok(pages.indexOf('Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.') !== -1, 'cover Aisha line');
   assert.ok(pages.indexOf('Hi — meet Aisha.') === -1, 'essay intro leaked');
   assert.ok(pages.indexOf('Same person. Desk just gets busier.') === -1, 'desk intro metaphor leaked');
   assert.ok(pages.indexOf('Pressure changes. The bank grows with her.') === -1, 'old Echo close leaked');
   assert.ok(pages.indexOf('grows with her desk') === -1, 'desk close metaphor leaked');
   assert.ok(pages.indexOf('What’s hard') === -1, 'What’s hard label leaked');
   assert.ok(pages.indexOf('What we did') === -1, 'What we did label leaked');
-  assert.ok(pages.indexOf('Did the client pay yet?') !== -1, 'freelancer question');
+  assert.ok(pages.indexOf('pay\\u00a0yet?') !== -1, 'freelancer question keeps yet with pay');
   assert.ok(pages.indexOf('Just her, a laptop, and money coming in.') !== -1, 'freelancer subtext');
   assert.ok(pages.indexOf('stack of invoices') === -1, 'stack of invoices must be gone');
   assert.ok(pages.indexOf('Her worry, every morning') !== -1, 'freelancer worry label');

@@ -35,7 +35,8 @@ window.Cbx300Answers = (function () {
   var START = 0.7;
   var CURTAIN = 0.55;
   var DEST = { x: 48, w: 880, cy: 470 };
-  var NCOL = { left: 984, width: 416 };
+  var NCOL = { left: 900, width: 480 };
+  var NCOL_PHONE = { left: 560, width: 820 };
   var SCRUB = 1.0;
   /* Scrub smoothing is bypassed only for a true jump (deep link, anchor);
      a fast wheel stays smoothed so the glide never turns into a cut. */
@@ -59,7 +60,7 @@ window.Cbx300Answers = (function () {
       hero: 'both',
       kicker: '',
       people: [],
-      ask: 'Did the client pay yet?',
+      ask: 'Did the client pay\u00a0yet?',
       focus: '',
       phoneShots: [
         { id: 'home', src: IMG + 's03-ch1-phone-home.png', alt: 'CBX300 phone · Home' }
@@ -77,8 +78,8 @@ window.Cbx300Answers = (function () {
         desk: '[data-ans-device="desk"] [data-ans-screen]'
       },
       pointers: [
-        { worry: 'Did the client pay yet?', does: 'Earnings sits under her balance, beside what she has spent.', shot: 'home', deskShot: 'dash', rect: { x: 6, y: 40, w: 40, h: 8 }, dot: { x: -1.5, y: 40.5 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'What’s in the business today?', does: 'On the laptop, today’s cash is the first number she sees.', shot: 'home', deskShot: 'dash', rect: { x: 22, y: 24, w: 28, h: 10 }, dot: { x: 60, y: 23 }, device: 'desk', a: 'c', off: 0 }
+        { worry: '', does: 'Earnings sits right under her balance: 2,164,200.00 AED.', shot: 'home', deskShot: 'dash', rect: { x: 6, y: 40, w: 40, h: 8 }, dot: { x: -1.5, y: 40.5 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'What’s in the business today?', does: 'On the laptop, Cash Overview comes first: 4,369,500.50 AED.', shot: 'home', deskShot: 'dash', rect: { x: 22, y: 24, w: 28, h: 10 }, dot: { x: 60, y: 23 }, device: 'desk', a: 'c', off: 0 }
       ]
     },
     {
@@ -96,9 +97,9 @@ window.Cbx300Answers = (function () {
       openShot: 'liq',
       region: { phone: '[data-ans-device="phone"]', desk: null },
       pointers: [
-        { worry: 'Is this money really mine?', does: 'One honest picture of what she can use.', shot: 'liq', rect: { x: 5, y: 50, w: 90, h: 14 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'When does the rest free up?', does: 'She can see when locked money becomes usable.', shot: 'liq', rect: { x: 5, y: 68, w: 90, h: 16 }, dot: { x: 78, y: 64 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Can a payment repeat so she is not setting it up again?', does: 'She sets it once, to repeat monthly.', shot: 'recur', rect: { x: 8, y: 12, w: 70, h: 8 }, dot: { x: 78, y: 47 }, device: 'phone', a: 'c', off: 0 }
+        { worry: 'Is this money really mine?', does: 'Liquidity shows the cash she can use: 7,106,211.00 AED.', shot: 'liq', rect: { x: 5, y: 50, w: 90, h: 14 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'When does the rest free up?', does: 'Deposits show what frees up in 7 days and in 30 days.', shot: 'liq', rect: { x: 5, y: 68, w: 90, h: 16 }, dot: { x: 78, y: 64 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Can it repeat by itself?', does: 'She sets it once. Frequency: Monthly.', shot: 'recur', rect: { x: 8, y: 12, w: 70, h: 8 }, dot: { x: 78, y: 47 }, device: 'phone', a: 'c', off: 0 }
       ]
     },
     {
@@ -128,10 +129,10 @@ window.Cbx300Answers = (function () {
         desk: '[data-ans-device="desk"] [data-ans-screen]'
       },
       pointers: [
-        { worry: 'What needs me right now?', does: 'Nothing waits in a chat thread.', shot: 'task', deskShot: 'queue', rect: { x: 5, y: 34, w: 90, h: 28 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'I’m out meeting a client.', does: 'Her team isn’t stuck waiting for her.', shot: 'slide', deskShot: 'queue', rect: { x: 8, y: 88, w: 84, h: 8 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the payment to Al Futtaim Group LLC. Micheal J Davis is next, then it is sent to the bank.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 34, y: 76.8 }, device: 'desk', a: 'c', off: 0 },
-        { worry: 'What kind of request is this?', does: 'She can see each kind and its count.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 19.6, y: 25.2 }, device: 'desk', a: 'c', off: 0 }
+        { worry: 'What needs me right now?', does: 'My Task lists each request waiting for her yes.', shot: 'task', deskShot: 'queue', rect: { x: 5, y: 34, w: 90, h: 28 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Can I approve from my phone?', does: 'She slides to approve, right in Payment Details.', shot: 'slide', deskShot: 'queue', rect: { x: 8, y: 88, w: 84, h: 8 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the Al Futtaim Group LLC payment. Micheal J Davis is next.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 34, y: 76.8 }, device: 'desk', a: 'c', off: 0 },
+        { worry: 'What kind of request is this?', does: 'Pending Approvals groups requests by kind, with a count on each.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 19.6, y: 25.2 }, device: 'desk', a: 'c', off: 0 }
       ],
       outro: [
         { shot: 'maker', kicker: 'Submitted for approval.' },
@@ -403,8 +404,10 @@ window.Cbx300Answers = (function () {
 
     var note = el('div', 'cbx-ans__note');
     var col = el('div', 'cbx-ans__ncol ncol');
-    col.style.left = NCOL.left + 'px';
-    col.style.width = NCOL.width + 'px';
+    var near = ch.hero === 'phone' || ch.noDesk;
+    var ncol = near ? NCOL_PHONE : NCOL;
+    col.style.left = ncol.left + 'px';
+    col.style.width = ncol.width + 'px';
     var sline = ch.kicker
       ? html('div', 'cbx-ans__sline nsline', '<span class="sline cbx-sline">' + peopleRow(ch.people) + '<span>' + ch.kicker + '</span></span>')
       : el('div', 'cbx-ans__sline nsline is-quiet');
@@ -425,7 +428,7 @@ window.Cbx300Answers = (function () {
       ptr.setAttribute('data-n', String(i));
       ptr.setAttribute('data-device', p.device);
       ptr.innerHTML =
-        '<p class="cbx-ans__pw pw cbx-ans__ln">“' + p.worry + '”</p>' +
+        (p.worry ? '<p class="cbx-ans__pw pw cbx-ans__ln">“' + p.worry + '”</p>' : '') +
         '<p class="cbx-ans__pd pd cbx-ans__ln">' + p.does + '</p>';
       body.appendChild(ptr);
     });
@@ -666,7 +669,12 @@ window.Cbx300Answers = (function () {
     /* Header pill bottom is 74 on the 1440 stage. Keep ≥12px of
        viewport gap under it so 9:41 and the Lisa Charlie logo stay clear. */
     var minTop = 74 + 12 / Math.max(scale, 0.01) + 2 + 16;
-    var safe = { x: 20, y: Math.max(112, minTop), r: 800, b: 868 };
+    var safe = {
+      x: mode === 'phone' ? 28 : 20,
+      y: Math.max(112, minTop),
+      r: mode === 'phone' ? 430 : 760,
+      b: 868
+    };
     var bw = Math.max(1, R.r - R.x);
     var bh = Math.max(1, R.b - R.y);
     /* One device fills the column. Both stay at the CSS size so the
@@ -714,13 +722,18 @@ window.Cbx300Answers = (function () {
     gsap.set(cams, { x: Z.tx, y: Z.ty, scale: Z.s, transformOrigin: '0 0', force3D: false });
     if (cams[0]) cams[0].offsetWidth;
     var poses = buildPoses(scene, ch, { both: Z, phone: Zphone, desk: Zdesk }, scale);
-    if (cams[0]) gsap.set(cams[0], { x: P.tx, y: P.ty, scale: P.s, force3D: false });
-    if (cams[1]) gsap.set(cams[1], { x: P.tx, y: P.ty, scale: P.s, force3D: true });
-    if (!cams[1] && cams[0]) gsap.set(cams[0], { x: P.tx, y: P.ty, scale: P.s, force3D: true });
+    var trust = !!(scene.closest && scene.closest('[data-cbx-trust]'));
+    var landed = poses[0] && poses[0].pose;
+    var rest = trust && landed
+      ? { tx: landed.x, ty: landed.y, s: landed.s, w: Z.W, h: Z.H }
+      : P;
+    if (cams[0]) gsap.set(cams[0], { x: rest.tx, y: rest.ty, scale: rest.s, force3D: false });
+    if (cams[1]) gsap.set(cams[1], { x: rest.tx, y: rest.ty, scale: rest.s, force3D: true });
+    if (!cams[1] && cams[0]) gsap.set(cams[0], { x: rest.tx, y: rest.ty, scale: rest.s, force3D: true });
     var sharp = scene.querySelector('.cbx-ans__cam.is-sharp');
     var spot = scene.querySelector('.cbx-ans__spot');
-    gsap.set(sharp, { clipPath: insetPath(P.tx, P.ty, P.w, P.h, 16 * P.s) });
-    gsap.set(spot, { left: P.tx, top: P.ty, width: P.w, height: P.h, opacity: 0 });
+    gsap.set(sharp, { clipPath: insetPath(rest.tx, rest.ty, rest.w, rest.h, 16 * rest.s) });
+    gsap.set(spot, { left: rest.tx, top: rest.ty, width: rest.w, height: rest.h, opacity: 0 });
     gsap.set(scene.querySelectorAll('.cbx-ans__dim, .cbx-ans__nbg, .cbx-vf, .cbx-vfl'), { opacity: 0 });
     var mk = poses.map(function (q) { return q && q.mkr; });
     var rg = poses.map(function (q) { return q && q.ring; });
@@ -960,6 +973,11 @@ window.Cbx300Answers = (function () {
       if (deskEl) {
         tl.to(deskEl, { opacity: p.device === 'phone' ? 0 : 1, duration: 0.45, ease: 'sine.inOut' }, push);
       }
+      var noteCol = l.scene.querySelector('.cbx-ans__ncol');
+      if (noteCol && l.ch.hero === 'both') {
+        var beside = p.device === 'phone' ? NCOL_PHONE : NCOL;
+        tl.to(noteCol, { left: beside.left, width: beside.width, duration: GLIDE, ease: 'power2.inOut' }, push);
+      }
       if (phoneEl) {
         tl.to(phoneEl, { opacity: p.device === 'desk' ? 0 : 1, duration: 0.45, ease: 'sine.inOut' }, push);
       }
@@ -1045,7 +1063,14 @@ window.Cbx300Answers = (function () {
         var l = layers[k];
         var Z = l.Z;
         var S0 = T;
-        tl.to(l.cams, { x: Z.tx, y: Z.ty, scale: Z.s, duration: ZOOM, ease: 'power2.inOut' }, S0);
+        var holdSize = section.hasAttribute('data-cbx-trust');
+        var openPose = holdSize && l.poses[0] ? l.poses[0].pose : null;
+        if (holdSize) {
+          tl.set(l.cams, { x: openPose.x, y: openPose.y, scale: openPose.s }, S0);
+          tl.to({}, { duration: ZOOM }, S0);
+        } else {
+          tl.to(l.cams, { x: Z.tx, y: Z.ty, scale: Z.s, duration: ZOOM, ease: 'power2.inOut' }, S0);
+        }
         edges(tl, l, { l: Z.X, t: Z.Y, r: Z.X + Z.W, b: Z.Y + Z.H, rad: 20 }, S0, ZOOM, true);
         tl.to(l.spot, { opacity: 1, duration: 1.2, ease: 'sine.inOut' }, S0 + 0.6);
         tl.to(l.dim, { opacity: 1, duration: 1.6, ease: 'sine.inOut' }, S0 + 0.2);
@@ -1062,7 +1087,10 @@ window.Cbx300Answers = (function () {
         var R0 = S0 + ZOOM + 0.1;
         tl.fromTo(l.panel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', immediateRender: false }, S0 + ZOOM - 0.3);
         snapWins.push([S0 + ZOOM - 0.6, R0]);
-        var E = addSteps(tl, l, bars[k], R0, { x: Z.tx, y: Z.ty, s: Z.s }, stepTimes, null, snapWins);
+        var stepStart = openPose
+          ? { x: openPose.x, y: openPose.y, s: openPose.s }
+          : { x: Z.tx, y: Z.ty, s: Z.s };
+        var E = addSteps(tl, l, bars[k], R0, stepStart, stepTimes, null, snapWins);
         if (l.ctag) tl.to(l.ctag, { opacity: 0, duration: 0.5, ease: 'sine.inOut' }, E + 0.5);
         tl.to(l.vf, { opacity: 0, duration: 0.5, ease: 'sine.inOut' }, E + 0.7);
         var B = E + OUT + 0.05;
