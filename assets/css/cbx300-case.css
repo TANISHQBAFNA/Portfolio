@@ -4602,3 +4602,106 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__a {
   .cbx-s06__panel .cbx-s06__proof.device-iphone { --dw: min(148px, 24vh); }
   .cbx-s06__panel { flex-basis: 88vw; width: 88vw; }
 }
+
+/* ── Header = Tanishk's reference (1440x900) ─────────────────────────────
+   Everything below is measured off the reference image and scales with one
+   unit, --cbx-u = 1vw on wide screens, or 1.6vh on short ones (the reference
+   is 1440 x 900, so both are 14.4px there).
+   Type: Syne 800. Title lines: "Banking that" 44.5px, "Grows with" and
+   "the Business" 121px at 1440x900. Bare mockup, no frame, no offset. */
+.study[data-template="cbx300"] {
+  --cbx-u: min(1vw, 1.6vh);
+}
+
+/* Top bar */
+html.is-study-page .study[data-template="cbx300"] .study__chrome {
+  padding-top: 15px;
+  padding-bottom: 0;
+}
+html.is-study-page .study[data-template="cbx300"] .study__close {
+  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 7px 12px 7px 11px;
+  border-radius: 14px;
+}
+html.is-study-page .study[data-template="cbx300"] .study__close::after { display: none; }
+html.is-study-page .study[data-template="cbx300"] .study__word {
+  font-size: max(18px, calc(var(--cbx-u) * 2.66)) !important;
+  letter-spacing: -0.06em;
+  position: relative;
+  top: 1px;
+}
+html.is-study-page .study[data-template="cbx300"] .study__count {
+  font-size: 13px;
+  letter-spacing: 0.015em;
+  color: #3de8f5;
+}
+
+@media (min-width: 721px) {
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover {
+    padding: 0;
+  }
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover__media.work-card {
+    top: calc(var(--cbx-u) * 6.73) !important;
+    right: calc(var(--cbx-u) * 5.47) !important;
+    width: calc(var(--cbx-u) * 54.9) !important;
+  }
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover .cbx-cover__type {
+    left: var(--film-gutter, 57.6px) !important;
+    bottom: calc(var(--cbx-u) * 3.78) !important;
+    width: auto !important;
+    max-width: none !important;
+    gap: 0;
+  }
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover .hero__heading .hero__kicker {
+    font-size: calc(var(--cbx-u) * 3.2) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.02em;
+    margin: 0 0 calc(var(--cbx-u) * 0.405);
+  }
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover .hero__heading .hero__accent,
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover .hero__heading .hero__word {
+    font-size: calc(var(--cbx-u) * 7.93) !important;
+    line-height: 0.903 !important;
+    letter-spacing: -0.045em;
+  }
+}
+
+/* Light theme: the cream page would swallow a cream pill, so it flips to ink.
+   The existing .is-cbx-close-light state flips it back when the page under it
+   is dark. */
+html.is-study-page.is-multiverse.is-print .study[data-template="cbx300"] .study__close {
+  background: rgba(30, 21, 16, .92) !important;
+  color: #f3eee4;
+}
+html.is-study-page.is-multiverse.is-print.is-cbx-close-light .study[data-template="cbx300"] .study__close {
+  background: rgba(244, 239, 230, .92) !important;
+  color: #1e1510;
+}
+
+/* Phones: same three lines and the same proportions, fitted to the width.
+   "the Business" is about 9.4 em wide, so 9.3vw fills the column. */
+@media (max-width: 720px) {
+  html.is-study-page .study[data-template="cbx300"] .study__close,
+  html.is-study-page .study[data-template="cbx300"] .study__count { font-size: 16px; }
+  html.is-study-page .study[data-template="cbx300"] .study__close { padding: 8px 14px 8px 13px; }
+  html.is-study-page .study[data-template="cbx300"] .study__mark { justify-self: center; padding-left: 0; }
+  html.is-study-page .study[data-template="cbx300"] .study__word { font-size: 16px !important; }
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover .hero__heading .hero__kicker {
+    font-size: clamp(18px, 4.6vw, 28px) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.02em;
+    width: max-content !important;
+    margin: 0 0 6px;
+  }
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover .hero__heading .hero__accent,
+  html.is-study-page .study[data-template="cbx300"] .cbx-cover .hero__heading .hero__word {
+    font-size: min(9.3vw, 64px) !important;
+    line-height: 0.903 !important;
+    letter-spacing: -0.045em;
+    width: max-content !important;
+  }
+}
