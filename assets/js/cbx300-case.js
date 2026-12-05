@@ -113,7 +113,7 @@ window.Cbx300Case = (function () {
      then tweenBento lerps visual p (duration 0.7, ease power3.out,
      overwrite true). Mirror that family here. Morph still owns the
      long pin after the sheet is flush-top. */
-  var RISE_DUR = 1;
+  var RISE_DUR = 0;
   var RISE_LERP = 0.7;
   /* Stage 01 enter used to overlap the curtain and start 01→02 0.42vh
      after dock (~0.18vh of fully-shown 01). Trackpad inertia from the
@@ -121,9 +121,9 @@ window.Cbx300Case = (function () {
      stage so one flick cannot skip it. */
   /* One viewport of reading per stage. The crossfade is the short
      transition between them. The pin ends when stage 03's hold ends. */
-  var STAGE_HOLD = 1;
-  var TRANS_12 = 0.42;
-  var TRANS_23 = 0.42;
+  var STAGE_HOLD = 0.84;
+  var TRANS_12 = 0.16;
+  var TRANS_23 = 0.16;
   var MORPH_VH = STAGE_HOLD * 3 + TRANS_12 + TRANS_23;
   /* Stages 01–02 only. 60 local units inside the 1.16 cast scale is
      ~70px on screen. Legs shorten by the same amount so the feet stay
@@ -223,6 +223,13 @@ window.Cbx300Case = (function () {
       if (motion.coverPaused) {
         motion.coverPaused = false;
         iris.setCoverPaused(false);
+      }
+      return;
+    }
+    if (motion.scrollHold) {
+      if (!motion.coverPaused) {
+        motion.coverPaused = true;
+        iris.setCoverPaused(true);
       }
       return;
     }
@@ -417,30 +424,6 @@ window.Cbx300Case = (function () {
 
     var inner = el('div', 'cbx-cover__inner');
 
-    var type = el('div', 'hero__type cbx-cover__type');
-    var heading = el('h1', 'hero__heading');
-    heading.id = 'cbx-cover-heading';
-    heading.appendChild(shout('span', 'hero__kicker', META.kicker, glitch));
-
-    var display = el('span', 'hero__display');
-    display.appendChild(shout('span', 'hero__accent', META.accent, glitch));
-    display.appendChild(shout('span', 'hero__word', META.word, glitch));
-    heading.appendChild(display);
-    type.appendChild(heading);
-    type.appendChild(el('p', 'hero__support cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
-    var meta = el('dl', 'cbx-cover__meta');
-    [
-      ['Role', 'Lead product designer, design system and end-to-end screens'],
-      ['When', 'Jan 2026 – present'],
-      ['Scope', 'Mobile and web, design system to delivery']
-    ].forEach(function (pair) {
-      var row = el('div', 'cbx-cover__meta-row');
-      row.appendChild(el('dt', 'cbx-cover__meta-lab', pair[0]));
-      row.appendChild(el('dd', 'cbx-cover__meta-val', pair[1]));
-      meta.appendChild(row);
-    });
-    type.appendChild(meta);
-
     var media = el('figure', 'work-card cbx-cover__media');
     media.setAttribute('data-tone', 'cream');
     media.setAttribute('aria-label', 'CBX300 business banking on a laptop and a phone');
@@ -453,23 +436,38 @@ window.Cbx300Case = (function () {
     shot.appendChild(img);
     media.appendChild(shot);
 
-    var stages = el('ol', 'cbx-cover__stages');
-    stages.setAttribute('aria-label', 'Aisha grows through three stages');
-    [['01', 'Freelancer'], ['02', 'Shop of two'], ['03', 'Mid-size']].forEach(function (pair) {
-      var item = el('li', 'cbx-cover__stage');
-      item.appendChild(el('span', 'cbx-cover__stage-num', pair[0]));
-      item.appendChild(el('span', 'cbx-cover__stage-name', pair[1]));
-      stages.appendChild(item);
-    });
+    var type = el('div', 'hero__type cbx-cover__type');
+    var heading = el('h1', 'hero__heading');
+    heading.id = 'cbx-cover-heading';
+    heading.appendChild(shout('span', 'hero__kicker', META.kicker, glitch));
+    var display = el('span', 'hero__display');
+    display.appendChild(shout('span', 'hero__accent', META.accent, glitch));
+    display.appendChild(shout('span', 'hero__word', META.word, glitch));
+    heading.appendChild(display);
+    type.appendChild(heading);
 
-    type.appendChild(stages);
-    var topic = el('p', 'hero__display cbx-cover__topic');
-    topic.appendChild(shout('span', 'hero__accent', 'SME', glitch));
-    topic.appendChild(shout('span', 'hero__word', 'banking', glitch));
-    type.appendChild(topic);
     inner.appendChild(media);
     inner.appendChild(type);
     section.appendChild(inner);
+    return section;
+  }
+
+  function buildIntro() {
+    var section = el('section', 'cbx-intro');
+    section.setAttribute('aria-label', 'About this case');
+    section.appendChild(el('p', 'hero__support cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
+    var meta = el('dl', 'cbx-intro__meta cbx-cover__meta');
+    [
+      ['Role', 'Lead product designer, design system and end-to-end screens'],
+      ['When', 'Jan 2026 – present'],
+      ['Scope', 'Mobile and web, design system to delivery']
+    ].forEach(function (pair) {
+      var row = el('div', 'cbx-cover__meta-row');
+      row.appendChild(el('dt', 'cbx-cover__meta-lab', pair[0]));
+      row.appendChild(el('dd', 'cbx-cover__meta-val', pair[1]));
+      meta.appendChild(row);
+    });
+    section.appendChild(meta);
     return section;
   }
 
@@ -637,7 +635,7 @@ window.Cbx300Case = (function () {
       node.classList.add('is-glitching', 'is-slam');
       window.setTimeout(function () {
         node.classList.remove('is-glitching', 'is-slam');
-      }, 720);
+      }, 520);
       return;
     }
     if (reduce && reduce.matches) return;
@@ -652,7 +650,7 @@ window.Cbx300Case = (function () {
       node.classList.remove('is-glitching', 'is-slam');
       var back = node.getAttribute('data-latin');
       if (back) node.textContent = back;
-    }, 720);
+    }, 520);
   }
 
   function armGlitch(world, opts) {
@@ -683,6 +681,7 @@ window.Cbx300Case = (function () {
       node.setAttribute('data-latin', text);
       if (iris && iris.armGlitchTarget) iris.armGlitchTarget(node, text);
       burstSafe(iris, node, reduce);
+      if (node.closest && node.closest('.cbx-cover')) return;
       if (node.getAttribute('data-cbx-glitch-hover')) return;
       node.setAttribute('data-cbx-glitch-hover', '1');
       node.addEventListener('mouseenter', function () {
@@ -775,49 +774,49 @@ window.Cbx300Case = (function () {
     var rule = beatEl.querySelector('.cbx-growth__rule');
     var sub = beatEl.querySelector('.cbx-growth__sub');
     if (lab) {
-      tl.fromTo(lab, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: 'power3.out' }, at);
+      tl.fromTo(lab, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: 'none' }, at);
     }
     if (words.length) {
       tl.fromTo(words, { opacity: 0, y: 14 }, {
         opacity: 1,
         y: 0,
-        duration: 0.26,
-        stagger: 0.04,
-        ease: 'power3.out'
-      }, at + 0.05);
+        duration: 0.16,
+        stagger: 0,
+        ease: 'none'
+      }, at);
     }
     var ruleAt = at + 0.22;
     if (rule) {
       tl.fromTo(rule, { scaleX: 0 }, {
         scaleX: 1,
-        duration: 0.2,
-        ease: 'power3.out',
+        duration: 0.16,
+        ease: 'none',
         transformOrigin: '0% 50%'
-      }, ruleAt);
+      }, at);
     }
     if (sub) {
-      tl.fromTo(sub, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power3.out' }, ruleAt + 0.1);
+      tl.fromTo(sub, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: 'none' }, at);
     }
   }
 
   function addCopyLeave(tl, beatEl, at) {
     var bits = copyBits(beatEl);
     if (!bits.length) return;
-    tl.to(bits, { opacity: 0, y: -8, duration: 0.2, stagger: 0.015, ease: 'power3.in' }, at);
+    tl.to(bits, { opacity: 0, y: -8, duration: 0.16, stagger: 0, ease: 'none' }, at);
   }
 
   function dropIn(tl, node, at, rot) {
     if (!node) return;
     tl.fromTo(node,
       { y: -24, rotation: rot || 7, opacity: 0 },
-      { y: 0, rotation: 0, opacity: 1, duration: 0.26, ease: 'power3.out' },
+      { y: 0, rotation: 0, opacity: 1, duration: 0.16, ease: 'none' },
       at
     );
   }
 
   function floatOut(tl, node, at, dx) {
     if (!node) return;
-    tl.to(node, { y: -16, x: dx || 0, opacity: 0, duration: 0.24, ease: 'power3.in' }, at);
+    tl.to(node, { y: -16, x: dx || 0, opacity: 0, duration: 0.16, ease: 'none' }, at);
   }
 
   function killIdle() {
@@ -987,7 +986,7 @@ window.Cbx300Case = (function () {
     }
 
     addCopyLeave(tl, beats[0], t12);
-    addCopyEnter(tl, beats[1], t12 + 0.08);
+    addCopyEnter(tl, beats[1], t12 + TRANS_12);
     floatOut(tl, inv015, t12, -12);
     floatOut(tl, inv014, t12 + 0.04, 14);
     floatOut(tl, inv012, t12 + 0.08, 18);
@@ -1007,7 +1006,7 @@ window.Cbx300Case = (function () {
     }
 
     addCopyLeave(tl, beats[1], t23);
-    addCopyEnter(tl, beats[2], t23 + 0.1);
+    addCopyEnter(tl, beats[2], t23 + TRANS_23);
     if (shift) {
       tl.to(shift, { y: 0, duration: 0.42, ease: 'power3.out' }, t23);
     }
@@ -1111,6 +1110,19 @@ window.Cbx300Case = (function () {
     var gsap = window.gsap;
     var ScrollTrigger = window.ScrollTrigger;
     if (motion.coverStop) motion.coverStop();
+    if (motion.lenis && motion.lenis.destroy) motion.lenis.destroy();
+    motion.lenis = null;
+    window.__cbxLenis = null;
+    if (motion.lenisRaf && gsap && gsap.ticker) gsap.ticker.remove(motion.lenisRaf);
+    motion.lenisRaf = null;
+    if (motion.scrollOn) {
+      window.removeEventListener('scroll', motion.scrollOn);
+      motion.scrollOn = null;
+    }
+    if (motion.scrollOff) window.clearTimeout(motion.scrollOff);
+    motion.scrollOff = null;
+    motion.scrollHold = false;
+    document.documentElement.classList.remove('is-cbx-scrolling');
     if (window.Cbx300Answers && window.Cbx300Answers.kill) window.Cbx300Answers.kill();
     if (window.Cbx300Finish && window.Cbx300Finish.kill) window.Cbx300Finish.kill();
     if (motion.themeOn) {
@@ -1186,24 +1198,14 @@ window.Cbx300Case = (function () {
 
   function sizePane(stage) {
     if (!stage) return paneH();
-    var h = paneH();
-    var narrow = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
-    if (!narrow) {
-      stage.style.height = h + 'px';
-      return h;
+    /* The cover and the intro scroll on their own. This runner is only
+       the pin mark for the growth story, so it stays zero tall. */
+    if (stage.classList.contains('cbx-run')) {
+      stage.style.height = '0px';
+      stage.style.minHeight = '0px';
+      stage.style.overflow = 'visible';
     }
-    var cover = stage.querySelector('.cbx-cover');
-    stage.style.height = 'auto';
-    stage.style.minHeight = h + 'px';
-    stage.style.overflow = 'visible';
-    if (cover) {
-      cover.style.position = 'relative';
-      cover.style.height = 'auto';
-      cover.style.minHeight = h + 'px';
-    }
-    var need = Math.max(h, stage.scrollHeight);
-    stage.style.height = need + 'px';
-    return h;
+    return paneH();
   }
 
   function beatIndexFromProgress(progress) {
@@ -1430,716 +1432,9 @@ window.Cbx300Case = (function () {
   }
 
   function bindStageStep() {
+    /* Story motion is ScrollTrigger scrub on Lenis. No wheel lock,
+       no touch capture, no snap, no scrollTo step. */
     unbindStageStep();
-    var ctrl = {
-      active: false,
-      kind: 'rise',
-      origin: 0,
-      originY: 0,
-      settled: 0,
-      park: null,
-      travel: 0,
-      timer: 0,
-      restTimer: 0,
-      unlockTimer: 0,
-      tween: null,
-      pendingDir: 0,
-      committed: false,
-      locked: false,
-      lastInput: 0,
-      touchY: 0,
-      touchOn: false,
-      riseHold: false,
-      sealed: false,
-      sealTimer: 0,
-      seenY: 0
-    };
-
-    /* The gesture that lands on chapter 03, including a long trackpad
-       tail, cannot leave the pin. A later gesture, after the wheel has
-       gone quiet, may. */
-    function armSeal() {
-      if (ctrl.sealTimer) window.clearTimeout(ctrl.sealTimer);
-      /* Longer than GESTURE_QUIET. A slowing trackpad tail gaps past
-         80ms, and that gap was being read as a new gesture off 03. */
-      ctrl.sealTimer = window.setTimeout(function () {
-        ctrl.sealTimer = 0;
-        if (!ctrl.sealed) return;
-        if (ctrl.locked || ctrl.tween || (ctrl.coolUntil && Date.now() < ctrl.coolUntil)) {
-          armSeal();
-          return;
-        }
-        ctrl.sealed = false;
-      }, 200);
-    }
-
-    function sealArrival() {
-      ctrl.sealed = true;
-      armSeal();
-    }
-
-    function clearSeal() {
-      ctrl.sealed = false;
-      if (ctrl.sealTimer) window.clearTimeout(ctrl.sealTimer);
-      ctrl.sealTimer = 0;
-    }
-
-    function releasePastPin() {
-      var st = pinTrigger();
-      clearSeal();
-      if (!st) return;
-      animateTo(st.end + 8);
-    }
-
-    function pinTrigger() {
-      return motion.tween && motion.tween.scrollTrigger;
-    }
-
-    function yNow() {
-      return window.scrollY || document.documentElement.scrollTop || 0;
-    }
-
-    function killTween() {
-      var tw = ctrl.tween;
-      ctrl.tween = null;
-      ctrl.pendingDir = 0;
-      if (tw && tw.kill) tw.kill();
-      var pin = motion.pin;
-      var shifting = pin && pin.classList.contains('is-shifting');
-      if (pin) pin.classList.remove('is-shifting');
-      if (!shifting) return;
-      clearShiftGroups(pin);
-      syncScrubPose();
-      resumeIdle();
-    }
-
-    function noteInput() {
-      ctrl.lastInput = Date.now();
-    }
-
-    function clearIdleTimers() {
-      if (ctrl.timer) window.clearTimeout(ctrl.timer);
-      if (ctrl.restTimer) window.clearTimeout(ctrl.restTimer);
-      ctrl.timer = 0;
-      ctrl.restTimer = 0;
-    }
-
-    function armUnlock() {
-      if (ctrl.unlockTimer) window.clearTimeout(ctrl.unlockTimer);
-      var quiet = Date.now() - (ctrl.lastInput || 0);
-      var wait = Math.max(0, STEP_LOCK_MS - quiet);
-      ctrl.unlockTimer = window.setTimeout(tryUnlock, wait);
-    }
-
-    function tryUnlock() {
-      ctrl.unlockTimer = 0;
-      if (!ctrl.locked) return;
-      if (ctrl.tween) return;
-      var quiet = Date.now() - (ctrl.lastInput || 0);
-      if (quiet < STEP_LOCK_MS) {
-        ctrl.unlockTimer = window.setTimeout(tryUnlock, STEP_LOCK_MS - quiet);
-        return;
-      }
-      ctrl.locked = false;
-      ctrl.travel = 0;
-      ctrl.active = false;
-      ctrl.committed = false;
-    }
-
-    function lockStep() {
-      ctrl.locked = true;
-      ctrl.lockAt = Date.now();
-      ctrl.travel = 0;
-      ctrl.travelT0 = 0;
-      ctrl.active = true;
-      ctrl.committed = true;
-      clearIdleTimers();
-    }
-
-    function animateTo(y) {
-      killTween();
-      lockStep();
-      ctrl.park = y;
-      var gsap = window.gsap;
-      if (!gsap) {
-        window.scrollTo(0, y);
-        publishSectionStep();
-        armUnlock();
-        return;
-      }
-      var proxy = { y: yNow() };
-      ctrl.tween = gsap.to(proxy, {
-        y: y,
-        duration: 0.26,
-        ease: 'power3.out',
-        overwrite: true,
-        onUpdate: function () { window.scrollTo(0, proxy.y); },
-        onComplete: function () {
-          ctrl.tween = null;
-          window.scrollTo(0, y);
-          publishSectionStep();
-          ctrl.coolUntil = Date.now() + COOL_MS;
-          ctrl.locked = false;
-          ctrl.travel = 0;
-          ctrl.travelT0 = 0;
-          ctrl.active = false;
-          ctrl.committed = false;
-        }
-      });
-    }
-
-    function easeTo(y, opts) {
-      opts = opts || {};
-      killTween();
-      if (ctrl.restTimer) window.clearTimeout(ctrl.restTimer);
-      ctrl.restTimer = 0;
-      ctrl.park = y;
-      ctrl.kind = 'rise';
-      var gsap = window.gsap;
-      function done() {
-        if (opts.onComplete) opts.onComplete();
-        else publishSectionStep();
-      }
-      if (!gsap) {
-        window.scrollTo(0, y);
-        done();
-        return;
-      }
-      var proxy = { y: yNow() };
-      ctrl.tween = gsap.to(proxy, {
-        y: y,
-        duration: opts.duration || 0.55,
-        ease: opts.ease || 'sine.inOut',
-        overwrite: true,
-        onUpdate: function () {
-          if (ctrl.locked) return;
-          window.scrollTo(0, proxy.y);
-        },
-        onComplete: function () {
-          ctrl.tween = null;
-          if (ctrl.locked) return;
-          window.scrollTo(0, y);
-          done();
-        }
-      });
-    }
-
-    /* Curtain is fully up from the dock line through stage 01.
-       Resting there is stage 01, with the same lock as a full rise. */
-    function scrubCurtain(st, rails, y, dy) {
-      if (!ctrl.locked) killTween();
-      ctrl.kind = 'rise';
-      ctrl.active = true;
-      ctrl.committed = false;
-      var lo = st.start;
-      var hi = dockScrollY(st);
-      var dock = rails[0];
-      /* Stage 01 sits past the dock. The curtain is already fully up
-         across that band, so an upward gesture skips it and scrubs. */
-      if (dy < 0 && y > hi) y = hi;
-      /* Cap one event so a flick cannot dump the whole rise in a frame. */
-      var step = dy;
-      if (step > 36) step = 36;
-      else if (step < -36) step = -36;
-      var next = y + step;
-      if (dy > 0 && next >= hi - 0.5) {
-        ctrl.park = dock;
-        ctrl.settled = 0;
-        ctrl.origin = 0;
-        ctrl.originY = dock;
-        animateTo(dock);
-        return;
-      }
-      if (next <= lo) {
-        clearIdleTimers();
-        window.scrollTo(0, lo);
-        ctrl.park = lo;
-        ctrl.settled = -1;
-        ctrl.originY = lo;
-        return;
-      }
-      window.scrollTo(0, next);
-    }
-
-    function dockedAt(y, rails) {
-      var i;
-      for (i = 0; i < rails.length; i += 1) {
-        if (Math.abs(y - rails[i]) <= DOCK_PX) return i;
-      }
-      return -1;
-    }
-
-    function commitStep(rails, origin, dir) {
-      ctrl.origin = origin;
-      ctrl.originY = rails[origin];
-      var dest = Math.max(0, Math.min(rails.length - 1, ctrl.origin + dir));
-      if (dest === origin) {
-        if (dir > 0 && origin >= rails.length - 1) {
-          releasePastPin();
-          return;
-        }
-        lockStep();
-        armUnlock();
-        return;
-      }
-      ctrl.kind = 'step';
-      ctrl.settled = dest;
-      ctrl.park = rails[dest];
-      playStageShift(origin, dest, rails[dest]);
-    }
-
-    /* Scroll jumps to the destination rail in this turn. The pin and the
-       fixed curtain keep the panel visually still; this timeline then
-       replaces the seek with a directional crossfade before paint. */
-    function playStageShift(origin, dest, y) {
-      killTween();
-      lockStep();
-      if (dest >= 2) sealArrival();
-      else clearSeal();
-      var pin = motion.pin;
-      var gsap = window.gsap;
-      var animate = !!(pin && gsap && !motion.reduce);
-      if (animate) pin.classList.add('is-shifting');
-      window.scrollTo(0, y);
-      if (window.ScrollTrigger && window.ScrollTrigger.update) window.ScrollTrigger.update();
-      publishSectionStep();
-      if (!animate) {
-        if (motion.reduce) {
-          var token = { kill: function () { token.dead = true; } };
-          ctrl.tween = token;
-          window.setTimeout(function () {
-            if (ctrl.tween !== token) return;
-            ctrl.tween = null;
-            ctrl.lastInput = Date.now();
-            armUnlock();
-          }, 200);
-          return;
-        }
-        armUnlock();
-        return;
-      }
-      var forward = dest > origin;
-      var outCopyY = forward ? -SHIFT_COPY : SHIFT_COPY;
-      var inCopyY = forward ? SHIFT_COPY : -SHIFT_COPY;
-      var outIlloY = forward ? -SHIFT_ILLO : SHIFT_ILLO;
-      var inIlloY = forward ? SHIFT_ILLO : -SHIFT_ILLO;
-      var beats = pin.querySelectorAll('[data-cbx-beat]');
-      var outCopy = copyNodes(beats[origin]);
-      var inCopy = copyNodes(beats[dest]);
-      var outTops = stageNodes(pin, origin, STAGE_TOPS);
-      var inTops = stageNodes(pin, dest, STAGE_TOPS);
-      if (pin.offsetWidth >= 0) pin.classList.add('is-shifting');
-      setIdlePlaying(false);
-      showStageBits(pin, origin);
-      showStageBits(pin, dest);
-      if (outTops.length) gsap.set(outTops, { opacity: 1, y: 0, scale: 1 });
-      if (inTops.length) gsap.set(inTops, { opacity: 0, y: inIlloY, scale: 1.02 });
-      if (outCopy.all.length) gsap.set(outCopy.all, { opacity: 1, y: 0, force3D: true });
-      if (outCopy.rule) gsap.set(outCopy.rule, { scaleX: 1 });
-      if (inCopy.all.length) gsap.set(inCopy.all, { opacity: 0, y: inCopyY, force3D: true });
-      var ink = pin.querySelector('[data-cbx-rail-ink]');
-      if (ink) gsap.set(ink, { xPercent: origin * 100 });
-      var floorFrom = origin < 2 ? FLOOR_ROOT : 0;
-      var floorTo = dest < 2 ? FLOOR_ROOT : 0;
-      var legFrom = origin < 2 ? (LEG_FULL - FLOOR_DROP) / LEG_FULL : 1;
-      var legTo = dest < 2 ? (LEG_FULL - FLOOR_DROP) / LEG_FULL : 1;
-      var floor = layer(pin, 'floor-shift');
-      var legs = layer(pin, 'desk-legs');
-      var crossFloor = origin === 2 || dest === 2;
-      if (crossFloor && floor) {
-        gsap.set(floor, { y: floorFrom });
-        seatConnectors(pin, floorFrom);
-      }
-      if (crossFloor && legs) gsap.set(legs, { scaleY: legFrom, svgOrigin: LEG_ORIGIN });
-
-      var shiftTl = gsap.timeline({
-        onComplete: function () {
-          if (ctrl.tween !== shiftTl) return;
-          ctrl.pendingDir = 0;
-          ctrl.tween = null;
-          pin.classList.remove('is-shifting');
-          clearShiftText(outCopy.all.concat(inCopy.all));
-          clearShiftGroups(pin);
-          syncScrubPose();
-          resumeIdle();
-          publishSectionStep();
-          /* One gesture, one stage. The flick tail is swallowed by the
-             cool-down; it is not queued into the next rail. */
-          ctrl.coolUntil = Date.now() + COOL_MS;
-          ctrl.locked = false;
-          ctrl.travel = 0;
-          ctrl.travelT0 = 0;
-          ctrl.active = false;
-          ctrl.committed = false;
-          if (dest >= 2) sealArrival();
-          else clearSeal();
-          if (ctrl.unlockTimer) {
-            window.clearTimeout(ctrl.unlockTimer);
-            ctrl.unlockTimer = 0;
-          }
-        }
-      });
-      ctrl.tween = shiftTl;
-      if (outCopy.all.length) {
-        shiftTl.fromTo(outCopy.all, { opacity: 1, y: 0 }, {
-          opacity: 0,
-          y: outCopyY,
-          duration: 0.25,
-          ease: 'expo.out',
-          overwrite: false,
-          immediateRender: false,
-          force3D: true
-        }, 0);
-      }
-      if (inCopy.lab) {
-        shiftTl.fromTo(inCopy.lab, { opacity: 0, y: inCopyY }, {
-          opacity: 1, y: 0, duration: 0.46, ease: 'expo.out', overwrite: false, immediateRender: false, force3D: true
-        }, 0.12);
-      }
-      if (inCopy.words.length) {
-        shiftTl.fromTo(inCopy.words, { opacity: 0, y: inCopyY }, {
-          opacity: 1, y: 0, duration: 0.42, ease: 'expo.out', overwrite: false, immediateRender: false, force3D: true
-        }, 0.17);
-      }
-      if (inCopy.rule) {
-        shiftTl.fromTo(inCopy.rule, { opacity: 0, y: inCopyY }, {
-          opacity: 1, y: 0, duration: 0.38, ease: 'expo.out', overwrite: false, immediateRender: false, force3D: true
-        }, 0.22);
-      }
-      if (inCopy.sub) {
-        shiftTl.fromTo(inCopy.sub, { opacity: 0, y: inCopyY }, {
-          opacity: 1, y: 0, duration: 0.36, ease: 'expo.out', overwrite: false, immediateRender: false, force3D: true
-        }, 0.26);
-      }
-      if (outTops.length) {
-        shiftTl.to(outTops, {
-          opacity: 0, duration: 0.1, ease: 'none', overwrite: false
-        }, 0.06);
-        shiftTl.to(outTops, {
-          y: outIlloY, duration: 0.36, ease: 'expo.out', overwrite: false
-        }, 0);
-      }
-      if (inTops.length) {
-        shiftTl.to(inTops, {
-          opacity: 1, duration: 0.1, ease: 'none', overwrite: false
-        }, 0.06);
-        shiftTl.to(inTops, {
-          y: 0, scale: 1, duration: 0.52, ease: 'expo.out', overwrite: false
-        }, 0);
-      }
-      if (ink) {
-        shiftTl.to(ink, {
-          xPercent: dest * 100, duration: SHIFT_DUR, ease: 'expo.out', overwrite: false
-        }, 0);
-      }
-      if (crossFloor && floor) {
-        shiftTl.to(floor, {
-          y: floorTo,
-          duration: SHIFT_DUR,
-          ease: 'expo.out',
-          overwrite: false,
-          onUpdate: function () { seatConnectors(pin, gsap.getProperty(floor, 'y')); }
-        }, 0);
-      }
-      if (crossFloor && legs) {
-        shiftTl.to(legs, {
-          scaleY: legTo,
-          svgOrigin: LEG_ORIGIN,
-          duration: SHIFT_DUR,
-          ease: 'expo.out',
-          overwrite: false
-        }, 0);
-      }
-    }
-
-    function armTravelReset() {
-      if (ctrl.timer) window.clearTimeout(ctrl.timer);
-        ctrl.timer = window.setTimeout(function () {
-        ctrl.timer = 0;
-        if (ctrl.locked || ctrl.tween) return;
-        ctrl.travel = 0;
-        ctrl.travelT0 = 0;
-        ctrl.active = false;
-      }, GESTURE_QUIET);
-    }
-
-    function wheelPixels(event) {
-      var dy = event.deltaY || 0;
-      if (event.deltaMode === 1) dy *= 16;
-      else if (event.deltaMode === 2) dy *= viewH();
-      return dy;
-    }
-
-    function inBand(st, y) {
-      return y >= st.start - 2 && y <= st.end + 2;
-    }
-
-    function handleDelta(dy, event) {
-      if (motion.reduce) return false;
-      var st = pinTrigger();
-      if (!st || !dy) return false;
-      var y = yNow();
-      var prevY = ctrl.seenY || 0;
-      ctrl.seenY = y;
-      if (y <= st.start + 1 && dy < 0) return false;
-      var rails = railStops(st);
-      var last = rails[rails.length - 1];
-      var pastRail = y > last + DOCK_PX;
-      /* One notch up from S03 can jump the trailing hold. That notch
-         still docks on 03. It must not step back to 02. */
-      if (dy < 0 && prevY > last + DOCK_PX && y <= last + DOCK_PX && inBand(st, y)) {
-        if (event.cancelable) event.preventDefault();
-        sealArrival();
-        animateTo(last);
-        ctrl.kind = 'step';
-        ctrl.origin = rails.length - 1;
-        ctrl.originY = last;
-        ctrl.settled = rails.length - 1;
-        return true;
-      }
-      var onLast = dockedAt(y, rails) >= rails.length - 1;
-      /* Tail of the gesture that returned to 03 stays on 03. */
-      if (ctrl.sealed && dy < 0 && y > rails[rails.length - 2] + DOCK_PX) {
-        armSeal();
-        if (event.cancelable) event.preventDefault();
-        return true;
-      }
-      var held = ctrl.sealed || ctrl.locked || ctrl.tween || (ctrl.coolUntil && Date.now() < ctrl.coolUntil);
-      /* The arrival gesture, however long its tail, stays on 03.
-         A fresh gesture after the seal drops may enter S03. Yield
-         native wheel only going down past the pin. Yielding on the
-         way up trapped the last coffee stage. */
-      if ((y >= st.end - 1 && dy > 0) || (pastRail && dy > 0) || (onLast && dy > 0)) {
-        if (held) {
-          if (ctrl.sealed) armSeal();
-          if (event.cancelable) event.preventDefault();
-          return true;
-        }
-      }
-      if (y >= st.end - 1 && dy > 0) return false;
-      if (pastRail && dy > 0) return false;
-      if (!inBand(st, y)) return false;
-      if (event.cancelable) event.preventDefault();
-      /* Flick tail after a commit. Swallow it. Do not stamp lastInput,
-         or the quiet timer would keep the lock open for the whole roll. */
-      if (ctrl.coolUntil && Date.now() < ctrl.coolUntil) return true;
-      if (ctrl.locked) {
-        if (ctrl.tween) return true;
-        ctrl.locked = false;
-        ctrl.travel = 0;
-        ctrl.travelT0 = 0;
-        ctrl.active = false;
-        ctrl.committed = false;
-        ctrl.coolUntil = Date.now() + COOL_MS;
-        if (ctrl.unlockTimer) {
-          window.clearTimeout(ctrl.unlockTimer);
-          ctrl.unlockTimer = 0;
-        }
-        return true;
-      }
-      noteInput();
-      if (ctrl.tween) {
-        killTween();
-        y = yNow();
-      }
-      var dock = dockedAt(y, rails);
-      if (y < rails[0] - 0.5) {
-        scrubCurtain(st, rails, y, dy);
-        return true;
-      }
-      if (dock === 0 && dy < 0) {
-        scrubCurtain(st, rails, y, dy);
-        return true;
-      }
-      if (y > last + DOCK_PX && dy < 0) {
-        sealArrival();
-        animateTo(last);
-        ctrl.kind = 'step';
-        ctrl.origin = rails.length - 1;
-        ctrl.originY = last;
-        ctrl.settled = rails.length - 1;
-        return true;
-      }
-      if (dock < 0) {
-        if (dy < 0) {
-          var prev = -1;
-          var i;
-          for (i = rails.length - 1; i >= 0; i -= 1) {
-            if (rails[i] < y - DOCK_PX) {
-              prev = i;
-              break;
-            }
-          }
-          if (prev < 0) {
-            scrubCurtain(st, rails, y, dy);
-            return true;
-          }
-          commitStep(rails, Math.min(rails.length - 1, prev + 1), -1);
-          return true;
-        }
-        /* Between rails, a downward tick settles onto the stage already
-           reached. It must not jump forward to a later one. */
-        var floor = 0;
-        var fi;
-        for (fi = 0; fi < rails.length; fi += 1) {
-          if (rails[fi] <= y + DOCK_PX) floor = fi;
-        }
-        animateTo(rails[floor]);
-        return true;
-      }
-      if (!ctrl.active || ctrl.kind !== 'step' || ctrl.origin !== dock) {
-        ctrl.active = true;
-        ctrl.kind = 'step';
-        ctrl.origin = dock;
-        ctrl.originY = rails[dock];
-        ctrl.travel = 0;
-        ctrl.travelT0 = 0;
-        ctrl.committed = false;
-      }
-      ctrl.travel += dy;
-      if (!ctrl.travelT0) ctrl.travelT0 = Date.now();
-      if (Math.abs(ctrl.travel) >= STEP_PX) {
-        var dir = ctrl.travel >= 0 ? 1 : -1;
-        if (ctrl.origin === 0 && dir < 0) {
-          ctrl.travel = 0;
-          scrubCurtain(st, rails, rails[0], dy);
-          return true;
-        }
-        commitStep(rails, ctrl.origin, dir);
-        return true;
-      }
-      window.scrollTo(0, rails[ctrl.origin]);
-      armTravelReset();
-      return true;
-    }
-
-    function onWheel(event) {
-      if (event.ctrlKey || event.metaKey) return;
-      /* Native scroll stays native. The pin scrubs with the document. */
-      return;
-    }
-
-    function keyDir(event) {
-      if (event.key === 'ArrowDown' || event.key === 'PageDown') return 1;
-      if (event.key === 'ArrowUp' || event.key === 'PageUp') return -1;
-      if (event.key === ' ' || event.key === 'Spacebar') return event.shiftKey ? -1 : 1;
-      return 0;
-    }
-
-    function onKey(event) {
-      if (motion.reduce) return;
-      /* Arrows and space stay native. They are not a stage stepper. */
-      return;
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      var dir = keyDir(event);
-      if (!dir) return;
-      var target = event.target;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.tagName === 'BUTTON' || target.tagName === 'A' || target.isContentEditable)) return;
-      if (!document.documentElement.classList.contains('is-study-page')) return;
-      var st = pinTrigger();
-      if (!st) return;
-      var y = yNow();
-      if (!inBand(st, y)) return;
-      if (event.repeat) {
-        if (event.cancelable) event.preventDefault();
-        return;
-      }
-      if (ctrl.locked || (ctrl.coolUntil && Date.now() < ctrl.coolUntil)) {
-        if (event.cancelable) event.preventDefault();
-        return;
-      }
-      noteInput();
-      var rails = railStops(st);
-      var dock = dockedAt(y, rails);
-      if (y < rails[0] - DOCK_PX) {
-        if (event.cancelable) event.preventDefault();
-        if (dir > 0) animateTo(rails[0]);
-        return;
-      }
-      if (dock < 0) {
-        var floorK = 0;
-        var fk;
-        for (fk = 0; fk < rails.length; fk += 1) {
-          if (rails[fk] <= y + DOCK_PX) floorK = fk;
-        }
-        dock = floorK;
-      }
-      if (dock === 0 && dir < 0) {
-        if (event.cancelable) event.preventDefault();
-        ctrl.settled = -1;
-        window.scrollTo(0, dockScrollY(st));
-        easeTo(st.start, { duration: 0.9, ease: 'power3.inOut' });
-        return;
-      }
-      if (dock >= rails.length - 1 && dir > 0) {
-        if (event.cancelable) event.preventDefault();
-        clearSeal();
-        animateTo(st.end + 8);
-        return;
-      }
-      if (event.cancelable) event.preventDefault();
-      ctrl.origin = dock;
-      commitStep(rails, dock, dir);
-    }
-
-    function onTouchStart(event) {
-      if (motion.reduce || !event.touches || event.touches.length !== 1) {
-        ctrl.touchOn = false;
-        return;
-      }
-      ctrl.touchY = event.touches[0].clientY;
-      ctrl.touchOn = true;
-      ctrl.touchFrom = yNow();
-      ctrl.seenY = ctrl.touchFrom;
-    }
-
-    function onTouchMove(event) {
-      if (!ctrl.touchOn || motion.reduce || !event.touches || event.touches.length !== 1) return;
-      /* Touch scroll stays native. */
-      return;
-    }
-
-    function onTouchEnd() {
-      var from = ctrl.touchFrom || 0;
-      ctrl.touchOn = false;
-      ctrl.touchFrom = 0;
-      if (motion.reduce || !from) return;
-      var st = pinTrigger();
-      if (!st) return;
-      var rails = railStops(st);
-      var last = rails[rails.length - 1];
-      var y = yNow();
-      /* A finger that started below 03 and lands inside the pin
-         docks on 03, even when the browser already applied the drag. */
-      if (from > last + DOCK_PX && y > st.start && Math.abs(y - last) > DOCK_PX && y > rails[rails.length - 2]) {
-        sealArrival();
-        animateTo(last);
-        ctrl.kind = 'step';
-        ctrl.origin = rails.length - 1;
-        ctrl.originY = last;
-        ctrl.settled = rails.length - 1;
-      }
-    }
-
-    ctrl.onWheel = onWheel;
-    ctrl.onKey = onKey;
-    ctrl.onTouchStart = onTouchStart;
-    ctrl.onTouchMove = onTouchMove;
-    ctrl.onTouchEnd = onTouchEnd;
-    function onScroll() {
-      publishSectionStep();
-      syncHandoff();
-    }
-
-    ctrl.onScroll = onScroll;
-    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
-    window.addEventListener('keydown', onKey, { passive: false, capture: true });
-    window.addEventListener('touchstart', onTouchStart, { passive: false, capture: true });
-    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
-    window.addEventListener('touchend', onTouchEnd, { passive: false, capture: true });
-    window.addEventListener('touchcancel', onTouchEnd, { passive: false, capture: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    motion.stepCtrl = ctrl;
   }
 
   var MV_FLICK = ['s01-inv-012', 's02-card-free', 's03-card-supplier'];
@@ -2252,7 +1547,7 @@ window.Cbx300Case = (function () {
         },
         pin: true,
         pinSpacing: true,
-        scrub: 0.6,
+        scrub: true,
         invalidateOnRefresh: true,
         anticipatePin: 1,
         refreshPriority: 1,
@@ -2270,11 +1565,8 @@ window.Cbx300Case = (function () {
         onUpdate: function (self) {
           var dur = tl.duration() || 1;
           var morphStart = RISE_DUR / dur;
-          var riseTarget = 1;
-          if (morphStart > 0) {
-            riseTarget = Math.max(0, Math.min(1, self.progress / morphStart));
-          }
-          tweenCbxRise(riseTarget);
+          applyCbxRise(1);
+          if (self.progress >= 1) releaseGrowth(pin, true);
           var morphP = 0;
           if (self.progress > morphStart) {
             morphP = (self.progress - morphStart) / Math.max(0.0001, 1 - morphStart);
@@ -2287,7 +1579,7 @@ window.Cbx300Case = (function () {
             return;
           }
           applyBeat(pin, beatIndexFromProgress(morphP));
-          tickMorph(pin, morphP, riseTarget, self);
+          tickMorph(pin, morphP, 1, self);
           publishSectionStep();
         }
       }
@@ -2338,6 +1630,52 @@ window.Cbx300Case = (function () {
     });
   }
 
+  function noteScrolling() {
+    var html = document.documentElement;
+    html.classList.add('is-cbx-scrolling');
+    motion.scrollHold = true;
+    if (window.IrisMotion && window.IrisMotion.setCoverPaused) {
+      window.IrisMotion.setCoverPaused(true);
+      motion.coverPaused = true;
+    }
+    if (motion.scrollOff) window.clearTimeout(motion.scrollOff);
+    motion.scrollOff = window.setTimeout(function () {
+      motion.scrollHold = false;
+      html.classList.remove('is-cbx-scrolling');
+      var rise = 1;
+      var raw = html.style.getPropertyValue('--cbx-rise');
+      if (raw) rise = parseFloat(raw);
+      if (!isFinite(rise)) rise = 1;
+      syncCoverParticles(rise);
+    }, 140);
+  }
+
+  function bindScrollPause() {
+    if (motion.scrollOn) return;
+    motion.scrollOn = function () { noteScrolling(); };
+    window.addEventListener('scroll', motion.scrollOn, { passive: true });
+  }
+
+  function bindLenis() {
+    if (motion.reduce || motion.lenis || !window.Lenis || !window.gsap) return;
+    var lenis = new window.Lenis({
+      lerp: 0.09,
+      wheelMultiplier: 0.9,
+      smoothTouch: false,
+      syncTouch: false,
+      autoRaf: false
+    });
+    lenis.on('scroll', function () {
+      if (window.ScrollTrigger) window.ScrollTrigger.update();
+      noteScrolling();
+    });
+    motion.lenisRaf = function (time) { lenis.raf(time * 1000); };
+    window.gsap.ticker.add(motion.lenisRaf);
+    window.gsap.ticker.lagSmoothing(0);
+    motion.lenis = lenis;
+    window.__cbxLenis = lenis;
+  }
+
   function bind(world, opts) {
     kill();
     if (!world) return;
@@ -2365,12 +1703,8 @@ window.Cbx300Case = (function () {
       gsap.registerPlugin(ScrollTrigger);
       ScrollTrigger.config({ ignoreMobileResize: true });
 
-      var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-      if (touch && ScrollTrigger.normalizeScroll) {
-        ScrollTrigger.normalizeScroll(true);
-        motion.normalized = true;
-      }
-
+      bindLenis();
+      bindScrollPause();
       bindCinematic(world, opts);
       if (!motion.reduce) armIdle(pin);
       bindAnswers(world, opts);
@@ -2401,9 +1735,11 @@ window.Cbx300Case = (function () {
         var y = window.scrollY || 0;
         window.setTimeout(function () {
           bindAnswers(world, opts);
-          window.scrollTo(0, y);
+          if (window.__cbxLenis) window.__cbxLenis.scrollTo(y, { immediate: true });
+          else window.scrollTo(0, y);
           if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
-          window.scrollTo(0, y);
+          if (window.__cbxLenis) window.__cbxLenis.scrollTo(y, { immediate: true });
+          else window.scrollTo(0, y);
         }, 40);
       };
       document.addEventListener('click', motion.themeOn);
@@ -2422,11 +1758,12 @@ window.Cbx300Case = (function () {
     world.innerHTML = '';
     world.classList.remove('film-world');
     world.classList.add('cbx-world');
-    var stage = el('div', 'cbx-stage');
-    stage.setAttribute('data-cbx-stage', '');
     var cover = buildCover(project);
-    stage.appendChild(cover);
     armCover(cover);
+    world.appendChild(cover);
+    world.appendChild(buildIntro());
+    var stage = el('div', 'cbx-run');
+    stage.setAttribute('data-cbx-stage', '');
     world.appendChild(stage);
     world.appendChild(buildGrowth());
     if (window.Cbx300Answers && window.Cbx300Answers.build) {
@@ -2445,106 +1782,8 @@ window.Cbx300Case = (function () {
     };
   }
 
-  /* One story beat per gesture for S03–S06 and the end curtain.
-     The caller supplies the settled scroll positions. A flick's extra
-     deltas are swallowed while the beat eases in; they are not queued. */
   function installBeatWheel() {
-    /* Beats follow native scroll. Nothing here calls preventDefault. */
     return;
-    var travel = 0;
-    var travelT0 = 0;
-    var tween = null;
-    var coolUntil = 0;
-
-    function yNow() {
-      return window.scrollY || document.documentElement.scrollTop || 0;
-    }
-
-    function pixels(event) {
-      var dy = event.deltaY || 0;
-      if (event.deltaMode === 1) dy *= 16;
-      else if (event.deltaMode === 2) dy *= (window.innerHeight || 800);
-      return dy;
-    }
-
-    function indexAt(y, beats) {
-      var i = -1;
-      var k;
-      for (k = 0; k < beats.length; k += 1) {
-        if (y + 6 >= beats[k]) i = k;
-      }
-      return i;
-    }
-
-    function go(y) {
-      var gsap = window.gsap;
-      if (tween && tween.kill) tween.kill();
-      tween = null;
-      travel = 0;
-      travelT0 = 0;
-      if (!gsap) {
-        window.scrollTo(0, y);
-        coolUntil = Date.now() + COOL_MS;
-        return;
-      }
-      var proxy = { y: yNow() };
-      var dist = Math.abs(y - proxy.y);
-      tween = gsap.to(proxy, {
-        y: y,
-        duration: Math.max(0.55, Math.min(1.15, dist / 900)),
-        ease: 'sine.inOut',
-        overwrite: true,
-        onUpdate: function () { window.scrollTo(0, proxy.y); },
-        onComplete: function () {
-          tween = null;
-          window.scrollTo(0, y);
-          coolUntil = Date.now() + COOL_MS;
-          travel = 0;
-          travelT0 = 0;
-        }
-      });
-    }
-
-    function onWheel(event) {
-      if (event.ctrlKey || event.metaKey) return;
-      if (motion.reduce) return;
-      var apis = motion.beatApis || {};
-      var beats = null;
-      var name;
-      for (name in apis) {
-        if (!Object.prototype.hasOwnProperty.call(apis, name)) continue;
-        var apiNow = apis[name];
-        if (!apiNow || !apiNow.active || !apiNow.active()) continue;
-        var found = apiNow.beats ? apiNow.beats() : null;
-        if (found && found.length) {
-          beats = found;
-          break;
-        }
-      }
-      if (!beats) return;
-      var dy = pixels(event);
-      if (!dy) return;
-      if (tween || (coolUntil && Date.now() < coolUntil)) {
-        if (event.cancelable) event.preventDefault();
-        return;
-      }
-      var y = yNow();
-      var i = indexAt(y, beats);
-      var dir = dy > 0 ? 1 : -1;
-      if (dir > 0 && i >= beats.length - 1 && y >= beats[beats.length - 1] - 8) return;
-      if (dir < 0 && i <= 0) return;
-      if (event.cancelable) event.preventDefault();
-      travel += dy;
-      if (!travelT0) travelT0 = Date.now();
-      if (Math.abs(travel) < STEP_PX) return;
-      var dest = i + (travel > 0 ? 1 : -1);
-      travel = 0;
-      travelT0 = 0;
-      if (dest < 0 || dest >= beats.length) return;
-      go(beats[dest]);
-    }
-
-    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
   }
 
   return {

@@ -72,16 +72,16 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s133') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s101') !== -1, 'index.html missing growth js cache-bust');
-  assert.ok(index.indexOf('cbx300-answers.js?v=s42') !== -1, 'index.html missing answers module');
+  assert.ok(index.indexOf('cbx300-case.css?v=s134') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s102') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-answers.js?v=s43') !== -1, 'index.html missing answers module');
   assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv22') !== -1, 'index.html must load the Multiverse case skin');
-  assert.ok(index.indexOf('cbx300-finish.js?v=s17') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s133') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s101') !== -1, 'multiverse missing growth cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s42') !== -1, 'multiverse missing answers module');
+  assert.ok(index.indexOf('cbx300-finish.js?v=s18') !== -1, 'index.html missing finish module');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s134') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s102') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s43') !== -1, 'multiverse missing answers module');
   assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv22') !== -1, 'multiverse missing case skin');
-  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s17') !== -1, 'multiverse missing finish module');
+  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s18') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
   assert.ok(index.indexOf('project-rail.js?v=hz99') !== -1, 'index.html missing rail cache-bust');
@@ -96,7 +96,8 @@ check('Section 01 copy matches CEO lock', function () {
   assert.ok(pages.indexOf('hero__support cbx-cover__aisha') !== -1, 'Aisha line uses the landing support class');
   assert.ok(pages.indexOf('At the intersection of people') === -1, 'home support sentence stays off the case');
   assert.ok(pages.indexOf('hero__role') === -1, 'hero__role must be gone');
-  assert.ok(pages.indexOf("shout('span', 'hero__accent', 'SME', glitch)") !== -1, 'SME banking must be the cover topic');
+  assert.ok(pages.indexOf("shout('span', 'hero__accent', 'SME', glitch)") === -1, 'SME topic stays off the header');
+  assert.ok(pages.indexOf('function buildIntro') !== -1, 'Aisha and Role sit in the intro after the header');
 });
 
 check('Multiverse dark uses its own device still and card', function () {
@@ -278,12 +279,12 @@ check('Section 03 camera into the screen, phone-hero then both', function () {
   assert.ok(css.indexOf('font-size: 26px') !== -1, 'pointer worry must be 26px Newsreader on the stage');
   assert.ok(css.indexOf('font-size: 44px') !== -1, 'chapter title must be 44px Newsreader on the stage');
   assert.ok(css.indexOf('text-overflow: ellipsis') === -1, 'client names must not ellipsize');
-  assert.ok(/var SCRUB = (0\.[6-9]\d*|1(\.0)?);/.test(answers), 'timeline scrub must be 0.6–1');
+  assert.ok(/var SCRUB = true;/.test(answers), 'timeline scrub is 1:1; Lenis eases the wheel');
   assert.ok(answers.indexOf('function settleSnap') !== -1, 'settle helper stays in the file');
   assert.ok(answers.indexOf('snap: settleSnap(section, tl)') === -1, 'S03 scrub must not snap');
-  assert.ok(answers.indexOf('var SCRUB = 0.6') !== -1, 'S03 scrub is 0.6');
+  assert.ok(answers.indexOf('var SCRUB = true') !== -1, 'S03 scrub is true');
   assert.ok(answers.indexOf('BACK') !== -1 && answers.indexOf('k < layers.length - 1') !== -1, 'chapters share the pull-back');
-  assert.ok(pages.indexOf('y >= st.end - 1 && dy > 0') !== -1, 'S02 wheel must yield downward only, after the last stage');
+  assert.ok(pages.indexOf('y >= st.end - 1 && dy > 0') === -1, 'S02 does not swallow the wheel at the last stage');
   assert.ok(mvCase.indexOf('html.is-multiverse.is-dark .cbx-ans {') !== -1, 'Multiverse answers skin missing');
   assert.ok(mvCase.indexOf('.cbx-phone__bezel') === -1, 'Multiverse must not restyle the cream phone');
   assert.ok(mvCase.indexOf('.cbx-ph__row') === -1, 'Multiverse must not skin phone rows');
@@ -828,7 +829,7 @@ check('D2 worry board replaces clay plate and product chips', function () {
   assert.ok(cropCss.indexOf('inset: 0') !== -1, 'illustration must meet the inner well edge');
   assert.ok(cropCss.indexOf('inset: 24px') === -1, 'inner mat inset must be gone');
   assert.ok(css.indexOf('object-fit: fill') !== -1, 'illustration viewport must fill the well');
-  assert.ok((css.match(/object-fit:\s*contain/g) || []).length === 1, 'contain fit is only the 390 cover');
+  assert.ok((css.match(/object-fit:\s*contain/g) || []).length === 2, 'contain fit is the cover image, desktop and 390');
   assert.ok(/@media \(max-width: 720px\)[\s\S]*object-fit: contain/.test(css), '390 cover image uses contain so the devices are not sliced');
   assert.ok(css.indexOf('object-position: center bottom') !== -1, 'illustration must sit on the panel floor');
   var sceneSvg = read('assets/img/aisha-growth/illo-d2-scene.svg');
@@ -872,25 +873,27 @@ check('D2 worry board replaces clay plate and product chips', function () {
 
 check('coffee curtain docks with landing projects softness', function () {
   var rise = pages.match(/var RISE_DUR = ([0-9.]+)/);
-  assert.ok(rise && parseFloat(rise[1]) === 1,
-    'RISE_DUR must match landing riseMax (~1vh from .scroll-run 200vh)');
+  assert.ok(rise && parseFloat(rise[1]) === 0,
+    'cover is not the pin; the growth story starts already in');
   var lerp = pages.match(/var RISE_LERP = ([0-9.]+)/);
   assert.ok(lerp && parseFloat(lerp[1]) === 0.7,
     'RISE_LERP must match landing tweenBento duration 0.7');
   assert.ok(pages.indexOf('function tweenCbxRise') !== -1, 'missing landing tweenBento analog');
   assert.ok(pages.indexOf("ease: 'power3.out'") !== -1, 'rise lerp must use landing power3.out');
   assert.ok(pages.indexOf('overwrite: true') !== -1, 'rise lerp must overwrite like tweenBento');
-  assert.ok(pages.indexOf('scrub: 0.6') !== -1, 'coffee pin scrubs at 0.6, native scroll stays native');
-  assert.ok(pages.indexOf('scrub: true') === -1, '1:1 scrub tracks every pixel and feels choppy');
+  assert.ok(pages.indexOf('scrub: 0.6') === -1, 'scrub lag is gone; Lenis eases the wheel');
+  assert.ok(pages.indexOf('scrub: true') !== -1, 'story pins scrub 1:1 with Lenis');
+  assert.ok(pages.indexOf('lerp: 0.09') !== -1, 'Lenis lerp is 0.09');
+  assert.ok(pages.indexOf('smoothTouch: false') !== -1, 'touch stays native');
   assert.ok(pages.indexOf('fastScrollEnd: true') === -1, 'fastScrollEnd snaps; landing has no snap');
   assert.ok(pages.indexOf("ease: 'power2.out'") === -1, 'power2.out front-loads; too snappy vs landing');
-  assert.ok(pages.indexOf('var STAGE_HOLD = 1') !== -1, 'each coffee stage is one viewport');
-  assert.ok(pages.indexOf('var STEP_PX = 72') !== -1, 'a wheel notch must clear the step threshold');
-  assert.ok(pages.indexOf('var GESTURE_QUIET = 80') !== -1, 'a short pause must end the gesture before the next stage');
-  assert.ok(pages.indexOf('function bindStageStep') !== -1, 'direction-aware stage step missing');
-  assert.ok(pages.indexOf('ctrl.origin + dir') !== -1, 'one gesture may advance only one stage');
+  assert.ok(pages.indexOf('var STAGE_HOLD = 0.84') !== -1, 'each coffee stage is under one viewport');
+  assert.ok(pages.indexOf('function bindStageStep') !== -1, 'stage step hook stays so kill can unbind');
+  assert.ok(pages.indexOf('ctrl.origin + dir') === -1, 'one gesture must not step the stage');
+  assert.ok(pages.indexOf('function handleDelta') === -1, 'wheel step handler is gone');
+  assert.ok(pages.indexOf('function onWheel') === -1, 'case study must not capture the wheel');
   assert.ok(pages.indexOf('function dockScrollY') !== -1, 'stage step must wait until the curtain has docked');
-  assert.ok(pages.indexOf("ctrl.kind = 'rise'") !== -1, 'curtain rise stays smooth until the panel is flush');
+  assert.ok(pages.indexOf("ctrl.kind = 'rise'") === -1, 'rise is not a gesture kind');
   assert.ok(pages.indexOf('snapTo:') === -1, 'nearest snap pulls short gestures backward');
   assert.ok(pages.indexOf('directional: false') === -1, 'nearest snap is not direction-aware');
   assert.ok(pages.indexOf('var LINA_X = 112') !== -1, 'Lina must move aside so Aisha stays put');
@@ -1040,26 +1043,16 @@ check('S03 header title and labels sit on a dark scrim with solid cream ink', fu
 });
 
 check('a flick cannot queue a second coffee stage', function () {
-  assert.ok(pages.indexOf('var STEP_LOCK_MS = 40') !== -1,
-    'stage lock must not require a 180ms quiet gap');
-  assert.ok(pages.indexOf('var COOL_MS = 420') !== -1,
-    'a commit must swallow the flick tail before the next stage');
-  assert.ok(pages.indexOf('ctrl.coolUntil') !== -1,
-    'cool-down must cover both the shift and the curtain dock');
+  assert.ok(pages.indexOf('function handleDelta') === -1, 'no delta stepper');
+  assert.ok(pages.indexOf('ctrl.coolUntil') === -1, 'no flick cool-down');
   assert.ok(pages.indexOf('ctrl.pendingDir = dy > 0 ? 1 : -1') === -1,
     'wheel inertia must not queue the next stage');
-  assert.ok(pages.indexOf('ctrl.origin + dir') !== -1,
-    'one gesture may advance only one stage');
-  var handle = pages.slice(pages.indexOf('function handleDelta'), pages.indexOf('function onWheel'));
-  var noteAt = handle.indexOf('noteInput()');
-  var lockAt = handle.indexOf('if (ctrl.locked)');
-  assert.ok(noteAt !== -1 && lockAt !== -1 && lockAt < noteAt,
-    'must not stamp lastInput while the stage lock is held');
+  assert.ok(pages.indexOf('new window.Lenis') !== -1, 'Lenis owns the wheel');
   var wheel = read('scripts/check-cbx300-wheel.js');
   assert.ok(wheel.indexOf('rollThrough') !== -1, 'wheel check must time a 70ms continuous roll');
   var finish = read('assets/js/cbx300-finish.js');
   assert.ok(finish.indexOf('snap: beatSnap(section)') === -1, 'S04, closing, and the end pin must not snap');
-  assert.ok(finish.indexOf('var SCRUB = 0.6') !== -1, 'finish scrub is 0.6');
+  assert.ok(finish.indexOf('var SCRUB = true') !== -1, 'finish scrub is true');
   assert.ok(finish.indexOf('var FADE = 0.42') !== -1, 'screen and copy crossfades sit in the 0.35–0.5s band');
   assert.ok(answers.indexOf('return a / d') !== -1, 'S03 settle must land on the current step');
   assert.ok(answers.indexOf('dir > 0 ? b : a') === -1, 'S03 settle must not jump to the later edge');
@@ -1073,8 +1066,7 @@ check('wheel-up through coffee is hysteresis-free; one notch stays put', functio
   var release = pages.slice(relStart, relStart + 420);
   assert.ok(release.indexOf('.refresh') === -1,
     'releaseGrowth must not rebuild the pin on toggle');
-  assert.ok(pages.indexOf('y >= st.end - 1 && dy > 0') !== -1,
-    'yield native wheel only going down past the pin');
+  assert.ok(pages.indexOf('function onWheel') === -1, 'case file does not swallow the wheel');
   assert.ok(pages.indexOf('if (y >= st.end - 1) return false') === -1,
     'must not yield both directions at the last coffee stage');
   var wheel = read('scripts/check-cbx300-wheel.js');

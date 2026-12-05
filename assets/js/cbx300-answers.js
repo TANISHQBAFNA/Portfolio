@@ -37,7 +37,7 @@ window.Cbx300Answers = (function () {
   var DEST = { x: 48, w: 880, cy: 470 };
   var NCOL = { left: 900, width: 480 };
   var NCOL_PHONE = { left: 560, width: 820 };
-  var SCRUB = 0.6;
+  var SCRUB = true;
   /* Scrub smoothing is bypassed only for a true jump (deep link, anchor);
      a fast wheel stays smoothed so the glide never turns into a cut. */
   var JUMP = 0.2;
