@@ -122,9 +122,10 @@ window.Cbx300Case = (function () {
   var STAGE_HOLD = 0.55;
   var TRANS_12 = 0.64;
   var TRANS_23 = 0.96;
-  /* Pin ends on the stage-03 snap. A trailing half-hold was a dead
-     tail: one gesture down moved with no visible change. */
-  var MORPH_VH = STAGE_HOLD * 2 + TRANS_12 + TRANS_23 + STAGE_HOLD * 0.5;
+  /* Chapter 03 dwells the same 0.55vh as 01 and 02. The snap sits in
+     the middle of that hold, so the pin does not end on the 03 pose
+     and one gesture cannot carry S03 up while 03 is still arriving. */
+  var MORPH_VH = STAGE_HOLD * 3 + TRANS_12 + TRANS_23;
   /* Stages 01–02 only. 60 local units inside the 1.16 cast scale is
      ~70px on screen. Legs shorten by the same amount so the feet stay
      planted; stage 03 tweens both back. */
@@ -1159,7 +1160,7 @@ window.Cbx300Case = (function () {
     var total = RISE_DUR + MORPH_VH;
     var t = RISE_DUR + STAGE_HOLD * 0.5;
     if (index === 1) t = RISE_DUR + STAGE_HOLD + TRANS_12 + STAGE_HOLD * 0.5;
-    else if (index >= 2) return 1;
+    else if (index >= 2) t = RISE_DUR + STAGE_HOLD + TRANS_12 + STAGE_HOLD + TRANS_23 + STAGE_HOLD * 0.5;
     return t / total;
   }
 
@@ -1354,6 +1355,7 @@ window.Cbx300Case = (function () {
     if (ctrl.timer) window.clearTimeout(ctrl.timer);
     if (ctrl.restTimer) window.clearTimeout(ctrl.restTimer);
     if (ctrl.unlockTimer) window.clearTimeout(ctrl.unlockTimer);
+    if (ctrl.sealTimer) window.clearTimeout(ctrl.sealTimer);
     if (ctrl.tween && ctrl.tween.kill) ctrl.tween.kill();
     if (motion.pin) motion.pin.classList.remove('is-shifting');
     window.removeEventListener('wheel', ctrl.onWheel, true);
@@ -1386,8 +1388,47 @@ window.Cbx300Case = (function () {
       lastInput: 0,
       touchY: 0,
       touchOn: false,
-      riseHold: false
+      riseHold: false,
+      sealed: false,
+      sealTimer: 0,
+      seenY: 0
     };
+
+    /* The gesture that lands on chapter 03, including a long trackpad
+       tail, cannot leave the pin. A later gesture, after the wheel has
+       gone quiet, may. */
+    function armSeal() {
+      if (ctrl.sealTimer) window.clearTimeout(ctrl.sealTimer);
+      /* Longer than GESTURE_QUIET. A slowing trackpad tail gaps past
+         80ms, and that gap was being read as a new gesture off 03. */
+      ctrl.sealTimer = window.setTimeout(function () {
+        ctrl.sealTimer = 0;
+        if (!ctrl.sealed) return;
+        if (ctrl.locked || ctrl.tween || (ctrl.coolUntil && Date.now() < ctrl.coolUntil)) {
+          armSeal();
+          return;
+        }
+        ctrl.sealed = false;
+      }, 200);
+    }
+
+    function sealArrival() {
+      ctrl.sealed = true;
+      armSeal();
+    }
+
+    function clearSeal() {
+      ctrl.sealed = false;
+      if (ctrl.sealTimer) window.clearTimeout(ctrl.sealTimer);
+      ctrl.sealTimer = 0;
+    }
+
+    function releasePastPin() {
+      var st = pinTrigger();
+      clearSeal();
+      if (!st) return;
+      animateTo(st.end + 8);
+    }
 
     function pinTrigger() {
       return motion.tween && motion.tween.scrollTrigger;
@@ -1572,6 +1613,10 @@ window.Cbx300Case = (function () {
       ctrl.originY = rails[origin];
       var dest = Math.max(0, Math.min(rails.length - 1, ctrl.origin + dir));
       if (dest === origin) {
+        if (dir > 0 && origin >= rails.length - 1) {
+          releasePastPin();
+          return;
+        }
         lockStep();
         armUnlock();
         return;
@@ -1588,6 +1633,8 @@ window.Cbx300Case = (function () {
     function playStageShift(origin, dest, y) {
       killTween();
       lockStep();
+      if (dest >= 2) sealArrival();
+      else clearSeal();
       var pin = motion.pin;
       var gsap = window.gsap;
       var animate = !!(pin && gsap && !motion.reduce);
@@ -1663,6 +1710,8 @@ window.Cbx300Case = (function () {
           ctrl.travelT0 = 0;
           ctrl.active = false;
           ctrl.committed = false;
+          if (dest >= 2) sealArrival();
+          else clearSeal();
           if (ctrl.unlockTimer) {
             window.clearTimeout(ctrl.unlockTimer);
             ctrl.unlockTimer = 0;
@@ -1769,16 +1818,46 @@ window.Cbx300Case = (function () {
       var st = pinTrigger();
       if (!st || !dy) return false;
       var y = yNow();
+      var prevY = ctrl.seenY || 0;
+      ctrl.seenY = y;
       if (y <= st.start + 1 && dy < 0) return false;
-      /* Yield native wheel only going DOWN past the pin so S03 can be
-         reached. Yielding on the way UP trapped the last coffee stage:
-         one notch left the pin, the next snapped back to st.end. */
-      if (y >= st.end - 1 && dy > 0) return false;
-      if (!inBand(st, y)) return false;
       var rails = railStops(st);
       var last = rails[rails.length - 1];
-      if (y > last + DOCK_PX && dy > 0) return false;
-      if (dockedAt(y, rails) >= rails.length - 1 && dy > 0) return false;
+      var pastRail = y > last + DOCK_PX;
+      /* One notch up from S03 can jump the trailing hold. That notch
+         still docks on 03. It must not step back to 02. */
+      if (dy < 0 && prevY > last + DOCK_PX && y <= last + DOCK_PX && inBand(st, y)) {
+        if (event.cancelable) event.preventDefault();
+        sealArrival();
+        animateTo(last);
+        ctrl.kind = 'step';
+        ctrl.origin = rails.length - 1;
+        ctrl.originY = last;
+        ctrl.settled = rails.length - 1;
+        return true;
+      }
+      var onLast = dockedAt(y, rails) >= rails.length - 1;
+      /* Tail of the gesture that returned to 03 stays on 03. */
+      if (ctrl.sealed && dy < 0 && y > rails[rails.length - 2] + DOCK_PX) {
+        armSeal();
+        if (event.cancelable) event.preventDefault();
+        return true;
+      }
+      var held = ctrl.sealed || ctrl.locked || ctrl.tween || (ctrl.coolUntil && Date.now() < ctrl.coolUntil);
+      /* The arrival gesture, however long its tail, stays on 03.
+         A fresh gesture after the seal drops may enter S03. Yield
+         native wheel only going down past the pin. Yielding on the
+         way up trapped the last coffee stage. */
+      if ((y >= st.end - 1 && dy > 0) || (pastRail && dy > 0) || (onLast && dy > 0)) {
+        if (held) {
+          if (ctrl.sealed) armSeal();
+          if (event.cancelable) event.preventDefault();
+          return true;
+        }
+      }
+      if (y >= st.end - 1 && dy > 0) return false;
+      if (pastRail && dy > 0) return false;
+      if (!inBand(st, y)) return false;
       if (event.cancelable) event.preventDefault();
       /* Flick tail after a commit. Swallow it. Do not stamp lastInput,
          or the quiet timer would keep the lock open for the whole roll. */
@@ -1812,6 +1891,7 @@ window.Cbx300Case = (function () {
         return true;
       }
       if (y > last + DOCK_PX && dy < 0) {
+        sealArrival();
         animateTo(last);
         ctrl.kind = 'step';
         ctrl.origin = rails.length - 1;
@@ -1933,6 +2013,7 @@ window.Cbx300Case = (function () {
       }
       if (dock >= rails.length - 1 && dir > 0) {
         if (event.cancelable) event.preventDefault();
+        clearSeal();
         animateTo(st.end + 8);
         return;
       }
@@ -1948,6 +2029,8 @@ window.Cbx300Case = (function () {
       }
       ctrl.touchY = event.touches[0].clientY;
       ctrl.touchOn = true;
+      ctrl.touchFrom = yNow();
+      ctrl.seenY = ctrl.touchFrom;
     }
 
     function onTouchMove(event) {
@@ -1960,7 +2043,25 @@ window.Cbx300Case = (function () {
     }
 
     function onTouchEnd() {
+      var from = ctrl.touchFrom || 0;
       ctrl.touchOn = false;
+      ctrl.touchFrom = 0;
+      if (motion.reduce || !from) return;
+      var st = pinTrigger();
+      if (!st) return;
+      var rails = railStops(st);
+      var last = rails[rails.length - 1];
+      var y = yNow();
+      /* A finger that started below 03 and lands inside the pin
+         docks on 03, even when the browser already applied the drag. */
+      if (from > last + DOCK_PX && y > st.start && Math.abs(y - last) > DOCK_PX && y > rails[rails.length - 2]) {
+        sealArrival();
+        animateTo(last);
+        ctrl.kind = 'step';
+        ctrl.origin = rails.length - 1;
+        ctrl.originY = last;
+        ctrl.settled = rails.length - 1;
+      }
     }
 
     ctrl.onWheel = onWheel;

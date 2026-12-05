@@ -559,8 +559,39 @@ html.is-multiverse.is-dark .cbx-ans {
   --ans-on-dim-2: rgba(243, 238, 228, 0.8);
 }
 
+html.is-multiverse.is-dark:not(.is-print) .cbx-ans__lab {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+html.is-multiverse.is-dark:not(.is-print) .cbx-ans__num {
+  color: #3de8f5;
+}
+
+html.is-multiverse.is-dark:not(.is-print) .cbx-ans__title {
+  color: rgba(243, 238, 228, 0.68);
+}
+
 html.is-multiverse .cbx-s04__kicker,
 html.is-multiverse .cbx-end__kicker { color: #3de8f5; }
+
+html.is-multiverse.is-dark:not(.is-print) .cbx-s04__kicker {
+  color: rgba(243, 238, 228, 0.68);
+}
+
+html.is-multiverse.is-dark:not(.is-print) .cbx-s04__num {
+  margin-right: 10px;
+  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #3de8f5;
+}
 html.is-multiverse.is-print .cbx-s04__kicker,
 html.is-multiverse.is-print .cbx-end__kicker { color: #00a0a0; }
 html.is-multiverse .cbx-s04__chosen { box-shadow: 0 0 0 2px #3de8f5; }

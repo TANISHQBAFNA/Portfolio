@@ -202,7 +202,10 @@ window.Cbx300Finish = (function () {
     section.setAttribute('data-cbx-grow', '');
     section.setAttribute('aria-label', 'She grows, the app grows');
     var stage = el('div', 'cbx-s04__fit');
-    stage.appendChild(el('p', 'cbx-s04__kicker', '04 · The app grows with her'));
+    var kicker = el('p', 'cbx-s04__kicker');
+    kicker.appendChild(el('span', 'cbx-s04__num', '04'));
+    kicker.appendChild(document.createTextNode(' · The app grows with her'));
+    stage.appendChild(kicker);
     var h2 = el('h2', 'cbx-s04__title', 'Her business got bigger. The app kept up.');
     if (document.documentElement.classList.contains('is-multiverse')) {
       h2.classList.add('glitch');

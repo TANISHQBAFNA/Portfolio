@@ -293,11 +293,11 @@ check('cream CSS file does not gain skin-pending / FOUC cover', function () {
 
 check('cache queries bumped for My Work glitch skin', function () {
   assert.ok(
-    /landing-multiverse\.css\?v=mv15/.test(index),
+    /landing-multiverse\.css\?v=mv16/.test(index),
     'index.html must bump landing-multiverse.css cache to mv14'
   );
   assert.ok(
-    /landing-multiverse\.css\?v=mv15/.test(mvIndex),
+    /landing-multiverse\.css\?v=mv16/.test(mvIndex),
     'index-multiverse.html must bump landing-multiverse.css cache to mv14'
   );
   assert.ok(
@@ -459,7 +459,7 @@ check('both worlds load shared landing.css; Multiverse adds glitch sheet after',
     /landing\.css\?v=aeo35/.test(mvIndex),
     'index-multiverse.html must load shared landing.css'
   );
-  var mvLink = mvIndex.indexOf('landing-multiverse.css?v=mv15');
+  var mvLink = mvIndex.indexOf('landing-multiverse.css?v=mv16');
   var layoutLink = mvIndex.indexOf('landing.css?v=aeo35');
   assert.ok(layoutLink !== -1 && mvLink !== -1 && layoutLink < mvLink,
     'index-multiverse.html must load landing.css before landing-multiverse.css');

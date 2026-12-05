@@ -3662,7 +3662,6 @@ html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner {
   padding: 14px 16px 16px;
   background: #0e1018;
   border: 0;
-  border-top: 1px solid rgba(61, 232, 245, 0.5);
   border-radius: 0;
   pointer-events: none;
   transform: none;
