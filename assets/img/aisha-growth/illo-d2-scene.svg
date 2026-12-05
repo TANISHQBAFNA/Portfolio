@@ -167,49 +167,49 @@
 <g data-cbx-layer="s01">
     <g data-cbx-layer="s01-inv-015">
       <g data-cbx-idle="card">
-        <g transform="translate(145,150) rotate(-6) translate(-108.6,-58.4)"><rect x="0" y="3.8" width="217.1" height="116.8" rx="14.7" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c1-current-accounts.svg" width="217.1" height="116.8" preserveAspectRatio="none"/></g>
+        <g transform="translate(145,150) rotate(-6) scale(1.16) translate(-108.6,-58.4)"><rect x="0" y="3.8" width="217.1" height="116.8" rx="14.7" fill="#000" opacity=".3"/><rect x="0" y="0" width="217.1" height="116.8" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c1-current-accounts.svg" width="217.1" height="116.8" preserveAspectRatio="none"/></g>
       </g>
     </g>
     <g data-cbx-layer="s01-inv-014">
       <g data-cbx-idle="card">
-        <g transform="translate(488,128) rotate(6) translate(-111.6,-93.6)"><rect x="0" y="3.7" width="223.2" height="187.2" rx="21.6" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c2-cashflow.svg" width="223.2" height="187.2" preserveAspectRatio="none"/></g>
+        <g transform="translate(488,128) rotate(6) scale(1.16) translate(-111.6,-93.6)"><rect x="0" y="3.7" width="223.2" height="187.2" rx="21.6" fill="#000" opacity=".3"/><rect x="0" y="0" width="223.2" height="187.2" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c2-cashflow.svg" width="223.2" height="187.2" preserveAspectRatio="none"/></g>
       </g>
     </g>
     <g data-cbx-layer="s01-inv-012">
       <g data-cbx-idle="card">
-        <g transform="translate(512,330) rotate(-4) translate(-92.2,-40.0)"><g data-cbx-layer="s01-late"><rect x="0" y="3.2" width="184.3" height="79.9" rx="11.5" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c3-cash-overview.svg" width="184.3" height="79.9" preserveAspectRatio="none"/></g></g>
+        <g transform="translate(512,330) rotate(-4) scale(1.16) translate(-92.2,-40.0)"><g data-cbx-layer="s01-late"><rect x="0" y="3.2" width="184.3" height="79.9" rx="11.5" fill="#000" opacity=".3"/><rect x="0" y="0" width="184.3" height="79.9" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c3-cash-overview.svg" width="184.3" height="79.9" preserveAspectRatio="none"/></g></g>
       </g>
     </g>
   </g>
 <g data-cbx-layer="s02">
     <g data-cbx-layer="s02-card-shared">
       <g data-cbx-idle="card">
-        <g transform="translate(320,96) rotate(-3) translate(-99.0,-42.3)"><rect x="0" y="2.8" width="198.0" height="84.6" rx="9.6" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c5-current-overdraft.svg" width="198.0" height="84.6" preserveAspectRatio="none"/></g>
+        <g transform="translate(320,96) rotate(-3) scale(1.16) translate(-99.0,-42.3)"><rect x="0" y="2.8" width="198.0" height="84.6" rx="9.6" fill="#000" opacity=".3"/><rect x="0" y="0" width="198.0" height="84.6" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c5-current-overdraft.svg" width="198.0" height="84.6" preserveAspectRatio="none"/></g>
       </g>
     </g>
     <g data-cbx-layer="s02-card-payday">
       <g data-cbx-idle="card">
-        <g transform="translate(122,215) rotate(-6) translate(-92.2,-83.5)"><rect x="0" y="3.2" width="184.3" height="167.0" rx="17.3" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c4-recurring.svg" width="184.3" height="167.0" preserveAspectRatio="none"/></g>
+        <g transform="translate(122,215) rotate(-6) scale(1.16) translate(-92.2,-83.5)"><rect x="0" y="3.2" width="184.3" height="167.0" rx="17.3" fill="#000" opacity=".3"/><rect x="0" y="0" width="184.3" height="167.0" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c4-recurring.svg" width="184.3" height="167.0" preserveAspectRatio="none"/></g>
       </g>
     </g>
     <g data-cbx-layer="s02-card-free">
       <g data-cbx-idle="card">
-        <g transform="translate(530,110) rotate(5) translate(-74.9,-37.4)"><rect x="0" y="3.1" width="149.8" height="74.9" rx="11.2" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c6-deposits.svg" width="149.8" height="74.9" preserveAspectRatio="none"/></g>
+        <g transform="translate(530,110) rotate(5) scale(1.16) translate(-74.9,-37.4)"><rect x="0" y="3.1" width="149.8" height="74.9" rx="11.2" fill="#000" opacity=".3"/><rect x="0" y="0" width="149.8" height="74.9" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c6-deposits.svg" width="149.8" height="74.9" preserveAspectRatio="none"/></g>
       </g>
     </g>
   </g>
 <g data-cbx-layer="s03">
     <g data-cbx-layer="s03-card-payroll">
       <g data-cbx-idle="card">
-        <g transform="translate(150,165) rotate(-6) translate(-96.9,-49.6)"><rect x="0" y="3.2" width="193.9" height="99.2" rx="17.8" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c7-salary-payment.svg" width="193.9" height="99.2" preserveAspectRatio="none"/></g>
+        <g transform="translate(150,165) rotate(-6) scale(1.16) translate(-96.9,-49.6)"><rect x="0" y="3.2" width="193.9" height="99.2" rx="17.8" fill="#000" opacity=".3"/><rect x="0" y="0" width="193.9" height="99.2" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c7-salary-payment.svg" width="193.9" height="99.2" preserveAspectRatio="none"/></g>
       </g>
     </g>
     <g data-cbx-layer="s03-card-supplier">
       <g data-cbx-idle="card">
-        <g transform="translate(470,165) rotate(5) translate(-96.9,-47.7)"><rect x="0" y="3.2" width="193.9" height="95.5" rx="17.8" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c8-dewa-utilities-bill.svg" width="193.9" height="95.5" preserveAspectRatio="none"/></g>
+        <g transform="translate(470,165) rotate(5) scale(1.16) translate(-96.9,-47.7)"><rect x="0" y="3.2" width="193.9" height="95.5" rx="17.8" fill="#000" opacity=".3"/><rect x="0" y="0" width="193.9" height="95.5" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c8-dewa-utilities-bill.svg" width="193.9" height="95.5" preserveAspectRatio="none"/></g>
       </g>
     </g>
-    <g data-cbx-layer="s03-pill"><g transform="translate(300,84) rotate(0) translate(-74.9,-16.1)"><rect x="0" y="3.1" width="149.8" height="32.2" rx="8.4" fill="#000" opacity=".3"/><image href="assets/img/aisha-growth/cards/c9-pending-15.svg" width="149.8" height="32.2" preserveAspectRatio="none"/></g></g>
+    <g data-cbx-layer="s03-pill"><g transform="translate(300,84) rotate(0) scale(1.16) translate(-74.9,-16.1)"><rect x="0" y="3.1" width="149.8" height="32.2" rx="8.4" fill="#000" opacity=".3"/><rect x="0" y="0" width="149.8" height="32.2" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c9-pending-15.svg" width="149.8" height="32.2" preserveAspectRatio="none"/></g></g>
   </g>
 
   

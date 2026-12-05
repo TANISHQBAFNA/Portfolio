@@ -72,15 +72,15 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s120') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s96') !== -1, 'index.html missing growth js cache-bust');
-  assert.ok(index.indexOf('cbx300-answers.js?v=s38') !== -1, 'index.html missing answers module');
-  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv20') !== -1, 'index.html must load the Multiverse case skin');
+  assert.ok(index.indexOf('cbx300-case.css?v=s126') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s97') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-answers.js?v=s40') !== -1, 'index.html missing answers module');
+  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv21') !== -1, 'index.html must load the Multiverse case skin');
   assert.ok(index.indexOf('cbx300-finish.js?v=s13') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s120') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s96') !== -1, 'multiverse missing growth cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s38') !== -1, 'multiverse missing answers module');
-  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv20') !== -1, 'multiverse missing case skin');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s126') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s97') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s40') !== -1, 'multiverse missing answers module');
+  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv21') !== -1, 'multiverse missing case skin');
   assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s13') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
@@ -840,7 +840,7 @@ check('D2 worry board replaces clay plate and product chips', function () {
   assert.ok(sceneSvg.indexOf('>PAYROLL<') === -1, 'old payroll label must be gone');
   var cash = read('assets/img/aisha-growth/cards/c3-cash-overview.svg');
   assert.ok(cash.indexOf('#374151') === -1, 'cash overview must not paint the 2024 updated line');
-  assert.ok(pages.indexOf('illo-d2-scene.svg?v=s9cards') !== -1, 'scene cache must bust the real cards');
+  assert.ok(pages.indexOf('illo-d2-scene.svg?v=s10cards') !== -1, 'scene cache must bust the real cards');
   assert.ok(css.indexOf('min(104vw, 420px)') !== -1, '390 illustration frame must be tall enough for every card');
   var coffee = [30, 21, 16];
   var cream = [244, 239, 230];
@@ -949,9 +949,9 @@ check('Close stays clickable and readable over coffee and S03', function () {
     'Close must switch to cream on the dark coffee panel');
   assert.ok(/html\.is-cbx-ans-pin \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,220}color: #1e1510/.test(css),
     'Close must be dark on cream S03');
-  assert.ok(/html\.is-cbx-close-light \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,400}border-radius: 999px/.test(css),
+  assert.ok(/html\.is-cbx-close-light \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,400}border-radius: 4px/.test(css),
     'coffee Close needs a dark pill so 390 stage-1 art does not wash it out');
-  assert.ok(/html\.is-cbx-ans-pin \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,400}border-radius: 999px/.test(css),
+  assert.ok(/html\.is-cbx-ans-pin \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,400}border-radius: 4px/.test(css),
     'S03 Close needs a cream pill over the chapter art');
   var cream = [244, 239, 230];
   var coffee = [30, 21, 16];

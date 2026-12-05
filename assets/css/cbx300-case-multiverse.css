@@ -164,6 +164,11 @@ html.is-multiverse .cbx-growth__illo [data-cbx-scan] {
   opacity: 0.28;
 }
 
+html.is-multiverse .study[data-template="cbx300"] .cbx-growth__pic {
+  position: relative;
+  z-index: 6;
+}
+
 html.is-multiverse .study[data-template="cbx300"] .cbx-cover__media.work-card {
   border: 0;
   background: transparent;

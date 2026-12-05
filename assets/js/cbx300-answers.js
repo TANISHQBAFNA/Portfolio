@@ -989,8 +989,10 @@ window.Cbx300Answers = (function () {
           { opacity: 0, y: OUT_DY, scale: 0.99, duration: 0.6, ease: 'power2.inOut', stagger: 0.045, immediateRender: false }, push);
       }
       /* new text glides in, staggered, long soft ease */
-      tl.fromTo(l.lines[i], { opacity: 0, y: IN_DY, scale: 0.985 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out', stagger: 0.07, immediateRender: false }, push + (i ? 0.5 : 0.25));
+      if (i) {
+        tl.fromTo(l.lines[i], { opacity: 0, y: IN_DY, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out', stagger: 0.07, immediateRender: false }, push + 0.5);
+      }
       /* marker softly rings in once the camera has nearly landed */
       tl.fromTo(l.rg[i], { opacity: 0 }, { opacity: 1, duration: 0.95, ease: 'sine.inOut', immediateRender: false }, push + 0.7);
       tl.fromTo(l.mk[i], { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.85, ease: 'power3.out', immediateRender: false }, push + 0.85);
@@ -1085,7 +1087,8 @@ window.Cbx300Answers = (function () {
         }
         if (l.ctag) tl.to(l.ctag, { opacity: 1, duration: 0.8, ease: 'sine.out' }, S0 + ZOOM - 0.3);
         var R0 = S0 + ZOOM + 0.1;
-        tl.fromTo(l.panel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', immediateRender: false }, S0 + ZOOM - 0.3);
+        tl.set(l.panel, { opacity: 1, y: 0 }, 0);
+        if (l.lines[0]) tl.set(l.lines[0], { opacity: 1, y: 0, scale: 1 }, 0);
         snapWins.push([S0 + ZOOM - 0.6, R0]);
         var stepStart = openPose
           ? { x: openPose.x, y: openPose.y, s: openPose.s }
