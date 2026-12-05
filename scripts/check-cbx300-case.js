@@ -72,15 +72,15 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s117') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s94') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-case.css?v=s118') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s95') !== -1, 'index.html missing growth js cache-bust');
   assert.ok(index.indexOf('cbx300-answers.js?v=s37') !== -1, 'index.html missing answers module');
-  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv18') !== -1, 'index.html must load the Multiverse case skin');
+  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv19') !== -1, 'index.html must load the Multiverse case skin');
   assert.ok(index.indexOf('cbx300-finish.js?v=s11') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s117') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s94') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s118') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s95') !== -1, 'multiverse missing growth cache-bust');
   assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s37') !== -1, 'multiverse missing answers module');
-  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv18') !== -1, 'multiverse missing case skin');
+  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv19') !== -1, 'multiverse missing case skin');
   assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s11') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
@@ -585,7 +585,8 @@ check('light proof: D2 worry board', function () {
   assert.ok(pages.indexOf('What’s hard') === -1, 'What’s hard label leaked');
   assert.ok(pages.indexOf('What we did') === -1, 'What we did label leaked');
   assert.ok(pages.indexOf('Did the client pay yet?') !== -1, 'freelancer question');
-  assert.ok(pages.indexOf('Just her, a laptop and a stack of invoices.') !== -1, 'freelancer subtext');
+  assert.ok(pages.indexOf('Just her, a laptop, and money coming in.') !== -1, 'freelancer subtext');
+  assert.ok(pages.indexOf('stack of invoices') === -1, 'stack of invoices must be gone');
   assert.ok(pages.indexOf('Her worry, every morning') !== -1, 'freelancer worry label');
   assert.ok(pages.indexOf('Just her. One client at a time.') === -1, 'old freelancer whisper leaked');
   assert.ok(pages.indexOf('Did I get paid — can I pay someone?') === -1, 'freelancer hard leaked');
@@ -595,7 +596,7 @@ check('light proof: D2 worry board', function () {
   assert.ok(pages.indexOf("return 'chip'") === -1, 'product chip helper leaked');
   assert.ok(pages.indexOf("return 'phone'") === -1, 'large phone object must be gone');
   assert.ok(pages.indexOf('Can I afford her salary this month?') !== -1, 'shop-of-two question');
-  assert.ok(pages.indexOf('One hire, one shared card, and payday every month.') !== -1, 'shop-of-two subtext');
+  assert.ok(pages.indexOf('One hire, one shared account, and salary every month.') !== -1, 'shop-of-two subtext');
   assert.ok(pages.indexOf('Her worry, once she hires') !== -1, 'shop-of-two worry label');
   assert.ok(pages.indexOf("label: 'Shop of two'") !== -1, 'rail stage 02 must be Shop of two');
   assert.ok(pages.indexOf('Shop of two.') === -1, 'old sole lead leaked');
@@ -829,8 +830,17 @@ check('D2 worry board replaces clay plate and product chips', function () {
   assert.ok(sceneSvg.indexOf('\u00b7') === -1, 'prop labels must not rely on a middle-dot glyph');
   assert.ok(sceneSvg.indexOf('>4821<') === -1, 'card digits must be masked');
   assert.ok(sceneSvg.indexOf('INVOICE #') === -1, 'invoice numbers must be masked');
-  assert.ok(sceneSvg.indexOf('>PAYDAY<') !== -1 && sceneSvg.indexOf('>FRI<') !== -1, 'payday label must split around a drawn dot');
-  assert.ok(sceneSvg.indexOf('>PAYROLL<') !== -1, 'payroll label must split around a drawn dot');
+  ['c1-current-accounts', 'c2-cashflow', 'c3-cash-overview', 'c4-recurring', 'c5-current-overdraft', 'c6-deposits', 'c7-salary-payment', 'c8-dewa-utilities-bill', 'c9-pending-15'].forEach(function (card) {
+    assert.ok(sceneSvg.indexOf('cards/' + card + '.svg') !== -1, 'scene must paint real card ' + card);
+  });
+  assert.ok(sceneSvg.indexOf('data-cbx-scan="1"') !== -1, 'scanline must live inside the scene, under the cards');
+  assert.ok(sceneSvg.indexOf('data-cbx-layer="s01-late"') !== -1, 'cash overview must keep the late pulse layer');
+  assert.ok(sceneSvg.indexOf('>PAYDAY<') === -1, 'old payday label must be gone');
+  assert.ok(sceneSvg.indexOf('>PAYROLL<') === -1, 'old payroll label must be gone');
+  var cash = read('assets/img/aisha-growth/cards/c3-cash-overview.svg');
+  assert.ok(cash.indexOf('#374151') === -1, 'cash overview must not paint the 2024 updated line');
+  assert.ok(pages.indexOf('illo-d2-scene.svg?v=s9cards') !== -1, 'scene cache must bust the real cards');
+  assert.ok(css.indexOf('min(104vw, 420px)') !== -1, '390 illustration frame must be tall enough for every card');
   var coffee = [30, 21, 16];
   var cream = [244, 239, 230];
   function srgbToLin(c) {

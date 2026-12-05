@@ -890,6 +890,12 @@ html.is-light-home .study[data-template="cbx300"] .cbx-growth {
   }
 }
 
+@media (max-width: 390px) {
+  .cbx-growth__pic {
+    height: min(104vw, 420px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cbx-growth__rail-ink {
     display: none;

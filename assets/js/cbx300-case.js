@@ -29,7 +29,7 @@ window.Cbx300Case = (function () {
       num: '01',
       kicker: 'Her worry, every morning',
       ask: 'Did the client pay yet?',
-      sub: 'Just her, a laptop and a stack of invoices.',
+      sub: 'Just her, a laptop, and money coming in.',
       illo: 'assets/img/aisha-growth/illo-d2-1.svg',
       crop: true
     },
@@ -39,7 +39,7 @@ window.Cbx300Case = (function () {
       num: '02',
       kicker: 'Her worry, once she hires',
       ask: 'Can I afford her salary this month?',
-      sub: 'One hire, one shared card, and payday every month.',
+      sub: 'One hire, one shared account, and salary every month.',
       illo: 'assets/img/aisha-growth/illo-d2-2.svg',
       crop: true
     },
@@ -55,7 +55,7 @@ window.Cbx300Case = (function () {
     }
   ];
 
-  var SCENE_ILLO = 'assets/img/aisha-growth/illo-d2-scene.svg?v=s8';
+  var SCENE_ILLO = 'assets/img/aisha-growth/illo-d2-scene.svg?v=s9cards';
   /* Aisha and the plant stay at x 0. Lina shifts right so her laptop
      clears the mug; the stage-03 left figure shifts off the plant. */
   var LINA_X = 112;

@@ -159,18 +159,9 @@ html.is-multiverse .cbx-growth__sub {
   color: rgba(243, 238, 228, 0.82);
 }
 
-html.is-multiverse .cbx-growth__pic-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  border-radius: inherit;
+/* Scan sits inside the scene, under the cards. The room keeps the lines. */
+html.is-multiverse .cbx-growth__illo [data-cbx-scan] {
   opacity: 0.28;
-  background:
-    repeating-linear-gradient(to bottom, transparent 0 4px, rgba(0, 0, 0, 0.45) 4px 5px),
-    repeating-linear-gradient(to bottom, transparent 0 16px, rgba(61, 126, 255, 0.045) 16px 17px),
-    linear-gradient(90deg, rgba(255, 0, 60, 0.05), transparent 46%, transparent 54%, rgba(61, 126, 255, 0.045));
 }
 
 /* Illustration recolor. Skin and hair stay on the cream fills. */
