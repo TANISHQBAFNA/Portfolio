@@ -362,16 +362,6 @@ window.Cbx300Finish = (function () {
     return Math.max(GROW_TAIL, (n - 1) + GROW_IN + GROW_TAIL);
   }
 
-  function growIndex(progress, n) {
-    if (n <= 1) return 0;
-    var t = Math.min(growSpan(n), Math.max(0, progress) * growSpan(n));
-    var i;
-    for (i = n - 1; i > 0; i -= 1) {
-      if (t >= i + GROW_IN) return i;
-    }
-    return 0;
-  }
-
   function showGrow(section, index) {
     var pics = section.querySelectorAll('.cbx-s04__phone .cbx-fin__pic');
     var beats = section.querySelectorAll('.cbx-s04__beat');
@@ -441,16 +431,45 @@ window.Cbx300Finish = (function () {
     gsap.set(beats, { opacity: 0.45 });
     gsap.set(beats[0], { opacity: 1 });
     var tl = gsap.timeline({ paused: true });
-    var i;
-    for (i = 0; i < n - 1; i += 1) {
-      var at = i + 1;
-      /* Old screen fully out, then the next one in. No shared opacity. */
-      tl.to(pics[i], { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, at);
-      tl.to(pics[i + 1], { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, at + GROW_IN);
-      tl.to(beats[i], { opacity: 0.45, duration: 0.16, ease: 'sine.inOut' }, at);
-      tl.to(beats[i + 1], { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, at + GROW_IN);
-    }
+    /* Phone and beat share one progress. A rest on a beat is opacity 1;
+       the crossfade is only the first slice of the next beat. */
     tl.to({}, { duration: 0.01 }, growSpan(n));
+    function paintGrow(progress) {
+      var span = growSpan(n);
+      var t = Math.min(span, Math.max(0, progress) * span);
+      var fade = 0.08;
+      var idx = Math.min(n - 1, Math.floor(t + 0.0001));
+      var frac = t - idx;
+      var opP = [];
+      var opB = [];
+      var i;
+      for (i = 0; i < n; i += 1) {
+        opP[i] = 0;
+        opB[i] = 0.45;
+      }
+      if (idx <= 0 || frac >= fade) {
+        var on = Math.max(0, Math.min(n - 1, idx));
+        opP[on] = 1;
+        opB[on] = 1;
+      } else {
+        var k = frac / fade;
+        var prev = idx - 1;
+        opP[prev] = 1 - k;
+        opP[idx] = k;
+        opB[prev] = 0.45 + (0.55 * (1 - k));
+        opB[idx] = 0.45 + (0.55 * k);
+      }
+      var best = 0;
+      for (i = 1; i < n; i += 1) {
+        if (opB[i] > opB[best]) best = i;
+      }
+      for (i = 0; i < n; i += 1) {
+        pics[i].style.opacity = String(opP[i]);
+        beats[i].style.opacity = String(opB[i]);
+        beats[i].classList.toggle('is-on', i === best);
+      }
+    }
+    paintGrow(0);
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
@@ -464,10 +483,7 @@ window.Cbx300Finish = (function () {
       refreshPriority: -2,
       onToggle: function (self) { pinOn(self.isActive); },
       onUpdate: function (self) {
-        var idx = growIndex(self.progress, n);
-        Array.prototype.forEach.call(beats, function (beat, bi) {
-          beat.classList.toggle('is-on', bi === idx);
-        });
+        paintGrow(self.progress);
         placePointers(section);
       }
     });
