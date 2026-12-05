@@ -33,7 +33,7 @@ html.is-multiverse .study[data-template="cbx300"] .cbx-cover .hero__accent {
   background-clip: border-box !important;
   -webkit-background-clip: border-box !important;
   -webkit-text-fill-color: currentColor !important;
-  text-transform: none !important;
+  text-transform: uppercase !important;
 }
 
 html.is-multiverse.is-dark .study[data-template="cbx300"] .cbx-cover .hero__kicker,

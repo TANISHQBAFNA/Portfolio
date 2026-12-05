@@ -183,20 +183,15 @@ html.is-multiverse .study[data-template="cbx300"] .cbx-cover__media .work-card__
 }
 
 .cbx-cover__aisha {
-  margin: 18px 0 0;
-  max-width: 36rem;
-  font-family: "Newsreader", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.25;
-  color: var(--film-ink);
+  margin: 0;
+  max-width: min(38rem, 100%);
 }
 
 .cbx-cover__meta {
   display: flex;
   flex-wrap: wrap;
   gap: 18px 32px;
-  margin: 18px 0 0;
+  margin: 0;
 }
 
 .cbx-cover__meta-row {
@@ -229,7 +224,7 @@ html.is-multiverse .study[data-template="cbx300"] .cbx-cover__media .work-card__
   display: flex;
   gap: 28px;
   width: 100%;
-  margin: 28px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -314,13 +309,11 @@ html.is-multiverse .cbx-cover .hero__type {
 .cbx-cover .hero__kicker {
   display: block;
   font-family: "Syne", ui-sans-serif, system-ui, sans-serif !important;
-  font-size: min(var(--cbx-kicker), calc(100cqi / 12.4)) !important;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.03em;
-  text-transform: none !important;
+  letter-spacing: -0.02em;
   color: var(--film-ink) !important;
-  margin: 0 0 0.12rem;
+  margin: 0 0 0.4rem;
 }
 
 .cbx-cover .hero__display {
@@ -340,14 +333,12 @@ html.is-multiverse .cbx-cover .hero__accent,
 html.is-multiverse .cbx-cover .hero__word {
   display: block;
   font-family: "Syne", ui-sans-serif, system-ui, sans-serif !important;
-  font-size: min(var(--cbx-shout), calc(100cqi / 11.6)) !important;
   font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-  text-transform: none !important;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
   font-style: normal !important;
   width: max-content;
-  max-width: none;
+  max-width: 100%;
   white-space: nowrap;
 }
 
@@ -355,6 +346,35 @@ html.is-multiverse .cbx-cover .hero__word {
 html.is-light-home .cbx-cover .hero__accent,
 html.is-multiverse .cbx-cover .hero__accent {
   color: var(--film-teal, #00a0a0) !important;
+}
+
+/* Landing shout. The long headline fits the column; the topic uses the larger line. */
+html.is-multiverse .cbx-cover .hero__kicker,
+html.is-light-home .cbx-cover .hero__kicker,
+.cbx-cover .hero__kicker,
+html.is-multiverse .cbx-cover .hero__accent,
+html.is-multiverse .cbx-cover .hero__word,
+html.is-light-home .cbx-cover .hero__accent,
+html.is-light-home .cbx-cover .hero__word,
+.cbx-cover .hero__accent,
+.cbx-cover .hero__word {
+  text-transform: uppercase !important;
+}
+html.is-multiverse .cbx-cover .hero__heading .hero__accent,
+html.is-multiverse .cbx-cover .hero__heading .hero__word,
+html.is-light-home .cbx-cover .hero__heading .hero__accent,
+html.is-light-home .cbx-cover .hero__heading .hero__word,
+.cbx-cover .hero__heading .hero__accent,
+.cbx-cover .hero__heading .hero__word {
+  font-size: min(var(--shout), calc(100cqi / 12)) !important;
+}
+html.is-multiverse .cbx-cover .cbx-cover__topic .hero__accent,
+html.is-multiverse .cbx-cover .cbx-cover__topic .hero__word,
+html.is-light-home .cbx-cover .cbx-cover__topic .hero__accent,
+html.is-light-home .cbx-cover .cbx-cover__topic .hero__word,
+.cbx-cover .cbx-cover__topic .hero__accent,
+.cbx-cover .cbx-cover__topic .hero__word {
+  font-size: min(var(--shout), calc(100cqi / 7.4)) !important;
 }
 
 .cbx-cover .hero__word,
@@ -3650,23 +3670,16 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
     width: min(58vw, 52rem, calc((100svh - var(--study-head, 72px) - 330px) * 16 / 9));
     aspect-ratio: 16 / 9;
     height: auto;
-    border-radius: 4px !important;
+    border-radius: 0 !important;
+    background: transparent;
+    box-shadow: none;
   }
   html.is-light-home .cbx-cover .cbx-cover__type,
   html.is-multiverse .cbx-cover .cbx-cover__type,
   .cbx-cover .cbx-cover__type {
     align-self: flex-start !important;
-    width: min(36vw, 32rem);
-    max-width: min(36vw, 32rem);
-  }
-  html.is-multiverse .study[data-template="cbx300"] .cbx-cover .hero__accent,
-  html.is-multiverse .study[data-template="cbx300"] .cbx-cover .hero__word,
-  html.is-light-home .study[data-template="cbx300"] .cbx-cover .hero__accent,
-  html.is-light-home .study[data-template="cbx300"] .cbx-cover .hero__word,
-  .study[data-template="cbx300"] .cbx-cover .hero__accent,
-  .study[data-template="cbx300"] .cbx-cover .hero__word {
-    max-width: 34vw !important;
-    font-size: clamp(32px, 3.6vw, 56px) !important;
+    width: calc(100% - min(58vw, 52rem, calc((100svh - var(--study-head, 72px) - 330px) * 16 / 9)) - 32px) !important;
+    max-width: calc(100% - min(58vw, 52rem, calc((100svh - var(--study-head, 72px) - 330px) * 16 / 9)) - 32px) !important;
   }
 }
 

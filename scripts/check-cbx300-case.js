@@ -72,15 +72,15 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s126') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s97') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-case.css?v=s129') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s98') !== -1, 'index.html missing growth js cache-bust');
   assert.ok(index.indexOf('cbx300-answers.js?v=s40') !== -1, 'index.html missing answers module');
-  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv21') !== -1, 'index.html must load the Multiverse case skin');
+  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv22') !== -1, 'index.html must load the Multiverse case skin');
   assert.ok(index.indexOf('cbx300-finish.js?v=s13') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s126') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s97') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s129') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s98') !== -1, 'multiverse missing growth cache-bust');
   assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s40') !== -1, 'multiverse missing answers module');
-  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv21') !== -1, 'multiverse missing case skin');
+  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv22') !== -1, 'multiverse missing case skin');
   assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s13') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
@@ -93,8 +93,10 @@ check('Section 01 copy matches CEO lock', function () {
   assert.ok(pages.indexOf("kicker: 'Banking that'") !== -1, 'missing Banking that kicker');
   assert.ok(pages.indexOf("accent: 'Grows with'") !== -1, 'missing Grows with accent');
   assert.ok(pages.indexOf("word: 'the Business'") !== -1, 'missing the Business word');
-  assert.ok(pages.indexOf('hero__support') === -1, 'duplicate support line must be dropped');
+  assert.ok(pages.indexOf('hero__support cbx-cover__aisha') !== -1, 'Aisha line uses the landing support class');
+  assert.ok(pages.indexOf('At the intersection of people') === -1, 'home support sentence stays off the case');
   assert.ok(pages.indexOf('hero__role') === -1, 'hero__role must be gone');
+  assert.ok(pages.indexOf("shout('span', 'hero__accent', 'SME', glitch)") !== -1, 'SME banking must be the cover topic');
 });
 
 check('Multiverse dark uses its own device still and card', function () {

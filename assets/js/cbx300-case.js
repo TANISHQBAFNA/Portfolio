@@ -435,7 +435,7 @@ window.Cbx300Case = (function () {
     display.appendChild(shout('span', 'hero__word', META.word, glitch));
     heading.appendChild(display);
     type.appendChild(heading);
-    type.appendChild(el('p', 'cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
+    type.appendChild(el('p', 'hero__support cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
     var meta = el('dl', 'cbx-cover__meta');
     [
       ['Role', 'Lead product designer, design system and end-to-end screens'],
@@ -470,9 +470,13 @@ window.Cbx300Case = (function () {
       stages.appendChild(item);
     });
 
+    type.appendChild(stages);
+    var topic = el('p', 'hero__display cbx-cover__topic');
+    topic.appendChild(shout('span', 'hero__accent', 'SME', glitch));
+    topic.appendChild(shout('span', 'hero__word', 'banking', glitch));
+    type.appendChild(topic);
     inner.appendChild(media);
     inner.appendChild(type);
-    inner.appendChild(stages);
     section.appendChild(inner);
     return section;
   }
