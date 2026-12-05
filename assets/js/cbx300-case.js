@@ -297,25 +297,18 @@ window.Cbx300Case = (function () {
     return 'light';
   }
 
-  /* Cream light/dark keep cbx300-cover-*. Multiverse dark uses its own
-     MacBook + iPhone still and loop, and never overwrites those files. */
+  /* Every theme paints the same bare MacBook + iPhone still. The cream
+     plate and the dark glow lived in the old posters and in the loops.
+     'cbx300-cover-' files stay on disk and are not the cover. */
   function coverPack(v) {
-    if (v === 'mvdark') {
-      return {
-        src: 'assets/img/cbx300/header-mvdark.png',
-        srcset: 'assets/img/cbx300/header-mvdark.png 1x, assets/img/cbx300/header-mvdark@2x.png 2x',
-        poster: 'assets/img/cbx300/header-mvdark@2x.jpg',
-        webm: 'assets/video/cbx300/header-mvdark.webm',
-        mp4: 'assets/video/cbx300/header-mvdark.mp4'
-      };
-    }
-    var file = 'cbx300-cover-' + v;
     return {
-      src: 'assets/img/cbx300/' + file + '-poster.jpg',
-      srcset: '',
-      poster: 'assets/img/cbx300/' + file + '-poster.jpg',
-      webm: 'assets/video/cbx300/' + file + '.webm',
-      mp4: 'assets/video/cbx300/' + file + '.mp4'
+      src: 'assets/img/cbx300/header-mvdark.png',
+      srcset: 'assets/img/cbx300/header-mvdark.png 1x, assets/img/cbx300/header-mvdark@2x.png 2x',
+      poster: 'assets/img/cbx300/header-mvdark@2x.jpg',
+      webm: 'assets/video/cbx300/header-mvdark.webm',
+      mp4: 'assets/video/cbx300/header-mvdark.mp4',
+      still: true,
+      variant: v
     };
   }
 
@@ -336,7 +329,7 @@ window.Cbx300Case = (function () {
     img.src = pack.src;
     if (pack.srcset) img.srcset = pack.srcset;
     shot.appendChild(img);
-    if (!coverReduced()) {
+    if (!coverReduced() && !pack.still) {
       var video = document.createElement('video');
       video.className = 'cbx-cover__video';
       video.muted = true;

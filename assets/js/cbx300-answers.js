@@ -945,16 +945,16 @@ window.Cbx300Answers = (function () {
       if (swap) {
         tl.to(l.stepCam, { x: l.Z.tx, y: l.Z.ty, scale: l.Z.s, duration: BACK, ease: 'power2.inOut' }, t);
         var fadeAt = t + BACK - 0.22;
-        tl.to(shotNodes(l.scene, prev.shot), { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, fadeAt);
-        tl.to(shotNodes(l.scene, p.shot), { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, fadeAt);
+        tl.to(shotNodes(l.scene, prev.shot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, fadeAt);
+        tl.to(shotNodes(l.scene, p.shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, fadeAt + 0.18);
         if (p.inset) {
           tl.to(l.scene.querySelectorAll('[data-inset]'), { y: '-100%', duration: 0.6, ease: 'power3.out' }, fadeAt + 0.15);
         }
         push = t + BACK;
       }
       if (p.deskShot && prev && prev.deskShot && prev.deskShot !== p.deskShot) {
-        tl.to(shotNodes(l.scene, prev.deskShot), { opacity: 0, duration: 0.35, ease: 'sine.inOut' }, push);
-        tl.to(shotNodes(l.scene, p.deskShot), { opacity: 1, duration: 0.35, ease: 'sine.inOut' }, push);
+        tl.to(shotNodes(l.scene, prev.deskShot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, push);
+        tl.to(shotNodes(l.scene, p.deskShot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, push + 0.18);
       }
       if (stepTimes) stepTimes.push(+push.toFixed(3));
       /* text of this point is still arriving until push + SETTLE_IN */
@@ -971,7 +971,7 @@ window.Cbx300Answers = (function () {
       var deskEl = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
       var phoneEl = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-phone');
       if (deskEl) {
-        tl.to(deskEl, { opacity: p.device === 'phone' ? 0 : 1, duration: 0.45, ease: 'sine.inOut' }, push);
+        tl.to(deskEl, { opacity: p.device === 'phone' ? 0 : 1, duration: 0.18, ease: 'sine.inOut' }, p.device === 'phone' ? push : push + 0.2);
       }
       var noteCol = l.scene.querySelector('.cbx-ans__ncol');
       if (noteCol && l.ch.hero === 'both') {
@@ -979,19 +979,17 @@ window.Cbx300Answers = (function () {
         tl.to(noteCol, { left: beside.left, width: beside.width, duration: GLIDE, ease: 'power2.inOut' }, push);
       }
       if (phoneEl) {
-        tl.to(phoneEl, { opacity: p.device === 'desk' ? 0 : 1, duration: 0.45, ease: 'sine.inOut' }, push);
+        tl.to(phoneEl, { opacity: p.device === 'desk' ? 0 : 1, duration: 0.18, ease: 'sine.inOut' }, p.device === 'desk' ? push : push + 0.2);
       }
       /* previous marker and shade hand over gently */
       if (i) {
         tl.fromTo([l.mk[i - 1], l.rg[i - 1]], { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'sine.inOut', immediateRender: false }, push);
         /* old text glides up and out, line by line */
-        tl.fromTo(l.lines[i - 1], { opacity: 1, y: 0, scale: 1 },
-          { opacity: 0, y: OUT_DY, scale: 0.99, duration: 0.6, ease: 'power2.inOut', stagger: 0.045, immediateRender: false }, push);
+        tl.to(l.lines[i - 1], { opacity: 0, duration: 0.18, ease: 'sine.inOut' }, push);
       }
-      /* new text glides in, staggered, long soft ease */
       if (i) {
-        tl.fromTo(l.lines[i], { opacity: 0, y: IN_DY, scale: 0.985 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out', stagger: 0.07, immediateRender: false }, push + 0.5);
+        tl.fromTo(l.lines[i], { opacity: 0, y: 0, scale: 1 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'power3.out', stagger: 0.07, immediateRender: false }, push + 0.22);
       }
       /* marker softly rings in once the camera has nearly landed */
       tl.fromTo(l.rg[i], { opacity: 0 }, { opacity: 1, duration: 0.95, ease: 'sine.inOut', immediateRender: false }, push + 0.7);
@@ -1004,8 +1002,8 @@ window.Cbx300Answers = (function () {
         var ap = l.afterPose[i];
         var at = push + 2.2;
         tl.to(l.stepCam, { x: l.Z.tx, y: l.Z.ty, scale: l.Z.s, duration: BACK * 0.72, ease: 'power2.inOut' }, at);
-        tl.to(shotNodes(l.scene, p.shot), { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, at + BACK * 0.4);
-        tl.to(shotNodes(l.scene, p.after.shot), { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, at + BACK * 0.4);
+        tl.to(shotNodes(l.scene, p.shot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, at + BACK * 0.4);
+        tl.to(shotNodes(l.scene, p.after.shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, at + BACK * 0.4 + 0.18);
         tl.to(l.stepCam, { x: ap.pose.x, y: ap.pose.y, scale: ap.pose.s, duration: GLIDE, ease: 'power2.inOut' }, at + BACK * 0.72);
         cur = ap.pose;
         cursor += STEP + BACK;
@@ -1067,13 +1065,12 @@ window.Cbx300Answers = (function () {
         var S0 = T;
         var holdSize = section.hasAttribute('data-cbx-trust');
         var openPose = holdSize && l.poses[0] ? l.poses[0].pose : null;
-        if (holdSize) {
-          tl.set(l.cams, { x: openPose.x, y: openPose.y, scale: openPose.s }, S0);
-          tl.to({}, { duration: ZOOM }, S0);
-        } else {
-          tl.to(l.cams, { x: Z.tx, y: Z.ty, scale: Z.s, duration: ZOOM, ease: 'power2.inOut' }, S0);
-        }
-        edges(tl, l, { l: Z.X, t: Z.Y, r: Z.X + Z.W, b: Z.Y + Z.H, rad: 20 }, S0, ZOOM, true);
+        var pose = openPose || { x: Z.tx, y: Z.ty, s: Z.s };
+        /* Settled crop from the first frame. A scale-up is not a resting frame. */
+        tl.set(l.cams, { x: pose.x, y: pose.y, scale: pose.s }, S0);
+        tl.set(l.box, { l: Z.X, t: Z.Y, r: Z.X + Z.W, b: Z.Y + Z.H, rad: 20 }, S0);
+        tl.to({}, { duration: ZOOM }, S0);
+        edges(tl, l, { l: Z.X, t: Z.Y, r: Z.X + Z.W, b: Z.Y + Z.H, rad: 20 }, S0, 0.01, true);
         tl.to(l.spot, { opacity: 1, duration: 1.2, ease: 'sine.inOut' }, S0 + 0.6);
         tl.to(l.dim, { opacity: 1, duration: 1.6, ease: 'sine.inOut' }, S0 + 0.2);
         tl.to(l.nbg, { opacity: 1, duration: 1.3, ease: 'sine.inOut' }, S0 + 0.35);
@@ -1082,8 +1079,8 @@ window.Cbx300Answers = (function () {
         if (bars[k]) tl.to(bars[k], { scaleX: 0.2, duration: ZOOM, ease: 'none' }, S0);
         tl.to(l.vf, { opacity: 1, duration: 0.6, stagger: 0.06, ease: 'sine.out' }, S0 + ZOOM - 0.5);
         if (l.ch.openShot && l.ch.pointers[0] && l.ch.pointers[0].shot && l.ch.openShot !== l.ch.pointers[0].shot) {
-          tl.to(shotNodes(l.scene, l.ch.openShot), { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, S0 + 0.35);
-          tl.to(shotNodes(l.scene, l.ch.pointers[0].shot), { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, S0 + 0.35);
+          tl.to(shotNodes(l.scene, l.ch.openShot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, S0);
+          tl.to(shotNodes(l.scene, l.ch.pointers[0].shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, S0 + 0.18);
         }
         if (l.ctag) tl.to(l.ctag, { opacity: 1, duration: 0.8, ease: 'sine.out' }, S0 + ZOOM - 0.3);
         var R0 = S0 + ZOOM + 0.1;
@@ -1098,30 +1095,28 @@ window.Cbx300Answers = (function () {
         tl.to(l.vf, { opacity: 0, duration: 0.5, ease: 'sine.inOut' }, E + 0.7);
         var B = E + OUT + 0.05;
         if (k < layers.length - 1) {
-          pullBack(tl, l, P, hud, hudWide, B);
-          var W = B + BACK + 0.1;
           var n = layers[k + 1];
-          /* Handoff, soft: the old device content and the old question
-             glide up and out; the new chapter is already on the same
-             pulled-back pose and its content and question glide in. The two
-             questions never overlap (old is gone before new has started). */
-          var dyOf = function (c) { return function (i) { return i ? c.qdy : c.sdy; }; };
-          tl.to(l.scene.querySelectorAll('.main, .cbx-phone__screen, .cbx-ans__stack'), { opacity: 0, duration: 0.7, ease: 'sine.inOut' }, W);
-          tl.fromTo([l.sl, l.q], { opacity: 1, y: dyOf(l) },
-            { opacity: 0, y: function (i) { return dyOf(l)(i) - 24; }, duration: 0.6, ease: 'power2.inOut', stagger: 0.06, immediateRender: false }, W - 0.15);
-          tl.set(n.layers, { opacity: 0 }, W - 0.2);
-          tl.set(n.scene, { opacity: 1 }, W - 0.2);
-          chWin[k + 1].appear = W - 0.2;
-          chWin[k].gone = W + 0.95;
-          tl.fromTo([n.sl, n.q], { opacity: 0, y: function (i) { return dyOf(n)(i) + 26; } },
-            { opacity: 1, y: dyOf(n), duration: 0.85, ease: 'power3.out', stagger: 0.07, immediateRender: false }, W + 0.3);
-          tl.set(l.scene, { opacity: 0 }, W + 0.9);
-          tl.fromTo(n.scene.querySelectorAll('.cbx-ans__cam'), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'sine.inOut', immediateRender: false }, W + 0.1);
-          tl.set(n.spot, { opacity: 0 }, W);
-          tl.fromTo(n.scene.querySelectorAll('.main, .cbx-phone__screen, .cbx-ans__stack'), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'sine.inOut' }, W + 0.2);
-          tl.fromTo(n.scene.querySelectorAll('.si.new, .cbx-si.is-new'), { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55, stagger: 0.1, ease: 'power2.out' }, W + 0.55);
-          tl.set(n.scene.querySelectorAll('.cbx-ans__dim, .cbx-ans__nbg'), { opacity: 0 }, W);
-          T = W + 1.2;
+          var nPose = n.poses[0] ? n.poses[0].pose : { x: n.Z.tx, y: n.Z.ty, s: n.Z.s };
+          var outAt = B;
+          /* Old question and old device leave one at a time, at full size. */
+          tl.to([l.sl, l.q, l.panel], { opacity: 0, duration: 0.22, ease: 'sine.inOut' }, outAt);
+          tl.to(l.scene.querySelectorAll('.cbx-ans__cam'), { opacity: 0, duration: 0.2, ease: 'sine.inOut' }, outAt + 0.24);
+          var mid = outAt + 0.48;
+          tl.set(n.cams, { x: nPose.x, y: nPose.y, scale: nPose.s }, mid);
+          tl.set(n.layers, { opacity: 0 }, mid);
+          tl.set(n.scene, { opacity: 1 }, mid);
+          tl.set(n.scene.querySelectorAll('.cbx-ans__cam'), { opacity: 0 }, mid);
+          tl.set([n.sl, n.q, n.panel], { opacity: 0, x: 0, y: 0 }, mid);
+          chWin[k + 1].appear = mid;
+          chWin[k].gone = mid;
+          tl.set(l.scene, { opacity: 0 }, mid);
+          tl.to(n.scene.querySelectorAll('.cbx-ans__cam'), { opacity: 1, duration: 0.22, ease: 'sine.inOut' }, mid + 0.04);
+          tl.set(n.scene.querySelectorAll('.main, .cbx-phone__screen, .cbx-ans__stack'), { opacity: 1 }, mid + 0.04);
+          tl.to([n.sl, n.q, n.panel], { opacity: 1, duration: 0.24, ease: 'sine.out' }, mid + 0.3);
+          if (n.lines[0]) tl.set(n.lines[0], { opacity: 1, y: 0, scale: 1 }, mid + 0.3);
+          tl.set(n.spot, { opacity: 0 }, mid);
+          tl.set(n.scene.querySelectorAll('.cbx-ans__dim, .cbx-ans__nbg'), { opacity: 0 }, mid);
+          T = mid + 0.6;
         } else if (l.ch.outro && l.ch.outro.length) {
           var outPhone = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-phone');
           var outDesk = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
@@ -1133,8 +1128,8 @@ window.Cbx300Answers = (function () {
           l.ch.outro.forEach(function (o, i) {
             var kick = l.scene.querySelector('[data-kicker="' + i + '"]');
             var fromShot = i ? l.ch.outro[i - 1].shot : (l.ch.pointers[l.ch.pointers.length - 1].shot || l.ch.openShot);
-            if (fromShot) tl.to(shotNodes(l.scene, fromShot), { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, beat);
-            tl.to(shotNodes(l.scene, o.shot), { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, beat);
+            if (fromShot) tl.to(shotNodes(l.scene, fromShot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, beat);
+            tl.to(shotNodes(l.scene, o.shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, beat + 0.18);
             if (kick) {
               tl.fromTo(kick, { opacity: 0, y: IN_DY }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', immediateRender: false }, beat + 0.2);
             }
@@ -1148,8 +1143,9 @@ window.Cbx300Answers = (function () {
           });
           T = beat;
         } else {
-          pullBack(tl, l, P, hud, hudWide, B);
-          T = B + BACK;
+          tl.to(l.scene.querySelectorAll('.cbx-ans__cam, .cbx-ans__note'), { opacity: 0, duration: 0.24, ease: 'sine.inOut' }, B);
+          pullBack(tl, l, P, hud, hudWide, B + 0.28);
+          T = B + 0.28 + BACK;
         }
       }(k));
     }
@@ -1563,12 +1559,12 @@ window.Cbx300Answers = (function () {
     var T = 0.3;
     layers.forEach(function (l, k) {
       if (k) {
-        /* the two chapters cross-fade (no hard swap) while the old panel
-           glides out and the new one glides in */
-        chWin[k].appear = T - 0.4;
-        chWin[k - 1].gone = T + 0.6;
-        tl.fromTo(l.scene, { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'sine.inOut', immediateRender: false }, T - 0.35);
-        tl.fromTo(l.panel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', immediateRender: false }, T);
+        var prevLayer = layers[k - 1];
+        chWin[k].appear = T;
+        chWin[k - 1].gone = T;
+        tl.to(prevLayer.scene, { opacity: 0, duration: 0.2, ease: 'sine.inOut' }, T - 0.24);
+        tl.fromTo(l.scene, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'sine.inOut', immediateRender: false }, T);
+        tl.fromTo(l.panel, { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.22, ease: 'sine.out', immediateRender: false }, T + 0.08);
       } else {
         tl.fromTo(l.panel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', immediateRender: false }, T);
       }
@@ -1577,8 +1573,8 @@ window.Cbx300Answers = (function () {
         var sw = l.swap;
         if (!i || sw.dev[i] === sw.dev[i - 1]) return;
         var to = sw.dev[i];
-        tl.fromTo(sw[to], { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'sine.inOut', immediateRender: false }, t + 0.35);
-        tl.fromTo(sw[sw.dev[i - 1]], { opacity: 1 }, { opacity: 0, duration: 0.6, ease: 'sine.inOut', immediateRender: false }, t);
+        tl.to(sw[sw.dev[i - 1]], { opacity: 0, duration: 0.18, ease: 'sine.inOut' }, t);
+        tl.fromTo(sw[to], { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'sine.inOut', immediateRender: false }, t + 0.22);
       } : null, snapWins);
       if (k < layers.length - 1) {
         /* the next chapter fades in over this one; this one is released
@@ -1590,8 +1586,8 @@ window.Cbx300Answers = (function () {
         l.ch.outro.forEach(function (o, i) {
           var kick = l.scene.querySelector('[data-kicker="' + i + '"]');
           var fromShot = i ? l.ch.outro[i - 1].shot : (l.ch.pointers[l.ch.pointers.length - 1].shot || l.ch.openShot);
-          if (fromShot) tl.to(shotNodes(l.scene, fromShot), { opacity: 0, duration: 0.4, ease: 'sine.inOut' }, beatN);
-          tl.to(shotNodes(l.scene, o.shot), { opacity: 1, duration: 0.4, ease: 'sine.inOut' }, beatN);
+          if (fromShot) tl.to(shotNodes(l.scene, fromShot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, beatN);
+          tl.to(shotNodes(l.scene, o.shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, beatN + 0.18);
           if (l.swap) {
             tl.to(l.swap.phone, { opacity: 1, duration: 0.4, ease: 'sine.inOut' }, beatN);
             tl.to(l.swap.desk, { opacity: 0, duration: 0.4, ease: 'sine.inOut' }, beatN);

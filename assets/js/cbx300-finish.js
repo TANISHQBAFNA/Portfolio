@@ -29,7 +29,7 @@ window.Cbx300Finish = (function () {
     {
       src: 's04-grow-3-multi-entity.png',
       alt: 'CBX300 phone · More than one business',
-      cap: 'Her next business sits beside Cashflow. My Task lists Oliver Davis in the same place she already looks.'
+      cap: 'More cards sit beside Cashflow, and My Task lists Oliver Davis in the place she already looks.'
     }
   ];
 
@@ -216,7 +216,7 @@ window.Cbx300Finish = (function () {
     section.setAttribute('aria-label', 'The app grows with her');
     var stage = el('div', 'cbx-s04__fit');
     var copy = el('div', 'cbx-s04__copy');
-    var kicker = el('p', 'hero__kicker cbx-s04__kicker');
+    var kicker = el('p', 'cbx-s04__kicker');
     kicker.appendChild(el('span', 'cbx-s04__num', '04'));
     kicker.appendChild(document.createTextNode(' · The app grows with her'));
     copy.appendChild(kicker);
@@ -354,10 +354,22 @@ window.Cbx300Finish = (function () {
     });
   }
 
+  /* Last beat holds about 40vh after it is fully in. */
+  var GROW_TAIL = 0.4;
+  var GROW_IN = 0.18;
+
+  function growSpan(n) {
+    return Math.max(GROW_TAIL, (n - 1) + GROW_IN + GROW_TAIL);
+  }
+
   function growIndex(progress, n) {
     if (n <= 1) return 0;
-    if (progress >= 1) return n - 1;
-    return Math.min(n - 1, Math.floor(progress * n + 0.0001));
+    var t = Math.min(growSpan(n), Math.max(0, progress) * growSpan(n));
+    var i;
+    for (i = n - 1; i > 0; i -= 1) {
+      if (t >= i + GROW_IN) return i;
+    }
+    return 0;
   }
 
   function showGrow(section, index) {
@@ -386,21 +398,28 @@ window.Cbx300Finish = (function () {
     }
     svg.removeAttribute('hidden');
     var root = fitEl.getBoundingClientRect();
-    var pr = phone.getBoundingClientRect();
-    var lines = words.getClientRects();
-    var count = Math.min(2, lines.length);
-    var markup = '';
-    var i;
-    for (i = 0; i < count; i += 1) {
-      var r = lines[i];
-      var x1 = pr.left - root.left;
-      var y1 = (pr.top + pr.height * (0.42 + i * 0.16)) - root.top;
-      var x2 = r.right - root.left + 12;
-      var y2 = (r.top + r.height / 2) - root.top;
-      markup += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" />';
+    var screen = phone.querySelector('.device-iphone__screen') || phone;
+    var sr = screen.getBoundingClientRect();
+    var beat = words.closest('.cbx-s04__beat');
+    var idx = beat ? parseInt(beat.getAttribute('data-beat') || '0', 10) : 0;
+    if (!isFinite(idx) || idx < 0) idx = 0;
+    /* 01 Cashflow card, 02 Send Money row, 03 the card beside Cashflow / My Task. */
+    var anchors = [0.30, 0.56, 0.64];
+    var ay = anchors[Math.min(idx, anchors.length - 1)];
+    var rects = words.getClientRects();
+    var right = 0;
+    var j;
+    for (j = 0; j < rects.length; j += 1) {
+      if (rects[j].right > right) right = rects[j].right;
     }
+    var br = words.getBoundingClientRect();
+    var x1 = sr.left - root.left;
+    var y1 = sr.top + sr.height * ay - root.top;
+    var x2 = (right || br.right) - root.left + 12;
+    var y2 = br.top + br.height / 2 - root.top;
     svg.setAttribute('viewBox', '0 0 ' + root.width + ' ' + root.height);
-    svg.innerHTML = markup;
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.innerHTML = '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" />';
   }
 
   function bindGrow(section) {
@@ -424,17 +443,18 @@ window.Cbx300Finish = (function () {
     var tl = gsap.timeline({ paused: true });
     var i;
     for (i = 0; i < n - 1; i += 1) {
-      var at = (i + 1) - FADE / 2;
-      tl.to(pics[i], { opacity: 0, duration: FADE, ease: 'sine.inOut' }, at);
-      tl.to(pics[i + 1], { opacity: 1, duration: FADE, ease: 'sine.inOut' }, at);
-      tl.to(beats[i], { opacity: 0.45, duration: FADE, ease: 'sine.inOut' }, at);
-      tl.to(beats[i + 1], { opacity: 1, duration: FADE, ease: 'sine.inOut' }, at);
+      var at = i + 1;
+      /* Old screen fully out, then the next one in. No shared opacity. */
+      tl.to(pics[i], { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, at);
+      tl.to(pics[i + 1], { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, at + GROW_IN);
+      tl.to(beats[i], { opacity: 0.45, duration: 0.16, ease: 'sine.inOut' }, at);
+      tl.to(beats[i + 1], { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, at + GROW_IN);
     }
-    tl.to({}, { duration: 0.01 }, n);
+    tl.to({}, { duration: 0.01 }, growSpan(n));
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: function () { return '+=' + Math.round((window.innerHeight || 800) * n); },
+      end: function () { return '+=' + Math.round((window.innerHeight || 800) * growSpan(n)); },
       pin: true,
       pinSpacing: true,
       pinType: 'fixed',
@@ -496,17 +516,17 @@ window.Cbx300Finish = (function () {
       for (i = 0; i < illos.length; i += 1) {
         var at = i;
         if (i) {
-          tl.to(illos[i - 1], { opacity: 0, y: -12, duration: FADE, ease: 'sine.inOut' }, at);
-          tl.to(answers[i - 1], { opacity: 0, duration: FADE, ease: 'sine.inOut' }, at);
-          tl.to(illos[i], { opacity: 1, y: 0, duration: FADE, ease: 'sine.inOut' }, at);
+          tl.to(illos[i - 1], { opacity: 0, y: 0, duration: 0.16, ease: 'sine.inOut' }, at);
+          tl.to(answers[i - 1], { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, at);
+          tl.to(illos[i], { opacity: 1, y: 0, duration: 0.16, ease: 'sine.inOut' }, at + 0.2);
         }
-        tl.to(strikes[i], { scaleX: 1, duration: FADE, ease: 'sine.inOut' }, at + 0.12);
-        tl.to(answers[i], { opacity: 1, y: 0, duration: FADE, ease: 'sine.inOut' }, at + 0.16);
+        tl.to(strikes[i], { scaleX: 1, duration: 0.2, ease: 'sine.inOut' }, at + (i ? 0.4 : 0.12));
+        tl.to(answers[i], { opacity: 1, y: 0, duration: 0.2, ease: 'sine.inOut' }, at + (i ? 0.4 : 0.16));
         beats.push(at + 0.5);
       }
       var roleAt = illos.length;
-      tl.to(worry, { opacity: 0, duration: FADE, ease: 'sine.inOut' }, roleAt);
-      tl.to(role, { opacity: 1, y: 0, duration: FADE, ease: 'sine.inOut' }, roleAt);
+      tl.to(worry, { opacity: 0, duration: 0.18, ease: 'sine.inOut' }, roleAt);
+      tl.to(role, { opacity: 1, y: 0, duration: 0.18, ease: 'sine.inOut' }, roleAt + 0.22);
       tl.fromTo(rows, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: FADE, stagger: 0.04, ease: 'sine.inOut' }, roleAt + 0.1);
       beats.push(roleAt + 0.5);
       tl.to({}, { duration: 0.01 }, units);
@@ -515,8 +535,8 @@ window.Cbx300Finish = (function () {
       tl.set(illos, { opacity: 1, y: 0 }, 0);
       tl.set(answers, { opacity: 1, y: 0 }, 0);
       tl.set(strikes, { scaleX: 1 }, 0);
-      tl.to(worry, { opacity: 0, duration: FADE, ease: 'sine.inOut' }, 1 - FADE / 2);
-      tl.to(role, { opacity: 1, y: 0, duration: FADE, ease: 'sine.inOut' }, 1 - FADE / 2);
+      tl.to(worry, { opacity: 0, duration: 0.18, ease: 'sine.inOut' }, 1);
+      tl.to(role, { opacity: 1, y: 0, duration: 0.18, ease: 'sine.inOut' }, 1.22);
       tl.fromTo(rows, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: FADE, stagger: 0.04, ease: 'sine.inOut' }, 1);
       tl.to({}, { duration: 0.01 }, 2);
       beats = [0.5, 1.5];
@@ -559,7 +579,6 @@ window.Cbx300Finish = (function () {
     var tl = gsap.timeline({ paused: true });
     tl.to(sheet, { y: '0%', duration: 0.9, ease: 'power3.inOut' }, 0);
     tl.to({}, { duration: 0.45 }, 0.9);
-    var jumped = false;
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
@@ -571,14 +590,7 @@ window.Cbx300Finish = (function () {
       animation: tl,
       anticipatePin: 1,
       refreshPriority: -5,
-      onToggle: function (self) { pinOn(self.isActive); },
-      onLeave: function (self) {
-        if (jumped || self.direction < 0) return;
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        if (window.scrollY < max - 120) return;
-        jumped = true;
-        window.dispatchEvent(new CustomEvent('cbx-open-next'));
-      }
+      onToggle: function (self) { pinOn(self.isActive); }
     });
     markBeats(section, tl.duration(), [0.95]);
     motion.tweens.push(tl);
