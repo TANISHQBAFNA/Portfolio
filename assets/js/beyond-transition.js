@@ -65,7 +65,17 @@
     } catch (err) { /* ignore */ }
   }
 
-  if (isMultiverse && hasParam('beyond')) {
+  function hasOpen() {
+    try {
+      return new URLSearchParams(location.search).has('open');
+    } catch (err) {
+      return /[?&]open=/.test(location.search);
+    }
+  }
+
+  /* Multiverse dark arrivals play the portal once. ?beyond=1 is the same
+     arrival, not a second play. Review ?open= links skip it. */
+  if (isMultiverse && html.classList.contains('is-dark') && !hasOpen()) {
     html.classList.add('is-beyond-enter');
     window.__beyondPortal.needed = true;
   }
@@ -206,26 +216,107 @@
     });
   }
 
+  function dropMvCover() {
+    html.classList.remove('is-mv-skin-pending');
+    var cover = document.getElementById('mv-fouc-cover');
+    if (cover && cover.parentNode) cover.parentNode.removeChild(cover);
+  }
+
+  function portalSheetReady() {
+    var nodes = document.querySelectorAll('link[href*="beyond-transition.css"]');
+    var i;
+    for (i = 0; i < nodes.length; i += 1) {
+      try {
+        if (nodes[i].sheet && nodes[i].sheet.cssRules && nodes[i].sheet.cssRules.length > 5) return true;
+      } catch (err) { /* sheet still loading */ }
+    }
+    return false;
+  }
+
+  function pageLoaded() {
+    return document.readyState === 'complete';
+  }
+
+  function handoffToCurtain(seam) {
+    html.classList.remove('is-beyond-crossing', 'is-beyond-to-glitch', 'is-beyond-to-stable', 'is-beyond-enter');
+    document.body.classList.remove('is-beyond-crossing');
+    window.__beyondPortal.release = function () {
+      if (!seam) return;
+      if (reduceMotion.matches) {
+        seam.classList.add('is-void-fade');
+        window.setTimeout(function () {
+          seam.className = 'beyond-seam';
+        }, FADE_MS);
+        return;
+      }
+      seam.className = 'beyond-seam';
+    };
+    markPortalDone();
+  }
+
+  function afterMinAndLoad(seam, minMs, then) {
+    var start = Date.now();
+    function tick() {
+      var wait = minMs - (Date.now() - start);
+      if (wait > 0) {
+        window.setTimeout(tick, wait);
+        return;
+      }
+      if (!pageLoaded()) {
+        seam.classList.add('is-portal-hold');
+        html.classList.remove('is-beyond-crossing', 'is-beyond-to-glitch');
+        document.body.classList.remove('is-beyond-crossing');
+        window.addEventListener('load', then, { once: true });
+        return;
+      }
+      then();
+    }
+    tick();
+  }
+
+  function armSeam(phaseClass) {
+    var seam = ensureOverlay();
+    fillStorm();
+    fillShards();
+    seam.className = 'beyond-seam is-active is-alive ' + phaseClass;
+    html.classList.add('is-beyond-crossing');
+    document.body.classList.add('is-beyond-crossing');
+    if (phaseClass.indexOf('arrive') !== -1) {
+      html.classList.add('is-beyond-to-glitch');
+      html.classList.remove('is-beyond-to-stable');
+    }
+    dropMvCover();
+    return seam;
+  }
+
   function handleArrival() {
     if (!(isMultiverse && html.classList.contains('is-beyond-enter'))) {
       markPortalDone();
+      return;
+    }
+    if (!portalSheetReady()) {
+      window.setTimeout(handleArrival, 16);
       return;
     }
 
     window.setTimeout(function () { stripParams(['beyond']); }, 0);
 
     if (reduceMotion.matches) {
-      runPhase('is-fade-out', FADE_MS, function () {
-        html.classList.remove('is-beyond-enter');
-        markPortalDone();
-      });
+      var fade = ensureOverlay();
+      fade.className = 'beyond-seam is-active is-void-hold';
+      dropMvCover();
+      afterMinAndLoad(fade, 0, function () { handoffToCurtain(fade); });
       return;
     }
 
-    runPhase('is-portal-arrive', ARRIVE_MS, function () {
-      html.classList.remove('is-beyond-enter');
-      markPortalDone();
-    });
+    var seam = armSeam('is-portal-arrive');
+    window.setTimeout(function () {
+      if (!seam.classList.contains('is-active')) return;
+      fillStorm();
+      fillShards();
+      seam.classList.add('is-pulse');
+    }, Math.floor(ARRIVE_MS * 0.42));
+    afterMinAndLoad(seam, ARRIVE_MS, function () { handoffToCurtain(seam); });
   }
 
   function boot() {

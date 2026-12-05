@@ -19,6 +19,8 @@
       cardTitle: 'SME Banking',
       cardCaption: 'Intellect · Fintech · Money flows that finish',
       cardImage: 'assets/img/work/cin-work-sme.png',
+      cardImageDark: 'assets/img/work/cin-work-sme-mvdark.png',
+      cardSrcsetDark: 'assets/img/work/cin-work-sme-mvdark.png 1x, assets/img/work/cin-work-sme-mvdark@2x.png 2x',
       tone: 'cream',
       studyTemplate: 'cbx300'
     },
@@ -48,6 +50,10 @@
     found.cardCaption = spec.cardCaption;
     found.cardImage = spec.cardImage;
     found.cover = spec.cardImage;
+    if (spec.cardImageDark) {
+      found.cardImageDark = spec.cardImageDark;
+      found.cardSrcsetDark = spec.cardSrcsetDark;
+    }
     found.bentoTone = spec.tone;
     if (spec.studyTemplate) found.studyTemplate = spec.studyTemplate;
     return found;
@@ -320,9 +326,24 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 
+  function syncWorkCards(dark) {
+    var useDark = !!dark && !html.classList.contains('is-print');
+    document.querySelectorAll('[data-card-dark]').forEach(function (image) {
+      if (useDark) {
+        image.src = image.dataset.cardDark;
+        if (image.dataset.cardDarkSet) image.srcset = image.dataset.cardDarkSet;
+      } else {
+        image.src = image.dataset.cardLight;
+        image.removeAttribute('srcset');
+      }
+    });
+  }
+
   function applyTheme(dark) {
     html.classList.toggle('is-dark', !!dark);
     html.classList.toggle('is-print', !dark);
+    syncWorkCards(dark);
+    if (window.FolderCard && window.FolderCard.syncSmeBanners) window.FolderCard.syncSmeBanners();
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#0e1018' : '#f3eee4');
     var btn = document.querySelector('[data-theme-toggle]');
@@ -333,15 +354,31 @@
   }
 
   function wireTheme() {
-    applyTheme(systemDark());
+    var themeMatch = location.search.match(/[?&]theme=(dark|light)(?:&|$)/);
+    var lockedDark = html.classList.contains('is-mv-default');
+    var saved = themeMatch ? themeMatch[1] : null;
+    var dark;
+    if (lockedDark) {
+      dark = true;
+    } else if (themeMatch) {
+      dark = themeMatch[1] === 'dark';
+    } else {
+      if (!saved) {
+        try { saved = sessionStorage.getItem('tb-world-theme'); } catch (err) { saved = null; }
+      }
+      dark = saved ? saved === 'dark' : systemDark();
+    }
+    applyTheme(dark);
     var btn = document.querySelector('[data-theme-toggle]');
     if (btn) {
       btn.addEventListener('click', function () {
         applyTheme(!html.classList.contains('is-dark'));
       });
     }
+    if (lockedDark || themeMatch) return;
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     function onSystem(e) {
+      if (saved) return;
       applyTheme(e.matches);
     }
     if (media.addEventListener) media.addEventListener('change', onSystem);
@@ -916,6 +953,12 @@
 
     function startCurtain() {
       if (curtainEl) curtainEl.style.visibility = '';
+      var gate = window.__beyondPortal;
+      if (gate && typeof gate.release === 'function') {
+        var release = gate.release;
+        gate.release = null;
+        release();
+      }
       playCurtain(function () {
         fitHeroType();
         if (!/[?&]open=/.test(location.search)) enableHomeScroll();
@@ -924,17 +967,28 @@
 
     function afterPortal(fn) {
       var gate = window.__beyondPortal;
-      if (!gate || !gate.needed || gate.done) {
+      var waitLoad = !/[?&]open=/.test(location.search);
+      var started = false;
+      function go() {
+        if (started) return;
+        if (waitLoad && document.readyState !== 'complete') {
+          window.addEventListener('load', go, { once: true });
+          return;
+        }
+        started = true;
         fn();
+      }
+      if (!gate || !gate.needed || gate.done) {
+        go();
         return;
       }
-      gate.waiters.push(fn);
+      gate.waiters.push(go);
       window.setTimeout(function () {
         if (!gate.done) {
           gate.done = true;
-          fn();
+          go();
         }
-      }, 2200);
+      }, 8000);
     }
 
     afterPortal(startCurtain);
