@@ -37,7 +37,7 @@ window.Cbx300Answers = (function () {
   var DEST = { x: 48, w: 880, cy: 470 };
   var NCOL = { left: 900, width: 480 };
   var NCOL_PHONE = { left: 560, width: 820 };
-  var SCRUB = 1.0;
+  var SCRUB = 0.6;
   /* Scrub smoothing is bypassed only for a true jump (deep link, anchor);
      a fast wheel stays smoothed so the glide never turns into a cut. */
   var JUMP = 0.2;
@@ -1146,14 +1146,13 @@ window.Cbx300Answers = (function () {
               beat += HOLD;
             }
           });
-          T = beat + 0.4;
+          T = beat;
         } else {
           pullBack(tl, l, P, hud, hudWide, B);
-          T = B + BACK + 0.6;
+          T = B + BACK;
         }
       }(k));
     }
-    tl.to({}, { duration: 0.6 }, T);
     section._cbxWins = chWin;
     section._cbxSnapWins = snapWins;
     section._cbxScenes = scenes;
@@ -1338,7 +1337,6 @@ window.Cbx300Answers = (function () {
       pinSpacing: true,
       pinType: 'fixed',
       scrub: SCRUB,
-      snap: settleSnap(section, tl),
       animation: tl,
       invalidateOnRefresh: false,
       anticipatePin: 1,
@@ -1611,7 +1609,6 @@ window.Cbx300Answers = (function () {
         T = E + 0.8;
       }
     });
-    tl.to({}, { duration: 0.5 }, T);
     section._cbxWins = chWin;
     section._cbxSnapWins = snapWins;
     section._cbxScenes = scenes;
@@ -1624,7 +1621,6 @@ window.Cbx300Answers = (function () {
       pinSpacing: true,
       pinType: 'fixed',
       scrub: SCRUB,
-      snap: settleSnap(section, tl),
       animation: tl,
       refreshPriority: pinPriority(section),
       onToggle: function (self) {

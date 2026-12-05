@@ -10,14 +10,27 @@ window.Cbx300Finish = (function () {
   var STAGE_W = 1440;
   var STAGE_H = 900;
   var PX = 170;
-  var SCRUB = 1.0;
+  var SCRUB = 0.6;
+  var FADE = 0.42;
 
   var motion = { triggers: [], tweens: [], reduce: false };
 
   var STEPS = [
-    { src: 's04-grow-1-home-min.png', alt: 'CBX300 phone · Add beneficiary', cap: 'Just Add Beneficiary, DEWA, SEWA and a card offer.' },
-    { src: 's04-grow-2-home.png', alt: 'CBX300 phone · Send money', cap: 'Send Money shows saved people. DEWA is on Autopay.' },
-    { src: 's04-grow-3-multi-entity.png', alt: 'CBX300 phone · More than one business', cap: 'Her next business sits beside Cashflow. My Task lists Oliver Davis.' }
+    {
+      src: 's04-grow-1-home-min.png',
+      alt: 'CBX300 phone · Cashflow',
+      cap: 'Balance first. Cashflow shows what is available, with Earnings and Spendings right under it, so she reads her position in one glance.'
+    },
+    {
+      src: 's04-grow-2-home.png',
+      alt: 'CBX300 phone · Send money',
+      cap: 'Send Money shows saved people, so a repeat payment is one tap, not a search.'
+    },
+    {
+      src: 's04-grow-3-multi-entity.png',
+      alt: 'CBX300 phone · More than one business',
+      cap: 'Her next business sits beside Cashflow. My Task lists Oliver Davis in the same place she already looks.'
+    }
   ];
 
   var TRUST = [
@@ -200,31 +213,42 @@ window.Cbx300Finish = (function () {
     section.setAttribute('data-cbx-section', '04');
     section.setAttribute('data-cbx-live', '');
     section.setAttribute('data-cbx-grow', '');
-    section.setAttribute('aria-label', 'She grows, the app grows');
+    section.setAttribute('aria-label', 'The app grows with her');
     var stage = el('div', 'cbx-s04__fit');
-    var kicker = el('p', 'cbx-s04__kicker');
+    var copy = el('div', 'cbx-s04__copy');
+    var kicker = el('p', 'hero__kicker cbx-s04__kicker');
     kicker.appendChild(el('span', 'cbx-s04__num', '04'));
     kicker.appendChild(document.createTextNode(' · The app grows with her'));
-    stage.appendChild(kicker);
+    copy.appendChild(kicker);
     var h2 = el('h2', 'cbx-s04__title', 'Her business got bigger. The app kept up.');
     if (document.documentElement.classList.contains('is-multiverse')) {
       h2.classList.add('glitch');
       h2.setAttribute('data-text', h2.textContent);
       h2.setAttribute('data-latin', h2.textContent);
     }
+    copy.appendChild(h2);
+    copy.appendChild(el('p', 'hero__support cbx-s04__lead', 'As Aisha\u2019s business grows, the home screen does not get busier. The same layout keeps her money first, then the people she pays, then the bills that repeat. New tools appear as she needs them, in the places she already looks.'));
+    var list = el('ol', 'cbx-s04__beats');
+    STEPS.forEach(function (item, i) {
+      var li = el('li', 'cbx-s04__beat' + (i ? '' : ' is-on'));
+      li.setAttribute('data-beat', String(i));
+      li.appendChild(el('span', 'cbx-s04__n', '0' + (i + 1)));
+      li.appendChild(el('span', 'cbx-s04__words', item.cap));
+      list.appendChild(li);
+    });
+    copy.appendChild(list);
     var device = phoneGroup(STEPS.map(function (item) {
       return { src: item.src, alt: item.alt };
     }));
     device.classList.add('cbx-s04__phone');
-    var caps = el('div', 'cbx-s04__caps');
-    STEPS.forEach(function (item, i) {
-      var cap = el('p', 'cbx-s04__cap' + (i ? '' : ' is-on'), item.cap);
-      cap.setAttribute('data-cap', String(i));
-      caps.appendChild(cap);
-    });
-    stage.appendChild(h2);
-    stage.appendChild(device);
-    stage.appendChild(caps);
+    var phoneCol = el('div', 'cbx-s04__stage');
+    phoneCol.appendChild(device);
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'cbx-s04__pointers');
+    svg.setAttribute('aria-hidden', 'true');
+    stage.appendChild(svg);
+    stage.appendChild(copy);
+    stage.appendChild(phoneCol);
     section.appendChild(stage);
     return section;
   }
@@ -330,15 +354,53 @@ window.Cbx300Finish = (function () {
     });
   }
 
+  function growIndex(progress, n) {
+    if (n <= 1) return 0;
+    if (progress >= 1) return n - 1;
+    return Math.min(n - 1, Math.floor(progress * n + 0.0001));
+  }
+
   function showGrow(section, index) {
     var pics = section.querySelectorAll('.cbx-s04__phone .cbx-fin__pic');
-    var caps = section.querySelectorAll('.cbx-s04__cap');
+    var beats = section.querySelectorAll('.cbx-s04__beat');
     Array.prototype.forEach.call(pics, function (pic, i) {
       pic.style.opacity = i === index ? '1' : '0';
     });
-    Array.prototype.forEach.call(caps, function (cap, i) {
-      cap.classList.toggle('is-on', i === index);
+    Array.prototype.forEach.call(beats, function (beat, i) {
+      beat.classList.toggle('is-on', i === index);
+      beat.style.opacity = i === index ? '1' : '0.45';
     });
+  }
+
+  function placePointers(section) {
+    var svg = section.querySelector('.cbx-s04__pointers');
+    var fitEl = section.querySelector('.cbx-s04__fit');
+    var phone = section.querySelector('.cbx-s04__phone');
+    var words = section.querySelector('.cbx-s04__beat.is-on .cbx-s04__words');
+    if (!svg || !fitEl || !phone || !words) return;
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
+    if (narrow) {
+      svg.setAttribute('hidden', '');
+      svg.textContent = '';
+      return;
+    }
+    svg.removeAttribute('hidden');
+    var root = fitEl.getBoundingClientRect();
+    var pr = phone.getBoundingClientRect();
+    var lines = words.getClientRects();
+    var count = Math.min(2, lines.length);
+    var markup = '';
+    var i;
+    for (i = 0; i < count; i += 1) {
+      var r = lines[i];
+      var x1 = pr.left - root.left;
+      var y1 = (pr.top + pr.height * (0.42 + i * 0.16)) - root.top;
+      var x2 = r.right - root.left + 12;
+      var y2 = (r.top + r.height / 2) - root.top;
+      markup += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" />';
+    }
+    svg.setAttribute('viewBox', '0 0 ' + root.width + ' ' + root.height);
+    svg.innerHTML = markup;
   }
 
   function bindGrow(section) {
@@ -348,27 +410,31 @@ window.Cbx300Finish = (function () {
     showGrow(section, 0);
     if (motion.reduce || !gsap) {
       section.classList.add('is-static');
+      placePointers(section);
       return;
     }
     var pics = section.querySelectorAll('.cbx-s04__phone .cbx-fin__pic');
-    var caps = section.querySelectorAll('.cbx-s04__cap');
-    if (pics.length < 3 || caps.length < 3) return;
+    var beats = section.querySelectorAll('.cbx-s04__beat');
+    if (pics.length < 2 || beats.length < 2) return;
+    var n = pics.length;
+    gsap.set(pics, { opacity: 0 });
+    gsap.set(pics[0], { opacity: 1 });
+    gsap.set(beats, { opacity: 0.45 });
+    gsap.set(beats[0], { opacity: 1 });
     var tl = gsap.timeline({ paused: true });
-    tl.to({}, { duration: 1.4 }, 0);
-    tl.to(pics[0], { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, 1.5);
-    tl.to(pics[1], { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 1.5);
-    tl.to(caps[0], { opacity: 0, duration: 0.35, ease: 'sine.inOut' }, 1.45);
-    tl.to(caps[1], { opacity: 1, duration: 0.45, ease: 'power3.out' }, 1.65);
-    tl.to({}, { duration: 2.2 }, 2.1);
-    tl.to(pics[1], { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, 4.4);
-    tl.to(pics[2], { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 4.4);
-    tl.to(caps[1], { opacity: 0, duration: 0.35, ease: 'sine.inOut' }, 4.35);
-    tl.to(caps[2], { opacity: 1, duration: 0.45, ease: 'power3.out' }, 4.55);
-    tl.to({}, { duration: 2.2 }, 5.0);
+    var i;
+    for (i = 0; i < n - 1; i += 1) {
+      var at = (i + 1) - FADE / 2;
+      tl.to(pics[i], { opacity: 0, duration: FADE, ease: 'sine.inOut' }, at);
+      tl.to(pics[i + 1], { opacity: 1, duration: FADE, ease: 'sine.inOut' }, at);
+      tl.to(beats[i], { opacity: 0.45, duration: FADE, ease: 'sine.inOut' }, at);
+      tl.to(beats[i + 1], { opacity: 1, duration: FADE, ease: 'sine.inOut' }, at);
+    }
+    tl.to({}, { duration: 0.01 }, n);
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: function () { return '+=' + Math.round(tl.duration() * PX); },
+      end: function () { return '+=' + Math.round((window.innerHeight || 800) * n); },
       pin: true,
       pinSpacing: true,
       pinType: 'fixed',
@@ -376,12 +442,26 @@ window.Cbx300Finish = (function () {
       animation: tl,
       anticipatePin: 1,
       refreshPriority: -2,
-      snap: beatSnap(section),
-      onToggle: function (self) { pinOn(self.isActive); }
+      onToggle: function (self) { pinOn(self.isActive); },
+      onUpdate: function (self) {
+        var idx = growIndex(self.progress, n);
+        Array.prototype.forEach.call(beats, function (beat, bi) {
+          beat.classList.toggle('is-on', bi === idx);
+        });
+        placePointers(section);
+      }
     });
-    markBeats(section, tl.duration(), [0.7, 3.1, 5.8]);
+    markBeats(section, tl.duration(), [0.5, 1.5, 2.5].slice(0, n));
     motion.tweens.push(tl);
     motion.triggers.push(st);
+    placePointers(section);
+    if (!motion.onResize) {
+      motion.onResize = function () {
+        var grow = document.querySelector('[data-cbx-grow]');
+        if (grow) placePointers(grow);
+      };
+      window.addEventListener('resize', motion.onResize);
+    }
   }
 
   function bindRole(section) {
@@ -404,47 +484,47 @@ window.Cbx300Finish = (function () {
     gsap.set(role, { opacity: 0, y: 40 });
     var tl = gsap.timeline({ paused: true });
     var beats;
+    var units;
     var narrow = window.matchMedia && window.matchMedia('(max-width: 859px)').matches;
     if (narrow && illos.length > 1) {
-      /* Phones stack at this width, so one snap was jumping from the
-         first answer to Role. Each answer gets its own held beat. */
+      /* One viewport per answer, then one for the role. The pin ends
+         when the role beat ends. */
       beats = [];
-      var t = 0.2;
+      units = illos.length + 1;
       var i;
+      tl.set(illos[0], { opacity: 1, y: 0 }, 0);
       for (i = 0; i < illos.length; i += 1) {
+        var at = i;
         if (i) {
-          tl.to(illos[i - 1], { opacity: 0, y: -12, duration: 0.35, ease: 'power2.inOut' }, t);
-          tl.to(answers[i - 1], { opacity: 0, duration: 0.3, ease: 'power2.inOut' }, t);
-          t += 0.32;
+          tl.to(illos[i - 1], { opacity: 0, y: -12, duration: FADE, ease: 'sine.inOut' }, at);
+          tl.to(answers[i - 1], { opacity: 0, duration: FADE, ease: 'sine.inOut' }, at);
+          tl.to(illos[i], { opacity: 1, y: 0, duration: FADE, ease: 'sine.inOut' }, at);
         }
-        tl.to(illos[i], { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, t);
-        tl.to(strikes[i], { scaleX: 1, duration: 0.4, ease: 'sine.inOut' }, t + 0.25);
-        tl.to(answers[i], { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, t + 0.35);
-        var held = t + 0.95;
-        beats.push(held);
-        tl.to({}, { duration: 1.6 }, held);
-        t = held + 1.6;
+        tl.to(strikes[i], { scaleX: 1, duration: FADE, ease: 'sine.inOut' }, at + 0.12);
+        tl.to(answers[i], { opacity: 1, y: 0, duration: FADE, ease: 'sine.inOut' }, at + 0.16);
+        beats.push(at + 0.5);
       }
-      tl.to(worry, { opacity: 0, duration: 0.4, ease: 'power2.inOut' }, t);
-      tl.to(role, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, t + 0.15);
-      tl.fromTo(rows, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: 'power3.out' }, t + 0.4);
-      beats.push(t + 1.2);
-      tl.to({}, { duration: 1.6 }, t + 1.2);
+      var roleAt = illos.length;
+      tl.to(worry, { opacity: 0, duration: FADE, ease: 'sine.inOut' }, roleAt);
+      tl.to(role, { opacity: 1, y: 0, duration: FADE, ease: 'sine.inOut' }, roleAt);
+      tl.fromTo(rows, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: FADE, stagger: 0.04, ease: 'sine.inOut' }, roleAt + 0.1);
+      beats.push(roleAt + 0.5);
+      tl.to({}, { duration: 0.01 }, units);
     } else {
-      tl.to(illos, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.15 }, 0.2);
-      tl.to(strikes, { scaleX: 1, duration: 0.6, ease: 'sine.inOut', stagger: 0.1 }, 1.1);
-      tl.to(answers, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.1 }, 1.5);
-      tl.to({}, { duration: 2.2 }, 2.2);
-      tl.to(worry, { x: -80, opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 4.4);
-      tl.to(role, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 4.7);
-      tl.fromTo(rows, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 5.1);
-      tl.to({}, { duration: 2.4 }, 6.0);
-      beats = [2.6, 6.6].filter(function (beat) { return beat < tl.duration() - 0.1; });
+      units = 2;
+      tl.set(illos, { opacity: 1, y: 0 }, 0);
+      tl.set(answers, { opacity: 1, y: 0 }, 0);
+      tl.set(strikes, { scaleX: 1 }, 0);
+      tl.to(worry, { opacity: 0, duration: FADE, ease: 'sine.inOut' }, 1 - FADE / 2);
+      tl.to(role, { opacity: 1, y: 0, duration: FADE, ease: 'sine.inOut' }, 1 - FADE / 2);
+      tl.fromTo(rows, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: FADE, stagger: 0.04, ease: 'sine.inOut' }, 1);
+      tl.to({}, { duration: 0.01 }, 2);
+      beats = [0.5, 1.5];
     }
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: function () { return '+=' + Math.round(tl.duration() * PX); },
+      end: function () { return '+=' + Math.round((window.innerHeight || 800) * units); },
       pin: true,
       pinSpacing: true,
       pinType: 'fixed',
@@ -452,7 +532,6 @@ window.Cbx300Finish = (function () {
       animation: tl,
       anticipatePin: 1,
       refreshPriority: -4,
-      snap: beatSnap(section),
       onToggle: function (self) { pinOn(self.isActive); }
     });
     markBeats(section, tl.duration(), beats);
@@ -492,7 +571,6 @@ window.Cbx300Finish = (function () {
       animation: tl,
       anticipatePin: 1,
       refreshPriority: -5,
-      snap: beatSnap(section),
       onToggle: function (self) { pinOn(self.isActive); },
       onLeave: function (self) {
         if (jumped || self.direction < 0) return;
@@ -547,6 +625,10 @@ window.Cbx300Finish = (function () {
 
   function kill() {
     pinOn(false);
+    if (motion.onResize) {
+      window.removeEventListener('resize', motion.onResize);
+      motion.onResize = null;
+    }
     motion.tweens.forEach(function (tl) { if (tl && tl.kill) tl.kill(); });
     motion.triggers.forEach(function (st) { if (st && st.kill) st.kill(); });
     motion.tweens = [];

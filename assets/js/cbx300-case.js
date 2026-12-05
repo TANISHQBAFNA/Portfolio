@@ -119,12 +119,11 @@ window.Cbx300Case = (function () {
      after dock (~0.18vh of fully-shown 01). Trackpad inertia from the
      rise then landed on 02. Hold 01 after the pin docks; space each
      stage so one flick cannot skip it. */
-  var STAGE_HOLD = 0.55;
-  var TRANS_12 = 0.64;
-  var TRANS_23 = 0.96;
-  /* Chapter 03 dwells the same 0.55vh as 01 and 02. The snap sits in
-     the middle of that hold, so the pin does not end on the 03 pose
-     and one gesture cannot carry S03 up while 03 is still arriving. */
+  /* One viewport of reading per stage. The crossfade is the short
+     transition between them. The pin ends when stage 03's hold ends. */
+  var STAGE_HOLD = 1;
+  var TRANS_12 = 0.42;
+  var TRANS_23 = 0.42;
   var MORPH_VH = STAGE_HOLD * 3 + TRANS_12 + TRANS_23;
   /* Stages 01–02 only. 60 local units inside the 1.16 cast scale is
      ~70px on screen. Legs shorten by the same amount so the feet stay
@@ -1981,11 +1980,8 @@ window.Cbx300Case = (function () {
 
     function onWheel(event) {
       if (event.ctrlKey || event.metaKey) return;
-      /* Section 03 owns the wheel while its pin is active. Past S02 the
-         native document scroller must keep moving — do not preventDefault. */
-      if (document.documentElement.classList.contains('is-cbx-ans-pin')) return;
-      if (document.documentElement.classList.contains('is-cbx-finish-pin')) return;
-      handleDelta(wheelPixels(event), event);
+      /* Native scroll stays native. The pin scrubs with the document. */
+      return;
     }
 
     function keyDir(event) {
@@ -1997,6 +1993,8 @@ window.Cbx300Case = (function () {
 
     function onKey(event) {
       if (motion.reduce) return;
+      /* Arrows and space stay native. They are not a stage stepper. */
+      return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       var dir = keyDir(event);
       if (!dir) return;
@@ -2062,11 +2060,8 @@ window.Cbx300Case = (function () {
 
     function onTouchMove(event) {
       if (!ctrl.touchOn || motion.reduce || !event.touches || event.touches.length !== 1) return;
-      var y = event.touches[0].clientY;
-      var dy = ctrl.touchY - y;
-      ctrl.touchY = y;
-      if (!dy) return;
-      handleDelta(dy, event);
+      /* Touch scroll stays native. */
+      return;
     }
 
     function onTouchEnd() {
@@ -2215,7 +2210,7 @@ window.Cbx300Case = (function () {
         },
         pin: true,
         pinSpacing: true,
-        scrub: true,
+        scrub: 0.6,
         invalidateOnRefresh: true,
         anticipatePin: 1,
         refreshPriority: 1,
@@ -2411,11 +2406,9 @@ window.Cbx300Case = (function () {
   /* One story beat per gesture for S03–S06 and the end curtain.
      The caller supplies the settled scroll positions. A flick's extra
      deltas are swallowed while the beat eases in; they are not queued. */
-  function installBeatWheel(key, api) {
-    if (!motion.beatApis) motion.beatApis = {};
-    motion.beatApis[key] = api;
-    if (motion.beatWheelBound) return;
-    motion.beatWheelBound = true;
+  function installBeatWheel() {
+    /* Beats follow native scroll. Nothing here calls preventDefault. */
+    return;
     var travel = 0;
     var travelT0 = 0;
     var tween = null;
