@@ -403,14 +403,44 @@ window.Cbx300Finish = (function () {
     gsap.set(answers, { opacity: 0, y: 16 });
     gsap.set(role, { opacity: 0, y: 40 });
     var tl = gsap.timeline({ paused: true });
-    tl.to(illos, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.15 }, 0.2);
-    tl.to(strikes, { scaleX: 1, duration: 0.6, ease: 'sine.inOut', stagger: 0.1 }, 1.1);
-    tl.to(answers, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.1 }, 1.5);
-    tl.to({}, { duration: 2.2 }, 2.2);
-    tl.to(worry, { x: -80, opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 4.4);
-    tl.to(role, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 4.7);
-    tl.fromTo(rows, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 5.1);
-    tl.to({}, { duration: 2.4 }, 6.0);
+    var beats;
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 859px)').matches;
+    if (narrow && illos.length > 1) {
+      /* Phones stack at this width, so one snap was jumping from the
+         first answer to Role. Each answer gets its own held beat. */
+      beats = [];
+      var t = 0.2;
+      var i;
+      for (i = 0; i < illos.length; i += 1) {
+        if (i) {
+          tl.to(illos[i - 1], { opacity: 0, y: -12, duration: 0.35, ease: 'power2.inOut' }, t);
+          tl.to(answers[i - 1], { opacity: 0, duration: 0.3, ease: 'power2.inOut' }, t);
+          t += 0.32;
+        }
+        tl.to(illos[i], { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, t);
+        tl.to(strikes[i], { scaleX: 1, duration: 0.4, ease: 'sine.inOut' }, t + 0.25);
+        tl.to(answers[i], { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, t + 0.35);
+        var held = t + 0.95;
+        beats.push(held);
+        tl.to({}, { duration: 1.6 }, held);
+        t = held + 1.6;
+      }
+      tl.to(worry, { opacity: 0, duration: 0.4, ease: 'power2.inOut' }, t);
+      tl.to(role, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, t + 0.15);
+      tl.fromTo(rows, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: 'power3.out' }, t + 0.4);
+      beats.push(t + 1.2);
+      tl.to({}, { duration: 1.6 }, t + 1.2);
+    } else {
+      tl.to(illos, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.15 }, 0.2);
+      tl.to(strikes, { scaleX: 1, duration: 0.6, ease: 'sine.inOut', stagger: 0.1 }, 1.1);
+      tl.to(answers, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.1 }, 1.5);
+      tl.to({}, { duration: 2.2 }, 2.2);
+      tl.to(worry, { x: -80, opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 4.4);
+      tl.to(role, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 4.7);
+      tl.fromTo(rows, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 5.1);
+      tl.to({}, { duration: 2.4 }, 6.0);
+      beats = [2.6, 6.6].filter(function (beat) { return beat < tl.duration() - 0.1; });
+    }
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
@@ -425,9 +455,7 @@ window.Cbx300Finish = (function () {
       snap: beatSnap(section),
       onToggle: function (self) { pinOn(self.isActive); }
     });
-    markBeats(section, tl.duration(), [2.6, 6.6].filter(function (t) {
-      return t < tl.duration() - 0.1;
-    }));
+    markBeats(section, tl.duration(), beats);
     motion.tweens.push(tl);
     motion.triggers.push(st);
   }

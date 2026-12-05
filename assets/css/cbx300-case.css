@@ -3884,6 +3884,8 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
   .cbx-s04__caps { width: 100%; }
   .cbx-s04__kicker { margin-top: 0; }
   .cbx-s06__proof.device-iphone { --dw: 200px; }
+  .cbx-s06__illos { display: grid; justify-items: center; }
+  .cbx-s06__illo { grid-area: 1 / 1; width: min(100%, 280px); margin: 0; }
   .cbx-s06__svg { height: 64px; }
   .cbx-s06__svg svg,
   .cbx-s06__art { height: 64px; }
