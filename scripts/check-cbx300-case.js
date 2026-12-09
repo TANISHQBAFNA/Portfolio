@@ -72,15 +72,15 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s138') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.css?v=s139') !== -1, 'index.html missing growth cache-bust');
   assert.ok(index.indexOf('cbx300-case.js?v=s104') !== -1, 'index.html missing growth js cache-bust');
-  assert.ok(index.indexOf('cbx300-answers.js?v=s43') !== -1, 'index.html missing answers module');
-  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv22') !== -1, 'index.html must load the Multiverse case skin');
+  assert.ok(index.indexOf('cbx300-answers.js?v=s44') !== -1, 'index.html missing answers module');
+  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv23') !== -1, 'index.html must load the Multiverse case skin');
   assert.ok(index.indexOf('cbx300-finish.js?v=s18') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s138') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s139') !== -1, 'multiverse missing growth css cache-bust');
   assert.ok(mvIndex.indexOf('cbx300-case.js?v=s104') !== -1, 'multiverse missing growth cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s43') !== -1, 'multiverse missing answers module');
-  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv22') !== -1, 'multiverse missing case skin');
+  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s44') !== -1, 'multiverse missing answers module');
+  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv23') !== -1, 'multiverse missing case skin');
   assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s18') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
@@ -260,9 +260,8 @@ check('Section 03 camera into the screen, phone-hero then both', function () {
   assert.ok(answers.indexOf('Payday') === -1, 'invented payday chip must be gone');
   assert.ok(answers.indexOf('s03-ch1-phone-invoices') === -1, 'invented invoices screen must be gone');
   assert.ok(answers.indexOf('s03-ch2-phone-set-aside') === -1 && answers.indexOf('s03-ch2-phone-payday') === -1, 'invented cash-plan screens must be gone');
-  assert.ok(answers.indexOf('PX_PER_SEC') !== -1, 'prototype timing missing');
-  assert.ok(answers.indexOf('var ZOOM = 2.1') !== -1, 'zoom duration must match prototype');
-  assert.ok(answers.indexOf('var HOLD = 5.3') !== -1, 'hold duration must match prototype');
+  assert.ok(answers.indexOf('var STEP_VH = 0.6') !== -1, 'one answer is 60vh of scroll');
+  assert.ok(answers.indexOf('scale:') === -1, 'the answers camera does not scale');
   assert.ok(answers.indexOf('prefers-reduced-motion') !== -1, 'reduced motion path missing');
   assert.ok(css.indexOf('.cbx-ans__scene.is-phone .cbx-phone') !== -1, 'phone-hero layering missing');
   assert.ok(css.indexOf('.cbx-ans__scene.is-phone .cbx-desk') !== -1, 'dimmed desktop slot missing');
@@ -280,10 +279,10 @@ check('Section 03 camera into the screen, phone-hero then both', function () {
   assert.ok(css.indexOf('font-size: 44px') !== -1, 'chapter title must be 44px Newsreader on the stage');
   assert.ok(css.indexOf('text-overflow: ellipsis') === -1, 'client names must not ellipsize');
   assert.ok(/var SCRUB = true;/.test(answers), 'timeline scrub is 1:1; Lenis eases the wheel');
-  assert.ok(answers.indexOf('function settleSnap') !== -1, 'settle helper stays in the file');
-  assert.ok(answers.indexOf('snap: settleSnap(section, tl)') === -1, 'S03 scrub must not snap');
+  assert.ok(answers.indexOf('function settleSnap') === -1, 'snap windows are gone');
+  assert.ok(answers.indexOf('snap:') === -1, 'S03 scrub must not snap');
   assert.ok(answers.indexOf('var SCRUB = true') !== -1, 'S03 scrub is true');
-  assert.ok(answers.indexOf('BACK') !== -1 && answers.indexOf('k < layers.length - 1') !== -1, 'chapters share the pull-back');
+  assert.ok(answers.indexOf('function showChapter') !== -1, 'a worry change is a crossfade, not a pull-back');
   assert.ok(pages.indexOf('y >= st.end - 1 && dy > 0') === -1, 'S02 does not swallow the wheel at the last stage');
   assert.ok(mvCase.indexOf('html.is-multiverse.is-dark .cbx-ans {') !== -1, 'Multiverse answers skin missing');
   assert.ok(mvCase.indexOf('.cbx-phone__bezel') === -1, 'Multiverse must not restyle the cream phone');
@@ -356,13 +355,13 @@ check('Section 03 presents one question and one short line per pointer', functio
     assert.ok(!p.why && !p.not && !p.gain, 'essay fields must be gone at ' + (i + 1));
   });
   assert.ok(answers.indexOf('The design decision') === -1 && answers.indexOf('Why it works') === -1 && answers.indexOf('What we didn’t do') === -1, 'essay labels must be gone');
-  assert.ok(answers.indexOf('function addSteps') !== -1, 'one shared step sequencer');
-  assert.ok(/var STEP = 5/.test(answers), 'about one screen of scroll per point');
-  assert.ok(answers.indexOf('stagger: 0.07') !== -1, 'new text lines stagger in');
-  assert.ok(answers.indexOf("ease: 'power3.out'") !== -1, 'long soft ease for text');
-  assert.ok(/var GLIDE = 1\.[0-2]/.test(answers), 'camera glide between targets is 0.9–1.2s');
-  assert.ok(answers.indexOf('immediateRender: false') !== -1, 'step tweens are deterministic fromTo');
-  assert.ok(answers.indexOf('buildPoses') !== -1, 'a camera pose per pointer');
+  assert.ok(answers.indexOf('function bindStage') !== -1, 'one shared step sequencer');
+  assert.ok(/var STEP_VH = 0\.6/.test(answers), '60vh of scroll per answer');
+  assert.ok(css.indexOf('translate3d(0, 8px, 0)') !== -1, 'caption travel stays within 8px');
+  assert.ok(answers.indexOf("ease: 'power2.out'") !== -1, 'spot and chapter fades ease out');
+  assert.ok(answers.indexOf('? 0.4 : 0') !== -1, 'the marker move is at most 0.4s');
+  assert.ok(css.indexOf('opacity 0.3s ease-out') !== -1, 'worry cut and caption fade are 0.3s');
+  assert.ok(answers.indexOf('buildPoses') === -1, 'camera poses are gone');
   assert.ok(answers.indexOf('prefers-reduced-motion') !== -1 && answers.indexOf('is-static') !== -1, 'reduced motion fallback');
   assert.ok(!/cbx-ans__ptrs/.test(css), 'old four-card stack is gone');
   assert.ok(/\.cbx-ans__pw \{[\s\S]{0,160}font-size: 28px/.test(css), 'worry stays 28px');
@@ -1038,8 +1037,8 @@ check('S03 header title and labels sit on a dark scrim with solid cream ink', fu
   assert.ok(phoneVfl, 'phone-hero In focus must have its own offset');
   assert.ok(/bottom:\s*calc\(100% \+ 8px\)/.test(phoneVfl), 'In focus sits above the frame so it does not cover screen text');
   assert.ok(!/top:\s*-14px/.test(phoneVfl), 'In focus must not hang into Close / 03');
-  assert.ok(answers.indexOf('74 + 12 / Math.max(scale') !== -1,
-    'phone-hero zoom must keep 12px viewport gap under the header pill');
+  assert.ok(css.indexOf('transform: none !important') !== -1,
+    'the answers camera stays at scale 1');
 });
 
 check('a flick cannot queue a second coffee stage', function () {
@@ -1054,7 +1053,7 @@ check('a flick cannot queue a second coffee stage', function () {
   assert.ok(finish.indexOf('snap: beatSnap(section)') === -1, 'S04, closing, and the end pin must not snap');
   assert.ok(finish.indexOf('var SCRUB = true') !== -1, 'finish scrub is true');
   assert.ok(finish.indexOf('var FADE = 0.42') !== -1, 'screen and copy crossfades sit in the 0.35–0.5s band');
-  assert.ok(answers.indexOf('return a / d') !== -1, 'S03 settle must land on the current step');
+  assert.ok(answers.indexOf('function settleSnap') === -1, 'S03 does not settle-snap between answers');
   assert.ok(answers.indexOf('dir > 0 ? b : a') === -1, 'S03 settle must not jump to the later edge');
 });
 
@@ -1076,8 +1075,8 @@ check('wheel-up through coffee is hysteresis-free; one notch stays put', functio
 });
 
 check('390 hold shows one point at a time as a bottom sheet over a pushed-in phone', function () {
-  assert.ok(answers.indexOf('function bindNarrow') !== -1 && answers.indexOf('addSteps(tl, l, bars[k]') !== -1,
-    'narrow timeline must run the same beats');
+  assert.ok(answers.indexOf('function bindStage') !== -1 && answers.indexOf('is-narrow') !== -1,
+    '390 uses the same answer steps, stacked');
   assert.ok(css.indexOf('border-radius: 18px 18px 0 0') !== -1,
     'the current point sits in a bottom sheet over the phone');
   assert.ok(/\.cbx-ans__pd \{ font-size: 22px/.test(css) && /\.cbx-ans__why li \{ font-size: 22px/.test(css),

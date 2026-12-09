@@ -315,7 +315,7 @@ html.is-multiverse .cbx-ans__mkr {
 
 html.is-multiverse .cbx-ans__ring {
   border-color: #ff4eb8;
-  box-shadow: 0 0 0 2px #ff4eb8, 0 0 0 7px rgba(255, 78, 184, 0.22), 0 0 0 4000px rgba(8, 10, 16, 0.58);
+  box-shadow: 0 0 0 2px #ff4eb8, 0 0 0 8px rgba(255, 78, 184, 0.28);
 }
 
 html.is-multiverse .cbx-ans__panel {
@@ -473,7 +473,7 @@ html.is-multiverse .cbx-ans::before {
   html.is-multiverse .cbx-ans__pg,
   html.is-multiverse .cbx-ans__pg i { color: #f3eee4; }
   html.is-multiverse .cbx-ans__ring {
-    box-shadow: 0 0 0 2px #ff4eb8, 0 0 0 6px rgba(255, 78, 184, 0.22), 0 0 0 2000px rgba(8, 10, 16, 0.55);
+    box-shadow: 0 0 0 2px #ff4eb8, 0 0 0 8px rgba(255, 78, 184, 0.28);
   }
   html.is-multiverse .cbx-ans__pd {
     color: rgba(243, 238, 228, 0.82);

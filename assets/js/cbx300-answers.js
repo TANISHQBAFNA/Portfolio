@@ -1,20 +1,6 @@
 /**
  * CBX300 Section 03 — How our bank answers her.
- * Direct port of the approved d1-scroll prototype (1440×900 stage,
- * GSAP/ScrollTrigger camera, copy, timing). Do not redesign.
- *
- * Only intended difference from the prototype:
- *   Ch1 / Ch2 — large PHONE in front, web app dimmed/blurred behind.
- *   Ch3       — phone and web app equally in focus.
- * Camera system (region→dest, spot, dim, viewfinder, title glide,
- * staggered pointers, hold, reverse fade, pull-back, sidebar 3→6→9)
- * stays the prototype's.
- *
- * Swap real screenshots later without touching the timeline:
- *   CHAPTERS[i].phoneShot = 'assets/img/cbx300/ch1-phone.png'
- *   CHAPTERS[i].deskShot  = 'assets/img/cbx300/ch1-desk.png'
- * Then set each pointer's `rect: { x, y, w, h }` as percentages of
- * that slot instead of `t: '[data-ans-t="…"]'`.
+ * Layout is fixed per worry. Scroll only swaps the answer.
  * Lisa Charlie is a demo brand. Aisha is a representative example.
  */
 window.Cbx300Answers = (function () {
@@ -22,26 +8,9 @@ window.Cbx300Answers = (function () {
 
   var STAGE_W = 1440;
   var STAGE_H = 900;
-  var PX_PER_SEC = 170;
-  var ZOOM = 2.1;
-  var GAP = 1.0;
-  var OUT = 1.2;
-  var BACK = 2.5;
-  var HOLD = 5.3;
-  var STEP = 5.0;
-  var IN_DY = 30;
-  var OUT_DY = -26;
-  var GLIDE = 1.15;
-  var START = 0.7;
-  var CURTAIN = 0.55;
-  var DEST = { x: 48, w: 880, cy: 470 };
-  var NCOL = { left: 900, width: 480 };
-  var NCOL_PHONE = { left: 560, width: 820 };
+  /* One answer per 60vh. Nine answers is 5.4 screens, under the 6-screen cap. */
+  var STEP_VH = 0.6;
   var SCRUB = true;
-  /* Scrub smoothing is bypassed only for a true jump (deep link, anchor);
-     a fast wheel stays smoothed so the glide never turns into a cut. */
-  var JUMP = 0.2;
-  var SETTLE_IN = 2.2;
 
   var motion = {
     mm: null,
@@ -385,29 +354,18 @@ window.Cbx300Answers = (function () {
     if (index) scene.setAttribute('hidden', '');
     scene.style.opacity = index ? '0' : '1';
 
-    var blur = el('div', 'cbx-ans__cam is-blur');
-    var blurIn = el('div', 'cbx-ans__camin');
-    blurIn.appendChild(buildWorld(ch, 'blur'));
-    blur.appendChild(blurIn);
-
-    var dim = el('div', 'cbx-ans__dim');
-    var nbg = el('div', 'cbx-ans__nbg');
-
     var sharp = el('div', 'cbx-ans__cam is-sharp');
     var sharpIn = el('div', 'cbx-ans__camin');
     sharpIn.appendChild(buildWorld(ch, 'sharp'));
     sharp.appendChild(sharpIn);
 
     var spot = el('div', 'cbx-ans__spot');
-    spot.innerHTML = '<i class="cbx-vf vf is-tl tl"></i><i class="cbx-vf vf is-tr tr"></i><i class="cbx-vf vf is-bl bl"></i><i class="cbx-vf vf is-br br"></i>' +
-      '<span class="cbx-vfl vfl" hidden></span>';
+    var ring = el('div', 'cbx-ans__ring');
+    var mkr = el('div', 'cbx-ans__mkr');
+    mkr.textContent = '1';
 
     var note = el('div', 'cbx-ans__note');
     var col = el('div', 'cbx-ans__ncol ncol');
-    var near = ch.hero === 'phone' || ch.noDesk;
-    var ncol = near ? NCOL_PHONE : NCOL;
-    col.style.left = ncol.left + 'px';
-    col.style.width = ncol.width + 'px';
     var sline = ch.kicker
       ? html('div', 'cbx-ans__sline nsline', '<span class="sline cbx-sline">' + peopleRow(ch.people) + '<span>' + ch.kicker + '</span></span>')
       : el('div', 'cbx-ans__sline nsline is-quiet');
@@ -445,11 +403,10 @@ window.Cbx300Answers = (function () {
     }
     note.appendChild(col);
 
-    scene.appendChild(blur);
-    scene.appendChild(dim);
-    scene.appendChild(nbg);
     scene.appendChild(sharp);
     scene.appendChild(spot);
+    scene.appendChild(ring);
+    scene.appendChild(mkr);
     scene.appendChild(note);
     return scene;
   }
@@ -502,346 +459,6 @@ window.Cbx300Answers = (function () {
     return s;
   }
 
-  function stageRect(el, root, scale) {
-    var a = el.getBoundingClientRect();
-    var b = root.getBoundingClientRect();
-    var s = scale || 1;
-    return {
-      x: (a.left - b.left) / s,
-      y: (a.top - b.top) / s,
-      w: a.width / s,
-      h: a.height / s,
-      r: (a.right - b.left) / s,
-      btm: (a.bottom - b.top) / s
-    };
-  }
-
-  function textBounds(el, root, scale) {
-    var range = document.createRange();
-    range.selectNodeContents(el);
-    var rs = Array.prototype.slice.call(range.getClientRects());
-    if (!rs.length) return stageRect(el, root, scale);
-    var b = root.getBoundingClientRect();
-    var s = scale || 1;
-    var left = Math.min.apply(null, rs.map(function (q) { return q.left; }));
-    var right = Math.max.apply(null, rs.map(function (q) { return q.right; }));
-    return { l: (left - b.left) / s, r: (right - b.left) / s };
-  }
-
-  function insetPath(x, y, w, h, r) {
-    return 'inset(' + y + 'px ' + (STAGE_W - x - w) + 'px ' + (STAGE_H - y - h) + 'px ' + x + 'px round ' + r + 'px)';
-  }
-
-  function placeNote(scene) {
-    var col = scene.querySelector('.cbx-ans__ncol');
-    var H = col.offsetHeight;
-    col.style.top = Math.round(84 + Math.max(0, (768 - H) / 2)) + 'px';
-    return { H: H };
-  }
-
-  function anchorPt(r, a, off) {
-    off = off || 0;
-    var m = {
-      l: [r.x - off, r.y + r.h / 2],
-      r: [r.r + off, r.y + r.h / 2],
-      t: [r.x + r.w / 2, r.y - off],
-      b: [r.x + r.w / 2, r.btm + off],
-      c: [r.x + r.w / 2, r.y + r.h / 2],
-      tr: [r.r, r.y],
-      tl: [r.x, r.y],
-      br: [r.r, r.btm],
-      bl: [r.x, r.btm]
-    };
-    return m[a] || m.c;
-  }
-
-  function pointerRect(scene, p, root, scale) {
-    var scope = scene.querySelector('.cbx-ans__cam.is-sharp [data-ans-device="' + p.device + '"]') ||
-      scene.querySelector('.cbx-ans__cam.is-sharp');
-    if (p.rect) {
-      var slot = scene.querySelector('.cbx-ans__cam.is-sharp [data-ans-device="' + p.device + '"] [data-ans-screen]') || scope;
-      var sr = stageRect(slot, root, scale);
-      var q = { x: sr.x + sr.w * p.rect.x / 100, y: sr.y + sr.h * p.rect.y / 100, w: sr.w * p.rect.w / 100, h: sr.h * p.rect.h / 100 };
-      q.r = q.x + q.w;
-      q.btm = q.y + q.h;
-      return q;
-    }
-    var t = p.t ? scope.querySelector(p.t) : null;
-    return t ? stageRect(t, root, scale) : null;
-  }
-
-  function fitAxis(desired, vlo, vhi, blo, bhi) {
-    /* Keep the element fully inside the safe window first; then keep the
-       window inside the world (no empty bezel) when both can hold. */
-    var lo = Math.max(vlo, blo);
-    var hi = Math.min(vhi, bhi);
-    if (blo <= bhi && lo <= hi) return Math.min(hi, Math.max(lo, desired));
-    return Math.min(vhi, Math.max(vlo, desired));
-  }
-
-  /* One camera pose per pointer. Poses are solved in world space (the
-     camera at the chapter pose Z is the reference), so each push-in lands
-     on the exact element and keeps it fully inside the lit window. */
-  function buildPoses(scene, ch, Z, scale, opts) {
-    opts = opts || {};
-    if (!opts.keep) {
-      Array.prototype.forEach.call(scene.querySelectorAll('.cbx-ans__mkr, .cbx-ans__ring, .cbx-ans__mpulse, .cbx-ans__rpulse'), function (n) {
-        n.parentNode.removeChild(n);
-      });
-    }
-    var sharp = scene.querySelector('.cbx-ans__cam.is-sharp');
-    var pack = (Z && Z.phone) ? Z : { both: Z, phone: Z, desk: Z };
-    var gsap = window.gsap;
-    var camins = scene.querySelectorAll('.cbx-ans__camin');
-    var out = [];
-    ch.pointers.forEach(function (p, i) {
-      var Zp = p.device === 'desk' ? (pack.desk || pack.both) : (pack.phone || pack.both);
-      if (gsap && camins.length) {
-        gsap.set(camins, { x: Zp.tx, y: Zp.ty, scale: Zp.s, transformOrigin: '0 0' });
-        camins[0].offsetWidth;
-      }
-      var tr = pointerRect(scene, p, scene, scale);
-      if (!tr) { out.push(null); return; }
-      /* The device stays whole. A pointer moves the dot, not the camera,
-         so the cover MacBook and iPhone are never cropped into a slice. */
-      var s = Zp.s;
-      var tx = Zp.tx;
-      var ty = Zp.ty;
-      var wr = { x: (tr.x - tx) / s, y: (tr.y - ty) / s, w: tr.w / s, h: tr.h / s };
-      var R = { x: tx + wr.x * s, y: ty + wr.y * s, w: wr.w * s, h: wr.h * s };
-      var pad = 6;
-      var ring = el('div', 'cbx-ans__ring ring');
-      ring.style.left = (R.x - pad) + 'px';
-      ring.style.top = (R.y - pad) + 'px';
-      ring.style.width = (R.w + 2 * pad) + 'px';
-      ring.style.height = (R.h + 2 * pad) + 'px';
-      sharp.appendChild(ring);
-      var dx = (p.dot && p.dot.x != null) ? p.dot.x : p.rect.x;
-      var dy = (p.dot && p.dot.y != null) ? p.dot.y : p.rect.y;
-      var slotW = tr.w / (p.rect.w / 100);
-      var slotH = tr.h / (p.rect.h / 100);
-      var slotX = tr.x - slotW * (p.rect.x / 100);
-      var slotY = tr.y - slotH * (p.rect.y / 100);
-      var mx = slotX + slotW * dx / 100;
-      var my = slotY + slotH * dy / 100;
-      var mkr = el('div', 'cbx-ans__mkr mkr');
-      mkr.textContent = String(i + 1);
-      mkr.style.left = mx + 'px';
-      mkr.style.top = my + 'px';
-      scene.appendChild(mkr);
-      out.push({
-        pose: { x: tx, y: ty, s: s },
-        R: R, ring: ring, mkr: mkr
-      });
-    });
-    if (gsap && camins.length && pack.both) {
-      gsap.set(camins, { x: pack.both.tx, y: pack.both.ty, scale: pack.both.s, transformOrigin: '0 0' });
-    }
-    return out;
-  }
-
-  function zoomBox(scene, ch, scale, mode) {
-    mode = mode || 'both';
-    var inner = scene.querySelector('.cbx-ans__cam.is-sharp .cbx-ans__camin');
-    var phoneEl = inner.querySelector('[data-ans-device="phone"]');
-    var deskEl = inner.querySelector('[data-ans-device="desk"]');
-    var nodes = [];
-    if (mode !== 'phone' && deskEl && !ch.noDesk) nodes.push(deskEl);
-    if (mode !== 'desk' && phoneEl) nodes.push(phoneEl);
-    if (!nodes.length) nodes.push(phoneEl || inner);
-    var rs = nodes.map(function (n) { return stageRect(n, inner, scale); });
-    var R = {
-      x: Math.min.apply(null, rs.map(function (r) { return r.x; })),
-      y: Math.min.apply(null, rs.map(function (r) { return r.y; })),
-      r: Math.max.apply(null, rs.map(function (r) { return r.r; })),
-      b: Math.max.apply(null, rs.map(function (r) { return r.btm; }))
-    };
-    /* Mac base hangs past the border box. Keep that chin inside the frame. */
-    if (mode !== 'phone' && deskEl && !ch.noDesk) {
-      R.x -= 10;
-      R.r += 12;
-      R.b += 8;
-    }
-    if (mode !== 'desk' && phoneEl) {
-      R.x -= 8;
-      R.r += 8;
-    }
-    /* Header pill bottom is 74 on the 1440 stage. Keep ≥12px of
-       viewport gap under it so 9:41 and the Lisa Charlie logo stay clear. */
-    var minTop = 74 + 12 / Math.max(scale, 0.01) + 2 + 16;
-    var safe = {
-      x: mode === 'phone' ? 28 : 20,
-      y: Math.max(112, minTop),
-      r: mode === 'phone' ? 430 : 760,
-      b: 868
-    };
-    var bw = Math.max(1, R.r - R.x);
-    var bh = Math.max(1, R.b - R.y);
-    /* One device fills the column. Both stay at the CSS size so the
-       chapter open still shows the MacBook and the iPhone together. */
-    var cap = mode === 'both' ? 1 : 2.2;
-    var s = Math.min((safe.r - safe.x) / bw, (safe.b - safe.y) / bh, cap);
-    var tx = safe.x + ((safe.r - safe.x) - bw * s) / 2 - R.x * s;
-    var ty = safe.y + ((safe.b - safe.y) - bh * s) / 2 - R.y * s;
-    var clipTop = Math.max(96, minTop - 6);
-    return {
-      s: s,
-      tx: tx,
-      ty: ty,
-      X: 4,
-      Y: clipTop,
-      W: 830,
-      H: 888 - clipTop
-    };
-  }
-
-  function titleGlide(scene, k, scale, stage) {
-    placeNote(scene);
-    var sl = scene.querySelector('.cbx-ans__sline');
-    var q = scene.querySelector('.cbx-ans__ask');
-    var sli = sl.querySelector('.sline') || sl;
-    var WTOP = 70;
-    var GAPW = 12;
-    var a = stageRect(sl, stage, scale);
-    var b = stageRect(q, stage, scale);
-    var at = textBounds(sli, stage, scale);
-    var bt = textBounds(q, stage, scale);
-    var sdx = 720 - (at.l + at.r) / 2;
-    var sdy = WTOP - a.y;
-    var qdx = 720 - (bt.l + bt.r) / 2;
-    var qdy = WTOP + a.h + GAPW - b.y;
-    return { sl: sl, q: q, sdx: sdx, sdy: sdy, qdx: qdx, qdy: qdy, bottom: WTOP + a.h + GAPW + b.h };
-  }
-
-  function prepareChapter(scene, ch, k, P, stage, scale, colors) {
-    var Z = zoomBox(scene, ch, scale, 'both');
-    var Zphone = zoomBox(scene, ch, scale, 'phone');
-    var Zdesk = ch.noDesk ? Zphone : zoomBox(scene, ch, scale, 'desk');
-    var cams = scene.querySelectorAll('.cbx-ans__camin');
-    var gsap = window.gsap;
-    gsap.set(cams, { x: Z.tx, y: Z.ty, scale: Z.s, transformOrigin: '0 0', force3D: false });
-    if (cams[0]) cams[0].offsetWidth;
-    var poses = buildPoses(scene, ch, { both: Z, phone: Zphone, desk: Zdesk }, scale);
-    var trust = !!(scene.closest && scene.closest('[data-cbx-trust]'));
-    var landed = poses[0] && poses[0].pose;
-    var rest = trust && landed
-      ? { tx: landed.x, ty: landed.y, s: landed.s, w: Z.W, h: Z.H }
-      : P;
-    if (cams[0]) gsap.set(cams[0], { x: rest.tx, y: rest.ty, scale: rest.s, force3D: false });
-    if (cams[1]) gsap.set(cams[1], { x: rest.tx, y: rest.ty, scale: rest.s, force3D: true });
-    if (!cams[1] && cams[0]) gsap.set(cams[0], { x: rest.tx, y: rest.ty, scale: rest.s, force3D: true });
-    var sharp = scene.querySelector('.cbx-ans__cam.is-sharp');
-    var spot = scene.querySelector('.cbx-ans__spot');
-    gsap.set(sharp, { clipPath: insetPath(rest.tx, rest.ty, rest.w, rest.h, 16 * rest.s) });
-    gsap.set(spot, { left: rest.tx, top: rest.ty, width: rest.w, height: rest.h, opacity: 0 });
-    gsap.set(scene.querySelectorAll('.cbx-ans__dim, .cbx-ans__nbg, .cbx-vf, .cbx-vfl'), { opacity: 0 });
-    var mk = poses.map(function (q) { return q && q.mkr; });
-    var rg = poses.map(function (q) { return q && q.ring; });
-    var mp = mk.map(function (m) {
-      var e = el('div', 'cbx-ans__mpulse mpulse');
-      e.style.left = m.style.left;
-      e.style.top = m.style.top;
-      m.parentNode.insertBefore(e, m);
-      return e;
-    });
-    gsap.set(mk.concat(rg, mp), { opacity: 0 });
-    var panel = scene.querySelector('.cbx-ans__panel');
-    var steps = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__step'));
-    var counts = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__cn'));
-    var fills = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__tick b'));
-    var lines = steps.map(function (st, i) {
-      var ls = Array.prototype.slice.call(st.querySelectorAll('.cbx-ans__ln'));
-      gsap.set(ls, { opacity: 0, y: IN_DY, scale: 0.985, transformOrigin: '0 50%' });
-      return ls;
-    });
-    gsap.set(fills, { scaleX: 0, transformOrigin: '0 50%' });
-    var ctag = scene.querySelector('.cbx-ans__ctag');
-    gsap.set(ctag ? [panel, ctag] : panel, { opacity: 0 });
-    gsap.set(scene.querySelectorAll('[data-inset]'), { y: 0 });
-    gsap.set(panel, { y: 18 });
-    var h = titleGlide(scene, k, scale, stage);
-    var mkav = h.sl.querySelectorAll('.mk, .cbx-mk');
-    var slt = h.sl.querySelectorAll('.sline > span, .cbx-sline > span');
-    gsap.set(h.sl, { x: h.sdx, y: h.sdy, opacity: k ? 0 : 1 });
-    gsap.set(h.q, { x: h.qdx, y: h.qdy, color: colors.ink, opacity: k ? 0 : 1 });
-    gsap.set(slt, { color: colors.ink2 });
-    gsap.set(mkav, { backgroundColor: colors.coffee, boxShadow: 'inset 0 0 0 1px rgba(244,239,230,0)' });
-    if (k) gsap.set(scene, { opacity: 0 });
-    if (isMultiverse() && !h.q.classList.contains('glitch')) {
-      h.q.classList.add('glitch');
-      h.q.setAttribute('data-text', h.q.textContent);
-    }
-    var afterPose = ch.pointers.map(function (p) {
-      if (!p.after) return null;
-      var ghost = { hero: ch.hero, pointers: [p.after] };
-      var extra = buildPoses(scene, ghost, { both: Z, phone: Zphone, desk: Zdesk }, scale, { keep: true });
-      var q = extra[0];
-      if (q && q.ring && q.ring.parentNode) q.ring.parentNode.removeChild(q.ring);
-      if (q && q.mkr && q.mkr.parentNode) q.mkr.parentNode.removeChild(q.mkr);
-      return q;
-    });
-    return {
-      scene: scene,
-      ch: ch,
-      colors: colors,
-      afterPose: afterPose,
-      cams: cams,
-      stepCam: cams[cams.length - 1],
-      sharp: sharp,
-      spot: spot,
-      Z: Z,
-      Zphone: Zphone,
-      Zdesk: Zdesk,
-      box: { l: P.tx, t: P.ty, r: P.tx + P.w, b: P.ty + P.h, rad: 16 * P.s },
-      poses: poses,
-      mk: mk,
-      rg: rg,
-      mp: mp,
-      panel: panel,
-      lines: lines,
-      fills: fills,
-      ctag: ctag,
-      sl: h.sl,
-      q: h.q,
-      sdx: h.sdx,
-      sdy: h.sdy,
-      qdx: h.qdx,
-      qdy: h.qdy,
-      slt: slt,
-      mkav: mkav,
-      vf: scene.querySelectorAll('.cbx-vf, .cbx-vfl'),
-      dim: scene.querySelector('.cbx-ans__dim'),
-      nbg: scene.querySelector('.cbx-ans__nbg'),
-      layers: scene.querySelectorAll('.cbx-ans__cam, .cbx-ans__spot, .cbx-ans__dim, .cbx-ans__nbg')
-    };
-  }
-
-  function widePose(stage, scenes, scale) {
-    var maxB = 120;
-    scenes.forEach(function (scene) {
-      var h = titleGlide(scene, 0, scale, stage);
-      maxB = Math.max(maxB, h.bottom);
-    });
-    var ty0 = Math.ceil(maxB + 24);
-    var s0 = Math.min(0.74, (STAGE_H - 40 - ty0) / STAGE_H);
-    return { s: s0, tx: (STAGE_W - STAGE_W * s0) / 2, ty: ty0, w: STAGE_W * s0, h: STAGE_H * s0 };
-  }
-
-  function pullBack(tl, l, P, hud, hudWide, B) {
-    tl.to(l.cams, { x: P.tx, y: P.ty, scale: P.s, duration: BACK, ease: 'power2.inOut' }, B);
-    edges(tl, l, { l: P.tx, t: P.ty, r: P.tx + P.w, b: P.ty + P.h, rad: 16 * P.s }, B, BACK, false);
-    tl.to(l.spot, { opacity: 0, duration: 1, ease: 'sine.inOut' }, B + 0.6);
-    tl.to(l.dim, { opacity: 0, duration: 1.6, ease: 'sine.inOut' }, B + 0.2);
-    tl.to(l.nbg, { opacity: 0, duration: 1.2, ease: 'sine.inOut' }, B + 0.25);
-    toWide(tl, l, B, BACK);
-    tl.to(hud, { '--hc': hudWide.hc, '--hb': hudWide.hb, duration: 1, ease: 'sine.inOut' }, B + 1);
-  }
-
-  var RD = 0.5;
-  var TA = 0.4;
-  var XF = 0.45;
-  var YA = 0.45;
-
   function themeColors(section) {
     var cs = window.getComputedStyle(section);
     function pick(name, fb) {
@@ -875,369 +492,131 @@ window.Cbx300Answers = (function () {
     return (section && section._cbxChapters) || CHAPTERS;
   }
 
-  function shotNodes(scene, id) {
-    return scene.querySelectorAll('[data-shot="' + id + '"]');
-  }
 
-  function applyBox(l) {
-    if (l._boxRaf) return;
-    l._boxRaf = window.requestAnimationFrame(function () {
-      l._boxRaf = 0;
-      var b = l.box;
-      l.sharp.style.clipPath = insetPath(b.l, b.t, b.r - b.l, b.b - b.t, b.rad);
-      l.spot.style.left = b.l + 'px';
-      l.spot.style.top = b.t + 'px';
-      l.spot.style.width = (b.r - b.l) + 'px';
-      l.spot.style.height = (b.b - b.t) + 'px';
-    });
-  }
-
-  function edges(tl, l, to, t, dur, zin) {
-    var u = function () { applyBox(l); };
-    tl.to(l.box, { l: to.l, b: to.b, rad: to.rad, duration: dur, ease: 'power2.inOut', onUpdate: u }, t);
-    tl.to(l.box, { r: to.r, duration: dur * RD, ease: 'power2.inOut', onUpdate: u }, zin ? t : t + dur * (1 - RD));
-    tl.to(l.box, { t: to.t, duration: dur * (1 - TA), ease: 'power3.inOut', onUpdate: u }, zin ? t + dur * TA : t);
-  }
-
-  function colr(tl, l, t, dur, wide) {
-    var c = l.colors;
-    tl.to(l.q, { color: wide ? c.ink : c.zoom, duration: dur, ease: 'sine.inOut' }, t);
-    tl.to(l.slt, { color: wide ? c.ink2 : c.zoom2, duration: dur, ease: 'sine.inOut' }, t);
-    tl.to(l.mkav, { backgroundColor: wide ? c.coffee : c.mkd, duration: dur, ease: 'sine.inOut' }, t);
-  }
-
-  function toCol(tl, l, t, dur) {
-    tl.to([l.sl, l.q], { x: 0, duration: dur * XF, ease: 'sine.inOut' }, t);
-    tl.to([l.sl, l.q], { y: 0, duration: dur * (1 - YA), ease: 'sine.inOut' }, t + dur * YA);
-    colr(tl, l, t + 0.83, 0.24, false);
-    tl.fromTo([l.q, l.sl], { textShadow: '0 1px 14px rgba(20,14,10,0)' }, {
-      textShadow: '0 1px 14px rgba(20,14,10,.55)', duration: 0.25, ease: 'sine.out', immediateRender: false
-    }, t + 0.75);
-    tl.to([l.q, l.sl], { textShadow: '0 1px 14px rgba(20,14,10,0)', duration: 0.5, ease: 'sine.inOut' }, t + 1.2);
-  }
-
-  function toWide(tl, l, t, dur) {
-    tl.to(l.sl, { x: l.sdx, duration: dur * XF, ease: 'sine.inOut' }, t + dur * (1 - XF));
-    tl.to(l.q, { x: l.qdx, duration: dur * XF, ease: 'sine.inOut' }, t + dur * (1 - XF));
-    tl.to(l.sl, { y: l.sdy, duration: dur * (1 - YA), ease: 'sine.inOut' }, t);
-    tl.to(l.q, { y: l.qdy, duration: dur * (1 - YA), ease: 'sine.inOut' }, t);
-    colr(tl, l, t + 0.83, 0.24, true);
-    tl.fromTo([l.q, l.sl], { textShadow: '0 1px 14px rgba(20,14,10,0)' }, {
-      textShadow: '0 1px 14px rgba(20,14,10,.55)', duration: 0.3, ease: 'sine.out', immediateRender: false
-    }, t + 0.5);
-    tl.to([l.q, l.sl], { textShadow: '0 1px 14px rgba(20,14,10,0)', duration: 0.2, ease: 'sine.in' }, t + 0.83);
-  }
-
-  /* The twelve-beat core, shared by wide and 390. One call = one chapter's
-     four pointers. Every tween is a fromTo with immediateRender:false so a
-     scrub, a jump or a reverse always lands on the same pixels. Only
-     transform and opacity animate (gsap-performance). Returns the end time. */
-  function addSteps(tl, l, bar, R0, start, stepTimes, hook, wins) {
-    var cur = start;
-    var cursor = R0;
-    var count = l.poses.length || 1;
-    l.poses.forEach(function (q, i) {
-      var p = l.ch.pointers[i];
-      var prev = i ? l.ch.pointers[i - 1] : null;
-      var swap = !!(prev && p.shot && prev.shot && p.shot !== prev.shot && p.device !== 'desk');
-      var t = cursor;
-      var push = t;
-      if (swap) {
-        tl.to(l.stepCam, { x: l.Z.tx, y: l.Z.ty, scale: l.Z.s, duration: BACK, ease: 'power2.inOut' }, t);
-        var fadeAt = t + BACK - 0.22;
-        tl.to(shotNodes(l.scene, prev.shot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, fadeAt);
-        tl.to(shotNodes(l.scene, p.shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, fadeAt + 0.18);
-        if (p.inset) {
-          tl.to(l.scene.querySelectorAll('[data-inset]'), { y: '-100%', duration: 0.6, ease: 'power3.out' }, fadeAt + 0.15);
-        }
-        push = t + BACK;
-      }
-      if (p.deskShot && prev && prev.deskShot && prev.deskShot !== p.deskShot) {
-        tl.to(shotNodes(l.scene, prev.deskShot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, push);
-        tl.to(shotNodes(l.scene, p.deskShot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, push + 0.18);
-      }
-      if (stepTimes) stepTimes.push(+push.toFixed(3));
-      /* text of this point is still arriving until push + SETTLE_IN */
-      /* Open the settle window after the shot crossfade and the old
-         copy have finished, so a pause never lands on the previous
-         sentence over the next screen. */
-      if (wins) wins.push([push + 1.15, push + 1.15 + SETTLE_IN]);
-      if (hook) hook(i, push);
-      /* camera glide: previous pose to this one. Only the sharp camera moves;
-         the dimmed duplicate behind it stays at the chapter pose so it is
-         not re-rasterised every frame. A shot change pulls back first. */
-      tl.fromTo(l.stepCam, { x: swap ? l.Z.tx : cur.x, y: swap ? l.Z.ty : cur.y, scale: swap ? l.Z.s : cur.s },
-        { x: q.pose.x, y: q.pose.y, scale: q.pose.s, duration: GLIDE, ease: 'power2.inOut', immediateRender: false }, push);
-      var deskEl = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
-      var phoneEl = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-phone');
-      if (deskEl) {
-        tl.to(deskEl, { opacity: p.device === 'phone' ? 0 : 1, duration: 0.18, ease: 'sine.inOut' }, p.device === 'phone' ? push : push + 0.2);
-      }
-      var noteCol = l.scene.querySelector('.cbx-ans__ncol');
-      if (noteCol && l.ch.hero === 'both') {
-        var beside = p.device === 'phone' ? NCOL_PHONE : NCOL;
-        tl.to(noteCol, { left: beside.left, width: beside.width, duration: GLIDE, ease: 'power2.inOut' }, push);
-      }
-      if (phoneEl) {
-        tl.to(phoneEl, { opacity: p.device === 'desk' ? 0 : 1, duration: 0.18, ease: 'sine.inOut' }, p.device === 'desk' ? push : push + 0.2);
-      }
-      /* previous marker and shade hand over gently */
-      if (i) {
-        tl.fromTo([l.mk[i - 1], l.rg[i - 1]], { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'sine.inOut', immediateRender: false }, push);
-        /* old text glides up and out, line by line */
-        tl.to(l.lines[i - 1], { opacity: 0, duration: 0.18, ease: 'sine.inOut' }, push);
-      }
-      if (i) {
-        tl.fromTo(l.lines[i], { opacity: 0, y: 0, scale: 1 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'power3.out', stagger: 0.07, immediateRender: false }, push + 0.22);
-      }
-      /* marker softly rings in once the camera has nearly landed */
-      tl.fromTo(l.rg[i], { opacity: 0 }, { opacity: 1, duration: 0.95, ease: 'sine.inOut', immediateRender: false }, push + 0.7);
-      tl.fromTo(l.mk[i], { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.85, ease: 'power3.out', immediateRender: false }, push + 0.85);
-      tl.fromTo(l.mp[i], { opacity: 0.55, scale: 1 }, { opacity: 0, scale: 2.4, duration: 1.2, ease: 'power2.out', immediateRender: false }, push + 0.95);
-      /* tick fills, chapter bar advances */
-      tl.fromTo(l.fills[i], { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: 'power2.inOut', immediateRender: false }, push + 0.15);
-      if (bar) tl.to(bar, { scaleX: 0.2 + 0.8 * (i + 1) / count, duration: 1.0, ease: 'power2.inOut' }, push + 0.15);
-      if (p.after && l.afterPose && l.afterPose[i]) {
-        var ap = l.afterPose[i];
-        var at = push + 2.2;
-        tl.to(l.stepCam, { x: l.Z.tx, y: l.Z.ty, scale: l.Z.s, duration: BACK * 0.72, ease: 'power2.inOut' }, at);
-        tl.to(shotNodes(l.scene, p.shot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, at + BACK * 0.4);
-        tl.to(shotNodes(l.scene, p.after.shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, at + BACK * 0.4 + 0.18);
-        tl.to(l.stepCam, { x: ap.pose.x, y: ap.pose.y, scale: ap.pose.s, duration: GLIDE, ease: 'power2.inOut' }, at + BACK * 0.72);
-        cur = ap.pose;
-        cursor += STEP + BACK;
-      } else {
-        cur = q.pose;
-        cursor += STEP + (swap ? BACK : 0);
-      }
-    });
-    var E = cursor + 0.1;
-    var last = l.poses.length - 1;
-    if (wins) wins.push([E, E + 1.25]);
-    tl.fromTo(l.lines[last], { opacity: 1, y: 0, scale: 1 },
-      { opacity: 0, y: OUT_DY, scale: 0.99, duration: 0.6, ease: 'power2.inOut', stagger: 0.045, immediateRender: false }, E);
-    tl.fromTo([l.mk[last], l.rg[last]], { opacity: 1 }, { opacity: 0, duration: 0.6, ease: 'sine.inOut', immediateRender: false }, E);
-    tl.fromTo(l.panel, { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.7, ease: 'power2.inOut', immediateRender: false }, E + 0.35);
-    return E;
-  }
-
-  function buildTimeline(section, scale) {
-    var gsap = window.gsap;
-    var stage = section.querySelector('.cbx-ans__stage');
-    var scenes = Array.prototype.slice.call(section.querySelectorAll('.cbx-ans__scene'));
-    var P = widePose(stage, scenes, scale);
-    var colors = themeColors(section);
-    var chs = chaptersOf(section);
-    var layers = scenes.map(function (scene, k) {
-      return prepareChapter(scene, chs[k], k, P, stage, scale, colors);
-    });
-    var hud = section.querySelector('.cbx-ans__hud');
-    var bars = section.querySelectorAll('.cbx-ans__prog b');
-    var html = document.documentElement;
-    var print = html.classList.contains('is-multiverse') && html.classList.contains('is-print');
-    var dark = html.classList.contains('is-dark') && !print;
-    var hudWide = { hc: 'rgba(30,21,16,.55)', hb: 'rgba(30,21,16,.35)' };
-    var hudZoom = { hc: 'rgba(244,239,230,.62)', hb: 'rgba(244,239,230,.4)' };
-    if (isMultiverse() && !print) {
-      hudWide = { hc: 'rgba(243,238,228,.62)', hb: 'rgba(61,232,245,.35)' };
-      hudZoom = { hc: 'rgba(243,238,228,.72)', hb: 'rgba(61,232,245,.5)' };
-    } else if (print) {
-      hudWide = { hc: 'rgba(14,16,24,.55)', hb: 'rgba(0,160,160,.35)' };
-      hudZoom = { hc: 'rgba(14,16,24,.62)', hb: 'rgba(0,160,160,.45)' };
-    } else if (dark) {
-      hudWide = { hc: 'rgba(244,239,230,.62)', hb: 'rgba(244,239,230,.35)' };
-      hudZoom = { hc: 'rgba(244,239,230,.72)', hb: 'rgba(232,169,107,.45)' };
-    }
-
-    var tl = gsap.timeline({ paused: true, defaults: { force3D: true } });
-    var T = START;
-    var k;
-    var stepTimes = [];
-    var snapWins = [];
-    var chWin = scenes.map(function () {
-      return { appear: 0, gone: 1e6 };
-    });
-    for (k = 0; k < layers.length; k += 1) {
-      (function (k) {
-        var l = layers[k];
-        var Z = l.Z;
-        var S0 = T;
-        var holdSize = section.hasAttribute('data-cbx-trust');
-        var openPose = holdSize && l.poses[0] ? l.poses[0].pose : null;
-        var pose = openPose || { x: Z.tx, y: Z.ty, s: Z.s };
-        /* Settled crop from the first frame. A scale-up is not a resting frame. */
-        tl.set(l.cams, { x: pose.x, y: pose.y, scale: pose.s }, S0);
-        tl.set(l.box, { l: Z.X, t: Z.Y, r: Z.X + Z.W, b: Z.Y + Z.H, rad: 20 }, S0);
-        tl.to({}, { duration: ZOOM }, S0);
-        edges(tl, l, { l: Z.X, t: Z.Y, r: Z.X + Z.W, b: Z.Y + Z.H, rad: 20 }, S0, 0.01, true);
-        tl.to(l.spot, { opacity: 1, duration: 1.2, ease: 'sine.inOut' }, S0 + 0.6);
-        tl.to(l.dim, { opacity: 1, duration: 1.6, ease: 'sine.inOut' }, S0 + 0.2);
-        tl.to(l.nbg, { opacity: 1, duration: 1.3, ease: 'sine.inOut' }, S0 + 0.35);
-        toCol(tl, l, S0, ZOOM);
-        tl.to(hud, { '--hc': hudZoom.hc, '--hb': hudZoom.hb, duration: 1, ease: 'sine.inOut' }, S0 + 0.5);
-        if (bars[k]) tl.to(bars[k], { scaleX: 0.2, duration: ZOOM, ease: 'none' }, S0);
-        tl.to(l.vf, { opacity: 1, duration: 0.6, stagger: 0.06, ease: 'sine.out' }, S0 + ZOOM - 0.5);
-        if (l.ch.openShot && l.ch.pointers[0] && l.ch.pointers[0].shot && l.ch.openShot !== l.ch.pointers[0].shot) {
-          tl.to(shotNodes(l.scene, l.ch.openShot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, S0);
-          tl.to(shotNodes(l.scene, l.ch.pointers[0].shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, S0 + 0.18);
-        }
-        if (l.ctag) tl.to(l.ctag, { opacity: 1, duration: 0.8, ease: 'sine.out' }, S0 + ZOOM - 0.3);
-        var R0 = S0 + ZOOM + 0.1;
-        tl.set(l.panel, { opacity: 1, y: 0 }, 0);
-        if (l.lines[0]) tl.set(l.lines[0], { opacity: 1, y: 0, scale: 1 }, 0);
-        snapWins.push([S0 + ZOOM - 0.6, R0]);
-        var stepStart = openPose
-          ? { x: openPose.x, y: openPose.y, s: openPose.s }
-          : { x: Z.tx, y: Z.ty, s: Z.s };
-        var E = addSteps(tl, l, bars[k], R0, stepStart, stepTimes, null, snapWins);
-        if (l.ctag) tl.to(l.ctag, { opacity: 0, duration: 0.5, ease: 'sine.inOut' }, E + 0.5);
-        tl.to(l.vf, { opacity: 0, duration: 0.5, ease: 'sine.inOut' }, E + 0.7);
-        var B = E + OUT + 0.05;
-        if (k < layers.length - 1) {
-          var n = layers[k + 1];
-          var nPose = n.poses[0] ? n.poses[0].pose : { x: n.Z.tx, y: n.Z.ty, s: n.Z.s };
-          var outAt = B;
-          /* Old question and old device leave one at a time, at full size. */
-          tl.to([l.sl, l.q, l.panel], { opacity: 0, duration: 0.22, ease: 'sine.inOut' }, outAt);
-          tl.to(l.scene.querySelectorAll('.cbx-ans__cam'), { opacity: 0, duration: 0.2, ease: 'sine.inOut' }, outAt + 0.24);
-          var mid = outAt + 0.48;
-          tl.set(n.cams, { x: nPose.x, y: nPose.y, scale: nPose.s }, mid);
-          tl.set(n.layers, { opacity: 0 }, mid);
-          tl.set(n.scene, { opacity: 1 }, mid);
-          tl.set(n.scene.querySelectorAll('.cbx-ans__cam'), { opacity: 0 }, mid);
-          tl.set([n.sl, n.q, n.panel], { opacity: 0, x: 0, y: 0 }, mid);
-          chWin[k + 1].appear = mid;
-          chWin[k].gone = mid;
-          tl.set(l.scene, { opacity: 0 }, mid);
-          tl.to(n.scene.querySelectorAll('.cbx-ans__cam'), { opacity: 1, duration: 0.22, ease: 'sine.inOut' }, mid + 0.04);
-          tl.set(n.scene.querySelectorAll('.main, .cbx-phone__screen, .cbx-ans__stack'), { opacity: 1 }, mid + 0.04);
-          tl.to([n.sl, n.q, n.panel], { opacity: 1, duration: 0.24, ease: 'sine.out' }, mid + 0.3);
-          if (n.lines[0]) tl.set(n.lines[0], { opacity: 1, y: 0, scale: 1 }, mid + 0.3);
-          tl.set(n.spot, { opacity: 0 }, mid);
-          tl.set(n.scene.querySelectorAll('.cbx-ans__dim, .cbx-ans__nbg'), { opacity: 0 }, mid);
-          T = mid + 0.6;
-        } else if (l.ch.outro && l.ch.outro.length) {
-          var outPhone = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-phone');
-          var outDesk = l.scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
-          if (outPhone) tl.to(outPhone, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, B);
-          if (outDesk) tl.to(outDesk, { opacity: 0, duration: 0.45, ease: 'sine.inOut' }, B);
-          var zp = l.Zphone || Z;
-          tl.to(l.cams, { x: zp.tx, y: zp.ty, scale: zp.s, duration: BACK, ease: 'power2.inOut' }, B);
-          var beat = B + BACK - 0.2;
-          l.ch.outro.forEach(function (o, i) {
-            var kick = l.scene.querySelector('[data-kicker="' + i + '"]');
-            var fromShot = i ? l.ch.outro[i - 1].shot : (l.ch.pointers[l.ch.pointers.length - 1].shot || l.ch.openShot);
-            if (fromShot) tl.to(shotNodes(l.scene, fromShot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, beat);
-            tl.to(shotNodes(l.scene, o.shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, beat + 0.18);
-            if (kick) {
-              tl.fromTo(kick, { opacity: 0, y: IN_DY }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', immediateRender: false }, beat + 0.2);
-            }
-            snapWins.push([beat + 0.9, beat + 1.3]);
-            if (i < l.ch.outro.length - 1) {
-              if (kick) tl.to(kick, { opacity: 0, y: OUT_DY, duration: 0.6, ease: 'power2.inOut' }, beat + HOLD);
-              beat += HOLD;
-            } else {
-              beat += HOLD;
-            }
-          });
-          T = beat;
-        } else {
-          tl.to(l.scene.querySelectorAll('.cbx-ans__cam, .cbx-ans__note'), { opacity: 0, duration: 0.24, ease: 'sine.inOut' }, B);
-          pullBack(tl, l, P, hud, hudWide, B + 0.28);
-          T = B + 0.28 + BACK;
-        }
-      }(k));
-    }
-    section._cbxWins = chWin;
-    section._cbxSnapWins = snapWins;
-    section._cbxScenes = scenes;
-    section.dataset.steps = JSON.stringify(stepTimes);
-    return tl;
-  }
-
-  /* Scene [hidden] is a pure function of timeline time (or the matching
-     scroll progress). GSAP tl.call does not reverse on scrub, so driving
-     display from onEnter/onLeave/call blanks a chapter on the way back
-     or after a jump. Never hide a scene that is still painting. */
-  function applySceneVisibility(section, time) {
-    var scenes = section._cbxScenes ||
-      (section._cbxScenes = Array.prototype.slice.call(section.querySelectorAll('.cbx-ans__scene')));
-    var wins = section._cbxWins;
-    var t = time;
-    if (t == null && motion.tween && typeof motion.tween.time === 'function') {
-      t = motion.tween.time();
-    }
-    t = +t || 0;
-    var i;
-    var shown = 0;
-    var best = 0;
-    for (i = 0; i < scenes.length; i += 1) {
-      var scene = scenes[i];
-      var win = wins && wins[i];
-      var op = parseFloat(scene.style.opacity || '0');
-      var inWin = win ? (t + 0.03 >= win.appear && t - 0.03 < win.gone) : op > 0.04;
-      var on = inWin || op > 0.04;
-      if (on) {
-        if (scene.hasAttribute('hidden')) scene.removeAttribute('hidden');
-        shown += 1;
-      } else if (!scene.hasAttribute('hidden')) {
-        scene.setAttribute('hidden', '');
-      }
-      if (win && t >= win.appear) best = i;
-    }
-    if (!shown && scenes.length) {
-      scenes[best].removeAttribute('hidden');
-    }
-  }
-
-  function withSectionInView(section, fn) {
-    var y = window.scrollY || 0;
-    var style = section.style;
-    var prev = {
-      position: style.position,
-      top: style.top,
-      left: style.left,
-      right: style.right,
-      width: style.width,
-      height: style.height,
-      zIndex: style.zIndex,
-      visibility: style.visibility
+  function localBox(node, root) {
+    var a = node.getBoundingClientRect();
+    var b = root.getBoundingClientRect();
+    var sx = b.width / (root.offsetWidth || b.width || 1);
+    var sy = b.height / (root.offsetHeight || b.height || 1);
+    return {
+      x: (a.left - b.left) / sx,
+      y: (a.top - b.top) / sy,
+      w: a.width / sx,
+      h: a.height / sy
     };
+  }
+
+  function stepsOf(section) {
+    if (section._cbxSteps) return section._cbxSteps;
+    var steps = [];
+    chaptersOf(section).forEach(function (ch, k) {
+      ch.pointers.forEach(function (p, i) {
+        steps.push({ ch: k, i: i, p: p });
+      });
+    });
+    section._cbxSteps = steps;
+    return steps;
+  }
+
+  function shotOpacity(scene, device, id) {
+    if (!id) return;
+    var root = scene.querySelector('[data-ans-device="' + device + '"]');
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-shot]'), function (n) {
+      n.style.opacity = n.getAttribute('data-shot') === id ? '1' : '0';
+    });
+  }
+
+  function placeMark(section, scene, p) {
+    var screen = scene.querySelector('[data-ans-device="' + p.device + '"] [data-ans-screen]');
+    if (!screen || !p.rect) return;
+    var box = localBox(screen, scene);
+    var x = box.x + box.w * p.rect.x / 100;
+    var y = box.y + box.h * p.rect.y / 100;
+    var w = Math.max(12, box.w * p.rect.w / 100);
+    var h = Math.max(12, box.h * p.rect.h / 100);
+    var dot = p.dot || { x: p.rect.x + p.rect.w / 2, y: p.rect.y + p.rect.h / 2 };
+    var mx = box.x + box.w * dot.x / 100;
+    var my = box.y + box.h * dot.y / 100;
+    var dur = section._cbxSeen ? 0.4 : 0;
+    var gsap = window.gsap;
+    function put(node, props) {
+      if (!node) return;
+      if (!gsap) return;
+      gsap.to(node, {
+        left: props.left, top: props.top, width: props.width, height: props.height,
+        opacity: 1, duration: dur, ease: 'power2.out', overwrite: 'auto'
+      });
+    }
+    put(scene.querySelector('.cbx-ans__spot'), { left: x, top: y, width: w, height: h });
+    put(scene.querySelector('.cbx-ans__ring'), { left: x, top: y, width: w, height: h });
+    put(scene.querySelector('.cbx-ans__mkr'), { left: mx, top: my });
+  }
+
+  function showChapter(section, ch, prev) {
     var scenes = section.querySelectorAll('.cbx-ans__scene');
-    Array.prototype.forEach.call(scenes, function (scene) {
-      scene.removeAttribute('hidden');
-      scene.style.visibility = 'visible';
-      scene.style.opacity = '1';
-    });
-    style.position = 'fixed';
-    style.top = '0';
-    style.left = '0';
-    style.right = '0';
-    style.width = '100%';
-    style.height = '100vh';
-    style.zIndex = '2';
-    style.visibility = 'visible';
-    section.getBoundingClientRect();
-    var out = fn();
-    style.position = prev.position;
-    style.top = prev.top;
-    style.left = prev.left;
-    style.right = prev.right;
-    style.width = prev.width;
-    style.height = prev.height;
-    style.zIndex = prev.zIndex;
-    style.visibility = prev.visibility;
-    Array.prototype.forEach.call(scenes, function (scene, i) {
-      if (i) {
-        scene.setAttribute('hidden', '');
-        scene.style.opacity = '0';
-      } else {
+    var next = scenes[ch];
+    if (!next) return;
+    Array.prototype.forEach.call(scenes, function (scene, k) {
+      if (k === ch) {
+        scene.removeAttribute('hidden');
+        scene.style.visibility = 'visible';
         scene.style.opacity = '1';
+        return;
       }
+      scene.style.opacity = '0';
+      if (k !== prev) {
+        scene.style.visibility = 'hidden';
+        scene.setAttribute('hidden', '');
+        return;
+      }
+      window.setTimeout(function () {
+        if (section._cbxCh === k) return;
+        scene.style.visibility = 'hidden';
+        scene.setAttribute('hidden', '');
+      }, 320);
     });
-    if (y) window.scrollTo(0, y);
-    return out;
+  }
+
+  /* Chapter visibility is a function of pin progress, so a jump and a
+     reverse land on the same answer. No tl.call, so scrub can go backwards. */
+  function applySceneVisibility(section, progress) {
+    var steps = stepsOf(section);
+    var n = steps.length || 1;
+    var t = Math.max(0, Math.min(0.9999, progress || 0)) * n;
+    var idx = Math.min(n - 1, Math.floor(t));
+    if (section._cbxIdx === idx) return;
+    var cur = steps[idx];
+    var prevCh = section._cbxCh;
+    section._cbxIdx = idx;
+    section._cbxCh = cur.ch;
+    var chs = chaptersOf(section);
+    var ch = chs[cur.ch];
+    var scene = section.querySelectorAll('.cbx-ans__scene')[cur.ch];
+    showChapter(section, cur.ch, section._cbxSeen ? prevCh : null);
+    if (!scene || !ch) return;
+    scene.classList.toggle('is-dim-phone', cur.p.device === 'desk');
+    scene.classList.toggle('is-dim-desk', cur.p.device === 'phone');
+    shotOpacity(scene, 'phone', cur.p.shot);
+    shotOpacity(scene, 'desk', cur.p.deskShot);
+    Array.prototype.forEach.call(scene.querySelectorAll('.cbx-ans__step'), function (step, i) {
+      step.classList.toggle('is-on', i === cur.i);
+    });
+    var mkr = scene.querySelector('.cbx-ans__mkr');
+    if (mkr) mkr.textContent = String(cur.i + 1);
+    Array.prototype.forEach.call(scene.querySelectorAll('.cbx-ans__kicker'), function (node) {
+      node.style.opacity = cur.i === ch.pointers.length - 1 ? '1' : '0';
+    });
+    var num = section.querySelector('.cbx-ans__num');
+    if (num && chs.length > 1) {
+      num.textContent = (cur.ch < 9 ? '0' : '') + (cur.ch + 1);
+    }
+    placeMark(section, scene, cur.p);
+    section._cbxSeen = true;
+  }
+
+  function syncSceneFromTrigger(section, tl, progress) {
+    applySceneVisibility(section, progress);
   }
 
   function coverCoffee(on) {
@@ -1264,100 +643,51 @@ window.Cbx300Answers = (function () {
     }
   }
 
-  function syncSceneFromTrigger(section, tl, progress) {
-    var d = tl && tl.duration ? tl.duration() : 0;
-    var target = Math.max(0, (progress || 0) * d);
-    var now = tl && typeof tl.time === 'function' ? tl.time() : target;
-    var jump = d > 0 && Math.abs(now / d - (progress || 0)) > JUMP;
-    if (jump && typeof tl.time === 'function') tl.time(target);
-    applySceneVisibility(section, target);
-  }
-
-  /* Scroll-end settle. The glide is scrubbed, so a reader who stops while a
-     point is still arriving would leave its text half-faded. When scrolling
-     ends inside one of those windows, ease on to the nearest settled state
-     in the direction they were travelling. Scrubbing and reversal are
-     untouched: any new scroll input cancels the settle. */
-  function settleSnap(section, tl) {
-    var merged = null;
-    function build() {
-      var w = (section._cbxSnapWins || []).slice().sort(function (a, b) { return a[0] - b[0]; });
-      merged = [];
-      w.forEach(function (x) {
-        var last = merged[merged.length - 1];
-        if (last && x[0] <= last[1] + 0.05) last[1] = Math.max(last[1], x[1]);
-        else merged.push([x[0], x[1]]);
-      });
-    }
-    return {
-      snapTo: function (value) {
-        if (!merged) build();
-        var d = tl.duration();
-        if (!d) return value;
-        var t = value * d;
-        var lastW = merged[merged.length - 1];
-        if (lastW && t > lastW[1] + 0.2) return value;
-        var prev = null;
-        var i;
-        for (i = 0; i < merged.length; i += 1) {
-          var a = merged[i][0];
-          var b = merged[i][1];
-          /* The step you are in. Never the far edge, never the next step. */
-          if (t >= a - 0.04 && t <= b + 0.02) return a / d;
-          if (t > b) prev = a;
-          else break;
-        }
-        if (prev == null) return value;
-        return prev / d;
-      },
-      delay: 0.3,
-      duration: { min: 0.45, max: 1.0 },
-      ease: 'power2.inOut',
-      inertia: false
-    };
-  }
-
-  function bindCamera(section) {
-    var gsap = window.gsap;
+  function bindStage(section) {
     var ScrollTrigger = window.ScrollTrigger;
-    var scale = fitScale(section);
-    var tl = withSectionInView(section, function () {
-      return buildTimeline(section, scale);
-    });
-    tl.to({}, { duration: CURTAIN }, 0);
+    if (window.matchMedia && window.matchMedia('(max-width: 859px)').matches) {
+      section.classList.add('is-narrow');
+    }
+    fitScale(section);
+    var steps = stepsOf(section);
+    section._cbxIdx = -1;
+    section._cbxSeen = false;
+    applySceneVisibility(section, 0);
     var st = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: function () { return '+=' + Math.round(tl.duration() * PX_PER_SEC); },
+      end: function () {
+        return '+=' + Math.round(steps.length * STEP_VH * window.innerHeight);
+      },
       pin: true,
       pinSpacing: true,
       pinType: 'fixed',
       scrub: SCRUB,
-      animation: tl,
+      anticipatePin: 0,
       invalidateOnRefresh: false,
-      anticipatePin: 1,
       refreshPriority: pinPriority(section),
       onUpdate: function (self) {
-        syncSceneFromTrigger(section, tl, self.progress);
+        syncSceneFromTrigger(section, null, self.progress);
         syncCoffee(section, self);
         if (motion.onStep) motion.onStep(self.progress > 0.02 ? 2 : 1);
       },
       onToggle: function (self) {
         pinActive(self.isActive);
-        syncSceneFromTrigger(section, tl, self.progress);
+        syncSceneFromTrigger(section, null, self.progress);
         syncCoffee(section, self);
         if (self.isActive && motion.onStep) motion.onStep(2);
       },
-      onLeaveBack: function () { if (section.hasAttribute('data-cbx-answers')) coverCoffee(false); },
-      onRefresh: function () {
-        fitScale(section);
-      }
+      onLeaveBack: function () {
+        if (section.hasAttribute('data-cbx-answers')) coverCoffee(false);
+      },
+      onRefresh: function () { fitScale(section); }
     });
-    if (section.hasAttribute('data-cbx-answers')) motion.tween = tl;
     motion.triggers.push(st);
     section.dataset.ready = '1';
-    section.dataset.dur = String(tl.duration());
+    section.dataset.dur = String(steps.length);
+    section.dataset.screens = String(Math.round(steps.length * STEP_VH * 100) / 100);
   }
+
 
   /* Reduced motion: no pin, no camera. Every pointer is its own block
      in document flow, with the screen that belongs to that pointer. */
@@ -1428,215 +758,6 @@ window.Cbx300Answers = (function () {
     section.dataset.ready = '1';
   }
 
-  /* 390: fit the whole cover device into the window above the sheet.
-     The camera stays put. A pointer only moves the dot. */
-  function placeNarrowDevices(scene, ch, win) {
-    var phone = scene.querySelector('.cbx-ans__cam.is-sharp .cbx-phone');
-    var desk = scene.querySelector('.cbx-ans__cam.is-sharp .cbx-desk');
-    var availW = Math.max(140, win.W - 12);
-    var availH = Math.max(160, win.H - 8);
-    var top0 = win.Y + 4;
-    var focus = { phone: null, desk: null };
-    if (phone) {
-      var pw = Math.min(availW / 1.1, availH / 2.28);
-      focus.phone = {
-        left: Math.max(8, (win.W - pw * 613 / 564) / 2) + 'px',
-        top: (top0 + Math.max(0, (availH - pw * 1271 / 564) / 2)) + 'px',
-        width: (pw * 613 / 564) + 'px',
-        '--dw': pw + 'px'
-      };
-    }
-    if (desk && !ch.noDesk) {
-      var dw = Math.min(availW / 1.18, availH / 0.78);
-      var dOuter = dw * 2563 / 2189;
-      var dH = dOuter * 1539 / 2563;
-      focus.desk = {
-        left: Math.max(2, (win.W - dOuter) / 2) + 'px',
-        top: (top0 + Math.max(0, (availH - dH) / 2)) + 'px',
-        width: dOuter + 'px',
-        '--dw': dw + 'px'
-      };
-    }
-    if (phone && desk && !ch.noDesk && scene.classList.contains('is-both')) {
-      var macOuter = Math.min(availW, availH * 2563 / 1539);
-      var macH = macOuter * 1539 / 2563;
-      var macLeft = Math.max(0, (availW - macOuter) / 2);
-      var lid = macH * 0.14;
-      var phoneMaxH = Math.max(160, availH - lid - 6);
-      var phoneOuter = Math.min(availW * 0.74, phoneMaxH * 613 / 1271);
-      var phoneLeft = Math.max(0, availW - phoneOuter - 2);
-      placeBox(desk, macLeft, top0, macOuter, macOuter * 2189 / 2563);
-      placeBox(phone, phoneLeft, top0 + lid, phoneOuter, phoneOuter * 564 / 613);
-    } else {
-      if (phone && focus.phone) placeBox(phone, parseFloat(focus.phone.left), parseFloat(focus.phone.top), parseFloat(focus.phone.width), parseFloat(focus.phone['--dw']));
-      if (desk && !ch.noDesk && focus.desk) placeBox(desk, parseFloat(focus.desk.left), parseFloat(focus.desk.top), parseFloat(focus.desk.width), parseFloat(focus.desk['--dw']));
-      else if (desk) desk.style.opacity = '0';
-    }
-    return focus;
-    function placeBox(node, left, top, width, dw) {
-      node.style.position = 'absolute';
-      node.style.width = width + 'px';
-      node.style.height = 'auto';
-      node.style.left = left + 'px';
-      node.style.top = top + 'px';
-      node.style.right = 'auto';
-      node.style.transform = 'none';
-      node.style.margin = '0';
-      node.style.maxHeight = 'none';
-      node.style.setProperty('--dw', dw + 'px');
-    }
-  }
-
-  function bindNarrow(section) {
-    var gsap = window.gsap;
-    var ScrollTrigger = window.ScrollTrigger;
-    section.classList.add('is-narrow');
-    var scenes = Array.prototype.slice.call(section.querySelectorAll('.cbx-ans__scene'));
-    scenes.forEach(function (scene) {
-      scene.removeAttribute('hidden');
-      scene.style.visibility = 'visible';
-      scene.style.opacity = '1';
-    });
-    section.getBoundingClientRect();
-    var vw = section.clientWidth;
-    var vh = section.clientHeight;
-    var hud = section.querySelector('.cbx-ans__hud');
-    var winTop = Math.ceil(hud.getBoundingClientRect().bottom - section.getBoundingClientRect().top) + 8;
-    var bars = section.querySelectorAll('.cbx-ans__prog b');
-    var layers = scenes.map(function (scene, k) {
-      var note = scene.querySelector('.cbx-ans__note');
-      var winBot = Math.floor(note.getBoundingClientRect().top - section.getBoundingClientRect().top) - 6;
-      var Z = { tx: 0, ty: 0, s: 1, X: 0, Y: winTop, W: vw, H: Math.max(120, winBot - winTop) };
-      var cams = scene.querySelectorAll('.cbx-ans__cam.is-sharp .cbx-ans__camin');
-      var sharp = scene.querySelector('.cbx-ans__cam.is-sharp');
-      sharp.style.clipPath = 'inset(' + Z.Y + 'px 0 ' + (vh - Z.Y - Z.H) + 'px 0)';
-      var chK = chaptersOf(section)[k];
-      var narrowFocus = placeNarrowDevices(scene, chK, Z);
-      var swap = null;
-      if (scene.classList.contains('is-both')) {
-        var sharpRoot = scene.querySelector('.cbx-ans__cam.is-sharp');
-        var deskN = sharpRoot.querySelector('.cbx-desk');
-        var phoneN = sharpRoot.querySelector('.cbx-phone');
-        if (phoneN) phoneN.style.zIndex = '3';
-        if (deskN) deskN.style.zIndex = '2';
-        swap = { desk: deskN, phone: phoneN, dev: chK.pointers.map(function (q) { return q.device; }) };
-      }
-      var poses = buildPoses(scene, chK, Z, 1, { side: 14, topIn: 12, botIn: 12 });
-      var mk = poses.map(function (q) { return q && q.mkr; });
-      var rg = poses.map(function (q) { return q && q.ring; });
-      var mp = mk.map(function (m) {
-        var e = el('div', 'cbx-ans__mpulse mpulse');
-        e.style.left = m.style.left;
-        e.style.top = m.style.top;
-        m.parentNode.insertBefore(e, m);
-        return e;
-      });
-      gsap.set(mk.concat(rg, mp), { opacity: 0 });
-      var panel = scene.querySelector('.cbx-ans__panel');
-      var steps = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__step'));
-      var counts = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__cn'));
-      var fills = Array.prototype.slice.call(scene.querySelectorAll('.cbx-ans__tick b'));
-      var lines = steps.map(function (st, i) {
-        var ls = Array.prototype.slice.call(st.querySelectorAll('.cbx-ans__ln'));
-        gsap.set(ls, { opacity: 0, y: IN_DY * 0.7, scale: 0.985, transformOrigin: '0 50%' });
-        return ls;
-      });
-      gsap.set(fills, { scaleX: 0, transformOrigin: '0 50%' });
-      gsap.set(cams, { x: 0, y: 0, scale: 1, transformOrigin: '0 0', force3D: true });
-      gsap.set(panel, { opacity: 0, y: 14 });
-      if (swap) {
-        gsap.set(swap.desk, { opacity: 1 });
-        gsap.set(swap.phone, { opacity: 1 });
-      }
-      gsap.set(scene, { opacity: k ? 0 : 1 });
-      if (k) scene.setAttribute('hidden', '');
-      return { swap: swap, scene: scene, ch: chaptersOf(section)[k], cams: cams, stepCam: cams[0], poses: poses, mk: mk, rg: rg, mp: mp, panel: panel, lines: lines, fills: fills, Z: Z, afterPose: [], narrowFocus: narrowFocus };
-    });
-    var tl = gsap.timeline({ paused: true, defaults: { force3D: true } });
-    var chWin = scenes.map(function () { return { appear: 0, gone: 1e6 }; });
-    var stepTimes = [];
-    var snapWins = [];
-    var T = 0.3;
-    layers.forEach(function (l, k) {
-      if (k) {
-        var prevLayer = layers[k - 1];
-        chWin[k].appear = T;
-        chWin[k - 1].gone = T;
-        tl.to(prevLayer.scene, { opacity: 0, duration: 0.2, ease: 'sine.inOut' }, T - 0.24);
-        tl.fromTo(l.scene, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'sine.inOut', immediateRender: false }, T);
-        tl.fromTo(l.panel, { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.22, ease: 'sine.out', immediateRender: false }, T + 0.08);
-      } else {
-        tl.fromTo(l.panel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', immediateRender: false }, T);
-      }
-      snapWins.push([T - 0.4, T + 0.2]);
-      var E = addSteps(tl, l, bars[k], T + 0.2, { x: 0, y: 0, s: 1 }, stepTimes, l.swap ? function (i, t) {
-        var sw = l.swap;
-        if (!i || sw.dev[i] === sw.dev[i - 1]) return;
-        var to = sw.dev[i];
-        tl.to(sw[sw.dev[i - 1]], { opacity: 0, duration: 0.18, ease: 'sine.inOut' }, t);
-        tl.fromTo(sw[to], { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'sine.inOut', immediateRender: false }, t + 0.22);
-      } : null, snapWins);
-      if (k < layers.length - 1) {
-        /* the next chapter fades in over this one; this one is released
-           only once the next is fully in (no dip through empty) */
-        tl.set(l.scene, { opacity: 0 }, E + 1.55);
-        T = E + 1.0;
-      } else if (l.ch.outro && l.ch.outro.length) {
-        var beatN = E + 1.8;
-        l.ch.outro.forEach(function (o, i) {
-          var kick = l.scene.querySelector('[data-kicker="' + i + '"]');
-          var fromShot = i ? l.ch.outro[i - 1].shot : (l.ch.pointers[l.ch.pointers.length - 1].shot || l.ch.openShot);
-          if (fromShot) tl.to(shotNodes(l.scene, fromShot), { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, beatN);
-          tl.to(shotNodes(l.scene, o.shot), { opacity: 1, duration: 0.16, ease: 'sine.inOut' }, beatN + 0.18);
-          if (l.swap) {
-            tl.to(l.swap.phone, { opacity: 1, duration: 0.4, ease: 'sine.inOut' }, beatN);
-            tl.to(l.swap.desk, { opacity: 0, duration: 0.4, ease: 'sine.inOut' }, beatN);
-          }
-          if (l.panel) tl.to(l.panel, { opacity: 0, duration: 0.35, ease: 'sine.inOut' }, beatN);
-          if (kick) {
-            tl.fromTo(kick, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', immediateRender: false }, beatN + 0.15);
-          }
-          snapWins.push([beatN + 0.9, beatN + 1.4]);
-          if (i < l.ch.outro.length - 1 && kick) tl.to(kick, { opacity: 0, y: -12, duration: 0.35, ease: 'sine.inOut' }, beatN + 3.1);
-          beatN += 3.5;
-        });
-        T = beatN;
-      } else {
-        T = E + 0.8;
-      }
-    });
-    section._cbxWins = chWin;
-    section._cbxSnapWins = snapWins;
-    section._cbxScenes = scenes;
-    section.dataset.steps = JSON.stringify(stepTimes);
-    var st = ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: function () { return '+=' + Math.round(tl.duration() * 170); },
-      pin: true,
-      pinSpacing: true,
-      pinType: 'fixed',
-      scrub: SCRUB,
-      animation: tl,
-      refreshPriority: pinPriority(section),
-      onToggle: function (self) {
-        pinActive(self.isActive);
-        syncSceneFromTrigger(section, tl, self.progress);
-        syncCoffee(section, self);
-      },
-      onUpdate: function (self) {
-        syncSceneFromTrigger(section, tl, self.progress);
-        syncCoffee(section, self);
-        if (motion.onStep) motion.onStep(self.progress > 0.02 ? 2 : 1);
-      },
-      onLeaveBack: function () { if (section.hasAttribute('data-cbx-answers')) coverCoffee(false); }
-    });
-    if (section.hasAttribute('data-cbx-answers')) motion.tween = tl;
-    motion.triggers.push(st);
-    section.dataset.ready = '1';
-    section.dataset.dur = String(tl.duration());
-  }
-
   function pageFromUrl() {
     var q = /[?&]page=([^&]+)/.exec(location.search);
     if (q) return decodeURIComponent(q[1]).toLowerCase();
@@ -1685,19 +806,11 @@ window.Cbx300Answers = (function () {
       if (!st.isActive || !st.pin || !st.trigger) return;
       var t = st.trigger;
       if (!t.hasAttribute('data-cbx-answers') && !t.hasAttribute('data-cbx-trust')) return;
-      var dur = parseFloat(t.dataset.dur || '0');
-      if (!dur && st.animation && st.animation.duration) dur = st.animation.duration();
-      var times = [0];
-      (t._cbxSnapWins || []).forEach(function (w) { times.push(w[0]); });
-      times.sort(function (a, b) { return a - b; });
+      var n = parseFloat(t.dataset.dur || '0') || 0;
       var span = Math.max(1, st.end - st.start);
       var out = [];
-      var prev = -1e9;
-      times.forEach(function (tm) {
-        var y = st.start + span * (dur ? tm / dur : 0);
-        if (y - prev > 24) out.push(Math.round(y));
-        prev = y;
-      });
+      var i;
+      for (i = 0; i < n; i += 1) out.push(Math.round(st.start + span * (i / n)));
       ys = out;
     });
     return ys;
@@ -1756,8 +869,7 @@ window.Cbx300Answers = (function () {
         var c = ctx.conditions || {};
         Array.prototype.forEach.call(sections, function (node) {
           if (c.reduce || motion.reduce) bindReduced(node);
-          else if (c.isNarrow) bindNarrow(node);
-          else bindCamera(node);
+          else bindStage(node);
         });
         seekIfNeeded();
         if (window.ScrollTrigger && window.ScrollTrigger.refresh) {
