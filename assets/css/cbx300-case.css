@@ -4759,9 +4759,11 @@ html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-c
 html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="rug-ring"] {
   stroke: transparent;
 }
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__illo {
-  opacity: calc(1 - var(--cbx-dim, 0) / 0.6 * 0.55);
-  transition: none;
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__scene {
+  opacity: calc(1 - var(--cbx-dim, 0) / 0.6 * 1.34);
+}
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__scene::before {
+  opacity: 0;
 }
 html.is-study-page.is-dark .study[data-template="cbx300"] .cbx-growth.is-curtained {
   filter: none;
