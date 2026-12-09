@@ -687,3 +687,13 @@ html.is-multiverse.is-dark .device-browser__bar {
 }
 html.is-multiverse.is-dark .device-browser__dot { background: #2a302b; }
 html.is-multiverse.is-dark .device-browser__url { background: #232824; }
+
+/* Top bar band colour: the page colour, so the bar is a solid band in every
+   state. The growth sheet is a hair lighter in dark. */
+html.is-multiverse .study[data-template="cbx300"] { --cbx-band: #0e1018; }
+html.is-multiverse.is-print .study[data-template="cbx300"] { --cbx-band: #f3eee4; }
+html.is-multiverse.is-dark.is-cbx-close-light .study[data-template="cbx300"] { --cbx-band: #12141c; }
+
+/* Close (S06): a square offset shadow around a rounded phone reads as a box.
+   Light theme drops it here. */
+html.is-multiverse.is-print .cbx-s06__panel .cbx-s06__proof.device-iphone { box-shadow: none; }

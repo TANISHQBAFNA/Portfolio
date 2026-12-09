@@ -509,37 +509,65 @@ window.Cbx300Finish = (function () {
       section.classList.add('is-static');
       return;
     }
+    var fit = section.querySelector('.cbx-s06__fit');
     var track = section.querySelector('.cbx-s06__track');
+    var panels = section.querySelectorAll('.cbx-s06__panel');
     var strikes = section.querySelectorAll('.cbx-s06__strike');
     var count = section.querySelector('.cbx-s06__count');
     var fill = section.querySelector('.cbx-s06__bar-fill');
-    if (!track) return;
-    var steps = 2;
+    if (!track || !panels.length) return;
+    /* Scroll budget, in screens: the section rises over 05 (RISE), one screen
+       per answer step, a short hold, then the next-project sheet rises over
+       the close (LEAVE). */
+    var RISE = 0.55;
+    var steps = panels.length - 1;
     var hold = 0.3;
-    var units = steps + hold;
-    gsap.set(strikes, { scaleX: 0, transformOrigin: '0% 50%' });
-    var tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
-    tl.to(track, {
-      x: function () {
-        var panel = track.children[0];
-        var w = panel ? panel.offsetWidth : 0;
-        return -w * steps;
-      },
-      duration: steps,
-      ease: 'none'
-    }, 0);
+    var LEAVE = 1;
+    var units = RISE + steps + hold + LEAVE;
+    var pitch = 0;
+    var parts = [];
     var i;
-    for (i = 0; i < strikes.length; i += 1) {
-      tl.to(strikes[i], { scaleX: 1, duration: 0.18, ease: 'none' }, Math.max(0, i * 1 - 0.02));
+    for (i = 0; i < panels.length; i += 1) {
+      parts.push({
+        proof: panels[i].querySelector('.cbx-s06__proof'),
+        q: panels[i].querySelector('.cbx-s06__q'),
+        a: panels[i].querySelector('.cbx-s06__a')
+      });
     }
-    tl.to({}, { duration: hold }, steps);
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    function measure() {
+      pitch = panels.length > 1 ? panels[1].offsetLeft - panels[0].offsetLeft : panels[0].offsetWidth;
+    }
     function paint(progress) {
-      var t = Math.max(0, progress) * units;
-      var idx = t >= steps ? 2 : Math.min(2, Math.floor(t + 0.001));
-      if (count) count.textContent = (idx + 1) + ' / 3';
-      if (fill) fill.style.transform = 'scaleX(' + ((idx + 1) / 3) + ')';
+      var t = clamp(progress) * units;
+      var rise = 1 - clamp(t / RISE);
+      if (fit) fit.style.setProperty('--s06-rise', rise.toFixed(4));
+      var pos = Math.max(0, Math.min(steps, t - RISE));
+      if (!pitch) measure();
+      track.style.transform = 'translate3d(' + (-pos * pitch).toFixed(2) + 'px,0,0)';
+      var idx = Math.min(steps, Math.floor(pos + 0.5));
+      var k;
+      for (k = 0; k < parts.length; k += 1) {
+        var d = Math.min(1, Math.abs(k - pos));
+        var copyOp = clamp(1 - 2 * d);
+        var part = parts[k];
+        if (part.proof) {
+          part.proof.style.opacity = (1 - 0.65 * d).toFixed(3);
+          part.proof.style.transform = 'scale(' + (1 - 0.08 * d).toFixed(4) + ')';
+        }
+        if (part.q) part.q.style.opacity = copyOp.toFixed(3);
+        if (part.a) part.a.style.opacity = copyOp.toFixed(3);
+        var strike = k === 0 ? clamp((t - RISE * 0.55) / (RISE * 0.45)) : clamp((pos - k + 0.2) / 0.2);
+        if (strikes[k]) strikes[k].style.transform = 'scaleX(' + strike.toFixed(3) + ')';
+      }
+      if (count) count.textContent = (idx + 1) + ' / ' + panels.length;
+      if (fill) fill.style.transform = 'scaleX(' + ((idx + 1) / panels.length).toFixed(4) + ')';
     }
+    gsap.set(strikes, { transformOrigin: '0% 50%' });
+    measure();
     paint(0);
+    var tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: units });
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
@@ -552,10 +580,12 @@ window.Cbx300Finish = (function () {
       anticipatePin: 0,
       invalidateOnRefresh: true,
       refreshPriority: -4,
+      onRefresh: function (self) { measure(); paint(self.progress); },
       onToggle: function (self) { pinOn(self.isActive); },
       onUpdate: function (self) { paint(self.progress); }
     });
-    markBeats(section, tl.duration(), [0.5, 1.5, 2.15]);
+    markBeats(section, tl.duration(), [RISE, RISE + 1, RISE + 2]);
+    section._cbxUnits = units;
     motion.tweens.push(tl);
     motion.triggers.push(st);
   }
@@ -578,22 +608,25 @@ window.Cbx300Finish = (function () {
     }
     gsap.set(sheet, { y: '100%' });
     var tl = gsap.timeline({ paused: true });
-    tl.to(sheet, { y: '0%', duration: 0.9, ease: 'none' }, 0);
-    tl.to({}, { duration: 0.45 }, 0.9);
+    /* The sheet rises while 06 is still pinned underneath, so there is never
+       an empty screen between the close and "Next project". */
+    tl.to(sheet, { y: '0%', duration: 1, ease: 'none' }, 0);
+    tl.to({}, { duration: 0.3 }, 1);
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: function () { return '+=' + Math.round(tl.duration() * PX); },
+      end: function () { return '+=' + Math.round((window.innerHeight || 800) * tl.duration()); },
       pin: true,
       pinSpacing: true,
       pinType: 'fixed',
       scrub: SCRUB,
       animation: tl,
-      anticipatePin: 1,
+      anticipatePin: 0,
+      invalidateOnRefresh: true,
       refreshPriority: -5,
       onToggle: function (self) { pinOn(self.isActive); }
     });
-    markBeats(section, tl.duration(), [0.95]);
+    markBeats(section, tl.duration(), [1]);
     motion.tweens.push(tl);
     motion.triggers.push(st);
   }

@@ -197,7 +197,7 @@ window.Cbx300Case = (function () {
     /* Write --panel-flush on the coffee pane, not html. Landing already
        owns html --panel-flush for the projects rail (flush 1 after open). */
     if (pane) pane.style.setProperty('--panel-flush', flush);
-    html.classList.toggle('is-cbx-growth-in', p > 0.08);
+    html.classList.toggle('is-cbx-growth-in', p > 0.92);
     syncCloseInk();
     syncCoverParticles(rise);
   }
@@ -239,6 +239,50 @@ window.Cbx300Case = (function () {
     } else if (motion.coverPaused && rise >= 0.05) {
       motion.coverPaused = false;
       iris.setCoverPaused(false);
+    }
+  }
+
+  /* Scroll-scrubbed hand-offs around the growth sheet, run every frame.
+     1. Before its pin: the sheet trails the intro block, so the page below
+        the intro is never empty (gap stays under 40px).
+     2. Before section 03 pins: 03 rises over the sheet while the sheet dims
+        to 0.4 and settles back to 0.97, scrubbed with the scroll. */
+  function syncFlow() {
+    var pin = motion.pin;
+    var st = motion.growthST;
+    if (!pin || !st || motion.reduce) return;
+    var vh = viewH();
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (y < st.start - 1) {
+      var intro = document.querySelector('.cbx-intro');
+      var rise = 1;
+      if (intro) {
+        var bottom = intro.getBoundingClientRect().bottom;
+        rise = Math.max(0, Math.min(1, (bottom + 24) / vh));
+      }
+      var p = 1 - rise;
+      if (Math.abs(motion.riseState.p - p) > 0.0005) {
+        motion.riseState.p = p;
+        applyCbxRise(p);
+      }
+    }
+    var ans = document.querySelector('[data-cbx-answers]');
+    if (!ans) return;
+    var top = ans.getBoundingClientRect().top;
+    var c = 0;
+    if (top > 0 && top < vh) c = 1 - top / vh;
+    else if (top <= 0 && y >= st.end - 2) c = 1;
+    if (c < 0.001) c = 0;
+    if (c !== motion.curtain) {
+      motion.curtain = c;
+      pin.classList.toggle('is-curtained', c > 0);
+      if (c > 0) {
+        pin.style.setProperty('--cbx-dim', (0.6 * c).toFixed(4));
+        pin.style.setProperty('--cbx-shrink', (0.03 * c).toFixed(4));
+      } else {
+        pin.style.removeProperty('--cbx-dim');
+        pin.style.removeProperty('--cbx-shrink');
+      }
     }
   }
 
@@ -1115,6 +1159,9 @@ window.Cbx300Case = (function () {
     window.__cbxLenis = null;
     if (motion.lenisRaf && gsap && gsap.ticker) gsap.ticker.remove(motion.lenisRaf);
     motion.lenisRaf = null;
+    if (motion.flowTick && gsap && gsap.ticker) gsap.ticker.remove(motion.flowTick);
+    motion.flowTick = null;
+    motion.growthST = null;
     if (motion.scrollOn) {
       window.removeEventListener('scroll', motion.scrollOn);
       motion.scrollOn = null;
@@ -1148,7 +1195,9 @@ window.Cbx300Case = (function () {
     }
     motion.stage = null;
     if (motion.pin) {
-      motion.pin.classList.remove('is-static', 'is-cinematic', 'is-reduce', 'is-after');
+      motion.pin.classList.remove('is-static', 'is-cinematic', 'is-reduce', 'is-after', 'is-curtained');
+      motion.pin.style.removeProperty('--cbx-dim');
+      motion.pin.style.removeProperty('--cbx-shrink');
       motion.pin.style.height = '';
       if (gsap) {
         morphNodes(motion.pin).forEach(function (node) {
@@ -1593,6 +1642,12 @@ window.Cbx300Case = (function () {
     if (!motion.reduce) wireScene(tl, pin);
     motion.tween = tl;
     if (tl.scrollTrigger) motion.triggers.push(tl.scrollTrigger);
+    motion.growthST = tl.scrollTrigger || null;
+    motion.curtain = -1;
+    if (!motion.flowTick && gsap.ticker) {
+      motion.flowTick = syncFlow;
+      gsap.ticker.add(motion.flowTick);
+    }
     motion.onStep = onStep;
     bindStageStep();
     publishSectionStep();
