@@ -882,15 +882,6 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-after.is-covere
   transition: none;
 }
 
-.cbx-growth.is-shifting .cbx-growth__word,
-.cbx-growth.is-shifting .cbx-growth__lab,
-.cbx-growth.is-shifting .cbx-growth__rule,
-.cbx-growth.is-shifting .cbx-growth__sub,
-.cbx-growth.is-shifting [data-cbx-layer],
-.cbx-growth.is-shifting .cbx-growth__rail-ink {
-  will-change: transform, opacity;
-}
-
 .cbx-growth.is-cinematic [data-cbx-layer="aisha"],
 .cbx-growth.is-cinematic [data-cbx-layer="desk"],
 .cbx-growth.is-cinematic [data-cbx-layer="mug"],
@@ -4744,6 +4735,38 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-curtained {
   filter: brightness(calc(1 - var(--cbx-dim, 0)));
   scale: calc(1 - var(--cbx-shrink, 0));
   transform-origin: 50% 50%;
+}
+/* Light: fade the sheet so cream shows through. No grey brightness veil.
+   Dark: a black plate at the same amount. brightness(1 - d) is content * (1 - d),
+   which is the same composite as black at opacity d, without a filter repaint. */
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained {
+  filter: none;
+  opacity: calc(1 - var(--cbx-dim, 0));
+}
+html.is-study-page.is-dark .study[data-template="cbx300"] .cbx-growth.is-curtained {
+  filter: none;
+}
+html.is-study-page.is-dark .study[data-template="cbx300"] .cbx-growth.is-curtained::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: var(--cbx-dim, 0);
+  pointer-events: none;
+}
+html.is-study-page .study[data-template="cbx300"] .cbx-end__inner {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+html.is-study-page .study[data-template="cbx300"] .cbx-end__kicker {
+  margin: 96px 0 8px;
+  transform-origin: center top;
+}
+html.is-study-page .study[data-template="cbx300"] .cbx-end__card,
+html.is-study-page .study[data-template="cbx300"] .cbx-end__back {
+  text-align: center;
 }
 
 /* ── Top bar = a solid band in the page colour ─────────────────────────

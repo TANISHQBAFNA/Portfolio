@@ -60,24 +60,8 @@ window.Cbx300Case = (function () {
      clears the mug; the stage-03 left figure shifts off the plant. */
   var LINA_X = 112;
   var SIDE_L_X = -28;
-  /* Docked stages take one step per gesture. ~72px of travel commits
-     the next rail, then the lock swallows the rest of that gesture.
-     The curtain rise and fall stay scroll-scrubbed, like the landing
-     projects curtain. They are not a threshold snap. */
+  /* Exported. The rail no longer steps on a gesture. */
   var STEP_PX = 72;
-  var GESTURE_QUIET = 80;
-  /* After a docked stage change, swallow the flick tail. A trackpad
-     flick keeps delivering deltas for a few hundred milliseconds; those
-     must not commit the next stage. A slow roll starts a fresh threshold
-     once this cool-down ends. */
-  var STEP_LOCK_MS = 40;
-  var COOL_MS = 420;
-  /* Idle in the curtain band, then ease to the nearer end (cover or 01). */
-  var RISE_REST_MS = 220;
-  var DOCK_PX = 4;
-  /* Docked 01↔02↔03 plays in place. The scroll rail jumps immediately
-     so deep links and close stay mapped; the panel itself does not move. */
-  var SHIFT_DUR = 0.62;
   var SHIFT_COPY = 28;
   var SHIFT_ILLO = 20;
   var STAGE_TOPS = [
@@ -105,7 +89,8 @@ window.Cbx300Case = (function () {
     reduce: false,
     onStep: null,
     stepCtrl: null,
-    coverPaused: false
+    coverPaused: false,
+    flowY: -1
   };
 
   /* Landing projects curtain is the feel source of truth:
@@ -242,17 +227,18 @@ window.Cbx300Case = (function () {
     }
   }
 
-  /* Scroll-scrubbed hand-offs around the growth sheet, run every frame.
-     1. Before its pin: the sheet trails the intro block, so the page below
-        the intro is never empty (gap stays under 40px).
-     2. Before section 03 pins: 03 rises over the sheet while the sheet dims
-        to 0.4 and settles back to 0.97, scrubbed with the scroll. */
+  /* Scroll-scrubbed hand-offs around the growth sheet.
+     1. Before its pin: the sheet trails the intro block.
+     2. Before section 03 pins: 03 rises over the sheet while the sheet dims.
+     Layout is read only when scrollY actually changes. */
   function syncFlow() {
     var pin = motion.pin;
     var st = motion.growthST;
     if (!pin || !st || motion.reduce) return;
-    var vh = viewH();
     var y = window.scrollY || window.pageYOffset || 0;
+    if (y === motion.flowY) return;
+    motion.flowY = y;
+    var vh = viewH();
     if (y < st.start - 1) {
       var intro = document.querySelector('.cbx-intro');
       var rise = 1;
@@ -1094,10 +1080,8 @@ window.Cbx300Case = (function () {
 
   function tickMorph(pin, morphP, riseTarget, self) {
     applyBeat(pin, beatIndexFromProgress(morphP));
-    if (!pin.classList.contains('is-shifting')) {
-      var settled = stageCenterIndex(morphP);
-      if (settled >= 0) poseSettledBeat(pin, settled);
-    }
+    var settled = stageCenterIndex(morphP);
+    if (settled >= 0) poseSettledBeat(pin, settled);
     if (motion.reduce) {
       posePersist(pin, beatIndexFromProgress(morphP));
     } else {
@@ -1293,26 +1277,6 @@ window.Cbx300Case = (function () {
     return st.start + span * (RISE_DUR / (RISE_DUR + MORPH_VH));
   }
 
-  function railStops(st) {
-    var all = stageStops(st);
-    return [all[1], all[2], all[3]];
-  }
-
-  function nearestRailIndex(y, rails) {
-    var best = 0;
-    var bestD = Math.abs(y - rails[0]);
-    var i;
-    for (i = 1; i < rails.length; i += 1) {
-      var d = Math.abs(y - rails[i]);
-      if (d < bestD) {
-        bestD = d;
-        best = i;
-      }
-    }
-    if (y > rails[2] + 24) return 3;
-    return best;
-  }
-
   function sectionStepFromY(y, st) {
     if (!st) return 0;
     var span = Math.max(1, st.end - st.start);
@@ -1439,22 +1403,6 @@ window.Cbx300Case = (function () {
     return -1;
   }
 
-  function syncScrubPose() {
-    var tl = motion.tween;
-    var pin = motion.pin;
-    if (!tl || !tl.render || !pin) return;
-    /* Force the resting chapter. Rewinding future tweens to time 0
-       painted the next chapter's words on top of the settled tab. */
-    tl.render(tl.time(), true, true);
-    var dur = tl.duration() || 1;
-    var morphStart = RISE_DUR / dur;
-    var morphP = 0;
-    if (tl.progress() > morphStart) {
-      morphP = (tl.progress() - morphStart) / Math.max(0.0001, 1 - morphStart);
-    }
-    poseSettledBeat(pin, beatIndexFromProgress(morphP));
-  }
-
   function resumeIdle() {
     var st = motion.tween && motion.tween.scrollTrigger;
     var rise = motion.riseState ? motion.riseState.p : 0;
@@ -1469,7 +1417,6 @@ window.Cbx300Case = (function () {
     if (ctrl.unlockTimer) window.clearTimeout(ctrl.unlockTimer);
     if (ctrl.sealTimer) window.clearTimeout(ctrl.sealTimer);
     if (ctrl.tween && ctrl.tween.kill) ctrl.tween.kill();
-    if (motion.pin) motion.pin.classList.remove('is-shifting');
     window.removeEventListener('wheel', ctrl.onWheel, true);
     window.removeEventListener('keydown', ctrl.onKey, true);
     window.removeEventListener('touchstart', ctrl.onTouchStart, true);
@@ -1600,7 +1547,10 @@ window.Cbx300Case = (function () {
         invalidateOnRefresh: true,
         anticipatePin: 1,
         refreshPriority: 1,
-        onRefresh: function () { sizePane(stage); },
+        onRefresh: function () {
+          sizePane(stage);
+          motion.flowY = -1;
+        },
         onToggle: function (self) {
           if (!self.isActive) {
             tweenCbxRise(self.progress >= 1 ? 1 : 0, true);
@@ -1620,14 +1570,6 @@ window.Cbx300Case = (function () {
           if (self.progress > morphStart) {
             morphP = (self.progress - morphStart) / Math.max(0.0001, 1 - morphStart);
           }
-          /* A docked step has already seeked this timeline. Leave the
-             in-place crossfade in charge of copy, layers, and the ink. */
-          if (pin.classList.contains('is-shifting')) {
-            applyBeat(pin, beatIndexFromProgress(morphP));
-            publishSectionStep();
-            return;
-          }
-          applyBeat(pin, beatIndexFromProgress(morphP));
           tickMorph(pin, morphP, 1, self);
           publishSectionStep();
         }
@@ -1707,7 +1649,10 @@ window.Cbx300Case = (function () {
 
   function bindScrollPause() {
     if (motion.scrollOn) return;
-    motion.scrollOn = function () { noteScrolling(); };
+    motion.scrollOn = function () {
+      if (motion.lenis) return;
+      noteScrolling();
+    };
     window.addEventListener('scroll', motion.scrollOn, { passive: true });
   }
 
