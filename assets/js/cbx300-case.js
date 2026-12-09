@@ -239,19 +239,23 @@ window.Cbx300Case = (function () {
     if (y === motion.flowY) return;
     motion.flowY = y;
     var vh = viewH();
+    var hold = document.querySelector('.cbx-intro-hold');
+    var introP = 0;
+    if (hold) introP = Math.max(0, Math.min(2, -hold.getBoundingClientRect().top / vh));
+    document.documentElement.style.setProperty('--cbx-intro-rise', (1 - introP).toFixed(4));
     if (y < st.start - 1) {
-      var intro = document.querySelector('.cbx-intro');
-      var rise = 1;
-      if (intro) {
-        var bottom = intro.getBoundingClientRect().bottom;
-        rise = Math.max(0, Math.min(1, (bottom + 24) / vh));
+      var grown = introP >= 1 ? 1 : 0;
+      if (Math.abs(motion.riseState.p - grown) > 0.0005) {
+        motion.riseState.p = grown;
+        applyCbxRise(grown);
       }
-      var p = 1 - rise;
-      if (Math.abs(motion.riseState.p - p) > 0.0005) {
-        motion.riseState.p = p;
-        applyCbxRise(p);
-      }
+      /* The sheet covers the bar until it has left. Chrome only
+         comes back once the growth story is the surface. */
+      document.documentElement.classList.toggle('is-cbx-growth-in', introP >= 1.98);
     }
+    /* Growth's drawing stays unpainted while the Aisha sheet still
+       covers it. The coffee plate is enough; two full scenes miss frames. */
+    pin.classList.toggle('is-under-intro', y < st.start - 1);
     var ans = document.querySelector('[data-cbx-answers]');
     if (!ans) return;
     var top = ans.getBoundingClientRect().top;
@@ -485,7 +489,8 @@ window.Cbx300Case = (function () {
   function buildIntro() {
     var section = el('section', 'cbx-intro');
     section.setAttribute('aria-label', 'About this case');
-    section.appendChild(el('p', 'hero__support cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
+    var copy = el('div', 'cbx-intro__copy');
+    copy.appendChild(el('p', 'hero__support cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
     var meta = el('dl', 'cbx-intro__meta cbx-cover__meta');
     [
       ['Role', 'Lead product designer, design system and end-to-end screens'],
@@ -497,7 +502,11 @@ window.Cbx300Case = (function () {
       row.appendChild(el('dd', 'cbx-cover__meta-val', pair[1]));
       meta.appendChild(row);
     });
-    section.appendChild(meta);
+    copy.appendChild(meta);
+    section.appendChild(copy);
+    var pic = el('figure', 'cbx-intro__pic');
+    pic.appendChild(illoSlot());
+    section.appendChild(pic);
     return section;
   }
 
@@ -588,6 +597,17 @@ window.Cbx300Case = (function () {
       return res.text();
     }).then(function (markup) {
       slot.innerHTML = markup;
+      var svg = slot.querySelector('svg');
+      if (slot.closest('.cbx-intro') && svg) {
+        var ids = [];
+        svg.querySelectorAll('[id]').forEach(function (node) { ids.push(node.id); });
+        var html = svg.innerHTML;
+        ids.forEach(function (id) {
+          html = html.split('id="' + id + '"').join('id="intro-' + id + '"');
+          html = html.split('#' + id).join('#intro-' + id);
+        });
+        svg.innerHTML = html;
+      }
       tightenIllo(slot.querySelector('svg'), crop);
       finish();
     }).catch(function () {
@@ -1179,7 +1199,7 @@ window.Cbx300Case = (function () {
     }
     motion.stage = null;
     if (motion.pin) {
-      motion.pin.classList.remove('is-static', 'is-cinematic', 'is-reduce', 'is-after', 'is-curtained');
+      motion.pin.classList.remove('is-static', 'is-cinematic', 'is-reduce', 'is-after', 'is-curtained', 'is-under-intro');
       motion.pin.style.removeProperty('--cbx-dim');
       motion.pin.style.removeProperty('--cbx-shrink');
       motion.pin.style.height = '';
@@ -1761,6 +1781,7 @@ window.Cbx300Case = (function () {
     var cover = buildCover(project);
     armCover(cover);
     world.appendChild(cover);
+    world.appendChild(el('div', 'cbx-intro-hold'));
     world.appendChild(buildIntro());
     var stage = el('div', 'cbx-run');
     stage.setAttribute('data-cbx-stage', '');
