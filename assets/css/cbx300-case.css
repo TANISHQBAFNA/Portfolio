@@ -4736,12 +4736,32 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-curtained {
   scale: calc(1 - var(--cbx-shrink, 0));
   transform-origin: 50% 50%;
 }
-/* Light: fade the sheet so cream shows through. No grey brightness veil.
-   Dark: a black plate at the same amount. brightness(1 - d) is content * (1 - d),
-   which is the same composite as black at opacity d, without a filter repaint. */
+/* Light: the sheet ground is the cream page, and the drawing's dark
+   stage fill matches it, so the art fades on cream. No black plate,
+   no brightness filter.
+   Dark: a black plate at the same amount as the old brightness filter. */
 html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained {
   filter: none;
-  opacity: calc(1 - var(--cbx-dim, 0));
+  opacity: 1;
+  background: var(--film-cream, #f4efe6);
+}
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__pic,
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__pic-media {
+  background: var(--film-cream, #f4efe6);
+  box-shadow: none;
+}
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="panel"],
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="floor"],
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="rug"],
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="halo"] {
+  fill: var(--film-cream, #f4efe6);
+}
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="rug-ring"] {
+  stroke: transparent;
+}
+html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__illo {
+  opacity: calc(1 - var(--cbx-dim, 0) / 0.6 * 0.55);
+  transition: none;
 }
 html.is-study-page.is-dark .study[data-template="cbx300"] .cbx-growth.is-curtained {
   filter: none;
@@ -4767,6 +4787,9 @@ html.is-study-page .study[data-template="cbx300"] .cbx-end__kicker {
 html.is-study-page .study[data-template="cbx300"] .cbx-end__card,
 html.is-study-page .study[data-template="cbx300"] .cbx-end__back {
   text-align: center;
+}
+html.is-study-page .study[data-template="cbx300"] .cbx-end__card .work-card__caption {
+  text-wrap: balance;
 }
 
 /* ── Top bar = a solid band in the page colour ─────────────────────────
