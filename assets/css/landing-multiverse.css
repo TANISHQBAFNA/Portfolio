@@ -3158,8 +3158,7 @@ html.is-multiverse.is-curtain .hero__heading,
 html.is-multiverse.is-curtain .hero__support,
 html.is-multiverse.is-curtain .masthead__nav li,
 html.is-multiverse.is-curtain .theme-tab,
-html.is-multiverse.is-curtain .edge-dock,
-html.is-multiverse.is-curtain .home-tab {
+html.is-multiverse.is-curtain .edge-dock {
   opacity: 0;
   transform: translate3d(0, 36px, 0);
   pointer-events: none;
@@ -3210,51 +3209,6 @@ html.is-multiverse .masthead__nav a:hover .masthead__nav-num { color: var(--acce
 
 html.is-multiverse .multiverse-tab {
   display: none;
-}
-html.is-multiverse .home-tab {
-  position: relative;
-  right: auto;
-  bottom: auto;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: calc(44px + env(safe-area-inset-bottom, 0px));
-  padding: 0 0 env(safe-area-inset-bottom, 0px);
-  margin: 0;
-  border: 1px solid var(--fg);
-  border-bottom: 0;
-  border-radius: 14px 14px 0 0;
-  background: var(--fg);
-  color: var(--bg);
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 -8px 24px rgba(30, 21, 16, 0.12);
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.45s ease, transform 0.45s ease;
-}
-html.is-multiverse .home-tab:hover,
-html.is-multiverse .home-tab:focus-visible {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: var(--cream);
-  outline: none;
-}
-html.is-multiverse .home-tab:focus-visible {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--teal);
-}
-html.is-multiverse.is-dark .home-tab {
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
-}
-html.is-multiverse .home-tab__icon {
-  display: flex;
-  width: 22px;
-  height: 22px;
-}
-html.is-multiverse .home-tab__icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 html.is-multiverse .theme-tab {
   position: relative;
@@ -3309,10 +3263,8 @@ html.is-multiverse.is-dark .theme-tab {
 }
 html.is-multiverse.is-projects-in .theme-tab,
 html.is-multiverse.is-projects-in .edge-dock,
-html.is-multiverse.is-projects-in .home-tab,
 html.is-multiverse .stage.is-detail .theme-tab,
-html.is-multiverse .stage.is-detail .edge-dock,
-html.is-multiverse .stage.is-detail .home-tab {
+html.is-multiverse .stage.is-detail .edge-dock {
   opacity: 0;
   pointer-events: none;
 }
@@ -3824,10 +3776,6 @@ html.is-multiverse .work-card__caption {
     height: var(--dock-h);
     right: auto;
   }
-  html.is-multiverse .home-tab {
-    width: 46px;
-    height: var(--dock-h);
-  }
   html.is-multiverse .rail.bento,
   html.is-multiverse .rail {
     position: relative !important;
@@ -4164,7 +4112,6 @@ html.is-study body {
 }
 html.is-study .theme-tab,
 html.is-study .edge-dock,
-html.is-study .home-tab,
 html.is-study .work-cta,
 html.is-study .stage,
 html.is-study .scroll-run,
@@ -4173,7 +4120,6 @@ html.is-study .atmosphere {
 }
 html.is-study .theme-tab,
 html.is-study .edge-dock,
-html.is-study .home-tab,
 html.is-study .work-cta { opacity: 0; }
 html.is-study .stage,
 html.is-study .scroll-run,
@@ -4213,7 +4159,6 @@ html.is-study-wipe .atmosphere {
 }
 html.is-study-wipe .theme-tab,
 html.is-study-wipe .edge-dock,
-html.is-study-wipe .home-tab,
 html.is-study-wipe .work-cta {
   opacity: 0;
   pointer-events: none;
@@ -5481,7 +5426,6 @@ html.is-multiverse .masthead__nav a.is-magnet {
   transform: translate(var(--mx, 0), var(--my, 0));
 }
 
-html.is-multiverse .home-tab,
 html.is-multiverse .theme-tab {
   border-radius: 0;
   border-width: 2px;
@@ -5489,8 +5433,6 @@ html.is-multiverse .theme-tab {
   color: var(--bg);
   box-shadow: 4px 0 0 var(--cyan), 6px 0 0 var(--ink);
 }
-html.is-multiverse .home-tab:hover,
-html.is-multiverse .home-tab:focus-visible,
 html.is-multiverse .theme-tab:hover,
 html.is-multiverse .theme-tab:focus-visible {
   background: var(--cyan);

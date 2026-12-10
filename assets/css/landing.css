@@ -3249,9 +3249,6 @@ html.is-light-home .edge-dock > *,
 html.is-multiverse .edge-dock > * {
   pointer-events: auto;
 }
-html.is-light-home .home-tab {
-  display: none;
-}
 html.is-light-home .landing-chrome,
 html.is-multiverse .landing-chrome {
   display: contents;

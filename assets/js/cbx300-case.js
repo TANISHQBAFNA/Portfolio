@@ -309,10 +309,18 @@ window.Cbx300Case = (function () {
     }
     var gShow = 0;
     var cOp = 1;
+    var late = false;
     for (i = 0; i < slots.length; i += 1) {
       setOp(slots[i].el, slots[i].o);
       if (slots[i].el === growth) gShow = slots[i].o;
       if (slots[i].el === cover) cOp = slots[i].o;
+      if (slots[i].o > 0.02 && slots[i].el && slots[i].el.getAttribute) {
+        if (slots[i].el.getAttribute('data-cbx-section') === '06' || slots[i].el.hasAttribute('data-cbx-end')) late = true;
+      }
+    }
+    if (late) {
+      var stepEl = document.querySelector('[data-study-step]');
+      if (stepEl) stepEl.textContent = '06';
     }
     document.documentElement.classList.toggle('is-cbx-growth-in', gShow > 0.5);
     syncCoverParticles(cOp);

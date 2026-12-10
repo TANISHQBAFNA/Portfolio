@@ -86,7 +86,7 @@
           if (creamDark) root.classList.add('is-dark');
           else root.classList.remove('is-dark');
           document.querySelector('meta[name="theme-color"]').setAttribute('content', creamDark ? '#1E1510' : '#f4efe6');
-          skin.href = 'assets/css/landing.css?v=aeo35';
+          skin.href = 'assets/css/landing.css?v=aeo36';
           if (homeArrive) {
             root.classList.add('is-home-arrive');
             root.classList.add('is-home-arrive-pending');
@@ -97,7 +97,7 @@
             paint.textContent =
               'html.is-home-arrive-pending,html.is-home-arrive-pending body{background:#1E1510!important}' +
               'html.is-home-arrive-pending::before{content:"";position:fixed;inset:0;z-index:2147483647;background:#1E1510;pointer-events:auto}' +
-              'html.is-home-arrive-pending .multiverse-tab,html.is-home-arrive-pending .home-tab{display:none!important}';
+              'html.is-home-arrive-pending .multiverse-tab{display:none!important}';
             document.head.appendChild(paint);
             var homePreload = document.createElement('link');
             homePreload.rel = 'preload';
@@ -122,9 +122,9 @@
           root.style.background = voidColor;
           var layout = document.createElement('link');
           layout.rel = 'stylesheet';
-          layout.href = 'assets/css/landing.css?v=aeo35';
+          layout.href = 'assets/css/landing.css?v=aeo36';
           document.head.appendChild(layout);
-          skin.href = 'assets/css/landing-multiverse.css?v=mv16';
+          skin.href = 'assets/css/landing-multiverse.css?v=mv17';
           root.classList.add('is-mv-skin-pending');
           cover = document.createElement('style');
           cover.id = 'mv-fouc-cover';
@@ -132,7 +132,7 @@
             'html.is-mv-skin-pending,html.is-mv-skin-pending body{background:' + voidColor + '!important}' +
             'html.is-mv-skin-pending::before{content:"";position:fixed;inset:0;z-index:2147483647;background:' + voidColor + ';pointer-events:auto}' +
             'html.is-mv-skin-pending #curtain{visibility:hidden!important}' +
-            'html.is-mv-skin-pending .multiverse-tab,html.is-mv-skin-pending .home-tab{display:none!important}';
+            'html.is-mv-skin-pending .multiverse-tab{display:none!important}';
           document.head.appendChild(cover);
           var preload = document.createElement('link');
           preload.rel = 'preload';
@@ -250,7 +250,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans:wght@700;800&family=Noto+Sans+Devanagari:wght@700;800&family=Noto+Sans+Arabic:wght@700;800&family=Noto+Sans+SC:wght@700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/beyond-transition.css?v=bx18" />
+  <link rel="stylesheet" href="assets/css/beyond-transition.css?v=bx19" />
   <link rel="stylesheet" href="assets/css/cbx300-case.css?v=s145" />
   <link rel="stylesheet" href="assets/css/cbx300-case-multiverse.css?v=mv25" />
 </head>
@@ -337,14 +337,6 @@
 
     <div class="edge-dock" data-edge-dock>
       <a class="multiverse-tab" href="index.html?beyond=1" data-beyond-tab><span class="multiverse-tab__ring" aria-hidden="true"></span><span class="multiverse-tab__label" data-latin="Go Beyond">Go Beyond</span></a>
-      <a class="home-tab" href="index.html?home=1" aria-label="Go Home">
-        <span class="home-tab__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9" />
-          </svg>
-        </span>
-      </a>
       <button type="button" class="theme-tab" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
         <span class="theme-tab__icon theme-tab__icon--moon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
@@ -576,11 +568,11 @@
   <script src="assets/js/folder-card.js?v=hz106" defer></script>
   <script src="assets/js/project-rail.js?v=hz99" defer></script>
   <script src="assets/js/case-scroll-kit.js?v=film13" defer></script>
-  <script src="assets/js/cbx300-case.js?v=s108" defer></script>
-  <script src="assets/js/cbx300-answers.js?v=s51" defer></script>
+  <script src="assets/js/cbx300-case.js?v=s109" defer></script>
+  <script src="assets/js/cbx300-answers.js?v=s52" defer></script>
   <script src="assets/js/cbx300-finish.js?v=s25" defer></script>
   <script src="assets/js/project-study.js?v=s47" defer></script>
-  <script src="assets/js/beyond-transition.js?v=bx21" defer></script>
+  <script src="assets/js/beyond-transition.js?v=bx22" defer></script>
   <script src="assets/js/landing.js?v=aeo33" defer></script>
   <script>
     if (document.documentElement.classList.contains('is-multiverse')) {

@@ -4,13 +4,8 @@
   var html = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var isMultiverse = html.classList.contains('is-multiverse');
-  var busy = false;
 
-  /* Leave / return on Multiverse only. Arrive gates the Multiverse curtain. */
-  var PORTAL_MS = 2100;
-  var SETTLE_MS = 1600;
-  var VACUUM_MS = 900;
-  var VOID_HOLD_MS = 700;
+  /* Arrive gates the Multiverse curtain. */
   var ARRIVE_MS = 1600;
   var FADE_MS = 320;
 
@@ -46,12 +41,6 @@
       if (!changed) return;
       history.replaceState({}, '', url.pathname + (url.search ? url.search : '') + url.hash);
     } catch (err) { /* ignore */ }
-  }
-
-  function withBeyondQuery(href, key) {
-    var base = href || (key === 'beyond' ? 'index-multiverse.html' : 'index.html');
-    if (new RegExp('[?&]' + key + '=').test(base)) return base;
-    return base + (base.indexOf('?') === -1 ? '?' : '&') + key + '=1';
   }
 
   function markPortalDone() {
@@ -178,44 +167,6 @@
     }, duration);
   }
 
-  function goHome(href) {
-    if (busy) return;
-    busy = true;
-    /* Cream + Tanishq Bafna curtain after portal dies to coffee void.
-       Keep ?home=1 so the cream head script can hold the coffee cover. */
-    var target = withBeyondQuery(href || 'index.html', 'home');
-    if (reduceMotion.matches) {
-      runPhase('is-fade-out', FADE_MS, function () { location.href = target; });
-      return;
-    }
-
-    /* Portal + rings collapse into nothing (page stays). No label copy. */
-    runPhase('is-portal-return', SETTLE_MS, function () {
-      var seam = ensureOverlay();
-      seam.className = 'beyond-seam is-active is-coffee-void';
-      html.classList.remove('is-beyond-crossing', 'is-beyond-to-glitch', 'is-beyond-to-stable', 'is-beyond-vacuum');
-      document.body.classList.remove('is-beyond-crossing', 'is-beyond-vacuum');
-      html.classList.add('is-beyond-coffee-void');
-      document.body.classList.add('is-beyond-coffee-void');
-
-      window.setTimeout(function () {
-        location.href = target;
-      }, VOID_HOLD_MS);
-    });
-  }
-
-  function wireHomeTab() {
-    var tab = document.querySelector('a.home-tab');
-    if (!tab) return;
-    tab.addEventListener('click', function (event) {
-      if (event.defaultPrevented) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (typeof event.button === 'number' && event.button !== 0) return;
-      event.preventDefault();
-      goHome(tab.getAttribute('href') || 'index.html');
-    });
-  }
-
   function dropMvCover() {
     html.classList.remove('is-mv-skin-pending');
     var cover = document.getElementById('mv-fouc-cover');
@@ -321,7 +272,6 @@
 
   function boot() {
     handleArrival();
-    if (isMultiverse) wireHomeTab();
   }
 
   boot();
