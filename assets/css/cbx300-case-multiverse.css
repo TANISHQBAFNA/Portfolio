@@ -313,11 +313,6 @@ html.is-multiverse .cbx-ans__mkr {
   box-shadow: 0 0 0 3px #0e1018;
 }
 
-html.is-multiverse .cbx-ans__ring {
-  border-color: #ff4eb8;
-  box-shadow: 0 0 0 2px #ff4eb8, 0 0 0 8px rgba(255, 78, 184, 0.28);
-}
-
 html.is-multiverse .cbx-ans__panel {
   background: none;
   box-shadow: none;
@@ -472,9 +467,6 @@ html.is-multiverse .cbx-ans::before {
   html.is-multiverse .cbx-ans__not { color: rgba(243, 238, 228, 0.86); }
   html.is-multiverse .cbx-ans__pg,
   html.is-multiverse .cbx-ans__pg i { color: #f3eee4; }
-  html.is-multiverse .cbx-ans__ring {
-    box-shadow: 0 0 0 2px #ff4eb8, 0 0 0 8px rgba(255, 78, 184, 0.28);
-  }
   html.is-multiverse .cbx-ans__pd {
     color: rgba(243, 238, 228, 0.82);
   }
@@ -551,8 +543,7 @@ html.is-multiverse.is-print .cbx-ans__ask,
 html.is-multiverse.is-print .cbx-ans__pw,
 html.is-multiverse.is-print .cbx-ans__pd,
 html.is-multiverse.is-print .cbx-ans__pd b,
-html.is-multiverse.is-print .cbx-ans__pg,
-html.is-multiverse.is-print .cbx-ans__kicker {
+html.is-multiverse.is-print .cbx-ans__pg {
   color: #0e1018;
 }
 

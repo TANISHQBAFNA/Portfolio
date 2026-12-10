@@ -107,10 +107,6 @@ window.Cbx300Answers = (function () {
         { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the Al Futtaim Group LLC payment. Micheal J Davis is next.', why: 'Approvals stall when nobody knows whose turn it is. Showing who started it and who is next tells her who to chase.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 34, y: 76.8 }, device: 'desk', a: 'c', off: 0 },
         { worry: 'What kind of request is this?', does: 'Pending Approvals groups requests by kind, with a count on each.', why: 'She clears similar requests together, and the count on each group shows the size of the job before she starts.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 19.6, y: 25.2 }, device: 'desk', a: 'c', off: 0 }
       ],
-      outro: [
-        { shot: 'maker', kicker: 'Submitted for approval.' },
-        { shot: 'approved', kicker: 'Approved successfully.' }
-      ]
     }
   ];
 
@@ -362,7 +358,6 @@ window.Cbx300Answers = (function () {
     sharp.appendChild(sharpIn);
 
     var spot = el('div', 'cbx-ans__spot');
-    var ring = el('div', 'cbx-ans__ring');
     var mkr = el('div', 'cbx-ans__mkr');
     mkr.textContent = '1';
 
@@ -397,18 +392,10 @@ window.Cbx300Answers = (function () {
     col.appendChild(sline);
     col.appendChild(ask);
     col.appendChild(wrap);
-    if (ch.outro) {
-      ch.outro.forEach(function (o, i) {
-        var kick = el('p', 'cbx-ans__kicker', o.kicker);
-        kick.setAttribute('data-kicker', String(i));
-        col.appendChild(kick);
-      });
-    }
     note.appendChild(col);
 
     scene.appendChild(sharp);
     scene.appendChild(spot);
-    scene.appendChild(ring);
     scene.appendChild(mkr);
     scene.appendChild(note);
     return scene;
@@ -552,7 +539,6 @@ window.Cbx300Answers = (function () {
       });
     }
     put(scene.querySelector('.cbx-ans__spot'), { left: x, top: y, width: w, height: h });
-    put(scene.querySelector('.cbx-ans__ring'), { left: x, top: y, width: w, height: h });
     put(scene.querySelector('.cbx-ans__mkr'), { left: mx, top: my });
   }
 
@@ -607,9 +593,6 @@ window.Cbx300Answers = (function () {
     });
     var mkr = scene.querySelector('.cbx-ans__mkr');
     if (mkr) mkr.textContent = String(cur.i + 1);
-    Array.prototype.forEach.call(scene.querySelectorAll('.cbx-ans__kicker'), function (node) {
-      node.style.opacity = cur.i === ch.pointers.length - 1 ? '1' : '0';
-    });
     var num = section.querySelector('.cbx-ans__num');
     if (num && chs.length > 1) {
       num.textContent = (cur.ch < 9 ? '0' : '') + (cur.ch + 1);

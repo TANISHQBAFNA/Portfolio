@@ -236,14 +236,25 @@ window.Cbx300Case = (function () {
     var st = motion.growthST;
     if (!pin || !st || motion.reduce) return;
     var y = window.scrollY || window.pageYOffset || 0;
-    if (y === motion.flowY) return;
+    var pinned = !!st.isActive;
+    if (y === motion.flowY && pinned === motion.flowPin) return;
     motion.flowY = y;
+    motion.flowPin = pinned;
     var vh = viewH();
     var hold = document.querySelector('.cbx-intro-hold');
     var introP = 0;
     if (hold) introP = Math.max(0, Math.min(2, -hold.getBoundingClientRect().top / vh));
     document.documentElement.style.setProperty('--cbx-intro-rise', (1 - introP).toFixed(4));
-    if (y < st.start - 1) {
+    /* The sheet stays up until the growth pin is actually holding beat 01.
+       Snapping it earlier uncovers the cover for a whole step. */
+    if (pinned) {
+      if (motion.riseState.p !== 1) {
+        motion.riseState.p = 1;
+        applyCbxRise(1);
+      }
+      document.documentElement.style.setProperty('--cbx-intro-rise', '-1');
+    }
+    if (!pinned && y < st.start - 1) {
       var grown = introP >= 1 ? 1 : 0;
       if (Math.abs(motion.riseState.p - grown) > 0.0005) {
         motion.riseState.p = grown;
@@ -255,13 +266,12 @@ window.Cbx300Case = (function () {
     }
     /* Growth's drawing stays unpainted while the Aisha sheet still
        covers it. The coffee plate is enough; two full scenes miss frames. */
-    pin.classList.toggle('is-under-intro', y < st.start - 1);
+    pin.classList.toggle('is-under-intro', !pinned);
     var ans = document.querySelector('[data-cbx-answers]');
     if (!ans) return;
-    var top = ans.getBoundingClientRect().top;
-    var c = 0;
-    if (top > 0 && top < vh) c = 1 - top / vh;
-    else if (top <= 0 && y >= st.end - 2) c = 1;
+    /* Beat 03 keeps the same hold as 01 and 02. S03 covers the sheet
+       only once that pin has ended, not while the beat is still up. */
+    var c = y >= st.end - 2 ? 1 : 0;
     if (c < 0.001) c = 0;
     if (c !== motion.curtain) {
       motion.curtain = c;
@@ -967,11 +977,6 @@ window.Cbx300Case = (function () {
   }
 
   function wireScene(tl, pin) {
-    var aisha = layer(pin, 'aisha');
-    var desk = layer(pin, 'desk');
-    var mug = layer(pin, 'mug');
-    var plant = layer(pin, 'plant');
-    var lampNode = layer(pin, 'lamp');
     var beats = pin.querySelectorAll('[data-cbx-beat]');
     var inv015 = layer(pin, 's01-inv-015');
     var inv014 = layer(pin, 's01-inv-014');
@@ -993,47 +998,20 @@ window.Cbx300Case = (function () {
     var pill = layer(pin, 's03-pill');
     var legs = layer(pin, 'desk-legs');
     var shift = layer(pin, 'floor-shift');
-    var floor = [aisha, desk, mug, plant].filter(Boolean);
     var enter01 = Math.max(0, RISE_DUR - 0.86);
     var t12 = RISE_DUR + STAGE_HOLD;
     var t23 = t12 + TRANS_12 + STAGE_HOLD;
     var legShort = (LEG_FULL - FLOOR_DROP) / LEG_FULL;
 
     if (legs) tl.set(legs, { scaleY: legShort, svgOrigin: LEG_ORIGIN }, 0);
-    if (shift) {
-      tl.set(shift, { y: FLOOR_ROOT }, 0);
-      tl.fromTo(shift, { y: FLOOR_ROOT + 16 * CAST_SCALE }, {
-        y: FLOOR_ROOT,
-        duration: 0.28,
-        ease: 'power3.out'
-      }, enter01);
-    }
-    if (floor.length) {
-      tl.fromTo(floor, { opacity: 0 }, {
-        opacity: 1,
-        duration: 0.28,
-        stagger: 0.04,
-        ease: 'power3.out'
-      }, enter01);
-    }
-    if (lampNode) {
-      tl.fromTo(lampNode, { opacity: 0, y: 16 }, {
-        opacity: 1,
-        y: 0,
-        duration: 0.28,
-        ease: 'power3.out'
-      }, enter01);
-    }
-    addCopyEnter(tl, beats[0], enter01);
-    dropIn(tl, inv015, enter01 + 0.22, -8);
-    dropIn(tl, inv014, enter01 + 0.3, 7);
-    dropIn(tl, inv012, enter01 + 0.38, -5);
-    if (draw) {
-      tl.fromTo(draw, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.36, ease: 'none' }, enter01 + 0.48);
-    }
-    if (head) {
-      tl.fromTo(head, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power3.out' }, enter01 + 0.72);
-    }
+    if (shift) tl.set(shift, { y: FLOOR_ROOT }, 0);
+    if (draw) tl.set(draw, { strokeDashoffset: 0 }, 0);
+    if (head) tl.set(head, { opacity: 1 }, 0);
+    ['aisha', 'desk', 'mug', 'plant', 'lamp', 's01-inv-015', 's01-inv-014', 's01-inv-012'].forEach(function (name) {
+      var node = layer(pin, name);
+      if (node) tl.set(node, { opacity: 1, y: 0, rotation: 0 }, 0);
+    });
+    void enter01;
 
     addCopyLeave(tl, beats[0], t12);
     addCopyEnter(tl, beats[1], t12 + TRANS_12);
