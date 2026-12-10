@@ -4289,7 +4289,7 @@ html.is-light-home .cbx-cover .hero__heading .hero__accent {
   height: 100vh;
   height: 100dvh;
   padding: 96px var(--film-gutter, 48px) 36px;
-  background: #1e1510;
+  background: #12141c;
   color: #f4efe6;
   transform: none;
   opacity: 0;
@@ -4333,10 +4333,10 @@ html.is-light-home .cbx-cover .hero__heading .hero__accent {
     opacity: 1;
   }
 }
-.cbx-intro .cbx-cover__aisha {
+html.is-multiverse .cbx-intro .cbx-cover__aisha, .cbx-intro .cbx-cover__aisha {
   margin: 0;
   max-width: 34rem;
-  font-size: 22px;
+  font-size: 22px !important;
   line-height: 1.35;
 }
 .cbx-intro__meta {
@@ -4476,6 +4476,7 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__a {
 }
 
 @media (max-height: 780px) {
+  .cbx-intro { padding: 68px var(--film-gutter, 48px) 0; gap: 8px; }
   html.is-study-page .study[data-template="cbx300"] .cbx-s06__title { font-size: 44px; }
   .cbx-s06__panel .cbx-s06__proof.device-iphone { --dw: min(156px, 22vh); }
 }
@@ -4546,6 +4547,7 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__a {
     overflow: hidden;
   }
   .cbx-intro { padding: 80px 16px 20px; }
+  .cbx-intro__pic svg { transform: scale(2); transform-origin: 96% 100%; }
   .cbx-intro__copy { flex-direction: column; gap: 16px; }
   .cbx-intro__meta { flex-direction: column; gap: 14px; }
   html.is-study-page .study[data-template="cbx300"] .cbx-s06__a { font-size: 22px; }

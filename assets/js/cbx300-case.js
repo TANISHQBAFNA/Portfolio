@@ -21,7 +21,6 @@ window.Cbx300Case = (function () {
     word: 'the Business'
   };
 
-  /* D2 worry board. Rail labels stay. Questions replace the old intro. */
   var BEATS = [
     {
       id: 'freelancer',
@@ -60,7 +59,6 @@ window.Cbx300Case = (function () {
      clears the mug; the stage-03 left figure shifts off the plant. */
   var LINA_X = 112;
   var SIDE_L_X = -28;
-  /* Exported. The rail no longer steps on a gesture. */
   var STEP_PX = 72;
   var SHIFT_COPY = 28;
   var SHIFT_ILLO = 20;
@@ -93,33 +91,16 @@ window.Cbx300Case = (function () {
     flowY: -1
   };
 
-  /* Landing projects curtain is the feel source of truth:
-     .scroll-run 200vh => riseMax() ≈ 1 viewport of native scroll,
-     then tweenBento lerps visual p (duration 0.7, ease power3.out,
-     overwrite true). Mirror that family here. Morph still owns the
-     long pin after the sheet is flush-top. */
   var RISE_DUR = 0;
   var RISE_LERP = 0.7;
-  /* Stage 01 enter used to overlap the curtain and start 01→02 0.42vh
-     after dock (~0.18vh of fully-shown 01). Trackpad inertia from the
-     rise then landed on 02. Hold 01 after the pin docks; space each
-     stage so one flick cannot skip it. */
-  /* One viewport of reading per stage. The crossfade is the short
-     transition between them. The pin ends when stage 03's hold ends. */
   var STAGE_HOLD = 0.84;
-  /* Beat swap is instant, so the pin does not scroll through an empty question. */
   var TRANS_12 = 0;
   var TRANS_23 = 0;
   var FADE_VH = 0.15;
   var INTRO_VH = 0.8;
   var MORPH_VH = STAGE_HOLD * 3 + TRANS_12 + TRANS_23;
-  /* Stages 01–02 only. 60 local units inside the 1.16 cast scale is
-     ~70px on screen. Legs shorten by the same amount so the feet stay
-     planted; stage 03 tweens both back. */
   var FLOOR_DROP = 60;
   var CAST_SCALE = 1.16;
-  /* Same root-unit shift the cast scale applies to FLOOR_DROP. The
-     floor-shift group, Lina, and the connector ends all use this. */
   var FLOOR_ROOT = FLOOR_DROP * CAST_SCALE;
   var LEG_FULL = 104;
   var LEG_ORIGIN = '300 416';
@@ -261,8 +242,6 @@ window.Cbx300Case = (function () {
     return 1;
   }
 
-  /* One hand-off everywhere: the outgoing plate fades to 0 in place,
-     then the incoming fades in in place. Never both, never a moving edge. */
   function paintHandoff() {
     if (motion.reduce) return;
     var y = window.scrollY || window.pageYOffset || 0;
@@ -278,8 +257,6 @@ window.Cbx300Case = (function () {
     var g1 = ready ? gst.end : g0;
     var slots = [];
     function add(el, o) { if (el) slots.push({ el: el, o: o }); }
-    add(cover, rangeOp(y, -1e9, holdTop + fade, fade, false));
-    add(intro, rangeOp(y, holdTop + fade, g0, fade, true));
     add(growth, rangeOp(y, g0, g1, fade, true));
     var runs = document.querySelectorAll('.cbx-world .cbx-run');
     var i;
@@ -313,7 +290,6 @@ window.Cbx300Case = (function () {
     for (i = 0; i < slots.length; i += 1) {
       setOp(slots[i].el, slots[i].o);
       if (slots[i].el === growth) gShow = slots[i].o;
-      if (slots[i].el === cover) cOp = slots[i].o;
       if (slots[i].o > 0.02 && slots[i].el && slots[i].el.getAttribute) {
         if (slots[i].el.getAttribute('data-cbx-section') === '06' || slots[i].el.hasAttribute('data-cbx-end')) late = true;
       }
@@ -322,6 +298,26 @@ window.Cbx300Case = (function () {
       var stepEl = document.querySelector('[data-study-step]');
       if (stepEl) stepEl.textContent = '06';
     }
+    var risePx = Math.max(1, viewH() * 0.08);
+    var riseEnd = holdTop + risePx;
+    var p = y <= holdTop ? 0 : (y >= riseEnd ? 1 : (y - holdTop) / risePx);
+    var introOp = 0;
+    if (y >= holdTop && y < g0) {
+      var outAt = g0 - fade;
+      introOp = y > outAt ? Math.max(0, (g0 - y) / Math.max(1, fade)) : 1;
+    }
+    if (p <= 0) introOp = 0;
+    var coverOp = y < riseEnd ? 1 : 0;
+    var blocked = gShow > 0.02;
+    var s;
+    for (s = 0; s < slots.length; s += 1) {
+      if (slots[s].o > 0.02) blocked = true;
+    }
+    if (blocked) { introOp = 0; coverOp = 0; }
+    if (intro) intro.style.transform = 'translate3d(0,' + ((1 - p) * 100).toFixed(2) + '%,0)';
+    setOp(cover, coverOp);
+    setOp(intro, introOp);
+    cOp = coverOp;
     document.documentElement.classList.toggle('is-cbx-growth-in', gShow > 0.5);
     syncCoverParticles(cOp);
     syncCloseInk();
