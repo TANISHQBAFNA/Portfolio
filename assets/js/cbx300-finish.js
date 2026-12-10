@@ -532,6 +532,7 @@ window.Cbx300Finish = (function () {
     paint(0);
     var tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: n * STEP });
+    var holdH = 0;
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
@@ -544,7 +545,14 @@ window.Cbx300Finish = (function () {
       anticipatePin: 0,
       invalidateOnRefresh: false,
       refreshPriority: -4,
-      onToggle: function (self) { pinOn(self.isActive); },
+      onToggle: function (self) {
+        pinOn(self.isActive);
+        var spacer = section.parentElement;
+        if (self.isActive && spacer) holdH = spacer.offsetHeight;
+        var leave = !self.isActive && self.progress >= 1;
+        section.classList.toggle('is-held', leave);
+        if (leave && spacer && holdH) spacer.style.minHeight = holdH + 'px';
+      },
       onUpdate: function (self) { paint(self.progress); }
     });
     section.dataset.screens = String(Math.round(n * STEP * 100) / 100);

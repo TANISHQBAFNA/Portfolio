@@ -443,7 +443,8 @@ window.Cbx300Answers = (function () {
   }
 
   function fitScale(section) {
-    var s = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    var band = 68;
+    var s = Math.min(window.innerWidth / STAGE_W, (window.innerHeight - band) / STAGE_H);
     if (!isFinite(s) || s <= 0) s = 1;
     section.style.setProperty('--ans-scale', String(s));
     return s;
@@ -570,8 +571,6 @@ window.Cbx300Answers = (function () {
     var scene = section.querySelectorAll('.cbx-ans__scene')[cur.ch];
     showChapter(section, cur.ch);
     if (!scene || !ch) return;
-    scene.classList.toggle('is-dim-phone', cur.p.device === 'desk');
-    scene.classList.toggle('is-dim-desk', cur.p.device === 'phone');
     shotOpacity(scene, 'phone', cur.p.shot);
     shotOpacity(scene, 'desk', cur.p.deskShot);
     Array.prototype.forEach.call(scene.querySelectorAll('.cbx-ans__step'), function (step, i) {
@@ -645,6 +644,9 @@ window.Cbx300Answers = (function () {
       },
       onToggle: function (self) {
         pinActive(self.isActive);
+        if (section.getAttribute('data-cbx-section') === '03') {
+          section.classList.toggle('is-pinned', self.isActive);
+        }
         syncSceneFromTrigger(section, null, self.progress);
         syncCoffee(section, self);
         if (self.isActive && motion.onStep) motion.onStep(2);

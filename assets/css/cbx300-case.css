@@ -490,7 +490,7 @@ html.is-study .study-rail .work-card__cap {
   background: transparent;
   border-radius: 0;
   box-shadow: none;
-  padding: 48px clamp(24px, 5vw, 72px) clamp(20px, 3vh, 36px);
+  padding: 80px clamp(24px, 5vw, 72px) clamp(20px, 3vh, 36px);
 }
 
 .cbx-growth__scene::before {
@@ -952,7 +952,7 @@ html.is-light-home .study[data-template="cbx300"] .cbx-growth {
     padding-left: 4px;
   }
   .cbx-growth__scene {
-    padding: calc(var(--study-head, 64px) + 12px) 6% 22px;
+    padding: max(80px, calc(var(--study-head, 64px) + 12px)) 6% 22px;
   }
   .cbx-growth__board {
     display: flex;
@@ -1095,6 +1095,17 @@ html.is-study-wipe .study__chrome {
   overscroll-behavior: auto;
 }
 
+.cbx-ans[data-cbx-section="03"]:not(.is-static):not(.is-pinned) {
+  height: 0 !important;
+  min-height: 0 !important;
+  visibility: hidden;
+}
+.cbx-ans[data-cbx-section="03"].is-pinned {
+  height: 100dvh !important;
+  max-height: none !important;
+  visibility: visible;
+}
+
 html.is-light-home.is-dark .cbx-ans {
   --ans-cream: #2a221c;
   --ans-coffee: #1E1510;
@@ -1185,7 +1196,7 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
   width: 1440px;
   height: 900px;
   margin: -450px 0 0 -720px;
-  transform: scale(var(--ans-scale, min(100vw / 1440px, 100vh / 900px)));
+  transform: scale(var(--ans-scale, min(100vw / 1440px, (100vh - 68px) / 900px)));
   transform-origin: center center;
 }
 
@@ -3713,22 +3724,6 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
   z-index: 4;
   display: block;
 }
-.cbx-ans__scene .cbx-desk.device-browser::after,
-.cbx-ans__scene .cbx-phone.device-iphone::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  background: rgba(5, 6, 10, 0.6);
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease-out;
-}
-.cbx-ans__scene.is-both.is-dim-desk .cbx-desk { opacity: 1; }
-.cbx-ans__scene.is-both.is-dim-desk .cbx-desk::after,
-.cbx-ans__scene.is-both.is-dim-phone .cbx-phone::after { opacity: 1; }
-.cbx-ans__scene.is-both.is-dim-phone .cbx-phone { opacity: 1; }
 .cbx-s04__col { width: 280px; }
 .cbx-s04__col .device-iphone { --dw: 248px; margin: 0 auto; }
 .cbx-s04__col .cbx-fin__phone img,
@@ -4376,7 +4371,17 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__fit {
   transform: none !important;
   box-sizing: border-box;
   padding: max(72px, var(--study-head, 72px)) 0 12px;
-  translate: 0 calc(var(--s06-rise, 0) * 100vh);
+}
+.cbx-s06.is-held {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  z-index: 11;
+  height: 100dvh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  transform: none !important;
+  background: var(--film-cream, #f4efe6);
 }
 html.is-study-page .study[data-template="cbx300"] .cbx-s06__title {
   position: relative;
@@ -4409,7 +4414,6 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__title {
   gap: 8px;
   box-sizing: border-box;
   opacity: 0;
-  transition: opacity 0.3s ease-out;
   pointer-events: none;
 }
 .cbx-s06__panel.is-on { opacity: 1; }

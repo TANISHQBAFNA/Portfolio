@@ -60,7 +60,7 @@ html.is-multiverse.is-print .study[data-template="cbx300"] .cbx-cover .hero__acc
 
 /* Worry board. Coffee panel becomes the night comic field. */
 html.is-multiverse .study[data-template="cbx300"] .cbx-growth {
-  background: #12141c;
+  background: #0e1018;
   color: #f3eee4;
   --panel-radius: 4px;
 }
@@ -181,13 +181,14 @@ html.is-multiverse .cbx-cover__media .work-card__media {
   border-radius: 0 !important;
 }
 
-/* Illustration recolor. Skin and hair stay on the cream fills. */
-html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="panel"] { fill: #12141c; }
-html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="floor"] { fill: #0a0c13; }
-html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="rug"] { fill: #151827; }
-html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="rug-ring"] { stroke: #1f6f7a; }
+/* Illustration recolor. Room is the page, not coffee. Skin and hair stay. */
+html.is-multiverse.is-dark .cbx-intro { background: #0e1018; }
+html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="panel"],
+html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="floor"],
+html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="rug"],
+html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="halo"] { fill: #0e1018; }
+html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="rug-ring"] { stroke: transparent; }
 html.is-multiverse.is-dark .cbx-ink [data-cbx-ink="halo"] {
-  fill: #181b2b;
   stroke: #3de8f5;
   stroke-opacity: 0.14;
   stroke-width: 2;

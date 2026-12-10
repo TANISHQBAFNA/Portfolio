@@ -497,7 +497,7 @@ window.Cbx300Case = (function () {
   }
 
   function buildIntro() {
-    var section = el('section', 'cbx-intro');
+    var section = el('section', 'cbx-intro cbx-ink');
     section.setAttribute('aria-label', 'About this case');
     var copy = el('div', 'cbx-intro__copy');
     copy.appendChild(el('p', 'hero__support cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
