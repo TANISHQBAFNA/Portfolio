@@ -638,9 +638,7 @@ window.Cbx300Case = (function () {
     if (!svg) return;
     svg.removeAttribute('width');
     svg.removeAttribute('height');
-    /* Fill the card well. Bottom-anchored slice; the viewBox keeps the
-       lamp, cards, people, desk and bench inside the widest stage. */
-    svg.setAttribute('preserveAspectRatio', crop ? 'xMidYMax slice' : 'xMidYMid slice');
+    svg.setAttribute('preserveAspectRatio', svg.closest('.cbx-intro') && window.innerWidth > 720 ? 'xMidYMax ' + 'meet' : (crop ? 'xMidYMax slice' : 'xMidYMid slice'));
     if (!crop) return;
     svg.setAttribute('viewBox', '-110 -72 860 700');
   }

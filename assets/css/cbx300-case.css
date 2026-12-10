@@ -4306,10 +4306,12 @@ html.is-light-home .cbx-cover .hero__heading .hero__accent {
   min-height: 0;
   overflow: hidden;
 }
+.cbx-intro__pic::before { content: "Cash Overview\A 4,369,500.50 AED"; position: absolute; z-index: 2; top: 0; left: 0; font-size: 22px; line-height: 1.2; color: #f4efe6; white-space: pre-line; }
 .cbx-intro__pic .cbx-growth__illo,
 .cbx-intro__pic .cbx-growth__illo.is-on {
   position: absolute;
   inset: 0;
+  top: 58px;
   opacity: 1;
   visibility: visible;
 }
@@ -4547,8 +4549,6 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__a {
     overflow: hidden;
   }
   .cbx-intro { padding: 80px 16px 20px; }
-  .cbx-intro__pic::before { content: "Cash Overview\A 4,369,500.50 AED"; position: absolute; z-index: 2; top: 0; left: 0; font-size: 22px; line-height: 1.2; color: #f4efe6; white-space: pre-line; }
-  .cbx-intro__pic .cbx-growth__illo, .cbx-intro__pic .cbx-growth__illo.is-on { top: 58px; }
   .cbx-intro__copy { flex-direction: column; gap: 16px; }
   .cbx-intro__meta { flex-direction: column; gap: 14px; }
   html.is-study-page .study[data-template="cbx300"] .cbx-s06__a { font-size: 22px; }
