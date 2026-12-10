@@ -431,7 +431,40 @@ window.Cbx300Answers = (function () {
     });
     fit.appendChild(stage);
     section.appendChild(fit);
+    if (!config.num) armShots(section);
     return section;
+  }
+
+  /* Decode every S03 shot at init. The section stays hidden until the
+     first scene's bitmaps are decoded, so the pin never opens on empty glass. */
+  function armShots(section) {
+    var first = section.querySelector('.cbx-ans__scene');
+    var gate = first ? first.querySelectorAll('img') : [];
+    var all = section.querySelectorAll('img');
+    var left = gate.length;
+    section._cbxShots = left === 0;
+    function ready() {
+      section._cbxShots = true;
+      if (window.Cbx300Case && window.Cbx300Case.paintHandoff) window.Cbx300Case.paintHandoff();
+    }
+    function done() {
+      left -= 1;
+      if (left > 0) return;
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(ready); });
+    }
+    Array.prototype.forEach.call(all, function (img) {
+      img.loading = 'eager';
+      if (img.decode) img.decode().then(function () {}, function () {});
+    });
+    if (!left) return;
+    Array.prototype.forEach.call(gate, function (img) {
+      if (img.decode) img.decode().then(done, done);
+      else if (img.complete && img.naturalWidth) done();
+      else {
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      }
+    });
   }
 
   function buildNext() {
@@ -624,8 +657,10 @@ window.Cbx300Answers = (function () {
     section._cbxIdx = -1;
     section._cbxSeen = false;
     applySceneVisibility(section, 0);
+    var run = window.Cbx300Case && window.Cbx300Case.plateRunner
+      ? window.Cbx300Case.plateRunner(section) : section;
     var st = ScrollTrigger.create({
-      trigger: section,
+      trigger: run,
       start: 'top top',
       end: function () {
         return '+=' + Math.round(steps.length * STEP_VH * window.innerHeight);
@@ -644,9 +679,6 @@ window.Cbx300Answers = (function () {
       },
       onToggle: function (self) {
         pinActive(self.isActive);
-        if (section.getAttribute('data-cbx-section') === '03') {
-          section.classList.toggle('is-pinned', self.isActive);
-        }
         syncSceneFromTrigger(section, null, self.progress);
         syncCoffee(section, self);
         if (self.isActive && motion.onStep) motion.onStep(2);
@@ -657,6 +689,7 @@ window.Cbx300Answers = (function () {
       onRefresh: function () { fitScale(section); }
     });
     motion.triggers.push(st);
+    if (run !== section) run._cbxST = st;
     section.dataset.ready = '1';
     section.dataset.dur = String(steps.length);
     section.dataset.screens = String(Math.round(steps.length * STEP_VH * 100) / 100);

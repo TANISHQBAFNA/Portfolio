@@ -472,8 +472,9 @@ html.is-study .study-rail .work-card__cap {
   --panel-radius: clamp(24px, 2.8vw, 36px);
   --panel-flush: 0;
   border-radius: calc(var(--panel-radius) * (1 - var(--panel-flush, 0)));
-  transform: translate3d(0, calc(var(--cbx-rise, 1) * 100%), 0);
-  will-change: transform;
+  transform: none;
+  opacity: calc(1 - var(--cbx-rise, 1));
+  will-change: opacity;
   pointer-events: none;
   visibility: visible;
 }
@@ -536,20 +537,14 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .cbx-growth {
   pointer-events: none;
 }
 
-.cbx-growth.is-under-intro .cbx-growth__scene {
-  visibility: hidden;
-}
-
 .cbx-growth.is-after.is-covered,
 html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-after.is-covered {
   visibility: hidden;
   pointer-events: none;
 }
 
-/* After the morph pin, keep the coffee sheet fixed and covering.
-   Only the z-index drops (40 → 8) so Section 03 (z 12) can slide over
-   it like a curtain. No in-flow / negative-margin swap — that reflowed
-   the pin end and trapped wheel-up at the last stage. */
+/* After the morph pin the sheet stays fixed. The next plate fades in
+   over it; nothing slides. */
 .cbx-growth.is-after {
   position: fixed;
   inset: 0;
@@ -864,13 +859,15 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-after.is-covere
 }
 
 .cbx-growth.is-cinematic .cbx-growth__beat {
-  opacity: 1;
-  visibility: visible;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transition: none;
 }
 
 .cbx-growth.is-cinematic .cbx-growth__beat.is-on {
+  opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -1093,17 +1090,6 @@ html.is-study-wipe .study__chrome {
   background: #241913;
   color: var(--ans-ink);
   overscroll-behavior: auto;
-}
-
-.cbx-ans[data-cbx-section="03"]:not(.is-static):not(.is-pinned) {
-  height: 0 !important;
-  min-height: 0 !important;
-  visibility: hidden;
-}
-.cbx-ans[data-cbx-section="03"].is-pinned {
-  height: 100dvh !important;
-  max-height: none !important;
-  visibility: visible;
 }
 
 html.is-light-home.is-dark .cbx-ans {
@@ -2840,17 +2826,8 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
   color: var(--film-ink, #1e1510);
 }
 
-.cbx-s06:not(.is-static) {
-  /* 05's last content fades in a fixed number of px, so 06 starts that far
-     before 05 unpins (one screen of spacer + 525px). */
-  margin-top: calc(-100vh - 525px);
-  margin-top: calc(-100dvh - 525px);
-  background: transparent;
-}
-/* The colour travels with the content, so 06 is a curtain that rises over 05
-   instead of a dark edge that hides 05 early. */
-.cbx-s06:not(.is-static) .cbx-s06__fit { background: var(--film-cream, #f4efe6); }
-.cbx-end:not(.is-static) { margin-top: -200vh; margin-top: -200dvh; background: transparent; }
+.cbx-s06:not(.is-static) .cbx-s06__fit,
+.cbx-end:not(.is-static) { background: var(--film-cream, #f4efe6); }
 
 .cbx-s06__fit {
   position: absolute;
@@ -4137,6 +4114,19 @@ html.is-cbx-scrolling .study[data-template="cbx300"] .cbx-growth { will-change: 
   overflow: visible;
 }
 
+html.is-study-page .cbx-plate:not(.is-static) {
+  position: fixed;
+  inset: 0;
+  top: 0;
+  z-index: 12;
+  width: 100%;
+  height: 100dvh;
+  margin: 0 !important;
+  transform: none !important;
+  opacity: 0;
+  visibility: hidden;
+}
+
 html.is-study-page .study[data-template="cbx300"] .cbx-cover {
   position: fixed;
   inset: 0;
@@ -4289,7 +4279,7 @@ html.is-light-home .cbx-cover .hero__heading .hero__accent {
 .cbx-intro {
   position: fixed;
   inset: 0;
-  z-index: 45;
+  z-index: 12;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -4301,8 +4291,8 @@ html.is-light-home .cbx-cover .hero__heading .hero__accent {
   padding: 96px var(--film-gutter, 48px) 36px;
   background: #1e1510;
   color: #f4efe6;
-  transform: translate3d(0, calc(var(--cbx-intro-rise, 1) * 100%), 0);
-  will-change: transform;
+  transform: none;
+  opacity: 0;
 }
 .cbx-intro__copy {
   display: flex;
@@ -4340,6 +4330,7 @@ html.is-light-home .cbx-cover .hero__heading .hero__accent {
     inset: auto;
     height: auto;
     transform: none;
+    opacity: 1;
   }
 }
 .cbx-intro .cbx-cover__aisha {
@@ -4371,17 +4362,6 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__fit {
   transform: none !important;
   box-sizing: border-box;
   padding: max(72px, var(--study-head, 72px)) 0 12px;
-}
-.cbx-s06.is-held {
-  position: fixed !important;
-  inset: 0 !important;
-  top: 0 !important;
-  z-index: 11;
-  height: 100dvh !important;
-  max-height: none !important;
-  margin: 0 !important;
-  transform: none !important;
-  background: var(--film-cream, #f4efe6);
 }
 html.is-study-page .study[data-template="cbx300"] .cbx-s06__title {
   position: relative;
@@ -4570,10 +4550,6 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__a {
   .cbx-intro__meta { flex-direction: column; gap: 14px; }
   html.is-study-page .study[data-template="cbx300"] .cbx-s06__a { font-size: 22px; }
   .cbx-s06__panel .cbx-s06__proof.device-iphone { --dw: min(176px, 25vh); }
-  .cbx-s06:not(.is-static) {
-    margin-top: calc(-100vh - 300px);
-    margin-top: calc(-100dvh - 300px);
-  }
   .cbx-s06__track { --pw: 84vw; --pitch: 60vw; }
   html.is-study-page .study[data-template="cbx300"] .cbx-s06__a { min-height: 3.75em; }
 }
@@ -4681,56 +4657,6 @@ html.is-study-page.is-multiverse.is-print.is-cbx-close-light .study[data-templat
   }
 }
 
-/* ── Hand-offs: section 03 curtains over the growth sheet ──────────────
-   While 03 rises, the sheet drops under it (z 8 < 12), dims to 0.4 and
-   settles back to 0.97. Both values are scrubbed from JS with the scroll. */
-html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-curtained {
-  z-index: 8;
-  filter: brightness(calc(1 - var(--cbx-dim, 0)));
-  scale: calc(1 - var(--cbx-shrink, 0));
-  transform-origin: 50% 50%;
-}
-/* Light: the sheet ground is the cream page, and the drawing's dark
-   stage fill matches it, so the art fades on cream. No black plate,
-   no brightness filter.
-   Dark: a black plate at the same amount as the old brightness filter. */
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained {
-  filter: none;
-  opacity: 1;
-  background: var(--film-cream, #f4efe6);
-}
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__pic,
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__pic-media {
-  background: var(--film-cream, #f4efe6);
-  box-shadow: none;
-}
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="panel"],
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="floor"],
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="rug"],
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="halo"] {
-  fill: var(--film-cream, #f4efe6);
-}
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained [data-cbx-ink="rug-ring"] {
-  stroke: transparent;
-}
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__scene {
-  opacity: calc(1 - var(--cbx-dim, 0) / 0.6 * 1.96);
-}
-html.is-study-page:not(.is-dark) .study[data-template="cbx300"] .cbx-growth.is-curtained .cbx-growth__scene::before {
-  opacity: 0;
-}
-html.is-study-page.is-dark .study[data-template="cbx300"] .cbx-growth.is-curtained {
-  filter: none;
-}
-html.is-study-page.is-dark .study[data-template="cbx300"] .cbx-growth.is-curtained::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  background: #000;
-  opacity: var(--cbx-dim, 0);
-  pointer-events: none;
-}
 html.is-study-page .study[data-template="cbx300"] .cbx-end__inner {
   margin-left: auto;
   margin-right: auto;

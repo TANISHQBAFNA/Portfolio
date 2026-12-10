@@ -107,8 +107,11 @@ window.Cbx300Case = (function () {
   /* One viewport of reading per stage. The crossfade is the short
      transition between them. The pin ends when stage 03's hold ends. */
   var STAGE_HOLD = 0.84;
-  var TRANS_12 = 0.16;
-  var TRANS_23 = 0.16;
+  /* Beat swap is instant, so the pin does not scroll through an empty question. */
+  var TRANS_12 = 0;
+  var TRANS_23 = 0;
+  var FADE_VH = 0.15;
+  var INTRO_VH = 0.8;
   var MORPH_VH = STAGE_HOLD * 3 + TRANS_12 + TRANS_23;
   /* Stages 01–02 only. 60 local units inside the 1.16 cast scale is
      ~70px on screen. Legs shorten by the same amount so the feet stay
@@ -227,63 +230,115 @@ window.Cbx300Case = (function () {
     }
   }
 
-  /* Scroll-scrubbed hand-offs around the growth sheet.
-     1. Before its pin: the sheet trails the intro block.
-     2. Before section 03 pins: 03 rises over the sheet while the sheet dims.
-     Layout is read only when scrollY actually changes. */
-  function syncFlow() {
-    var pin = motion.pin;
-    var st = motion.growthST;
-    if (!pin || !st || motion.reduce) return;
-    var y = window.scrollY || window.pageYOffset || 0;
-    var pinned = !!st.isActive;
-    if (y === motion.flowY && pinned === motion.flowPin) return;
-    motion.flowY = y;
-    motion.flowPin = pinned;
-    var vh = viewH();
+  function sizeHold() {
     var hold = document.querySelector('.cbx-intro-hold');
-    var introP = 0;
-    if (hold) introP = Math.max(0, Math.min(2, -hold.getBoundingClientRect().top / vh));
-    document.documentElement.style.setProperty('--cbx-intro-rise', (1 - introP).toFixed(4));
-    /* The sheet stays up until the growth pin is actually holding beat 01.
-       Snapping it earlier uncovers the cover for a whole step. */
-    if (pinned) {
-      if (motion.riseState.p !== 1) {
-        motion.riseState.p = 1;
-        applyCbxRise(1);
+    if (!hold || motion.reduce) return;
+    hold.style.height = Math.round(viewH() * INTRO_VH) + 'px';
+  }
+
+  function setOp(el, o) {
+    if (!el) return;
+    if (o < 0) o = 0;
+    if (o > 1) o = 1;
+    var hidden = o <= 0.001;
+    var v = hidden ? '0' : (o >= 0.999 ? '1' : o.toFixed(3));
+    if (el._cbxOp === v) return;
+    el._cbxOp = v;
+    el.style.opacity = v;
+    el.style.visibility = hidden ? 'hidden' : 'visible';
+    el.style.pointerEvents = hidden ? 'none' : '';
+  }
+
+  /* fadeIn false: fully shown until the last `fade` px, then out.
+     fadeIn true: in over the first `fade`, out over the last. */
+  function rangeOp(y, start, end, fade, fadeIn) {
+    if (!(end > start + 1)) return 0;
+    if (y < start || y >= end) return 0;
+    var inn = fadeIn ? Math.min(fade, (end - start) * 0.49) : 0;
+    var out = Math.min(fade, (end - start) * 0.49);
+    if (inn && y < start + inn) return (y - start) / inn;
+    if (out && y > end - out) return Math.max(0, (end - y) / out);
+    return 1;
+  }
+
+  /* One hand-off everywhere: the outgoing plate fades to 0 in place,
+     then the incoming fades in in place. Never both, never a moving edge. */
+  function paintHandoff() {
+    if (motion.reduce) return;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var fade = viewH() * FADE_VH;
+    var hold = document.querySelector('.cbx-intro-hold');
+    var cover = document.querySelector('.cbx-cover');
+    var intro = document.querySelector('.cbx-intro');
+    var growth = motion.pin;
+    var gst = motion.growthST;
+    var holdTop = hold ? hold.getBoundingClientRect().top + y : 0;
+    var ready = gst && gst.end > gst.start + 8;
+    var g0 = ready ? gst.start : holdTop + (hold ? hold.offsetHeight : viewH());
+    var g1 = ready ? gst.end : g0;
+    var slots = [];
+    function add(el, o) { if (el) slots.push({ el: el, o: o }); }
+    add(cover, rangeOp(y, -1e9, holdTop + fade, fade, false));
+    add(intro, rangeOp(y, holdTop + fade, g0, fade, true));
+    add(growth, rangeOp(y, g0, g1, fade, true));
+    var runs = document.querySelectorAll('.cbx-world .cbx-run');
+    var i;
+    for (i = 0; i < runs.length; i += 1) {
+      var run = runs[i];
+      var plate = run._cbxPlate;
+      var st = run._cbxST;
+      if (!plate || !st) continue;
+      if (plate.getAttribute('data-cbx-section') === '03' && !plate._cbxShots) {
+        plate.style.opacity = '0';
+        plate.style.visibility = 'visible';
+        plate.style.pointerEvents = 'none';
+        plate._cbxOp = 'wait';
+        continue;
       }
-      document.documentElement.style.setProperty('--cbx-intro-rise', '-1');
-    }
-    if (!pinned && y < st.start - 1) {
-      var grown = introP >= 1 ? 1 : 0;
-      if (Math.abs(motion.riseState.p - grown) > 0.0005) {
-        motion.riseState.p = grown;
-        applyCbxRise(grown);
+      if (run._cbxHold) {
+        var inn = Math.min(fade, Math.max(1, st.end - st.start));
+        add(plate, y < st.start ? 0 : (y < st.start + inn ? (y - st.start) / inn : 1));
+        continue;
       }
-      /* The sheet covers the bar until it has left. Chrome only
-         comes back once the growth story is the surface. */
-      document.documentElement.classList.toggle('is-cbx-growth-in', introP >= 1.98);
+      add(plate, rangeOp(y, st.start, st.end, fade, true));
     }
-    /* Growth's drawing stays unpainted while the Aisha sheet still
-       covers it. The coffee plate is enough; two full scenes miss frames. */
-    pin.classList.toggle('is-under-intro', !pinned);
-    var ans = document.querySelector('[data-cbx-answers]');
-    if (!ans) return;
-    /* Beat 03 keeps the same hold as 01 and 02. S03 covers the sheet
-       only once that pin has ended, not while the beat is still up. */
-    var c = y >= st.end - 2 ? 1 : 0;
-    if (c < 0.001) c = 0;
-    if (c !== motion.curtain) {
-      motion.curtain = c;
-      pin.classList.toggle('is-curtained', c > 0);
-      if (c > 0) {
-        pin.style.setProperty('--cbx-dim', (0.6 * c).toFixed(4));
-        pin.style.setProperty('--cbx-shrink', (0.03 * c).toFixed(4));
-      } else {
-        pin.style.removeProperty('--cbx-dim');
-        pin.style.removeProperty('--cbx-shrink');
-      }
+    var later = 0;
+    for (i = slots.length - 1; i >= 0; i -= 1) {
+      if (later > 0.02) slots[i].o = 0;
+      else if (slots[i].o > 0.02) later = slots[i].o;
     }
+    var gShow = 0;
+    var cOp = 1;
+    for (i = 0; i < slots.length; i += 1) {
+      setOp(slots[i].el, slots[i].o);
+      if (slots[i].el === growth) gShow = slots[i].o;
+      if (slots[i].el === cover) cOp = slots[i].o;
+    }
+    document.documentElement.classList.toggle('is-cbx-growth-in', gShow > 0.5);
+    syncCoverParticles(cOp);
+    syncCloseInk();
+  }
+
+  function syncFlow() { paintHandoff(); }
+
+  function plateRunner(section) {
+    if (!section || !section.parentNode) return section;
+    var prev = section.previousElementSibling;
+    var run = prev && prev.classList.contains('cbx-run') ? prev : null;
+    if (!run && prev && prev.classList.contains('pin-spacer')) run = prev.querySelector(':scope > .cbx-run') || prev.querySelector('.cbx-run');
+    if (!run) {
+      run = document.createElement('div');
+      run.className = 'cbx-run';
+      section.parentNode.insertBefore(run, section);
+    }
+    run._cbxPlate = section;
+    section.classList.add('cbx-plate');
+    if (section.getAttribute('data-cbx-section') === '03' && !section._cbxShots) {
+      section.style.opacity = '0';
+      section.style.visibility = 'visible';
+      section._cbxOp = 'wait';
+    }
+    return run;
   }
 
   function tweenCbxRise(next, immediate) {
@@ -827,44 +882,6 @@ window.Cbx300Case = (function () {
     );
   }
 
-  function addCopyEnter(tl, beatEl, at) {
-    if (!beatEl) return;
-    var lab = beatEl.querySelector('.cbx-growth__lab');
-    var words = beatEl.querySelectorAll('.cbx-growth__word');
-    var rule = beatEl.querySelector('.cbx-growth__rule');
-    var sub = beatEl.querySelector('.cbx-growth__sub');
-    if (lab) {
-      tl.fromTo(lab, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: 'none' }, at);
-    }
-    if (words.length) {
-      tl.fromTo(words, { opacity: 0, y: 14 }, {
-        opacity: 1,
-        y: 0,
-        duration: 0.16,
-        stagger: 0,
-        ease: 'none'
-      }, at);
-    }
-    var ruleAt = at + 0.22;
-    if (rule) {
-      tl.fromTo(rule, { scaleX: 0 }, {
-        scaleX: 1,
-        duration: 0.16,
-        ease: 'none',
-        transformOrigin: '0% 50%'
-      }, at);
-    }
-    if (sub) {
-      tl.fromTo(sub, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: 'none' }, at);
-    }
-  }
-
-  function addCopyLeave(tl, beatEl, at) {
-    var bits = copyBits(beatEl);
-    if (!bits.length) return;
-    tl.to(bits, { opacity: 0, y: -8, duration: 0.16, stagger: 0, ease: 'none' }, at);
-  }
-
   function dropIn(tl, node, at, rot) {
     if (!node) return;
     tl.fromTo(node,
@@ -977,7 +994,6 @@ window.Cbx300Case = (function () {
   }
 
   function wireScene(tl, pin) {
-    var beats = pin.querySelectorAll('[data-cbx-beat]');
     var inv015 = layer(pin, 's01-inv-015');
     var inv014 = layer(pin, 's01-inv-014');
     var inv012 = layer(pin, 's01-inv-012');
@@ -1013,8 +1029,6 @@ window.Cbx300Case = (function () {
     });
     void enter01;
 
-    addCopyLeave(tl, beats[0], t12);
-    addCopyEnter(tl, beats[1], t12 + TRANS_12);
     floatOut(tl, inv015, t12, -12);
     floatOut(tl, inv014, t12 + 0.04, 14);
     floatOut(tl, inv012, t12 + 0.08, 18);
@@ -1033,8 +1047,6 @@ window.Cbx300Case = (function () {
       tl.fromTo(s02arrows, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power3.out' }, t12 + 0.4);
     }
 
-    addCopyLeave(tl, beats[1], t23);
-    addCopyEnter(tl, beats[2], t23 + TRANS_23);
     if (shift) {
       tl.to(shift, { y: 0, duration: 0.42, ease: 'power3.out' }, t23);
     }
@@ -1443,7 +1455,18 @@ window.Cbx300Case = (function () {
       pulseMvArrive(pane, index);
     }
     Array.prototype.forEach.call(pane.querySelectorAll('[data-cbx-beat]'), function (beat, i) {
-      beat.classList.toggle('is-on', i === index);
+      var on = i === index;
+      beat.classList.toggle('is-on', on);
+      beat.style.opacity = on ? '1' : '0';
+      beat.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) return;
+      Array.prototype.forEach.call(
+        beat.querySelectorAll('.cbx-growth__word, .cbx-growth__lab, .cbx-growth__sub, .cbx-growth__rule'),
+        function (node) {
+          node.style.opacity = '1';
+          node.style.transform = node.classList.contains('cbx-growth__rule') ? 'scaleX(1)' : '';
+        }
+      );
     });
     Array.prototype.forEach.call(pane.querySelectorAll('[data-cbx-illo]'), function (illo, i) {
       if (illo.getAttribute('data-cbx-illo') === 'scene') {
@@ -1502,6 +1525,7 @@ window.Cbx300Case = (function () {
       scrollTrigger: {
         trigger: stage,
         start: function () {
+          sizeHold();
           sizePane(stage);
           // start: 'top top' when the cover fits. A taller 390 cover
           // pins at the bottom so SME banking can be reached first.
@@ -1509,6 +1533,7 @@ window.Cbx300Case = (function () {
           return 'top top';
         },
         end: function () {
+          sizeHold();
           sizePane(stage);
           return '+=' + Math.round(paneH() * (RISE_DUR + MORPH_VH));
         },
@@ -1697,6 +1722,7 @@ window.Cbx300Case = (function () {
         }
         if (window.ScrollTrigger && window.ScrollTrigger.sort) window.ScrollTrigger.sort();
         if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh(true);
+        paintHandoff();
       }
     });
     if (!motion.themeOn) {
@@ -1766,6 +1792,8 @@ window.Cbx300Case = (function () {
     armGlitch: armGlitch,
     applyCbxRise: applyCbxRise,
     syncCloseInk: syncCloseInk,
+    paintHandoff: paintHandoff,
+    plateRunner: plateRunner,
     applyBeat: applyBeat,
     beatIndexFromProgress: beatIndexFromProgress,
     pinSnapProgress: pinSnapProgress,

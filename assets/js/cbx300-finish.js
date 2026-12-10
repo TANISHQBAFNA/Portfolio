@@ -476,8 +476,10 @@ window.Cbx300Finish = (function () {
       }
     }
     paintGrow(0);
+    var run = window.Cbx300Case && window.Cbx300Case.plateRunner
+      ? window.Cbx300Case.plateRunner(section) : section;
     var st = window.ScrollTrigger.create({
-      trigger: section,
+      trigger: run,
       start: 'top top',
       end: function () { return '+=' + Math.round((window.innerHeight || 800) * growSpan(n)); },
       pin: true,
@@ -496,6 +498,7 @@ window.Cbx300Finish = (function () {
     markBeats(section, tl.duration(), [0.45, 1.35, 2.25].slice(0, n));
     motion.tweens.push(tl);
     motion.triggers.push(st);
+    if (run !== section) run._cbxST = st;
     placePointers(section);
     if (!motion.onResize) {
       motion.onResize = function () {
@@ -532,9 +535,10 @@ window.Cbx300Finish = (function () {
     paint(0);
     var tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: n * STEP });
-    var holdH = 0;
+    var run = window.Cbx300Case && window.Cbx300Case.plateRunner
+      ? window.Cbx300Case.plateRunner(section) : section;
     var st = window.ScrollTrigger.create({
-      trigger: section,
+      trigger: run,
       start: 'top top',
       end: function () { return '+=' + Math.round((window.innerHeight || 800) * n * STEP); },
       pin: true,
@@ -545,16 +549,10 @@ window.Cbx300Finish = (function () {
       anticipatePin: 0,
       invalidateOnRefresh: false,
       refreshPriority: -4,
-      onToggle: function (self) {
-        pinOn(self.isActive);
-        var spacer = section.parentElement;
-        if (self.isActive && spacer) holdH = spacer.offsetHeight;
-        var leave = !self.isActive && self.progress >= 1;
-        section.classList.toggle('is-held', leave);
-        if (leave && spacer && holdH) spacer.style.minHeight = holdH + 'px';
-      },
+      onToggle: function (self) { pinOn(self.isActive); },
       onUpdate: function (self) { paint(self.progress); }
     });
+    if (run !== section) run._cbxST = st;
     section.dataset.screens = String(Math.round(n * STEP * 100) / 100);
     motion.tweens.push(tl);
     motion.triggers.push(st);
@@ -571,33 +569,33 @@ window.Cbx300Finish = (function () {
     var gsap = window.gsap;
     var sheet = section.querySelector('.cbx-end__sheet');
     sheet.style.background = curtainColor();
+    if (gsap) gsap.set(sheet, { y: '0%' });
     if (motion.reduce || !gsap) {
       section.classList.add('is-static');
-      gsap && gsap.set(sheet, { y: '0%' });
       return;
     }
-    gsap.set(sheet, { y: '100%' });
-    var tl = gsap.timeline({ paused: true });
-    /* 06 holds for 1.8 screens. The next card sits one viewport into that
-       hold, so wait that viewport out and rise as 06 lets go. */
-    tl.to(sheet, { y: '0%', duration: 1, ease: 'none' }, 0);
-    tl.to({}, { duration: 0.3 }, 1);
+    var run = window.Cbx300Case && window.Cbx300Case.plateRunner
+      ? window.Cbx300Case.plateRunner(section) : section;
+    run._cbxHold = true;
     var st = window.ScrollTrigger.create({
-      trigger: section,
-      start: function () { return 'top top-=' + Math.round(window.innerHeight || 800); },
-      end: function () { return '+=' + Math.round((window.innerHeight || 800) * tl.duration()); },
+      trigger: run,
+      start: 'top top',
+      /* Pin longer than one viewport so the last wheel steps can
+         finish the fade and actually land on the next-project card. */
+      end: function () {
+        var vh = window.innerHeight || 800;
+        return '+=' + Math.round(vh + vh * 0.15 + 160);
+      },
       pin: true,
       pinSpacing: true,
       pinType: 'fixed',
-      scrub: SCRUB,
-      animation: tl,
+      scrub: true,
       anticipatePin: 0,
       invalidateOnRefresh: true,
       refreshPriority: -5,
       onToggle: function (self) { pinOn(self.isActive); }
     });
-    markBeats(section, tl.duration(), [1]);
-    motion.tweens.push(tl);
+    if (run !== section) run._cbxST = st;
     motion.triggers.push(st);
   }
 
