@@ -742,22 +742,16 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-after.is-covere
   overflow-wrap: break-word;
 }
 
-.cbx-growth__quote {
-  quotes: "“" "”";
-}
-
 .cbx-growth__quote::before,
 .cbx-growth__quote::after {
+  content: none;
+}
+
+.cbx-growth__word:first-child::before {
+  content: "“";
+  margin-left: -0.36em;
   color: #E8A96B;
   font-style: italic;
-}
-
-.cbx-growth__quote::before {
-  margin-left: -0.36em;
-}
-
-.cbx-growth__quote::after {
-  content: none;
 }
 
 .cbx-growth__word:last-child::after {
@@ -1307,7 +1301,6 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
   height: 900px;
   overflow: hidden;
   background: none;
-  transition: opacity 0.3s ease-out;
 }
 
 .cbx-ans__scene[hidden] {
@@ -1444,7 +1437,7 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
 
 .cbx-ans__ncol {
   position: absolute;
-  top: 267px;
+  top: 253px;
   left: 835px;
   width: 540px;
   display: flex;
@@ -1576,11 +1569,12 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
   position: relative;
   color: #f4efe6;
   opacity: 0;
+  visibility: hidden;
   transform: translate3d(0, 8px, 0);
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
 }
 .cbx-ans__step.is-on {
   opacity: 1;
+  visibility: visible;
   transform: none;
 }
 
@@ -3381,6 +3375,8 @@ html.is-light-home.is-dark .cbx-ans.is-flow {
   grid-area: auto;
   display: block;
   opacity: 1;
+  visibility: visible;
+  transform: none;
   margin: 0 0 56px;
   color: inherit;
 }
@@ -3699,7 +3695,7 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
 .cbx-ans__scene .cbx-desk.device-browser {
   --dw: 615px;
   left: 40px;
-  top: 254px;
+  top: 240px;
   width: 720px;
   height: auto;
   opacity: 1;
@@ -3709,7 +3705,7 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
 .cbx-ans__scene .cbx-phone.device-iphone {
   --dw: 184px;
   left: 620px;
-  top: 296px;
+  top: 282px;
   width: 200px;
   height: auto;
   margin: 0;

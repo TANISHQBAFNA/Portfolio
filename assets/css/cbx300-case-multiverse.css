@@ -117,8 +117,7 @@ html.is-multiverse .cbx-growth__rail-ink {
 }
 
 html.is-multiverse .cbx-growth__lab-num,
-html.is-multiverse .cbx-growth__quote::before,
-html.is-multiverse .cbx-growth__quote::after,
+html.is-multiverse .cbx-growth__word:first-child::before,
 html.is-multiverse .cbx-growth__word:last-child::after {
   color: #3de8f5;
 }

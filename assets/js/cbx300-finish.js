@@ -444,31 +444,11 @@ window.Cbx300Finish = (function () {
         opP[i] = 0;
         opB[i] = 0.45;
       }
-      if (idx <= 0 || frac >= fade) {
-        var on = Math.max(0, Math.min(n - 1, idx));
-        opP[on] = 1;
-        opB[on] = 1;
-      } else {
-        var half = fade * 0.5;
-        var prev = idx - 1;
-        if (frac < half) {
-          var k = frac / half;
-          opP[prev] = 1 - k;
-          opP[idx] = 0;
-          opB[prev] = 1 - (0.55 * k);
-          opB[idx] = 0.45;
-        } else {
-          var k2 = (frac - half) / half;
-          opP[prev] = 0;
-          opP[idx] = k2;
-          opB[prev] = 0.45;
-          opB[idx] = 0.45 + (0.55 * k2);
-        }
-      }
-      var best = 0;
-      for (i = 1; i < n; i += 1) {
-        if (opB[i] > opB[best]) best = i;
-      }
+      var on = idx;
+      if (idx > 0 && frac < fade && frac / fade < 0.5) on = idx - 1;
+      if (on >= 0) opP[on] = 1;
+      opB[on] = 1;
+      var best = on;
       for (i = 0; i < n; i += 1) {
         pics[i].style.opacity = String(opP[i]);
         beats[i].style.opacity = String(opB[i]);

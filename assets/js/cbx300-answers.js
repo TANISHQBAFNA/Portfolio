@@ -542,28 +542,15 @@ window.Cbx300Answers = (function () {
     put(scene.querySelector('.cbx-ans__mkr'), { left: mx, top: my });
   }
 
-  function showChapter(section, ch, prev) {
+  function showChapter(section, ch) {
     var scenes = section.querySelectorAll('.cbx-ans__scene');
-    var next = scenes[ch];
-    if (!next) return;
+    if (!scenes[ch]) return;
     Array.prototype.forEach.call(scenes, function (scene, k) {
-      if (k === ch) {
-        scene.removeAttribute('hidden');
-        scene.style.visibility = 'visible';
-        scene.style.opacity = '1';
-        return;
-      }
-      scene.style.opacity = '0';
-      if (k !== prev) {
-        scene.style.visibility = 'hidden';
-        scene.setAttribute('hidden', '');
-        return;
-      }
-      window.setTimeout(function () {
-        if (section._cbxCh === k) return;
-        scene.style.visibility = 'hidden';
-        scene.setAttribute('hidden', '');
-      }, 320);
+      var on = k === ch;
+      if (on) scene.removeAttribute('hidden');
+      else scene.setAttribute('hidden', '');
+      scene.style.visibility = on ? 'visible' : 'hidden';
+      scene.style.opacity = on ? '1' : '0';
     });
   }
 
@@ -576,13 +563,12 @@ window.Cbx300Answers = (function () {
     var idx = Math.min(n - 1, Math.floor(t));
     if (section._cbxIdx === idx) return;
     var cur = steps[idx];
-    var prevCh = section._cbxCh;
     section._cbxIdx = idx;
     section._cbxCh = cur.ch;
     var chs = chaptersOf(section);
     var ch = chs[cur.ch];
     var scene = section.querySelectorAll('.cbx-ans__scene')[cur.ch];
-    showChapter(section, cur.ch, section._cbxSeen ? prevCh : null);
+    showChapter(section, cur.ch);
     if (!scene || !ch) return;
     scene.classList.toggle('is-dim-phone', cur.p.device === 'desk');
     scene.classList.toggle('is-dim-desk', cur.p.device === 'phone');
