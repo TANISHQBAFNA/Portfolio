@@ -143,6 +143,10 @@ window.Cbx300Finish = (function () {
     items.forEach(function (item, i) {
       var pic = picture(IMG + item.src, item.alt, 440, 956);
       pic.setAttribute('data-pair', String(i));
+      if (items.length > 1) {
+        var img = pic.querySelector('img');
+        if (img) img.loading = 'eager';
+      }
       if (i) pic.style.opacity = '0';
       screen.appendChild(pic);
     });
@@ -422,15 +426,30 @@ window.Cbx300Finish = (function () {
     var beats = section.querySelectorAll('.cbx-s04__beat');
     if (pics.length < 2 || beats.length < 2) return;
     var n = pics.length;
+    var ready = [];
+    var lastP = 0;
     gsap.set(pics, { opacity: 0 });
     gsap.set(pics[0], { opacity: 1 });
     gsap.set(beats, { opacity: 0.45 });
     gsap.set(beats[0], { opacity: 1 });
+    Array.prototype.forEach.call(pics, function (pic, i) {
+      var img = pic.querySelector('img');
+      if (!img) return;
+      img.loading = 'eager';
+      var mark = function () {
+        ready[i] = img.naturalWidth > 0;
+        paintGrow(lastP);
+      };
+      if (img.decode) img.decode().then(mark, mark);
+      else if (img.complete) mark();
+      else img.addEventListener('load', mark);
+    });
     var tl = gsap.timeline({ paused: true });
     /* Phone and beat share one progress. A rest on a beat is opacity 1;
        the crossfade is only the first slice of the next beat. */
     tl.to({}, { duration: 0.01 }, growSpan(n));
     function paintGrow(progress) {
+      lastP = progress;
       var span = growSpan(n);
       var beat = 0.9;
       var t = Math.min(span, Math.max(0, progress) * span);
@@ -446,7 +465,8 @@ window.Cbx300Finish = (function () {
       }
       var on = idx;
       if (idx > 0 && frac < fade && frac / fade < 0.5) on = idx - 1;
-      if (on >= 0) opP[on] = 1;
+      while (on > 0 && !ready[on]) on -= 1;
+      if (ready[on]) opP[on] = 1;
       opB[on] = 1;
       var best = on;
       for (i = 0; i < n; i += 1) {
