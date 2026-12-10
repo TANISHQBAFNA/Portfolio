@@ -675,13 +675,11 @@ window.Cbx300Answers = (function () {
       onUpdate: function (self) {
         syncSceneFromTrigger(section, null, self.progress);
         syncCoffee(section, self);
-        if (motion.onStep) motion.onStep(self.progress > 0.02 ? 2 : 1);
       },
       onToggle: function (self) {
         pinActive(self.isActive);
         syncSceneFromTrigger(section, null, self.progress);
         syncCoffee(section, self);
-        if (self.isActive && motion.onStep) motion.onStep(2);
       },
       onLeaveBack: function () {
         if (section.hasAttribute('data-cbx-answers')) coverCoffee(false);

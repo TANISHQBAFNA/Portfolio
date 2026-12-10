@@ -72,15 +72,15 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s54') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s54') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-case.css?v=s55') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s55') !== -1, 'index.html missing growth js cache-bust');
   assert.ok(index.indexOf('cbx300-answers.js?v=s52') !== -1, 'index.html missing answers module');
-  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv26') !== -1, 'index.html must load the Multiverse case skin');
+  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv27') !== -1, 'index.html must load the Multiverse case skin');
   assert.ok(index.indexOf('cbx300-finish.js?v=s25') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s54') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s54') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s55') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s55') !== -1, 'multiverse missing growth cache-bust');
   assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s52') !== -1, 'multiverse missing answers module');
-  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv26') !== -1, 'multiverse missing case skin');
+  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv27') !== -1, 'multiverse missing case skin');
   assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s25') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
@@ -93,11 +93,12 @@ check('Section 01 copy matches CEO lock', function () {
   assert.ok(pages.indexOf("kicker: 'Banking that'") !== -1, 'missing Banking that kicker');
   assert.ok(pages.indexOf("accent: 'Grows with'") !== -1, 'missing Grows with accent');
   assert.ok(pages.indexOf("word: 'the Business'") !== -1, 'missing the Business word');
-  assert.ok(pages.indexOf('hero__support cbx-cover__aisha') !== -1, 'Aisha line uses the landing support class');
+  assert.ok(pages.indexOf('hero__support cbx-cover__aisha') === -1, 'Meet Aisha line must be gone');
+  assert.ok(pages.indexOf('Lead product designer, design system and end-to-end screens') !== -1, 'role stays on the cover');
   assert.ok(pages.indexOf('At the intersection of people') === -1, 'home support sentence stays off the case');
   assert.ok(pages.indexOf('hero__role') === -1, 'hero__role must be gone');
   assert.ok(pages.indexOf("shout('span', 'hero__accent', 'SME', glitch)") === -1, 'SME topic stays off the header');
-  assert.ok(pages.indexOf('function buildIntro') !== -1, 'Aisha and Role sit in the intro after the header');
+  assert.ok(pages.indexOf('function buildIntro') === -1, 'intro sheet must be gone');
 });
 
 check('Multiverse dark uses its own device still and card', function () {
@@ -583,7 +584,7 @@ check('light proof: D2 worry board', function () {
   assert.ok(pages.indexOf('cbx-growth__desk') === -1, 'desk surface markup must be gone');
   assert.ok(pages.indexOf('cbx-growth__lip') === -1, 'desk lip must be gone');
   assert.ok(pages.indexOf('cbx-growth__prop') === -1, 'desk props must be gone');
-  assert.ok(pages.indexOf('Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.') !== -1, 'cover Aisha line');
+  assert.ok(pages.indexOf('Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.') === -1, 'Meet Aisha line must be gone');
   assert.ok(pages.indexOf('Hi — meet Aisha.') === -1, 'essay intro leaked');
   assert.ok(pages.indexOf('Same person. Desk just gets busier.') === -1, 'desk intro metaphor leaked');
   assert.ok(pages.indexOf('Pressure changes. The bank grows with her.') === -1, 'old Echo close leaked');

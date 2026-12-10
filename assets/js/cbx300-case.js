@@ -246,23 +246,20 @@ window.Cbx300Case = (function () {
     var fade = viewH() * FADE_VH;
     var hold = document.querySelector('.cbx-intro-hold');
     var cover = document.querySelector('.cbx-cover');
-    var intro = document.querySelector('.cbx-intro');
-    var growth = motion.pin;
+    var growth = motion.pin || document.querySelector('[data-cbx-growth]');
     var gst = motion.growthST;
     var holdTop = hold ? hold.getBoundingClientRect().top + y : 0;
     var ready = gst && gst.end > gst.start + 8;
-    var g0 = ready ? gst.start : holdTop + (hold ? hold.offsetHeight : viewH());
-    var g1 = ready ? gst.end : g0;
+    var g1 = ready ? gst.end : holdTop + (hold ? hold.offsetHeight : viewH());
     var slots = [];
     function add(el, o) { if (el) slots.push({ el: el, o: o }); }
-    add(growth, rangeOp(y, g0, g1, fade, true));
     var runs = document.querySelectorAll('.cbx-world .cbx-run');
     var i;
     for (i = 0; i < runs.length; i += 1) {
       var run = runs[i];
       var plate = run._cbxPlate;
       var st = run._cbxST;
-      if (!plate || !st) continue;
+      if (!plate || !st || plate === growth) continue;
       if (plate.getAttribute('data-cbx-section') === '03' && !plate._cbxShots) {
         plate.style.opacity = '0';
         plate.style.visibility = 'visible';
@@ -282,42 +279,40 @@ window.Cbx300Case = (function () {
       if (later > 0.02) slots[i].o = 0;
       else if (slots[i].o > 0.02) later = slots[i].o;
     }
-    var gShow = 0;
-    var cOp = 1;
-    var late = false;
-    for (i = 0; i < slots.length; i += 1) {
-      setOp(slots[i].el, slots[i].o);
-      if (slots[i].el === growth) gShow = slots[i].o;
-      if (slots[i].o > 0.02 && slots[i].el && slots[i].el.getAttribute) {
-        if (slots[i].el.getAttribute('data-cbx-section') === '06' || slots[i].el.hasAttribute('data-cbx-end')) late = true;
-      }
-    }
-    if (late) {
-      var stepEl = document.querySelector('[data-study-step]');
-      if (stepEl) stepEl.textContent = '06';
-    }
+    for (i = 0; i < slots.length; i += 1) setOp(slots[i].el, slots[i].o);
     var risePx = Math.max(1, viewH() * 0.6);
     var riseEnd = holdTop + risePx;
     var p = y <= holdTop ? 0 : (y >= riseEnd ? 1 : (y - holdTop) / risePx);
-    var introOp = 0;
-    if (y >= holdTop && y < g0) {
-      var outAt = g0 - fade;
-      introOp = y > outAt ? Math.max(0, (g0 - y) / Math.max(1, fade)) : 1;
-    }
-    if (p <= 0) introOp = 0;
+    var growthOp = p <= 0 ? 0 : 1;
+    if (ready && y > g1 - fade) growthOp = Math.max(0, (g1 - y) / Math.max(1, fade));
     var coverOp = y < riseEnd ? 1 : 0;
-    var blocked = gShow > 0.02;
+    var blocked = false;
     var s;
     for (s = 0; s < slots.length; s += 1) {
       if (slots[s].o > 0.02) blocked = true;
     }
-    if (blocked) { introOp = 0; coverOp = 0; }
-    if (intro) intro.style.transform = 'translate3d(0,' + ((1 - p) * 100).toFixed(2) + '%,0)';
+    if (blocked) { growthOp = 0; coverOp = 0; }
+    if (growth) {
+      growth.style.transform = 'translate3d(0,' + ((1 - p) * 100).toFixed(2) + '%,0)';
+      growth.style.zIndex = p < 1 ? '12' : '';
+    }
     setOp(cover, coverOp);
-    setOp(intro, introOp);
-    cOp = coverOp;
-    document.documentElement.classList.toggle('is-cbx-growth-in', gShow > 0.5);
-    syncCoverParticles(cOp);
+    setOp(growth, growthOp);
+    var live = document.querySelectorAll('.cbx-world [data-cbx-live]');
+    var shown = coverOp > 0.5 && p < 1 ? 0 : -1;
+    if (growthOp > 0.5 && p >= 1) shown = 1;
+    for (s = 0; s < slots.length; s += 1) {
+      if (slots[s].o <= 0.5 || !slots[s].el) continue;
+      var found = -1;
+      for (i = 0; i < live.length; i += 1) if (live[i] === slots[s].el) found = i;
+      if (found >= 0) shown = found;
+      else if (slots[s].el.hasAttribute && slots[s].el.hasAttribute('data-cbx-end')) shown = Math.max(0, live.length - 1);
+    }
+    var totalEl = document.querySelector('[data-study-total]');
+    if (totalEl && live.length) totalEl.textContent = pad(live.length);
+    if (shown >= 0 && motion.onStep) motion.onStep(shown);
+    document.documentElement.classList.toggle('is-cbx-growth-in', growthOp > 0.5 && p >= 1);
+    syncCoverParticles(coverOp);
     syncCloseInk();
   }
 
@@ -546,19 +541,7 @@ window.Cbx300Case = (function () {
     display.appendChild(shout('span', 'hero__word', META.word, glitch));
     heading.appendChild(display);
     type.appendChild(heading);
-
-    inner.appendChild(media);
-    inner.appendChild(type);
-    section.appendChild(inner);
-    return section;
-  }
-
-  function buildIntro() {
-    var section = el('section', 'cbx-intro cbx-ink');
-    section.setAttribute('aria-label', 'About this case');
-    var copy = el('div', 'cbx-intro__copy');
-    copy.appendChild(el('p', 'hero__support cbx-cover__aisha', 'Meet Aisha. Her business grows from just her to a team of eight. Her bank keeps up.'));
-    var meta = el('dl', 'cbx-intro__meta cbx-cover__meta');
+    var meta = el('dl', 'cbx-cover__meta');
     [
       ['Role', 'Lead product designer, design system and end-to-end screens'],
       ['When', 'Jan 2026 – present'],
@@ -569,11 +552,11 @@ window.Cbx300Case = (function () {
       row.appendChild(el('dd', 'cbx-cover__meta-val', pair[1]));
       meta.appendChild(row);
     });
-    copy.appendChild(meta);
-    section.appendChild(copy);
-    var pic = el('figure', 'cbx-intro__pic');
-    pic.appendChild(illoSlot());
-    section.appendChild(pic);
+    type.appendChild(meta);
+
+    inner.appendChild(media);
+    inner.appendChild(type);
+    section.appendChild(inner);
     return section;
   }
 
@@ -638,7 +621,7 @@ window.Cbx300Case = (function () {
     if (!svg) return;
     svg.removeAttribute('width');
     svg.removeAttribute('height');
-    svg.setAttribute('preserveAspectRatio', svg.closest('.cbx-intro') && window.innerWidth > 720 ? 'xMidYMax ' + 'meet' : (crop ? 'xMidYMax slice' : 'xMidYMid slice'));
+    svg.setAttribute('preserveAspectRatio', crop ? 'xMidYMax slice' : 'xMidYMid slice');
     if (!crop) return;
     svg.setAttribute('viewBox', '-110 -72 860 700');
   }
@@ -662,17 +645,6 @@ window.Cbx300Case = (function () {
       return res.text();
     }).then(function (markup) {
       slot.innerHTML = markup;
-      var svg = slot.querySelector('svg');
-      if (slot.closest('.cbx-intro') && svg) {
-        var ids = [];
-        svg.querySelectorAll('[id]').forEach(function (node) { ids.push(node.id); });
-        var html = svg.innerHTML;
-        ids.forEach(function (id) {
-          html = html.split('id="' + id + '"').join('id="intro-' + id + '"');
-          html = html.split('#' + id).join('#intro-' + id);
-        });
-        svg.innerHTML = html;
-      }
       tightenIllo(slot.querySelector('svg'), crop);
       finish();
     }).catch(function () {
@@ -1759,7 +1731,6 @@ window.Cbx300Case = (function () {
     armCover(cover);
     world.appendChild(cover);
     world.appendChild(el('div', 'cbx-intro-hold'));
-    world.appendChild(buildIntro());
     var stage = el('div', 'cbx-run');
     stage.setAttribute('data-cbx-stage', '');
     world.appendChild(stage);
