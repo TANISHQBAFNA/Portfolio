@@ -55,8 +55,6 @@ window.Cbx300Case = (function () {
   ];
 
   var SCENE_ILLO = 'assets/img/aisha-growth/illo-d2-scene.svg?v=s10cards';
-  /* Aisha and the plant stay at x 0. Lina shifts right so her laptop
-     clears the mug; the stage-03 left figure shifts off the plant. */
   var LINA_X = 112;
   var SIDE_L_X = -28;
   var STEP_PX = 72;
@@ -298,7 +296,7 @@ window.Cbx300Case = (function () {
       var stepEl = document.querySelector('[data-study-step]');
       if (stepEl) stepEl.textContent = '06';
     }
-    var risePx = Math.max(1, viewH() * 0.08);
+    var risePx = Math.max(1, viewH() * 0.6);
     var riseEnd = holdTop + risePx;
     var p = y <= holdTop ? 0 : (y >= riseEnd ? 1 : (y - holdTop) / risePx);
     var introOp = 0;
