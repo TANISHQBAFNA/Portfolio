@@ -541,18 +541,6 @@ window.Cbx300Case = (function () {
     display.appendChild(shout('span', 'hero__word', META.word, glitch));
     heading.appendChild(display);
     type.appendChild(heading);
-    var meta = el('dl', 'cbx-cover__meta');
-    [
-      ['Role', 'Lead product designer, design system and end-to-end screens'],
-      ['When', 'Jan 2026 – present'],
-      ['Scope', 'Mobile and web, design system to delivery']
-    ].forEach(function (pair) {
-      var row = el('div', 'cbx-cover__meta-row');
-      row.appendChild(el('dt', 'cbx-cover__meta-lab', pair[0]));
-      row.appendChild(el('dd', 'cbx-cover__meta-val', pair[1]));
-      meta.appendChild(row);
-    });
-    type.appendChild(meta);
 
     inner.appendChild(media);
     inner.appendChild(type);
