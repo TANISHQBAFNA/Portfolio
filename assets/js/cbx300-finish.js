@@ -36,8 +36,11 @@ window.Cbx300Finish = (function () {
   var TRUST = [
     {
       id: 'trust',
-      hero: 'phone',
-      noDesk: true,
+      hero: 'both',
+      deskShots: [
+        { id: 'dash', src: IMG + 's03-ch1-web-dashboard.png', alt: 'CBX300 web · Dashboard' }
+      ],
+      openDesk: 'dash',
       kicker: '',
       people: [],
       ask: 'Who is on my team?',
@@ -53,6 +56,7 @@ window.Cbx300Finish = (function () {
         {
           worry: 'Who has access?',
           does: 'Two lists: Active Users and Pending Approval, each person with a role.',
+          why: 'Access to the business account is a trust question. Seeing who is in and who is still waiting keeps her in control as the team grows.',
           shot: 'users',
           rect: { x: 8, y: 26, w: 84, h: 58 },
           dot: { x: 50, y: 50.5 },
@@ -61,6 +65,7 @@ window.Cbx300Finish = (function () {
         {
           worry: 'What can a new person do?',
           does: 'The form sets the role, the group, and how they sign in.',
+          why: 'She should not need IT to add someone. Role and sign-in are set at the door, so a new hire gets only what the job needs.',
           shot: 'roles',
           rect: { x: 5, y: 28, w: 90, h: 40 },
           device: 'phone'
@@ -68,6 +73,7 @@ window.Cbx300Finish = (function () {
         {
           worry: 'What if someone pays too much?',
           does: 'Each person has a limit per day and per payment.',
+          why: 'Limits let her hand off payments without signing every one, and still cap the cost of a mistake.',
           shot: 'limits',
           rect: { x: 5, y: 30, w: 90, h: 36 },
           device: 'phone'
@@ -269,15 +275,12 @@ window.Cbx300Finish = (function () {
     stage.appendChild(h2);
     var view = el('div', 'cbx-s06__viewport');
     var track = el('div', 'cbx-s06__track');
-    Qs.forEach(function (item) {
-      var panel = el('article', 'cbx-s06__panel');
+    Qs.forEach(function (item, i) {
+      var panel = el('article', 'cbx-s06__panel' + (i === 0 ? ' is-on' : ''));
       var slot = phone(item.src, item.alt);
       slot.classList.add('cbx-s06__proof');
       panel.appendChild(slot);
-      var q = el('p', 'cbx-s06__q');
-      q.appendChild(el('span', 'cbx-s06__q-text', item.q));
-      q.appendChild(el('span', 'cbx-s06__strike'));
-      panel.appendChild(q);
+      panel.appendChild(el('p', 'cbx-s06__q', item.q));
       panel.appendChild(el('p', 'cbx-s06__a', item.a));
       track.appendChild(panel);
     });
@@ -505,87 +508,46 @@ window.Cbx300Finish = (function () {
 
   function bindRole(section) {
     var gsap = window.gsap;
+    var panels = section.querySelectorAll('.cbx-s06__panel');
+    var count = section.querySelector('.cbx-s06__count');
+    var fill = section.querySelector('.cbx-s06__bar-fill');
+    if (!panels.length) return;
     if (motion.reduce || !gsap) {
       section.classList.add('is-static');
       return;
     }
-    var fit = section.querySelector('.cbx-s06__fit');
-    var track = section.querySelector('.cbx-s06__track');
-    var panels = section.querySelectorAll('.cbx-s06__panel');
-    var strikes = section.querySelectorAll('.cbx-s06__strike');
-    var count = section.querySelector('.cbx-s06__count');
-    var fill = section.querySelector('.cbx-s06__bar-fill');
-    if (!track || !panels.length) return;
-    /* Scroll budget, in screens: the section rises over 05 (RISE), one screen
-       per answer step, a short hold, then the next-project sheet rises over
-       the close (LEAVE). */
-    var RISE = 0.55;
-    var steps = panels.length - 1;
-    var hold = 0.3;
-    var LEAVE = 1;
-    var units = RISE + steps + hold + LEAVE;
-    var pitch = 0;
-    var parts = [];
-    var i;
-    for (i = 0; i < panels.length; i += 1) {
-      parts.push({
-        proof: panels[i].querySelector('.cbx-s06__proof'),
-        q: panels[i].querySelector('.cbx-s06__q'),
-        a: panels[i].querySelector('.cbx-s06__a')
-      });
-    }
-    function clamp(v) { return Math.max(0, Math.min(1, v)); }
-    function measure() {
-      pitch = panels.length > 1 ? panels[1].offsetLeft - panels[0].offsetLeft : panels[0].offsetWidth;
-    }
+    /* One answer per 60vh. Three answers is 1.8 screens. */
+    var STEP = 0.6;
+    var n = panels.length;
+    var shown = -1;
     function paint(progress) {
-      var t = clamp(progress) * units;
-      var rise = 1 - clamp(t / RISE);
-      if (fit) fit.style.setProperty('--s06-rise', rise.toFixed(4));
-      var pos = Math.max(0, Math.min(steps, t - RISE));
-      if (!pitch) measure();
-      track.style.transform = 'translate3d(' + (-pos * pitch).toFixed(2) + 'px,0,0)';
-      var idx = Math.min(steps, Math.floor(pos + 0.5));
+      var idx = Math.min(n - 1, Math.floor(Math.max(0, Math.min(0.9999, progress)) * n));
+      if (idx === shown) return;
+      shown = idx;
       var k;
-      for (k = 0; k < parts.length; k += 1) {
-        var d = Math.min(1, Math.abs(k - pos));
-        var copyOp = clamp(1 - 2 * d);
-        var part = parts[k];
-        if (part.proof) {
-          part.proof.style.opacity = (1 - 0.65 * d).toFixed(3);
-          part.proof.style.transform = 'scale(' + (1 - 0.08 * d).toFixed(4) + ')';
-        }
-        if (part.q) part.q.style.opacity = copyOp.toFixed(3);
-        if (part.a) part.a.style.opacity = copyOp.toFixed(3);
-        var strike = k === 0 ? clamp((t - RISE * 0.55) / (RISE * 0.45)) : clamp((pos - k + 0.2) / 0.2);
-        if (strikes[k]) strikes[k].style.transform = 'scaleX(' + strike.toFixed(3) + ')';
-      }
-      if (count) count.textContent = (idx + 1) + ' / ' + panels.length;
-      if (fill) fill.style.transform = 'scaleX(' + ((idx + 1) / panels.length).toFixed(4) + ')';
+      for (k = 0; k < n; k += 1) panels[k].classList.toggle('is-on', k === idx);
+      if (count) count.textContent = (idx + 1) + ' / ' + n;
+      if (fill) fill.style.transform = 'scaleX(' + ((idx + 1) / n).toFixed(4) + ')';
     }
-    gsap.set(strikes, { transformOrigin: '0% 50%' });
-    measure();
     paint(0);
     var tl = gsap.timeline({ paused: true });
-    tl.to({}, { duration: units });
+    tl.to({}, { duration: n * STEP });
     var st = window.ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: function () { return '+=' + Math.round((window.innerHeight || 800) * units); },
+      end: function () { return '+=' + Math.round((window.innerHeight || 800) * n * STEP); },
       pin: true,
       pinSpacing: true,
       pinType: 'fixed',
       scrub: true,
       animation: tl,
       anticipatePin: 0,
-      invalidateOnRefresh: true,
+      invalidateOnRefresh: false,
       refreshPriority: -4,
-      onRefresh: function (self) { measure(); paint(self.progress); },
       onToggle: function (self) { pinOn(self.isActive); },
       onUpdate: function (self) { paint(self.progress); }
     });
-    markBeats(section, tl.duration(), [RISE, RISE + 1, RISE + 2]);
-    section._cbxUnits = units;
+    section.dataset.screens = String(Math.round(n * STEP * 100) / 100);
     motion.tweens.push(tl);
     motion.triggers.push(st);
   }
@@ -608,13 +570,13 @@ window.Cbx300Finish = (function () {
     }
     gsap.set(sheet, { y: '100%' });
     var tl = gsap.timeline({ paused: true });
-    /* The sheet rises while 06 is still pinned underneath, so there is never
-       an empty screen between the close and "Next project". */
+    /* 06 holds for 1.8 screens. The next card sits one viewport into that
+       hold, so wait that viewport out and rise as 06 lets go. */
     tl.to(sheet, { y: '0%', duration: 1, ease: 'none' }, 0);
     tl.to({}, { duration: 0.3 }, 1);
     var st = window.ScrollTrigger.create({
       trigger: section,
-      start: 'top top',
+      start: function () { return 'top top-=' + Math.round(window.innerHeight || 800); },
       end: function () { return '+=' + Math.round((window.innerHeight || 800) * tl.duration()); },
       pin: true,
       pinSpacing: true,

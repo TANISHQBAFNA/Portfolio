@@ -1125,33 +1125,6 @@ window.Cbx300Case = (function () {
     if (on) pin.classList.add('is-after');
     else pin.classList.remove('is-after');
     syncCloseInk();
-    syncHandoff();
-  }
-
-  /* S02 stays fixed and S03 scrolls over it for a full viewport.
-     Once S03 has entered, shift its stage up to the window so a rest
-     shows only S03. The coffee sheet stays in place underneath. */
-  function syncHandoff() {
-    var ans = document.querySelector('[data-cbx-answers]');
-    var growth = growthPane();
-    if (!ans || !growth) return;
-    var html = document.documentElement;
-    var pinned = html.classList.contains('is-cbx-ans-pin');
-    if (!pinned) pinned = window.getComputedStyle(ans).position === 'fixed';
-    if (pinned || !growth.classList.contains('is-after')) {
-      ans.classList.remove('is-handoff');
-      ans.style.removeProperty('--handoff-shift');
-      return;
-    }
-    var top = ans.getBoundingClientRect().top;
-    var vh = viewH();
-    if (top < vh && top > 2) {
-      ans.classList.add('is-handoff');
-      ans.style.setProperty('--handoff-shift', (-top).toFixed(1) + 'px');
-      return;
-    }
-    ans.classList.remove('is-handoff');
-    ans.style.removeProperty('--handoff-shift');
   }
 
   function kill() {

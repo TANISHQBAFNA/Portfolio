@@ -47,18 +47,22 @@ window.Cbx300Answers = (function () {
         desk: '[data-ans-device="desk"] [data-ans-screen]'
       },
       pointers: [
-        { worry: '', does: 'Earnings sits right under her balance: 2,164,200.00 AED.', shot: 'home', deskShot: 'dash', rect: { x: 6, y: 40, w: 40, h: 8 }, dot: { x: -1.5, y: 40.5 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'What’s in the business today?', does: 'On the laptop, Cash Overview comes first: 4,369,500.50 AED.', shot: 'home', deskShot: 'dash', rect: { x: 22, y: 24, w: 28, h: 10 }, dot: { x: 60, y: 23 }, device: 'desk', a: 'c', off: 0 }
+        { worry: '', does: 'Earnings sits right under her balance: 2,164,200.00 AED.', why: 'A freelancer checks between jobs, on her phone. Money in sits right next to her total, so she knows if the client paid without opening a statement.', shot: 'home', deskShot: 'dash', rect: { x: 6, y: 40, w: 40, h: 8 }, dot: { x: -1.5, y: 40.5 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'What’s in the business today?', does: 'On the laptop, Cash Overview comes first: 4,369,500.50 AED.', why: 'At her desk she wants the whole business at once. The total comes first, and each account sits one click below it.', shot: 'home', deskShot: 'dash', rect: { x: 22, y: 24, w: 28, h: 10 }, dot: { x: 60, y: 23 }, device: 'desk', a: 'c', off: 0 }
       ]
     },
     {
       id: 'hire',
-      hero: 'phone',
+      hero: 'both',
       kicker: '',
       people: [],
       ask: 'Can I afford her salary this month?',
       focus: '',
-      noDesk: true,
+      /* ponytail: no desk screen for this worry, so the laptop stays on the cash dashboard */
+      deskShots: [
+        { id: 'dash', src: IMG + 's03-ch1-web-dashboard.png', alt: 'CBX300 web · Dashboard' }
+      ],
+      openDesk: 'dash',
       phoneShots: [
         { id: 'liq', src: IMG + 's03-ch2-phone-liquidity.png', alt: 'CBX300 phone · Liquidity' },
         { id: 'recur', src: IMG + 's03-ch2-phone-recurring.png', alt: 'CBX300 phone · Recurring payment' }
@@ -66,9 +70,9 @@ window.Cbx300Answers = (function () {
       openShot: 'liq',
       region: { phone: '[data-ans-device="phone"]', desk: null },
       pointers: [
-        { worry: 'Is this money really mine?', does: 'Liquidity shows the cash she can use: 7,106,211.00 AED.', shot: 'liq', rect: { x: 5, y: 50, w: 90, h: 14 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'When does the rest free up?', does: 'Deposits show what frees up in 7 days and in 30 days.', shot: 'liq', rect: { x: 5, y: 68, w: 90, h: 16 }, dot: { x: 78, y: 64 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Can it repeat by itself?', does: 'She sets it once. Frequency: Monthly.', shot: 'recur', rect: { x: 8, y: 12, w: 70, h: 8 }, dot: { x: 78, y: 47 }, device: 'phone', a: 'c', off: 0 }
+        { worry: 'Is this money really mine?', does: 'Liquidity shows the cash she can use: 7,106,211.00 AED.', why: 'An overdraft looks like money but isn\'t hers. We split her own cash from her credit line, so salary never comes out of borrowed money by mistake.', shot: 'liq', rect: { x: 5, y: 50, w: 90, h: 14 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'When does the rest free up?', does: 'Deposits show what frees up in 7 days and in 30 days.', why: 'Payday is fixed; deposits are not. Showing when locked money frees up turns "can I?" into "when can I?".', shot: 'liq', rect: { x: 5, y: 68, w: 90, h: 16 }, dot: { x: 78, y: 64 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Can it repeat by itself?', does: 'She sets it once. Frequency: Monthly.', why: 'Salary is the same every month. Setting it once removes a monthly chore and the risk of a missed payday.', shot: 'recur', rect: { x: 8, y: 12, w: 70, h: 8 }, dot: { x: 78, y: 47 }, device: 'phone', a: 'c', off: 0 }
       ]
     },
     {
@@ -98,10 +102,10 @@ window.Cbx300Answers = (function () {
         desk: '[data-ans-device="desk"] [data-ans-screen]'
       },
       pointers: [
-        { worry: 'What needs me right now?', does: 'My Task lists each request waiting for her yes.', shot: 'task', deskShot: 'queue', rect: { x: 5, y: 34, w: 90, h: 28 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Can I approve from my phone?', does: 'She slides to approve, right in Payment Details.', shot: 'slide', deskShot: 'queue', rect: { x: 8, y: 88, w: 84, h: 8 }, device: 'phone', a: 'c', off: 0 },
-        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the Al Futtaim Group LLC payment. Micheal J Davis is next.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 34, y: 76.8 }, device: 'desk', a: 'c', off: 0 },
-        { worry: 'What kind of request is this?', does: 'Pending Approvals groups requests by kind, with a count on each.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 19.6, y: 25.2 }, device: 'desk', a: 'c', off: 0 }
+        { worry: 'What needs me right now?', does: 'My Task lists each request waiting for her yes.', why: 'With eight people, requests reach her from everywhere. One list, in a place she already looks, means nothing waits because she missed a message.', shot: 'task', deskShot: 'queue', rect: { x: 5, y: 34, w: 90, h: 28 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Can I approve from my phone?', does: 'She slides to approve, right in Payment Details.', why: 'She approves between meetings. A slide is quick but hard to trigger by accident, and the payment details are in front of her as she says yes.', shot: 'slide', deskShot: 'queue', rect: { x: 8, y: 88, w: 84, h: 8 }, device: 'phone', a: 'c', off: 0 },
+        { worry: 'Who started this, and who is next?', does: 'Adnan Ali started the Al Futtaim Group LLC payment. Micheal J Davis is next.', why: 'Approvals stall when nobody knows whose turn it is. Showing who started it and who is next tells her who to chase.', shot: 'slide', deskShot: 'detail', rect: { x: 20, y: 74, w: 52, h: 12 }, dot: { x: 34, y: 76.8 }, device: 'desk', a: 'c', off: 0 },
+        { worry: 'What kind of request is this?', does: 'Pending Approvals groups requests by kind, with a count on each.', why: 'She clears similar requests together, and the count on each group shows the size of the job before she starts.', shot: 'slide', deskShot: 'queue', rect: { x: 20, y: 16, w: 72, h: 14 }, dot: { x: 19.6, y: 25.2 }, device: 'desk', a: 'c', off: 0 }
       ],
       outro: [
         { shot: 'maker', kicker: 'Submitted for approval.' },
@@ -338,17 +342,15 @@ window.Cbx300Answers = (function () {
     }).join('') + '</span>';
   }
 
-  function buildWorld(ch, layer) {
+  function buildWorld(ch) {
     var world = el('div', 'cbx-ans__world cbx-d1');
-    if (!ch.noDesk) world.appendChild(buildDesk(ch));
-    if (layer !== 'blur' || ch.hero === 'both') {
-      world.appendChild(buildPhone(ch));
-    }
+    world.appendChild(buildDesk(ch));
+    world.appendChild(buildPhone(ch));
     return world;
   }
 
   function buildScene(ch, index) {
-    var scene = el('div', 'cbx-ans__scene is-' + ch.hero);
+    var scene = el('div', 'cbx-ans__scene is-both');
     scene.setAttribute('data-ans-ch', String(index));
     scene.setAttribute('data-ans-hero', ch.hero);
     if (index) scene.setAttribute('hidden', '');
@@ -356,7 +358,7 @@ window.Cbx300Answers = (function () {
 
     var sharp = el('div', 'cbx-ans__cam is-sharp');
     var sharpIn = el('div', 'cbx-ans__camin');
-    sharpIn.appendChild(buildWorld(ch, 'sharp'));
+    sharpIn.appendChild(buildWorld(ch));
     sharp.appendChild(sharpIn);
 
     var spot = el('div', 'cbx-ans__spot');
@@ -382,12 +384,13 @@ window.Cbx300Answers = (function () {
     wrap.appendChild(head);
     var body = el('div', 'cbx-ans__pbody');
     ch.pointers.forEach(function (p, i) {
-      var ptr = el('div', 'cbx-ans__ptr cbx-ans__step ptr');
+      var ptr = el('div', 'cbx-ans__ptr cbx-ans__step ptr' + (i === 0 ? ' is-on' : ''));
       ptr.setAttribute('data-n', String(i));
       ptr.setAttribute('data-device', p.device);
       ptr.innerHTML =
         (p.worry ? '<p class="cbx-ans__pw pw cbx-ans__ln">“' + p.worry + '”</p>' : '') +
-        '<p class="cbx-ans__pd pd cbx-ans__ln">' + p.does + '</p>';
+        '<p class="cbx-ans__pd pd cbx-ans__ln">' + p.does + '</p>' +
+        (p.why ? '<p class="cbx-ans__whyk">Why this design</p><p class="cbx-ans__whyb">' + p.why + '</p>' : '');
       body.appendChild(ptr);
     });
     wrap.appendChild(body);

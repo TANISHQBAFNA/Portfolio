@@ -490,7 +490,7 @@ html.is-study .study-rail .work-card__cap {
   background: transparent;
   border-radius: 0;
   box-shadow: none;
-  padding: var(--gutter, clamp(20px, 4vw, 64px)) clamp(24px, 5vw, 72px) clamp(20px, 3vh, 36px);
+  padding: 48px clamp(24px, 5vw, 72px) clamp(20px, 3vh, 36px);
 }
 
 .cbx-growth__scene::before {
@@ -627,7 +627,7 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-after.is-covere
 
 .cbx-growth__step-num {
   font-family: "Outfit", system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -635,7 +635,7 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-after.is-covere
 
 .cbx-growth__step-name {
   font-family: "Outfit", system-ui, sans-serif;
-  font-size: clamp(0.98rem, 1.5vw, 1.2rem);
+  font-size: clamp(16px, 1.5vw, 1.2rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -1121,10 +1121,7 @@ html.is-light-home.is-dark .cbx-ans__cream {
 
 html.is-study.is-study-page.is-cbx-ans-pin .study[data-template="cbx300"] .study__chrome,
 html.is-study-page.is-cbx-ans-pin .study[data-template="cbx300"] .study__chrome,
-html.is-cbx-ans-pin .study[data-template="cbx300"] .study__chrome,
-html.is-study.is-study-page.is-cbx-growth-in .study[data-template="cbx300"] .study__chrome,
-html.is-study-page.is-cbx-growth-in .study[data-template="cbx300"] .study__chrome,
-html.is-cbx-growth-in .study[data-template="cbx300"] .study__chrome {
+html.is-cbx-ans-pin .study[data-template="cbx300"] .study__chrome {
   z-index: 80 !important;
   pointer-events: none;
   background: transparent;
@@ -1152,8 +1149,8 @@ html.is-cbx-ans-pin .study[data-template="cbx300"] .study__close {
 html.is-cbx-close-light .study[data-template="cbx300"] .study__close {
   pointer-events: auto;
   z-index: 81;
-  color: #f4efe6;
-  background: rgba(30, 21, 16, .78) !important;
+  color: #1e1510;
+  background: rgba(244, 239, 230, .92) !important;
   border-radius: 4px;
   padding: 5px 11px 7px;
   box-shadow: 0 0 0 1px rgba(30, 21, 16, .18);
@@ -1196,21 +1193,6 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
   margin: -450px 0 0 -720px;
   transform: scale(var(--ans-scale, min(100vw / 1440px, 100vh / 900px)));
   transform-origin: center center;
-}
-
-/* S02 stays fixed after its pin. The answers stage is shifted up to the
-   window so a rest cannot show the coffee sheet and S03 together.
-   The section keeps its transform, so fixed is relative to the section
-   and --handoff-shift cancels the section's viewport top. */
-.cbx-ans.is-handoff {
-  overflow: visible;
-}
-.cbx-ans.is-handoff .cbx-ans__fit {
-  position: fixed;
-  top: var(--handoff-shift, 0px);
-  left: 50%;
-  z-index: 12;
-  margin: 0 0 0 -720px;
 }
 
 .cbx-ans__stage {
@@ -1462,17 +1444,12 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
 
 .cbx-ans__ncol {
   position: absolute;
-  top: 112px;
-  left: 820px;
-  width: 560px;
+  top: 131px;
+  left: 835px;
+  width: 540px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-.cbx-ans__scene.is-phone .cbx-ans__ncol {
-  top: 108px;
-  left: 560px;
-  width: 800px;
 }
 
 .cbx-ans__sline {
@@ -1682,6 +1659,26 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
   color: #f4efe6;
 }
 
+.cbx-ans__whyk {
+  margin: 16px 0 4px;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #3de8f5;
+}
+.cbx-ans__whyb {
+  margin: 0;
+  max-width: 38ch;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(243, 238, 228, 0.8);
+}
+
 .cbx-ans__pg {
   display: flex;
   gap: 8px;
@@ -1795,50 +1792,10 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
   border-radius: 4px;
 }
 
-.cbx-ans__scene.is-phone .cbx-desk {
-  z-index: 1;
-  left: 40px;
-  top: 96px;
-  width: 880px;
-  height: 600px;
-  opacity: .18;
-  transform: scale(.9);
-  transform-origin: 0 40%;
-}
-
-.cbx-ans__scene.is-phone .cbx-phone {
-  z-index: 3;
-  left: 300px;
-  top: 40px;
-  width: 440px;
-  height: 780px;
-}
-
-/* Spot Y is ~12–32 during the phone-hero hold, so the default
-   top:-14 hangs the In focus pill into Close and the 03 header.
-   Drop it below the header row. Ch3 .is-both stays put. */
 .cbx-ans__scene.is-phone .cbx-vfl {
   left: 0;
   top: auto;
   bottom: calc(100% + 8px);
-}
-
-.cbx-ans__scene.is-both .cbx-desk {
-  z-index: 2;
-  left: 48px;
-  top: 88px;
-  width: 760px;
-  height: 560px;
-  opacity: 1;
-  transform: none;
-}
-
-.cbx-ans__scene.is-both .cbx-phone {
-  z-index: 3;
-  left: 780px;
-  top: 64px;
-  width: 340px;
-  height: 720px;
 }
 
 .cbx-ans__stack {
@@ -1895,26 +1852,6 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
 }
 .cbx-ans__kicker[data-kicker="0"] { top: calc(100% + 12px); }
 .cbx-ans__kicker[data-kicker="1"] { top: calc(100% + 44px); }
-
-.cbx-ans__scene.is-phone .cbx-phone {
-  width: 404px;
-  height: 838px;
-}
-
-.cbx-ans__scene.is-phone .cbx-desk {
-  width: 860px;
-  height: 538px;
-}
-
-.cbx-ans__scene.is-both .cbx-phone {
-  width: 300px;
-  height: 652px;
-}
-
-.cbx-ans__scene.is-both .cbx-desk {
-  width: 704px;
-  height: 440px;
-}
 
 .cbx-phone__bezel {
   position: relative;
@@ -2770,25 +2707,12 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
     height: 100dvh;
     overflow: hidden;
   }
-  .cbx-ans.is-narrow.is-handoff,
-  .cbx-ans.is-static.is-handoff {
-    overflow: visible;
-  }
   .cbx-ans__fit {
     position: relative;
     left: auto;
     top: auto;
     width: 100%;
     height: 100%;
-    margin: 0;
-    transform: none;
-  }
-  .cbx-ans.is-handoff .cbx-ans__fit {
-    position: fixed;
-    left: 0;
-    top: var(--handoff-shift, 0px);
-    width: 100%;
-    height: 100dvh;
     margin: 0;
     transform: none;
   }
@@ -2871,31 +2795,14 @@ html.is-cbx-growth-in .study[data-template="cbx300"] .study__mark .study__word {
     margin-bottom: 8px;
   }
   .cbx-ans__pd { font-size: 22px; line-height: 1.34; color: #1E1510; }
+  .cbx-ans__whyk { font-size: 16px; }
+  .cbx-ans__whyb { font-size: 16px; color: #54463c; }
   .cbx-ans__why li { font-size: 22px; line-height: 1.35; color: rgba(30, 21, 16, .86); margin-bottom: 3px; }
   .cbx-ans__why li::before { background: #B8741C; }
   .cbx-ans__not { font-size: 22px; line-height: 1.35; color: rgba(30, 21, 16, .8); }
   .cbx-ans__pg { font-size: 22px; line-height: 1.34; color: #8a5a14; margin-top: 2px; }
   .cbx-ans__pg i { color: #8a5a14; }
   .cbx-ans__ctag { display: none; }
-  .cbx-ans__scene.is-phone .cbx-desk,
-  .cbx-ans__scene.is-both .cbx-desk {
-    top: 10%;
-    left: 8%;
-    width: 84%;
-    height: 24%;
-    opacity: .28;
-    transform: none;
-    z-index: 1;
-  }
-  .cbx-ans__scene.is-phone .cbx-phone,
-  .cbx-ans__scene.is-both .cbx-phone {
-    top: calc(var(--study-head, 64px) + 56px);
-    left: 50%;
-    width: min(68vw, 260px);
-    height: 54%;
-    transform: translateX(-50%);
-    z-index: 3;
-  }
   .cbx-phone__screen .phd,
   .cbx-ph__head {
     display: flex;
@@ -3837,34 +3744,26 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
   background-color: transparent;
 }
 .cbx-desk.device-browser { overflow: visible; }
-.cbx-ans__scene.is-phone .cbx-phone.device-iphone {
-  --dw: 300px;
-  left: 200px;
-  top: 108px;
-  width: calc(var(--dw) * 613 / 564);
-  height: auto;
-  transform: none;
-}
-.cbx-ans__scene.is-phone .cbx-desk.device-browser {
-  display: none;
-}
-.cbx-ans__scene.is-both .cbx-desk.device-browser {
-  --dw: 580px;
-  left: 16px;
-  top: 112px;
-  width: calc(var(--dw) * 2563 / 2189);
+.cbx-ans__scene .cbx-desk.device-browser {
+  --dw: 615px;
+  left: 40px;
+  top: 118px;
+  width: 720px;
   height: auto;
   opacity: 1;
   transform: none;
+  display: block;
 }
-.cbx-ans__scene.is-both .cbx-phone.device-iphone {
-  --dw: 149px;
-  left: 621px;
-  top: 192px;
-  width: calc(var(--dw) * 613 / 564);
+.cbx-ans__scene .cbx-phone.device-iphone {
+  --dw: 184px;
+  left: 620px;
+  top: 160px;
+  width: 200px;
   height: auto;
+  margin: 0;
   transform: none;
-  z-index: 3;
+  z-index: 4;
+  display: block;
 }
 .cbx-ans__scene .cbx-desk,
 .cbx-ans__scene .cbx-phone {
@@ -4011,32 +3910,22 @@ html.is-light-home.is-dark .cbx-ans__cam .cbx-ans__camin .cbx-desk.device-browse
 
 @media (max-width: 859px) {
   .cbx-ans__note { max-height: 46vh; overflow: auto; }
-  .cbx-ans__scene.is-phone .cbx-desk.device-browser { display: none; }
-  .cbx-ans__scene.is-phone .cbx-phone.device-iphone {
-    --dw: 220px;
-    top: calc(var(--study-head, 64px) + 56px);
-    left: 50%;
-    width: calc(var(--dw) * 613 / 564);
-    height: auto;
-    margin-left: calc(var(--dw) * 613 / 564 * -0.5);
-    transform: none;
-  }
-  .cbx-ans__scene.is-both .cbx-desk.device-browser {
-    --dw: 250px;
+  .cbx-ans__scene .cbx-desk.device-browser {
+    --dw: 210px;
     display: block;
-    left: 8px;
-    top: calc(var(--study-head, 64px) + 48px);
-    width: calc(var(--dw) * 2563 / 2189);
+    left: 0;
+    top: 0;
+    width: 250px;
     height: auto;
     opacity: 1;
   }
-  .cbx-ans__scene.is-both .cbx-phone.device-iphone {
-    --dw: 64px;
-    left: calc(8px + 250px * 2563 / 2189 * 0.8904);
-    top: calc(var(--study-head, 64px) + 48px + 250px * 2563 / 2189 * 1539 / 2563 * 0.1962);
-    width: calc(var(--dw) * 613 / 564);
+  .cbx-ans__scene .cbx-phone.device-iphone {
+    --dw: 78px;
+    left: 175px;
+    top: 28px;
+    width: 85px;
     height: auto;
-    margin-left: 0;
+    margin: 0;
     transform: none;
   }
   .cbx-s04__strip { display: block; }
@@ -4534,55 +4423,70 @@ html.is-study-page .study[data-template="cbx300"] .cbx-s06__fit {
 html.is-study-page .study[data-template="cbx300"] .cbx-s06__title {
   position: relative;
   z-index: 2;
-  margin: 0 clamp(20px, 4vw, 56px) 8px;
+  margin: 0 clamp(20px, 4vw, 56px) 32px;
   max-width: 16em;
   pointer-events: none;
 }
 .cbx-s06__viewport {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
+  width: 100%;
+  overflow: visible;
 }
 .cbx-s06__track {
-  --pw: 64vw;
-  --pitch: 40vw;
-  display: flex;
+  position: relative;
   height: 100%;
-  width: max-content;
-  padding: 0 calc((100vw - var(--pw)) / 2);
-  box-sizing: content-box;
-  will-change: auto;
+  width: 100%;
 }
-html.is-cbx-scrolling .cbx-s06__track { will-change: transform; }
 .cbx-s06__panel {
-  flex: 0 0 var(--pw);
-  width: var(--pw);
-  margin-right: calc(var(--pitch) - var(--pw));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 8px;
   box-sizing: border-box;
-  padding: 0 0 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  pointer-events: none;
 }
-.cbx-s06__panel:last-child { margin-right: 0; }
-.cbx-s06__proof { transform-origin: 50% 60%; will-change: transform, opacity; }
+.cbx-s06__panel.is-on { opacity: 1; }
+.cbx-s06.is-static .cbx-s06__panel {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  margin-bottom: 28px;
+}
+.cbx-s06__strike { display: none; }
 .cbx-s06__panel .cbx-s06__proof.device-iphone {
-  --dw: min(210px, 28vh);
+  --dw: 180px;
+  width: auto;
+  height: calc(100% - 112px);
+  max-height: calc(100vh - 300px);
+  aspect-ratio: 613 / 1271;
   margin: 0 auto;
   flex: 0 1 auto;
 }
 .cbx-s06__q {
-  margin: 8px 0 0;
-  color: var(--film-teal, #00a0a0);
+  display: block;
+  width: min(40em, calc(100vw - 48px));
+  max-width: calc(100vw - 48px);
+  margin: 8px auto 0;
+  color: inherit;
+  opacity: 1;
   text-align: center;
+  white-space: normal;
 }
 html.is-study-page .study[data-template="cbx300"] .cbx-s06__a {
   display: block;
   min-height: 2.5em;
-  width: auto;
-  max-width: min(18em, 100%);
+  min-width: 0;
+  width: min(36em, calc(100vw - 48px));
+  max-width: calc(100vw - 48px);
   margin: 0 auto;
   font-family: "Outfit", system-ui, sans-serif;
   font-size: 28px;
@@ -4734,7 +4638,7 @@ html.is-study-page .study[data-template="cbx300"] .study__close {
   letter-spacing: 0.02em;
   line-height: 1;
   padding: 7px 12px 7px 11px;
-  border-radius: 14px;
+  border-radius: 4px;
 }
 html.is-study-page .study[data-template="cbx300"] .study__close::after { display: none; }
 html.is-study-page .study[data-template="cbx300"] .study__word {
@@ -4910,6 +4814,7 @@ html.is-study-page .study[data-template="cbx300"] .study__chrome::before {
 @media (max-width: 859px) {
   .cbx-ans.is-narrow .cbx-ans__lab {
     margin-left: 0;
+    margin-top: 16px;
     max-width: 100%;
   }
   .cbx-ans.is-narrow .cbx-ans__title { letter-spacing: 0.04em; }
@@ -4934,11 +4839,8 @@ html.is-study-page .study[data-template="cbx300"] .study__chrome::before {
     left: auto;
     top: auto;
     width: 100%;
-    height: 186px;
+    height: 200px;
     flex: 0 0 auto;
-  }
-  .cbx-ans.is-narrow .cbx-ans__scene.is-phone .cbx-ans__cam.is-sharp {
-    height: 330px;
   }
   .cbx-ans.is-narrow .cbx-ans__panel {
     order: 3;
@@ -4961,24 +4863,28 @@ html.is-study-page .study[data-template="cbx300"] .study__chrome::before {
     width: 100%;
     height: 100%;
   }
-  .cbx-ans.is-narrow .cbx-ans__scene.is-both .cbx-desk.device-browser {
-    --dw: 220px;
+  .cbx-ans.is-narrow .cbx-ans__scene .cbx-desk.device-browser {
+    --dw: 210px;
     left: 0;
     top: 0;
+    width: 250px;
+    height: auto;
+    opacity: 1;
   }
-  .cbx-ans.is-narrow .cbx-ans__scene.is-both .cbx-phone.device-iphone {
-    --dw: 72px;
-    left: 150px;
-    top: 18px;
+  .cbx-ans.is-narrow .cbx-ans__scene .cbx-phone.device-iphone {
+    --dw: 78px;
+    left: 175px;
+    top: 28px;
+    width: 85px;
+    height: auto;
     margin: 0;
-  }
-  .cbx-ans.is-narrow .cbx-ans__scene.is-phone .cbx-phone.device-iphone {
-    --dw: 148px;
-    top: 0;
-    left: 50%;
-    margin-left: calc(var(--dw) * 613 / 564 * -0.5);
+    opacity: 1;
   }
   .cbx-ans.is-narrow .cbx-ans__scene.is-both.is-dim-desk .cbx-desk { opacity: 0.35; }
   .cbx-ans.is-narrow .cbx-ans__scene.is-both.is-dim-phone .cbx-phone { opacity: 0.35; }
   .cbx-ans.is-narrow .cbx-ans__kicker { order: 4; position: static; margin-top: 8px; }
+  html.is-dark .cbx-ans.is-narrow .cbx-ans__whyb,
+  html.is-multiverse.is-dark .cbx-ans.is-narrow .cbx-ans__whyb {
+    color: rgba(243, 238, 228, 0.8);
+  }
 }

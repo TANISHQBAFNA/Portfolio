@@ -72,16 +72,16 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
-  assert.ok(index.indexOf('cbx300-case.css?v=s139') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s104') !== -1, 'index.html missing growth js cache-bust');
-  assert.ok(index.indexOf('cbx300-answers.js?v=s44') !== -1, 'index.html missing answers module');
+  assert.ok(index.indexOf('cbx300-case.css?v=s141') !== -1, 'index.html missing growth cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s105') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-answers.js?v=s46') !== -1, 'index.html missing answers module');
   assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv23') !== -1, 'index.html must load the Multiverse case skin');
-  assert.ok(index.indexOf('cbx300-finish.js?v=s18') !== -1, 'index.html missing finish module');
-  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s139') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s104') !== -1, 'multiverse missing growth cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s44') !== -1, 'multiverse missing answers module');
+  assert.ok(index.indexOf('cbx300-finish.js?v=s21') !== -1, 'index.html missing finish module');
+  assert.ok(mvIndex.indexOf('cbx300-case.css?v=s141') !== -1, 'multiverse missing growth css cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s105') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s46') !== -1, 'multiverse missing answers module');
   assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv23') !== -1, 'multiverse missing case skin');
-  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s18') !== -1, 'multiverse missing finish module');
+  assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s21') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
   assert.ok(index.indexOf('project-rail.js?v=hz99') !== -1, 'index.html missing rail cache-bust');
@@ -240,8 +240,9 @@ check('Section 03 camera into the screen, phone-hero then both', function () {
   assert.ok(pages.indexOf('Cbx300Answers.kill') !== -1, 'case must kill answers');
   assert.ok(pages.indexOf('releaseGrowth') !== -1, 'coffee pane must release into flow for 03');
   assert.ok(pages.indexOf('is-after') !== -1, 'missing coffee is-after handoff');
-  assert.ok(answers.indexOf("hero: 'phone'") !== -1, 'Ch1/Ch2 must hero the phone');
-  assert.ok(answers.indexOf("hero: 'both'") !== -1, 'Ch3 must share phone and desktop');
+  assert.ok(answers.indexOf("hero: 'phone'") === -1, 'no worry is phone-only');
+  assert.ok(answers.indexOf("hero: 'both'") !== -1, 'every worry shares the laptop and the phone');
+  assert.ok(answers.indexOf('noDesk') === -1, 'the laptop stays on stage for every worry');
   assert.ok(answers.indexOf("phone: '[data-ans-device=\"phone\"]', desk: null") !== -1, 'Ch1/Ch2 must zoom the phone device');
   assert.ok(/\.cbx-ans__pd \{[\s\S]{0,140}font-size: 22px/.test(css), 'decision line must be 22px on the 1440 stage');
   assert.ok(/\.cbx-ans__pg \{[\s\S]{0,220}font-size: 22px/.test(css), 'outcome line must be 22px on the 1440 stage');
@@ -257,15 +258,15 @@ check('Section 03 camera into the screen, phone-hero then both', function () {
   assert.ok(answers.indexOf('Mehta') === -1 && answers.indexOf('Kapoor') === -1, 'invented client names must be gone');
   assert.ok(answers.indexOf('₹ ——') === -1, 'invented rupee amounts must be gone');
   assert.ok(answers.indexOf('Payment received') === -1, 'invented payment alert must be gone');
-  assert.ok(answers.indexOf('Payday') === -1, 'invented payday chip must be gone');
+  assert.ok(answers.indexOf('s03-ch2-phone-payday') === -1, 'invented payday screen must be gone');
   assert.ok(answers.indexOf('s03-ch1-phone-invoices') === -1, 'invented invoices screen must be gone');
   assert.ok(answers.indexOf('s03-ch2-phone-set-aside') === -1 && answers.indexOf('s03-ch2-phone-payday') === -1, 'invented cash-plan screens must be gone');
   assert.ok(answers.indexOf('var STEP_VH = 0.6') !== -1, 'one answer is 60vh of scroll');
   assert.ok(answers.indexOf('scale:') === -1, 'the answers camera does not scale');
   assert.ok(answers.indexOf('prefers-reduced-motion') !== -1, 'reduced motion path missing');
-  assert.ok(css.indexOf('.cbx-ans__scene.is-phone .cbx-phone') !== -1, 'phone-hero layering missing');
-  assert.ok(css.indexOf('.cbx-ans__scene.is-phone .cbx-desk') !== -1, 'dimmed desktop slot missing');
-  assert.ok(css.indexOf('.cbx-ans__scene.is-both .cbx-phone') !== -1, 'Ch3 phone slot missing');
+  assert.ok(css.indexOf('width: 720px') !== -1, 'laptop is 720px on the 1440 stage');
+  assert.ok(css.indexOf('width: 200px') !== -1, 'phone is 200px and overlaps the laptop');
+  assert.ok(css.indexOf('.cbx-ans__scene.is-both.is-dim-desk .cbx-desk') !== -1, 'a phone answer dims the laptop');
   assert.ok(css.indexOf('.cbx-phone__bezel') !== -1, 'phone cream/coffee bezel missing');
   assert.ok(css.indexOf('.cbx-ans.is-narrow') !== -1, '390px stack missing');
   assert.ok(css.indexOf('.cbx-ans {') !== -1 && css.indexOf('z-index: 12') !== -1, 'answers pane must pin above the released coffee sheet');
@@ -352,7 +353,7 @@ check('Section 03 presents one question and one short line per pointer', functio
   pts.forEach(function (p, i) {
     assert.strictEqual(p.worry, worries[i], 'worry ' + (i + 1));
     assert.strictEqual(p.does, gets[i], 'gets ' + (i + 1));
-    assert.ok(!p.why && !p.not && !p.gain, 'essay fields must be gone at ' + (i + 1));
+    assert.ok(p.why && !p.not && !p.gain, 'each pointer has one why line and no essay at ' + (i + 1));
   });
   assert.ok(answers.indexOf('The design decision') === -1 && answers.indexOf('Why it works') === -1 && answers.indexOf('What we didn’t do') === -1, 'essay labels must be gone');
   assert.ok(answers.indexOf('function bindStage') !== -1, 'one shared step sequencer');
@@ -942,8 +943,8 @@ check('landing idle wheel does not steal study scroll', function () {
 });
 
 check('Close stays clickable and readable over coffee and S03', function () {
-  assert.ok(css.indexOf('html.is-cbx-growth-in .study[data-template="cbx300"] .study__chrome') !== -1,
-    'chrome must raise above the coffee sheet while the curtain is up');
+  assert.ok(css.indexOf('html.is-cbx-growth-in .study[data-template="cbx300"] .study__chrome') === -1,
+    'the growth curtain covers the top band; chrome must not climb over it');
   assert.ok(css.indexOf('html.is-cbx-growth-in .study[data-template="cbx300"] .study__close') !== -1,
     'Close must keep pointer-events over the coffee sheet');
   assert.ok(css.indexOf('z-index: 81') !== -1, 'Close must sit above the coffee scene');
@@ -953,8 +954,8 @@ check('Close stays clickable and readable over coffee and S03', function () {
     'light Close must be gated on the coffee-covering class, not ans-pin');
   assert.ok(css.indexOf('html.is-cbx-ans-pin .study[data-template="cbx300"] .study__close') !== -1,
     'S03 Close must have its own ink rule');
-  assert.ok(/html\.is-cbx-close-light \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,220}color: #f4efe6/.test(css),
-    'Close must switch to cream on the dark coffee panel');
+  assert.ok(/html\.is-cbx-close-light \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,220}color: #1e1510/.test(css),
+    'Close stays the cream pill with dark type in every section');
   assert.ok(/html\.is-cbx-ans-pin \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,220}color: #1e1510/.test(css),
     'Close must be dark on cream S03');
   assert.ok(/html\.is-cbx-close-light \.study\[data-template="cbx300"\] \.study__close \{[\s\S]{0,400}border-radius: 4px/.test(css),
@@ -1023,10 +1024,8 @@ check('S03 header title and labels sit on a dark scrim with solid cream ink', fu
   assert.ok(/background:\s*#1E1510/.test(xtag), 'example-UI tag must sit on a dark fill');
   assert.ok(css.indexOf('color: rgba(244, 239, 230, .6)') === -1, 'example-copy tag must not stay at 60% cream');
   assert.ok(/background:\s*#1E1510/.test(vfl), 'in-focus pill must keep its dark fill');
-  var phone390 = css.indexOf('.cbx-ans__scene.is-phone .cbx-phone,');
-  var phoneBlock = css.slice(phone390, phone390 + 420);
-  assert.ok(phoneBlock.indexOf('top: 6%') === -1, '390 phone must not sit under the S03 header');
-  assert.ok(phoneBlock.indexOf('var(--study-head') !== -1, '390 phone must clear the study head');
+  assert.ok(css.indexOf('top: 6%') === -1, '390 phone must not sit under the S03 header');
+  assert.ok(css.indexOf('calc(var(--study-head, 64px) + 40px)') !== -1, '390 stack must clear the study head');
   var wheel = read('scripts/check-cbx300-wheel.js');
   assert.ok(wheel.indexOf('sampleTextContrast') !== -1, 'wheel check must pixel-sample S03 header contrast');
   assert.ok(wheel.indexOf('headerPhoneGap') !== -1, 'wheel check must fail if the header sits on the phone');
