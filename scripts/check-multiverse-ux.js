@@ -163,6 +163,9 @@ check('bare visit is Multiverse dark; void is #0e1018, not coffee', function () 
 
 check('dark arrival plays the v7 intro, not a portal', function () {
   assert.ok(/glitch0:\s*3\.5/.test(introJs) && /swapText:\s*3\.90/.test(introJs), 'full intro breaks the screen at 3.5s and swaps the name at 3.90s');
+  assert.ok(/setWebSplit\(false\)/.test(introJs) && /return t >= T\.glitch0/.test(introJs), 'web colour split stays off until the glitch starts');
+  assert.ok(/drawImage\(webEl/.test(introJs) && !/IntroWeb/.test(introJs), 'glitch tears the home web canvas, not a second web');
+  assert.ok(/var webSplit = true/.test(mvMotion) && /if \(lg > 0\.05 && !webSplit\)/.test(mvMotion), 'home web draws one plain stroke until split is on');
   assert.ok(/Tanishk Bafnaa/.test(introJs) && /Tanish Bafna/.test(introJs), 'intro keeps the three spellings');
   assert.ok(/tb-intro-seen/.test(introJs) && /replay/.test(introJs), 'repeat visit is short and ?replay=1 forces the full intro');
   assert.ok(/IntroV7\.start/.test(mvLanding), 'multiverse landing must start the v7 intro');
@@ -255,12 +258,12 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must bump landing-multiverse.css cache to mv14'
   );
   assert.ok(
-    /iris-motion-multiverse\.js\?v=mv12/.test(index),
-    'index.html must bump iris-motion-multiverse.js cache to mv12'
+    /iris-motion-multiverse\.js\?v=mv13/.test(index),
+    'index.html must bump iris-motion-multiverse.js cache to mv13'
   );
   assert.ok(
-    /iris-motion-multiverse\.js\?v=mv12/.test(mvIndex),
-    'index-multiverse.html must bump iris-motion-multiverse.js cache to mv12'
+    /iris-motion-multiverse\.js\?v=mv13/.test(mvIndex),
+    'index-multiverse.html must bump iris-motion-multiverse.js cache to mv13'
   );
   assert.ok(
     /landing-multiverse\.js\?v=mv15/.test(index),
@@ -283,12 +286,12 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must load shared landing.css (aeo36)'
   );
   assert.ok(
-    /intro-v7\.js\?v=v7/.test(index) && /intro-v7\.css\?v=v7/.test(index),
-    'index.html must load the v7 intro at cache v7'
+    /intro-v7\.js\?v=v7b/.test(index) && /intro-v7\.css\?v=v7b/.test(index),
+    'index.html must load the v7 intro at cache v7b'
   );
   assert.ok(
-    /intro-v7\.js\?v=v7/.test(mvIndex) && /intro-v7\.css\?v=v7/.test(mvIndex),
-    'index-multiverse.html must load the v7 intro at cache v7'
+    /intro-v7\.js\?v=v7b/.test(mvIndex) && /intro-v7\.css\?v=v7b/.test(mvIndex),
+    'index-multiverse.html must load the v7 intro at cache v7b'
   );
   assert.ok(
     /landing\.js\?v=aeo34/.test(index),

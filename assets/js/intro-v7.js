@@ -225,15 +225,91 @@
   document.body.appendChild(host);
   var $ = function (id) { return document.getElementById(id); };
   var nameEl = $('name'), spellEl = $('spell'), mastEl = $('mast'), skipEl = $('skip'), glitchEl = $('glitch');
-  var pageEls = [document.querySelector('.stage'), document.querySelector('.atmosphere')];
+  var stageEl = document.querySelector('.stage');
+  var atmoEl = document.querySelector('.atmosphere');
+  var webEl = null;
+  function motion() {
+    var M = window.IrisMotion;
+    return M && M.setWebSplit ? M : null;
+  }
+  function splashWeb() { return document.documentElement.classList.contains('is-multiverse') && motion(); }
+  function atmoBits() {
+    if (!atmoEl) return [];
+    return Array.prototype.filter.call(atmoEl.children, function (el) { return !el.hasAttribute('data-particles'); });
+  }
   function paintHome(hp) {
     var op = hp <= 0.001 ? '0' : hp >= 0.999 ? '1' : hp.toFixed(3);
     var y = hp >= 1 ? '' : 'translate3d(0,' + (28 * (1 - hp)).toFixed(2) + 'px,0)';
-    pageEls.forEach(function (el) {
-      if (!el) return;
-      el.style.opacity = op;
-      el.style.transform = y;
-    });
+    if (stageEl) { stageEl.style.opacity = op; stageEl.style.transform = y; }
+    if (splashWeb()) {
+      atmoBits().forEach(function (el) { el.style.opacity = op; el.style.transform = y; });
+      if (atmoEl) atmoEl.style.setProperty('--atmo', op);
+    } else if (atmoEl) {
+      atmoEl.style.opacity = op;
+      atmoEl.style.transform = y;
+    }
+  }
+  var WEB_CALM = 0.8;
+  function webLevel(t) { return lerp(L.mobile ? WEB_CALM * 0.85 : WEB_CALM, 1, Ease.sine(seg(t, 7.5, 11))); }
+  function webFade(t) {
+    if (MODE === 'reduced') return Ease.sine(seg(t, 0.15, 0.7)) * (1 - Ease.sine(seg(t, 1.75, 2.35))) * (L.mobile ? WEB_CALM * 0.85 : WEB_CALM);
+    return seg(t, 0, SHORT ? 0.5 : 0.9) * webLevel(t);
+  }
+  function splitDue(t) {
+    if (MODE === 'reduced') return false;
+    if (SHORT || (skipFrom !== null && skipFrom.t < T.glitch0)) return t >= T.home0;
+    return t >= T.glitch0;
+  }
+  function glitchSampleTime(t) {
+    if (MODE === 'reduced' || SHORT) return null;
+    var gOn = t >= T.glitch0 && t < T.land;
+    var gOp = gOn ? 1 - seg(t, T.land - T.xfade, T.land) : 0;
+    if (skipFrom !== null) gOp = skipFrom.glitch * (1 - seg(nowSec(), skipAt, skipAt + 0.12));
+    return gOp > 0 ? (skipFrom !== null ? skipFrom.t : t) : null;
+  }
+  function syncWeb(t) {
+    var M = motion();
+    if (!M) return;
+    webEl = document.querySelector('[data-particles]');
+    if (!webEl) return;
+    if (CAPTURE) M.setWebSplit(splitDue(t));
+    else if (splitDue(t)) M.setWebSplit(true);
+    var gT = glitchSampleTime(t);
+    var I = gT == null ? 0 : glitchLevel(gT);
+    if (I < 0.04) I = 0;
+    M.setWebHitch(I);
+    M.setWebGain(I > 0 ? 1.5 * (1 + 5 * I) : 1);
+    if (gT != null && M.drawWebFrame) M.drawWebFrame();
+    webEl.style.opacity = webFade(t).toFixed(3);
+  }
+  function armWebCalm() {
+    var M = motion();
+    if (!M) return;
+    M.setWebSplit(false);
+    M.setWebHitch(0);
+    M.setWebGain(1);
+    var c = document.querySelector('[data-particles]');
+    if (c) c.style.opacity = '0';
+  }
+  function applyZones() {
+    var M = motion();
+    if (!M || !L.fs) return;
+    var m = L.fs * 0.5;
+    M.setWebZones([
+      { x0: L.x - Math.max(m, 40), x1: L.x + L.w + Math.max(m, 40), y0: L.y - Math.max(m, 70), y1: L.y + L.h + Math.max(m, 70) },
+      { x0: L.vw - (L.mobile ? 230 : 320), x1: L.vw, y0: 0, y1: 170 },
+      { x0: 0, x1: L.mobile ? L.vw * 0.7 : L.vw * 0.42, y0: 0, y1: L.mobile ? 130 : 110 }
+    ]);
+  }
+  function releaseWeb() {
+    var M = motion();
+    if (MODE === 'reduced' && M && M.clearWeb) M.clearWeb();
+    if (webEl) webEl.style.opacity = '';
+    if (!M) return;
+    M.setWebGain(1);
+    M.setWebZones([]);
+    if (MODE === 'reduced') { M.setWebHitch(0); M.setWebSplit(false); }
+    else { M.setWebHitch(-1); M.setWebSplit(true); }
   }
   var NG = buildGlitch(nameEl, NAME);
   var MG = buildGlitch(mastEl, NAME);
@@ -405,6 +481,7 @@
     layoutSpell();
     sizeGlitch();
     measureScenes();
+    applyZones();
   }
   function clearWordTransforms() {
     ['main', 'r', 'b'].forEach(function (k) { NG.layers[k].words.forEach(function (w) { w.style.transform = ''; }); });
@@ -423,7 +500,7 @@
     GD = Math.min(window.devicePixelRatio || 1, 1.5);
     var w = Math.round(L.vw * GD), h = Math.round(L.vh * GD);
     glitchEl.width = w; glitchEl.height = h;
-    ['m', 'r', 'b', 't'].forEach(function (k) { var c = LAY[k] || (LAY[k] = document.createElement('canvas')); c.width = w; c.height = h; });
+    ['m', 'r', 'b', 't', 'w', 'wr', 'wb'].forEach(function (k) { var c = LAY[k] || (LAY[k] = document.createElement('canvas')); c.width = w; c.height = h; });
     strip.width = Math.ceil(160 * GD); strip.height = h;
     L.u = clamp(Math.sqrt(L.vw * L.vh) / 1000, 0.55, 1.2); // size unit for bars and blocks (phone 0.57, desktop 1.09)
   }
@@ -537,12 +614,36 @@
     var jit = nameJitter(rnd, I, sc);
     var sp = (2 + 18 * I * (0.4 + 0.6 * rnd())) * u;
     var layers = [['r', 'rgb(224,36,94)', -sp, 'lighter', 0.92], ['b', 'rgb(59,111,224)', sp, 'lighter', 0.92]];
+    var webLayers = [];
+    if (!black && webEl && webEl.width) {
+      var wx = LAY.w.getContext('2d');
+      wx.setTransform(1, 0, 0, 1, 0, 0);
+      wx.globalCompositeOperation = 'source-over';
+      wx.clearRect(0, 0, LAY.w.width, LAY.w.height);
+      wx.drawImage(webEl, 0, 0, LAY.w.width, LAY.w.height);
+      if (I >= 0.04) ['wr', 'wb'].forEach(function (k, n) {
+        var x = LAY[k].getContext('2d');
+        x.setTransform(1, 0, 0, 1, 0, 0);
+        x.globalCompositeOperation = 'source-over';
+        x.clearRect(0, 0, LAY[k].width, LAY[k].height);
+        x.drawImage(LAY.w, 0, 0);
+        x.globalCompositeOperation = 'source-in';
+        x.fillStyle = n ? 'rgb(59,111,224)' : 'rgb(224,36,94)';
+        x.fillRect(0, 0, LAY[k].width, LAY[k].height);
+        x.globalCompositeOperation = 'source-over';
+      });
+      var wl = I < 0.04 ? webLevel(t) : lerp(webLevel(t), 1, I);
+      webLayers = I >= 0.04
+        ? [['wr', null, -sp * 0.8, 'lighter', 0.85], ['wb', null, sp * 0.8, 'lighter', 0.85], ['w', null, 0, 'source-over', wl]]
+        : [['w', null, 0, 'source-over', wl]];
+    }
     if (I > 0.55) layers.push(['t', 'rgb(0,160,160)', sp * 0.45, 'lighter', 0.8]);
     layers.push(['m', 'rgb(243,238,228)', 0, 'source-over', 1]);
     if (black) layers.pop();
     if (I < 0.04) layers = [layers[layers.length - 1]]; // settled: only the clean cream name, identical to the page's own text
+    layers = webLayers.concat(layers);
     layers.forEach(function (ly) {
-      drawLayer(LAY[ly[0]], sc, ly[1], jit);
+      if (ly[1]) drawLayer(LAY[ly[0]], sc, ly[1], jit);
       c.globalCompositeOperation = ly[3]; c.globalAlpha = ly[4];
       slices.forEach(function (s) {
         var d = s.dx + ly[2] * (s.mv ? 2.2 : 1);
@@ -741,18 +842,21 @@
   function finish() {
     if (ended) return;
     ended = true;
-    pageEls.forEach(function (el) {
-      if (!el) return;
-      el.style.opacity = '1';
-      el.style.transform = '';
-    });
+    releaseWeb();
+    function wipe(el) { if (!el) return; el.style.opacity = '1'; el.style.transform = ''; }
+    wipe(stageEl);
+    if (splashWeb()) { atmoBits().forEach(wipe); if (atmoEl) atmoEl.style.removeProperty('--atmo'); }
+    else wipe(atmoEl);
     document.documentElement.classList.remove('is-intro', 'is-intro-on');
     if (host.parentNode) host.parentNode.removeChild(host);
-    pageEls.forEach(function (el) { if (el) el.style.opacity = ''; });
+    if (stageEl) stageEl.style.opacity = '';
+    if (splashWeb()) atmoBits().forEach(function (el) { el.style.opacity = ''; });
+    else if (atmoEl) atmoEl.style.opacity = '';
     if (onDone) onDone();
   }
   function render(t) {
     if (ended) return;
+    syncWeb(t);
     if (MODE === 'reduced') renderReduced(t);
     else renderFull(t, MODE === 'short');
     if (!CAPTURE && t >= (MODE === 'reduced' ? 2.35 : T.end)) finish();
@@ -781,6 +885,7 @@
     document.documentElement.classList.add('is-intro-on');
     document.documentElement.dataset.introMode = MODE;
     layout();
+    if (MODE === 'reduced') { var M = motion(); if (M && M.drawWebFrame) M.drawWebFrame(); }
     window.addEventListener('resize', function () { layout(); render(curT); });
     render(curT);
     if (CAPTURE) {
@@ -804,6 +909,7 @@
     onDone = done || null;
     document.documentElement.classList.add('is-intro');
     document.documentElement.classList.remove('is-curtain');
+    armWebCalm();
     function go() {
       if (document.documentElement.classList.contains('is-mv-skin-pending') || document.documentElement.classList.contains('is-home-arrive-pending')) {
         requestAnimationFrame(go);
