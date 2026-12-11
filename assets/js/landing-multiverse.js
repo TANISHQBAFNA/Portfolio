@@ -172,15 +172,6 @@
 
   /* ── first-load sequence ────────────────────────────────────────────── */
 
-  var CURTAIN_TEXT = (window.IrisMotion && window.IrisMotion.FINAL_NAME) || 'Tanishq Bafna'; /* full name — never "Tanishq." */
-  var NAME_BEATS = (window.IrisMotion && window.IrisMotion.NAME_SEQUENCE)
-    ? window.IrisMotion.NAME_SEQUENCE.slice()
-    : ['Tanishk Bafnaa', 'Tanish Bafna', 'Tanishq Bafna'];
-  var BEAT_HOLD_MS = (window.IrisMotion && window.IrisMotion.NAME_BEAT_MS) || 2000;
-  var MARK_FONT = '"Syne", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans SC", "Noto Sans", sans-serif';
-  var HOLD_MS = 400; /* short beat on the real name, then lift */
-  var EXIT_MS = 900;
-  var MOVE_MS = 900;
 
   function isDesktop() {
     return window.matchMedia('(min-width: 768px)').matches;
@@ -387,430 +378,42 @@
 
   function playCurtain(done) {
     var curtain = document.getElementById('curtain');
-    var brand = curtain ? curtain.querySelector('.curtain__brand') : null;
-    var mark = document.getElementById('curtain-mark');
-    var identity = document.querySelector('.masthead__identity');
     var logo = document.querySelector('.masthead__name');
+    var identity = document.querySelector('.masthead__identity');
     var skip = /[?&]open=/.test(location.search);
-    var BOLD = '800'; /* curtain + logo stay this weight — no mid-flight jump */
 
     function revealMasthead() {
       if (logo) {
-        logo.style.fontWeight = BOLD;
         logo.classList.add('is-arrived');
         logo.classList.remove('is-awaiting-curtain');
-        if (window.IrisMotion && window.IrisMotion.burstGlitch) {
-          window.IrisMotion.burstGlitch(logo, reduceMotion);
-        }
       }
       if (identity) identity.classList.remove('is-awaiting-curtain');
     }
-
-    if (logo) {
-      logo.classList.add('is-awaiting-curtain');
-      logo.textContent = CURTAIN_TEXT;
-      logo.style.fontWeight = BOLD;
-    }
-    if (identity) identity.classList.add('is-awaiting-curtain');
-
-    if (!curtain || !brand || !mark || skip) {
-      if (curtain) curtain.classList.add('is-skipped');
-      html.classList.remove('is-curtain');
-      revealMasthead();
-      revealHero();
-      if (done) done();
-      return;
-    }
-    /* Reduced motion: still show the coffee curtain, skip the typewriter + fly */
-    if (reduceMotion.matches) {
-      html.classList.add('is-curtain');
-      mark.textContent = CURTAIN_TEXT;
-      mark.setAttribute('data-text', CURTAIN_TEXT);
-      mark.setAttribute('data-latin', CURTAIN_TEXT);
-      mark.setAttribute('aria-label', CURTAIN_TEXT);
-      mark.classList.add('glitch');
-      mark.style.opacity = '1';
-      mark.style.color = getComputedStyle(html).getPropertyValue('--fg').trim() || '#f3eee4';
-      whenPageLoaded(function () {
-        setTimeout(function () {
-          revealHero();
-          if (typeof gsap !== 'undefined') {
-            curtain.classList.add('is-lifting');
-            gsap.to(curtain, { yPercent: -110, duration: 0.55, ease: 'power3.inOut', force3D: true });
-          } else {
-            curtain.classList.add('is-fading');
-          }
-          setTimeout(function () {
-            curtain.classList.add('is-done');
-            curtain.style.display = 'none';
-            html.classList.remove('is-curtain');
-            revealMasthead();
-            if (done) done();
-          }, 500);
-        }, 500);
-      });
-      return;
-    }
-
-    html.classList.add('is-curtain');
-    mark.style.fontFamily = MARK_FONT;
-    mark.style.fontWeight = BOLD;
-    mark.style.fontSynthesis = 'none';
-    /* Match navbar logo size exactly (shared --mark-size) */
-    if (logo) {
-      mark.style.fontSize = window.getComputedStyle(logo).fontSize;
-      mark.style.letterSpacing = window.getComputedStyle(logo).letterSpacing;
-      mark.style.lineHeight = window.getComputedStyle(logo).lineHeight;
-    }
-    mark.style.whiteSpace = 'nowrap';
-    mark.style.color = getComputedStyle(html).getPropertyValue('--fg').trim() || '#f3eee4';
-    mark.style.margin = '0';
-    mark.style.opacity = '1';
-    mark.classList.add('glitch');
-    mark.setAttribute('data-text', CURTAIN_TEXT);
-    mark.setAttribute('data-latin', CURTAIN_TEXT);
-    mark.setAttribute('aria-label', CURTAIN_TEXT);
-    mark.textContent = '';
-
-    var typedReady = false;
-    var loadReady = document.readyState === 'complete';
-    var liftStarted = false;
-
-    function makeChar(ch) {
-      var s = document.createElement('span');
-      s.className = ch === ' ' ? 'curtain__ch curtain__ch--space' : 'curtain__ch';
-      s.textContent = ch === ' ' ? '\u00a0' : ch;
-      s.style.fontWeight = BOLD;
-      return s;
-    }
-
-    function readMark() {
-      return Array.prototype.map.call(mark.children, function (el) {
-        return el.classList.contains('curtain__ch--space') ? ' ' : el.textContent;
-      }).join('');
-    }
-
-    function diffChars(from, to) {
-      var a = from.split('');
-      var b = to.split('');
-      var m = a.length;
-      var n = b.length;
-      var dp = [];
-      var i;
-      var j;
-      for (i = 0; i <= m; i++) {
-        dp[i] = [];
-        for (j = 0; j <= n; j++) dp[i][j] = 0;
-      }
-      for (i = 1; i <= m; i++) {
-        for (j = 1; j <= n; j++) {
-          dp[i][j] = a[i - 1] === b[j - 1]
-            ? dp[i - 1][j - 1] + 1
-            : Math.max(dp[i - 1][j], dp[i][j - 1]);
-        }
-      }
-      var ops = [];
-      i = m;
-      j = n;
-      while (i > 0 || j > 0) {
-        if (i > 0 && j > 0 && a[i - 1] === b[j - 1]) {
-          ops.push({ type: 'keep', ch: a[i - 1] });
-          i -= 1;
-          j -= 1;
-        } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
-          ops.push({ type: 'ins', ch: b[j - 1] });
-          j -= 1;
-        } else {
-          ops.push({ type: 'del', ch: a[i - 1] });
-          i -= 1;
-        }
-      }
-      ops.reverse();
-      return ops;
-    }
-
-    function armMarkGlitch(text) {
-      var latin = text || readMark() || CURTAIN_TEXT;
-      mark.classList.add('glitch');
-      mark.setAttribute('data-text', latin);
-      mark.setAttribute('data-latin', latin);
-      mark.setAttribute('aria-label', CURTAIN_TEXT);
-    }
-
-    var curtainGlitchId = 0;
-    function pulseCurtainGlitch() {
-      if (liftStarted || reduceMotion.matches) return;
-      armMarkGlitch(readMark() || CURTAIN_TEXT);
-      if (window.IrisMotion && window.IrisMotion.burstGlitch) {
-        window.IrisMotion.burstGlitch(mark, reduceMotion);
-      }
-    }
-
-    function paintName(text, donePaint) {
-      mark.textContent = '';
-      var nodes = text.split('').map(makeChar);
-      nodes.forEach(function (el) { mark.appendChild(el); });
-      armMarkGlitch(text);
-      window.setTimeout(function () { pulseCurtainGlitch(); }, 180);
-      if (typeof gsap === 'undefined') {
-        pulseCurtainGlitch();
-        if (donePaint) donePaint();
-        return;
-      }
-      gsap.set(nodes, { opacity: 0, y: 8, filter: 'blur(7px)' });
-      gsap.to(nodes, {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 0.55,
-        stagger: 0.028,
-        ease: 'power3.out',
-        onComplete: donePaint
-      });
-    }
-
-    function morphName(toText, doneMorph) {
-      if (typeof gsap === 'undefined') {
-        mark.textContent = '';
-        toText.split('').forEach(function (ch) { mark.appendChild(makeChar(ch)); });
-        armMarkGlitch(toText);
-        pulseCurtainGlitch();
-        if (doneMorph) doneMorph();
-        return;
-      }
-
-      var ops = diffChars(readMark(), toText);
-      var existing = Array.prototype.slice.call(mark.children);
-      var ei = 0;
-      var insertEls = [];
-      var deleteEls = [];
-
-      ops.forEach(function (op) {
-        if (op.type === 'keep') {
-          ei += 1;
-        } else if (op.type === 'del') {
-          deleteEls.push(existing[ei]);
-          ei += 1;
-        } else {
-          var el = makeChar(op.ch);
-          mark.insertBefore(el, existing[ei] || null);
-          insertEls.push(el);
-        }
-      });
-
-      deleteEls.forEach(function (el) {
-        if (!el) return;
-        el.style.width = el.getBoundingClientRect().width + 'px';
-        el.style.overflow = 'hidden';
-      });
-      insertEls.forEach(function (el) {
-        var w = el.getBoundingClientRect().width;
-        gsap.set(el, { width: 0, opacity: 0, y: 10, overflow: 'hidden', filter: 'blur(8px)' });
-        el.setAttribute('data-w', String(w));
-      });
-
-      var tl = gsap.timeline({
-        onComplete: function () {
-          pulseCurtainGlitch();
-          if (doneMorph) doneMorph();
-        }
-      });
-      if (deleteEls.length) {
-        tl.to(deleteEls, {
-          opacity: 0,
-          y: -12,
-          width: 0,
-          filter: 'blur(8px)',
-          duration: 0.38,
-          stagger: 0.04,
-          ease: 'power2.in',
-          onComplete: function () {
-            deleteEls.forEach(function (el) {
-              if (el && el.parentNode) el.parentNode.removeChild(el);
-            });
-          }
-        }, 0);
-      }
-      if (insertEls.length) {
-        tl.to(insertEls, {
-          opacity: 1,
-          y: 0,
-          width: function (i, el) { return Number(el.getAttribute('data-w')); },
-          filter: 'blur(0px)',
-          duration: 0.42,
-          stagger: 0.04,
-          ease: 'power3.out',
-          onComplete: function () {
-            insertEls.forEach(function (el) {
-              el.style.width = '';
-              el.style.overflow = '';
-              el.style.filter = '';
-            });
-          }
-        }, deleteEls.length ? 0.08 : 0);
-      }
-    }
-
-    function playNameBeats(doneBeats) {
-      var step = 0;
-      var BEAT_HOLD = BEAT_HOLD_MS;
-
-      function settleToFullName() {
-        morphName(CURTAIN_TEXT, function () {
-          armMarkGlitch(CURTAIN_TEXT);
-          pulseCurtainGlitch();
-          function waitLoad() {
-            if (!loadReady) {
-              setTimeout(waitLoad, 40);
-              return;
-            }
-            setTimeout(doneBeats, HOLD_MS);
-          }
-          waitLoad();
-        });
-      }
-
-      function afterBeat() {
-        setTimeout(function () {
-          step += 1;
-          if (step < NAME_BEATS.length) {
-            morphName(NAME_BEATS[step], function () {
-              pulseCurtainGlitch();
-              afterBeat();
-            });
-            return;
-          }
-          settleToFullName();
-        }, BEAT_HOLD);
-      }
-
-      paintName(NAME_BEATS[0], function () {
-        pulseCurtainGlitch();
-        afterBeat();
-      });
-    }
-
-    function beginLift() {
-      if (liftStarted || !typedReady || !loadReady) return;
-      liftStarted = true;
-      if (curtainGlitchId) window.clearTimeout(curtainGlitchId);
-
-      if (!logo || !identity) {
-        revealHero();
-        curtain.classList.add('is-done');
-        html.classList.remove('is-curtain');
-        revealMasthead();
-        if (done) done();
-        setTimeout(function () { curtain.style.display = 'none'; }, EXIT_MS + 40);
-        return;
-      }
-
-      var ink = getComputedStyle(html).getPropertyValue('--curtain-ink').trim() || '#f3eee4';
-      var logoStyle = window.getComputedStyle(logo);
-
-      /* Flatten typed spans so the name is one solid word */
-      mark.textContent = CURTAIN_TEXT;
-      mark.style.fontFamily = MARK_FONT;
-      mark.style.fontWeight = BOLD;
-      mark.style.fontSynthesis = 'none';
-      mark.style.fontSize = logoStyle.fontSize;
-      mark.style.letterSpacing = logoStyle.letterSpacing;
-      mark.style.lineHeight = logoStyle.lineHeight;
-      mark.style.whiteSpace = 'nowrap';
-      mark.style.color = getComputedStyle(html).getPropertyValue('--fg').trim() || '#f3eee4';
-      mark.style.margin = '0';
-      mark.setAttribute('data-text', CURTAIN_TEXT);
-      mark.setAttribute('data-latin', CURTAIN_TEXT);
-      mark.setAttribute('aria-label', CURTAIN_TEXT);
-      mark.classList.add('glitch');
-      if (window.IrisMotion && window.IrisMotion.burstGlitch) {
-        window.IrisMotion.burstGlitch(mark, reduceMotion);
-      }
-      if (typeof gsap !== 'undefined') gsap.set(mark, { y: 0, opacity: 1, clearProps: 'transform' });
-      if (window.IrisMotion && window.IrisMotion.hitchCurtain) {
-        window.IrisMotion.hitchCurtain(curtain, reduceMotion);
-      }
-
-      /* Pin the same name node over the page so it can rise with the curtain
-         and slide left into the masthead seat. No clone, so nothing flashes. */
-      var from = brand.getBoundingClientRect();
-      var to = logo.getBoundingClientRect();
-      curtain.style.transition = 'none';
-      curtain.classList.add('is-lifting');
-      curtain.style.pointerEvents = 'none';
-      brand.classList.add('is-flying');
-      brand.style.position = 'fixed';
-      brand.style.left = from.left + 'px';
-      brand.style.top = from.top + 'px';
-      brand.style.margin = '0';
-      brand.style.padding = '0';
-      brand.style.zIndex = '220';
-      brand.style.pointerEvents = 'none';
-      brand.style.willChange = 'transform';
-      document.body.appendChild(brand);
-
-      from = brand.getBoundingClientRect();
-      var dx = to.left - from.left;
-      var dy = to.top - from.top;
-      var ease = 'power3.inOut';
-      var dur = MOVE_MS / 1000;
-
-      function finishLift() {
-        revealMasthead();
-        if (brand.parentNode) brand.parentNode.removeChild(brand);
+    function finish() {
+      if (curtain) {
         curtain.classList.add('is-done');
         curtain.style.display = 'none';
-        html.classList.remove('is-curtain');
-        if (done) done();
       }
-
-      /* Landing rises with the curtain, not after it. */
-      revealHero();
-
-      /* One clock: curtain goes up, name goes up and left, same duration and ease. */
-      if (typeof gsap !== 'undefined') {
-        var motion = { p: 0 };
-        gsap.set(curtain, { yPercent: 0, force3D: true });
-        gsap.set(brand, { x: 0, y: 0, force3D: true });
-        gsap.to(motion, {
-          p: 1,
-          duration: dur,
-          ease: ease,
-          onUpdate: function () {
-            var p = motion.p;
-            gsap.set(curtain, { yPercent: -110 * p, force3D: true });
-            gsap.set(brand, { x: dx * p, y: dy * p, force3D: true });
-          },
-          onComplete: finishLift
-        });
-        gsap.to(mark, { color: ink, duration: dur, ease: ease, overwrite: true });
-      } else {
-        curtain.classList.add('is-fading');
-        brand.style.transition = 'transform ' + MOVE_MS + 'ms cubic-bezier(0.65, 0, 0.35, 1)';
-        mark.style.transition = 'color ' + MOVE_MS + 'ms cubic-bezier(0.65, 0, 0.35, 1)';
-        requestAnimationFrame(function () {
-          brand.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
-          mark.style.color = ink;
-        });
-        setTimeout(finishLift, MOVE_MS + 40);
-      }
+      html.classList.remove('is-curtain', 'is-intro', 'is-intro-on');
+      revealMasthead();
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-revealed'); });
+      document.body.classList.add('is-ready');
+      html.classList.add('is-gsap');
+      if (window.IrisMotion && window.IrisMotion.startGlitchLoop) window.IrisMotion.startGlitchLoop(reduceMotion);
+      if (done) done();
     }
-
-    /* Full Multiverse curtain always (name beats). Portal runs first when arriving via Go Beyond. */
-    playNameBeats(function () {
-      typedReady = true;
-      beginLift();
-    });
-
-    if (!loadReady) {
-      window.addEventListener('load', function () {
-        loadReady = true;
-        beginLift();
-      }, { once: true });
+    if (skip || !window.IntroV7) {
+      var stray = document.getElementById('intro-v7');
+      if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
+      if (curtain) curtain.classList.add('is-skipped');
+      finish();
+      return;
     }
+    if (logo) logo.classList.add('is-awaiting-curtain');
+    if (identity) identity.classList.add('is-awaiting-curtain');
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-revealed'); });
+    window.IntroV7.start(finish);
   }
-
-  /* ── boot ───────────────────────────────────────────────────────────── */
 
   function fitHeroType() {
     var box = document.querySelector('.hero__type');
@@ -951,47 +554,10 @@
     }
     html.classList.remove('curtain-skip');
 
-    function startCurtain() {
-      if (curtainEl) curtainEl.style.visibility = '';
-      var gate = window.__beyondPortal;
-      if (gate && typeof gate.release === 'function') {
-        var release = gate.release;
-        gate.release = null;
-        release();
-      }
-      playCurtain(function () {
-        fitHeroType();
-        if (!/[?&]open=/.test(location.search)) enableHomeScroll();
-      });
-    }
-
-    function afterPortal(fn) {
-      var gate = window.__beyondPortal;
-      var waitLoad = !/[?&]open=/.test(location.search);
-      var started = false;
-      function go() {
-        if (started) return;
-        if (waitLoad && document.readyState !== 'complete') {
-          window.addEventListener('load', go, { once: true });
-          return;
-        }
-        started = true;
-        fn();
-      }
-      if (!gate || !gate.needed || gate.done) {
-        go();
-        return;
-      }
-      gate.waiters.push(go);
-      window.setTimeout(function () {
-        if (!gate.done) {
-          gate.done = true;
-          go();
-        }
-      }, 8000);
-    }
-
-    afterPortal(startCurtain);
+    playCurtain(function () {
+      fitHeroType();
+      if (!/[?&]open=/.test(location.search)) enableHomeScroll();
+    });
   });
 
   if (track && track.querySelectorAll('.folder-slot').length) {

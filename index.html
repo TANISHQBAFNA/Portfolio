@@ -70,7 +70,6 @@
         var explicitTheme = themeMatch ? themeMatch[1] : null;
         var openStudy = /[?&]open=/.test(location.search);
         var cover = null;
-        var portalFirst = false;
         var skin = document.createElement('link');
         skin.rel = 'stylesheet';
         if (homeArrive) {
@@ -140,7 +139,6 @@
           preload.href = skin.href;
           document.head.appendChild(preload);
           document.head.appendChild(skin);
-          portalFirst = dark && !openStudy;
         }
         if (!homeArrive) {
           var skinSettled = false;
@@ -157,35 +155,31 @@
               return false;
             }
           }
-          if (!portalFirst) {
-            skin.addEventListener('load', function () {
-              if (skinHasRules()) {
+          skin.addEventListener('load', function () {
+            if (skinHasRules()) {
+              skinDone();
+              return;
+            }
+            var waits = 0;
+            (function waitRules() {
+              if (skinHasRules() || waits > 50) {
                 skinDone();
                 return;
               }
-              var waits = 0;
-              (function waitRules() {
-                if (skinHasRules() || waits > 50) {
-                  skinDone();
-                  return;
-                }
-                waits += 1;
-                window.setTimeout(waitRules, 16);
-              })();
-            });
-            skin.addEventListener('error', skinDone);
-            (function pollSheet() {
-              if (skinSettled) return;
-              if (skinHasRules()) {
-                skinDone();
-                return;
-              }
-              window.setTimeout(pollSheet, 16);
+              waits += 1;
+              window.setTimeout(waitRules, 16);
             })();
-            window.setTimeout(skinDone, 4000);
-          } else {
-            window.setTimeout(skinDone, 8000);
-          }
+          });
+          skin.addEventListener('error', skinDone);
+          (function pollSheet() {
+            if (skinSettled) return;
+            if (skinHasRules()) {
+              skinDone();
+              return;
+            }
+            window.setTimeout(pollSheet, 16);
+          })();
+          window.setTimeout(skinDone, 4000);
         } else if (homeArrive) {
           var homeSettled = false;
           function homeSkinDone() {
@@ -250,7 +244,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans:wght@700;800&family=Noto+Sans+Devanagari:wght@700;800&family=Noto+Sans+Arabic:wght@700;800&family=Noto+Sans+SC:wght@700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/beyond-transition.css?v=bx19" />
+  <link rel="stylesheet" href="assets/css/intro-v7.css?v=v7" />
   <link rel="stylesheet" href="assets/css/cbx300-case.css?v=s56" />
   <link rel="stylesheet" href="assets/css/cbx300-case-multiverse.css?v=mv27" />
 </head>
@@ -572,11 +566,11 @@
   <script src="assets/js/cbx300-answers.js?v=s52" defer></script>
   <script src="assets/js/cbx300-finish.js?v=s25" defer></script>
   <script src="assets/js/project-study.js?v=s47" defer></script>
-  <script src="assets/js/beyond-transition.js?v=bx22" defer></script>
-  <script src="assets/js/landing.js?v=aeo33" defer></script>
+  <script src="assets/js/intro-v7.js?v=v7" defer></script>
+  <script src="assets/js/landing.js?v=aeo34" defer></script>
   <script>
     if (document.documentElement.classList.contains('is-multiverse')) {
-      document.write('<script src="assets/js/landing-multiverse.js?v=mv14" defer><\/script>');
+      document.write('<script src="assets/js/landing-multiverse.js?v=mv15" defer><\/script>');
     }
   </script>
   <script>window.__GTM_ID__ = 'GTM-XXXXXXX';</script>
