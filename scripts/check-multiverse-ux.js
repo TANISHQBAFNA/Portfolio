@@ -5,12 +5,12 @@
  * Guards the three Multiverse UX bugs:
  * 1. Go Beyond must not remain in the Multiverse dock.
  * 2. Portal must not whisper GO HOME / GO BEYOND.
- * 3. ?beyond=1 first paint is a coffee void until Multiverse CSS has rules.
- * 4. ?home=1 (Go Home return) holds the same coffee cover until cream CSS
+ * 3. A bare visit is Multiverse dark. First paint is the #0e1018 void,
+ *    not coffee and not cream. The skin poll drops that void so the v7 intro can play.
+ * 4. ?home=1 (Go Home return) holds the coffee cover until cream CSS
  *    has light-home --mark-size / masthead rules — not merely cssRules.length > 10.
- *    Plain cream without home=1 must not pick up either cover.
- * 5. Cream curtain must not copy a premature tiny logo font-size into an
- *    inline lock; Go Home and cold cream share the --mark-size beat size.
+ * 5. The first-load intro is v7. It must not lock a curtain font-size, and the
+ *    wormhole portal is gone.
  */
 var fs = require('fs');
 var path = require('path');
@@ -21,7 +21,7 @@ var index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 var mvIndex = fs.readFileSync(path.join(ROOT, 'index-multiverse.html'), 'utf8');
 var mvCss = fs.readFileSync(path.join(ROOT, 'assets/css/landing-multiverse.css'), 'utf8');
 var creamCss = fs.readFileSync(path.join(ROOT, 'assets/css/landing.css'), 'utf8');
-var beyondJs = fs.readFileSync(path.join(ROOT, 'assets/js/beyond-transition.js'), 'utf8');
+var introJs = fs.readFileSync(path.join(ROOT, 'assets/js/intro-v7.js'), 'utf8');
 var mvLanding = fs.readFileSync(path.join(ROOT, 'assets/js/landing-multiverse.js'), 'utf8');
 var mvMotion = fs.readFileSync(path.join(ROOT, 'assets/js/iris-motion-multiverse.js'), 'utf8');
 var studyJs = fs.readFileSync(path.join(ROOT, 'assets/js/project-study.js'), 'utf8');
@@ -85,33 +85,21 @@ check('multiverse CSS hides .multiverse-tab', function () {
   );
 });
 
-check('multiverse CSS still shows .home-tab', function () {
-  assert.ok(
-    /html\.is-multiverse\s+\.home-tab\s*\{[\s\S]{0,400}display\s*:\s*flex/.test(mvCss),
-    'landing-multiverse.css must keep .home-tab visible'
-  );
+check('coffee home tab is deleted', function () {
+  assert.ok(index.indexOf('home-tab') === -1, 'index.html still has a home-tab');
+  assert.ok(mvIndex.indexOf('home-tab') === -1, 'index-multiverse.html still has a home-tab');
+  assert.ok(index.indexOf('href="index.html?home=1"') === -1, 'index.html still links to the coffee home');
+  assert.ok(mvIndex.indexOf('?home=1') === -1, 'index-multiverse.html still links to the coffee home');
 });
 
-check('portal JS does not set GO HOME / GO BEYOND whispers', function () {
-  assert.ok(
-    !/setWhisper\(\s*['"]GO HOME['"]\s*\)/.test(beyondJs),
-    'beyond-transition.js still calls setWhisper(\'GO HOME\')'
-  );
-  assert.ok(
-    !/setWhisper\(\s*['"]GO BEYOND['"]\s*\)/.test(beyondJs),
-    'beyond-transition.js still calls setWhisper(\'GO BEYOND\')'
-  );
-  assert.ok(
-    !/['"]GO HOME['"]/.test(beyondJs),
-    'beyond-transition.js still contains GO HOME copy'
-  );
-  assert.ok(
-    !/['"]GO BEYOND['"]/.test(beyondJs),
-    'beyond-transition.js still contains GO BEYOND copy'
-  );
+check('wormhole portal is gone and the intro does not whisper GO HOME / GO BEYOND', function () {
+  assert.ok(!fs.existsSync(path.join(ROOT, 'assets/js/beyond-transition.js')), 'beyond-transition.js must be deleted');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'assets/css/beyond-transition.css')), 'beyond-transition.css must be deleted');
+  assert.ok(!/['"]GO HOME['"]/.test(introJs) && !/['"]GO BEYOND['"]/.test(introJs), 'intro must not whisper GO HOME / GO BEYOND');
+  assert.ok(!/webgl/i.test(introJs) && /getContext\('2d'\)/.test(introJs), 'intro glitch must stay on a 2D canvas');
 });
 
-check('html markup is not globally skin-pending (cream first paint stays cream)', function () {
+check('html markup is not globally skin-pending', function () {
   assert.ok(
     /<html\s+lang="en"\s+class="is-curtain"\s*>/.test(index),
     'html class must stay is-curtain only — no is-skin-pending on the tag'
@@ -120,50 +108,69 @@ check('html markup is not globally skin-pending (cream first paint stays cream)'
     !/\bis-skin-pending\b/.test(index),
     'index.html must not revive rejected is-skin-pending (broke cream)'
   );
+  assert.ok(
+    /name="theme-color" content="#0e1018"/.test(index),
+    'default theme-color must be the Multiverse dark void #0e1018'
+  );
 });
 
-check('beyond path only: coffee void until cssRules, then drop pending', function () {
+check('bare visit is Multiverse dark; void is #0e1018, not coffee', function () {
   var boot = headBootScript(index);
-  var beyondIdx = boot.indexOf('if (beyond)');
-  assert.ok(beyondIdx !== -1, 'boot script missing beyond branch');
-  var beyondBlock = boot.slice(beyondIdx);
+  var mvIdx = boot.indexOf("root.classList.add('is-multiverse')");
+  assert.ok(mvIdx !== -1, 'boot script missing Multiverse branch');
+  var mvBlock = boot.slice(mvIdx, boot.indexOf('if (!homeArrive)'));
   assert.ok(
-    /#1E1510/.test(beyondBlock),
-    'beyond branch must paint coffee void #1E1510'
+    /#0e1018/.test(mvBlock),
+    'Multiverse first paint must be #0e1018'
   );
   assert.ok(
-    /is-mv-skin-pending/.test(beyondBlock),
-    'beyond branch must gate the void on is-mv-skin-pending'
+    !/#1E1510/.test(mvBlock),
+    'Multiverse first paint must not be the coffee void'
   );
   assert.ok(
-    /cssRules/.test(beyondBlock),
-    'beyond branch must wait for stylesheet cssRules'
+    !/matchMedia/.test(mvBlock) && !/tb-world-theme/.test(mvBlock),
+    'default Multiverse must ignore prefers-color-scheme and tb-world-theme'
   );
   assert.ok(
-    /classList\.remove\(\s*['"]is-mv-skin-pending['"]\s*\)/.test(beyondBlock),
-    'beyond branch must drop is-mv-skin-pending after skin has rules'
+    /is-mv-default/.test(boot),
+    'bare visit must lock Multiverse dark against a saved light theme'
   );
   assert.ok(
-    /\.multiverse-tab/.test(beyondBlock) && /\.home-tab/.test(beyondBlock),
-    'beyond pending CSS must hide .multiverse-tab and .home-tab during FOUC'
-  );
-  var creamIdx = boot.indexOf("root.classList.add('is-light-home')");
-  assert.ok(creamIdx !== -1, 'boot script missing cream else branch');
-  var homeArriveIdx = boot.indexOf('if (homeArrive)');
-  assert.ok(homeArriveIdx !== -1 && homeArriveIdx > creamIdx, 'boot script missing homeArrive branch');
-  var creamPlain = boot.slice(creamIdx, homeArriveIdx);
-  assert.ok(
-    !/is-mv-skin-pending/.test(creamPlain),
-    'plain cream must not add is-mv-skin-pending'
+    /is-mv-skin-pending/.test(mvBlock),
+    'Multiverse branch must gate the void on is-mv-skin-pending'
   );
   assert.ok(
-    !/is-home-arrive-pending/.test(creamPlain),
-    'plain cream must not add is-home-arrive-pending'
+    /cssRules/.test(boot),
+    'Multiverse branch must still know when the skin has cssRules'
   );
   assert.ok(
-    !/::before/.test(creamPlain),
-    'plain cream must not inject a FOUC cover'
+    /classList\.remove\(\s*['"]is-mv-skin-pending['"]\s*\)/.test(boot),
+    'Multiverse branch must be able to drop is-mv-skin-pending'
   );
+  assert.ok(
+    !/portalFirst/.test(boot) && !/setTimeout\(skinDone,\s*8000\)/.test(boot),
+    'dark arrival must drop the void when the skin has rules, not hold it for a portal'
+  );
+  assert.ok(
+    /\.multiverse-tab/.test(mvBlock),
+    'Multiverse pending CSS must hide .multiverse-tab during FOUC'
+  );
+  assert.ok(
+    !/is-light-home/.test(mvBlock),
+    'Multiverse branch must not mark cream'
+  );
+});
+
+check('dark arrival plays the v7 intro, not a portal', function () {
+  assert.ok(/glitch0:\s*3\.5/.test(introJs) && /swapText:\s*3\.90/.test(introJs), 'full intro breaks the screen at 3.5s and swaps the name at 3.90s');
+  assert.ok(/setWebSplit\(false\)/.test(introJs) && /return t >= T\.glitch0/.test(introJs), 'web colour split stays off until the glitch starts');
+  assert.ok(/drawImage\(webEl/.test(introJs) && !/IntroWeb/.test(introJs), 'glitch tears the home web canvas, not a second web');
+  assert.ok(/var webSplit = true/.test(mvMotion) && /if \(lg > 0\.05 && !webSplit\)/.test(mvMotion), 'home web draws one plain stroke until split is on');
+  assert.ok(/Tanishk Bafnaa/.test(introJs) && /Tanish Bafna/.test(introJs), 'intro keeps the three spellings');
+  assert.ok(/tb-intro-seen/.test(introJs) && /replay/.test(introJs), 'repeat visit is short and ?replay=1 forces the full intro');
+  assert.ok(/IntroV7\.start/.test(mvLanding), 'multiverse landing must start the v7 intro');
+  assert.ok(!/is-portal-arrive|__beyondPortal/.test(mvLanding), 'multiverse landing must not wait on the portal');
+  assert.ok(!/['"]Loading['"]/.test(introJs), 'intro must not add a Loading label');
 });
 
 check('home=1 path: coffee void until cream light-home mark rules, then drop pending', function () {
@@ -205,8 +212,8 @@ check('home=1 path: coffee void until cream light-home mark rules, then drop pen
     'homeArrive must drop is-home-arrive-pending after cream mark rules apply'
   );
   assert.ok(
-    /\.multiverse-tab/.test(homeBlock) && /\.home-tab/.test(homeBlock),
-    'homeArrive pending CSS must hide .multiverse-tab and .home-tab during FOUC'
+    /\.multiverse-tab/.test(homeBlock),
+    'homeArrive pending CSS must hide .multiverse-tab during FOUC'
   );
 });
 
@@ -221,37 +228,17 @@ check('base masthead name size sits before cream --mark-size (the premature copy
   );
 });
 
-check('cream playCurtain does not lock mark font-size from a premature logo compute', function () {
+check('cream playCurtain hands off to the v7 intro and does not lock a font-size', function () {
   var start = creamLanding.indexOf('function playCurtain');
   var end = creamLanding.indexOf('function fitHeroType');
   assert.ok(start !== -1 && end !== -1 && end > start, 'landing.js missing playCurtain');
   var play = creamLanding.slice(start, end);
-  assert.ok(
-    /getPropertyValue\(\s*['"]--mark-size['"]\s*\)/.test(play),
-    'playCurtain must read computed --mark-size before locking curtain type'
-  );
+  assert.ok(/IntroV7\.start/.test(play), 'cream playCurtain must start the v7 intro');
   assert.ok(
     !/mark\.style\.fontSize\s*=\s*window\.getComputedStyle\(logo\)\.fontSize/.test(play),
     'playCurtain must not copy logo fontSize before layout is known'
   );
-  assert.ok(
-    /1\.15/.test(play),
-    'playCurtain must keep a --mark-size floor so base masthead clamp cannot lock a speck'
-  );
-});
-
-check('Go Home keeps ?home=1 so cream return can cover FOUC', function () {
-  var match = beyondJs.match(/function goHome\([\s\S]*?\n  function /);
-  assert.ok(match, 'beyond-transition.js missing goHome');
-  var goHomeFn = match[0];
-  assert.ok(
-    /withBeyondQuery\(/.test(goHomeFn) && /['"]home['"]/.test(goHomeFn),
-    'goHome must keep ?home=1 via withBeyondQuery(..., \'home\')'
-  );
-  assert.ok(
-    !/\.split\(\s*['"]\?['"]/.test(goHomeFn),
-    'goHome must not strip the query string (that drops ?home=1)'
-  );
+  assert.ok(!/__beyondPortal/.test(play), 'cream playCurtain must not wait on the portal');
 });
 
 check('cream CSS file does not gain skin-pending / FOUC cover', function () {
@@ -263,48 +250,52 @@ check('cream CSS file does not gain skin-pending / FOUC cover', function () {
 
 check('cache queries bumped for My Work glitch skin', function () {
   assert.ok(
-    /landing-multiverse\.css\?v=mv13/.test(index),
-    'index.html must bump landing-multiverse.css cache to mv13'
+    /landing-multiverse\.css\?v=mv17/.test(index),
+    'index.html must bump landing-multiverse.css cache to mv14'
   );
   assert.ok(
-    /landing-multiverse\.css\?v=mv13/.test(mvIndex),
-    'index-multiverse.html must bump landing-multiverse.css cache to mv13'
+    /landing-multiverse\.css\?v=mv17/.test(mvIndex),
+    'index-multiverse.html must bump landing-multiverse.css cache to mv14'
   );
   assert.ok(
-    /iris-motion-multiverse\.js\?v=mv9/.test(index),
-    'index.html must bump iris-motion-multiverse.js cache to mv9'
+    /iris-motion-multiverse\.js\?v=mv13/.test(index),
+    'index.html must bump iris-motion-multiverse.js cache to mv13'
   );
   assert.ok(
-    /iris-motion-multiverse\.js\?v=mv9/.test(mvIndex),
-    'index-multiverse.html must bump iris-motion-multiverse.js cache to mv9'
+    /iris-motion-multiverse\.js\?v=mv13/.test(mvIndex),
+    'index-multiverse.html must bump iris-motion-multiverse.js cache to mv13'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv10/.test(index),
-    'index.html must bump landing-multiverse.js cache to mv10'
+    /landing-multiverse\.js\?v=mv15/.test(index),
+    'index.html must bump landing-multiverse.js cache to mv15'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv10/.test(mvIndex),
-    'index-multiverse.html must bump landing-multiverse.js cache to mv10'
+    /landing-multiverse\.js\?v=mv15/.test(mvIndex),
+    'index-multiverse.html must bump landing-multiverse.js cache to mv15'
   );
   assert.ok(
-    /project-study\.js\?v=film10/.test(index),
-    'index.html must bump project-study.js cache to film10'
+    /project-study\.js\?v=s47/.test(index),
+    'index.html must bump project-study.js cache to s47'
   );
   assert.ok(
-    /landing\.css\?v=aeo33/.test(index),
-    'index.html must bump landing.css cache to aeo33 for shared chrome layout'
+    /landing\.css\?v=aeo36/.test(index),
+    'index.html must bump landing.css cache to aeo36 for shared chrome layout'
   );
   assert.ok(
-    /landing\.css\?v=aeo33/.test(mvIndex),
-    'index-multiverse.html must load shared landing.css (aeo33)'
+    /landing\.css\?v=aeo36/.test(mvIndex),
+    'index-multiverse.html must load shared landing.css (aeo36)'
   );
   assert.ok(
-    /beyond-transition\.js\?v=bx20/.test(index),
-    'index.html must keep beyond-transition.js cache at bx20 (Go Home FOUC cover)'
+    /intro-v7\.js\?v=v7c/.test(index) && /intro-v7\.css\?v=v7c/.test(index),
+    'index.html must load the v7 intro at cache v7c'
   );
   assert.ok(
-    /landing\.js\?v=aeo33/.test(index),
-    'index.html must bump landing.js cache for cream curtain mark-size lock'
+    /intro-v7\.js\?v=v7c/.test(mvIndex) && /intro-v7\.css\?v=v7c/.test(mvIndex),
+    'index-multiverse.html must load the v7 intro at cache v7c'
+  );
+  assert.ok(
+    /landing\.js\?v=aeo34/.test(index),
+    'index.html must bump landing.js cache for the v7 intro handoff'
   );
 });
 
@@ -388,8 +379,8 @@ check('Multiverse CSS does not re-specify My Work / chrome layout', function () 
     'landing-multiverse.css must not redefine .landing-chrome layout'
   );
   assert.ok(
-    /html\.is-light-home \.home-tab\s*\{[^}]*display:\s*none/.test(creamCss),
-    'cream must hide .home-tab so Go Home does not leak onto production dock'
+    !/home-tab/.test(creamCss) && !/home-tab/.test(mvCss),
+    'home-tab styles must be deleted with the coffee link'
   );
 });
 
@@ -422,15 +413,15 @@ check('Multiverse My Work has comic / RGB skin; cream does not', function () {
 
 check('both worlds load shared landing.css; Multiverse adds glitch sheet after', function () {
   assert.ok(
-    /landing\.css\?v=aeo33/.test(index),
+    /landing\.css\?v=aeo36/.test(index),
     'index.html must load shared landing.css'
   );
   assert.ok(
-    /landing\.css\?v=aeo33/.test(mvIndex),
+    /landing\.css\?v=aeo36/.test(mvIndex),
     'index-multiverse.html must load shared landing.css'
   );
-  var mvLink = mvIndex.indexOf('landing-multiverse.css?v=mv13');
-  var layoutLink = mvIndex.indexOf('landing.css?v=aeo33');
+  var mvLink = mvIndex.indexOf('landing-multiverse.css?v=mv17');
+  var layoutLink = mvIndex.indexOf('landing.css?v=aeo36');
   assert.ok(layoutLink !== -1 && mvLink !== -1 && layoutLink < mvLink,
     'index-multiverse.html must load landing.css before landing-multiverse.css');
 });

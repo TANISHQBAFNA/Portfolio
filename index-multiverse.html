@@ -83,12 +83,13 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=block" />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=block" rel="stylesheet" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans:wght@700;800&family=Noto+Sans+Devanagari:wght@700;800&family=Noto+Sans+Arabic:wght@700;800&family=Noto+Sans+SC:wght@700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans:wght@700;800&family=Noto+Sans+Devanagari:wght@700;800&family=Noto+Sans+Arabic:wght@700;800&family=Noto+Sans+SC:wght@700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/landing.css?v=aeo33" />
-  <link rel="stylesheet" href="assets/css/landing-multiverse.css?v=mv13" />
-  <link rel="stylesheet" href="assets/css/beyond-transition.css?v=bx12" />
-  <link rel="stylesheet" href="assets/css/cbx300-case.css?v=film13" />
+  <link rel="stylesheet" href="assets/css/landing.css?v=aeo36" />
+  <link rel="stylesheet" href="assets/css/landing-multiverse.css?v=mv17" />
+  <link rel="stylesheet" href="assets/css/intro-v7.css?v=v7c" />
+  <link rel="stylesheet" href="assets/css/cbx300-case.css?v=s56" />
+  <link rel="stylesheet" href="assets/css/cbx300-case-multiverse.css?v=mv27" />
 </head>
 
 <body class="landing">
@@ -164,8 +165,6 @@
 
       <figure class="portrait" data-portrait hidden>
         <div class="portrait__frame">
-          <img class="portrait__img" src="assets/img/tanishq-portrait.png" alt="Tanishq Bafna" width="880" height="1100"
-            decoding="async" fetchpriority="high" />
         </div>
       </figure>
     </section>
@@ -174,14 +173,6 @@
     <a class="work-cta" href="#work" data-nav-work data-work-cta><span class="work-cta__label">My Work</span></a>
 
     <div class="edge-dock" data-edge-dock>
-      <a class="home-tab" href="index.html?home=1" aria-label="Go Home">
-        <span class="home-tab__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9" />
-          </svg>
-        </span>
-      </a>
       <button type="button" class="theme-tab" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
         <span class="theme-tab__icon theme-tab__icon--moon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
@@ -661,7 +652,7 @@
       </section>
     </div>
 
-    <div class="study-world film-world" data-world="cbx300" hidden></div>
+    <div class="study-world cbx-world" data-world="cbx300" hidden></div>
   </article>
 
   <div class="scroll-run" aria-hidden="true"></div>
@@ -683,15 +674,18 @@
 
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/js/iris-motion-multiverse.js?v=mv9" defer></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/iris-motion-multiverse.js?v=mv13" defer></script>
   <script src="assets/js/project-data.js?v=hz99" defer></script>
-  <script src="assets/js/folder-card.js?v=hz104" defer></script>
-  <script src="assets/js/project-rail.js?v=hz97" defer></script>
+  <script src="assets/js/folder-card.js?v=hz106" defer></script>
+  <script src="assets/js/project-rail.js?v=hz99" defer></script>
   <script src="assets/js/case-scroll-kit.js?v=film13" defer></script>
-  <script src="assets/js/cbx300-case.js?v=film13" defer></script>
-  <script src="assets/js/project-study.js?v=film10" defer></script>
-  <script src="assets/js/beyond-transition.js?v=bx12" defer></script>
-  <script src="assets/js/landing-multiverse.js?v=mv10" defer></script>
+  <script src="assets/js/cbx300-case.js?v=s56" defer></script>
+  <script src="assets/js/cbx300-answers.js?v=s52" defer></script>
+  <script src="assets/js/cbx300-finish.js?v=s25" defer></script>
+  <script src="assets/js/project-study.js?v=s47" defer></script>
+  <script src="assets/js/intro-v7.js?v=v7c" defer></script>
+  <script src="assets/js/landing-multiverse.js?v=mv15" defer></script>
   <script>window.__GTM_ID__ = 'GTM-XXXXXXX';</script>
   <script src="assets/js/tracking.js"></script>
 </body>
