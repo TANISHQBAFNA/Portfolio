@@ -235,7 +235,9 @@
   function splashWeb() { return document.documentElement.classList.contains('is-multiverse') && motion(); }
   function atmoBits() {
     if (!atmoEl) return [];
-    return Array.prototype.filter.call(atmoEl.children, function (el) { return !el.hasAttribute('data-particles'); });
+    return Array.prototype.filter.call(atmoEl.children, function (el) {
+      return !el.hasAttribute('data-particles') && !el.classList.contains('atmosphere__scan') && !el.classList.contains('atmosphere__grain') && !el.classList.contains('atmosphere__chroma');
+    });
   }
   function paintHome(hp) {
     var op = hp <= 0.001 ? '0' : hp >= 0.999 ? '1' : hp.toFixed(3);

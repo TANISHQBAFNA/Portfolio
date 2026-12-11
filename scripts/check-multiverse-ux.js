@@ -286,12 +286,12 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must load shared landing.css (aeo36)'
   );
   assert.ok(
-    /intro-v7\.js\?v=v7b/.test(index) && /intro-v7\.css\?v=v7b/.test(index),
-    'index.html must load the v7 intro at cache v7b'
+    /intro-v7\.js\?v=v7c/.test(index) && /intro-v7\.css\?v=v7c/.test(index),
+    'index.html must load the v7 intro at cache v7c'
   );
   assert.ok(
-    /intro-v7\.js\?v=v7b/.test(mvIndex) && /intro-v7\.css\?v=v7b/.test(mvIndex),
-    'index-multiverse.html must load the v7 intro at cache v7b'
+    /intro-v7\.js\?v=v7c/.test(mvIndex) && /intro-v7\.css\?v=v7c/.test(mvIndex),
+    'index-multiverse.html must load the v7 intro at cache v7c'
   );
   assert.ok(
     /landing\.js\?v=aeo34/.test(index),

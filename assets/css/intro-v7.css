@@ -17,7 +17,7 @@ html.is-intro.is-multiverse.is-print body.landing {
 html.is-intro #curtain { display: none !important; }
 html.is-intro .stage,
 html.is-intro:not(.is-multiverse) .atmosphere { opacity: 0; }
-html.is-intro.is-multiverse .atmosphere > :not([data-particles]) { opacity: 0; }
+html.is-intro.is-multiverse .atmosphere > :not([data-particles]):not(.atmosphere__scan):not(.atmosphere__grain):not(.atmosphere__chroma) { opacity: 0; }
 html.is-intro.is-multiverse .atmosphere::after { opacity: var(--atmo, 0); }
 html.is-intro.is-multiverse .atmosphere__particles { display: block !important; }
 html.is-intro-on #intro-v7 { display: block; position: fixed; inset: 0; z-index: 220; pointer-events: none; }
