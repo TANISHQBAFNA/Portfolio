@@ -836,20 +836,6 @@ window.Cbx300Case = (function () {
     );
   }
 
-  function dropIn(tl, node, at, rot) {
-    if (!node) return;
-    tl.fromTo(node,
-      { y: -24, rotation: rot || 7, opacity: 0 },
-      { y: 0, rotation: 0, opacity: 1, duration: 0.16, ease: 'none' },
-      at
-    );
-  }
-
-  function floatOut(tl, node, at, dx) {
-    if (!node) return;
-    tl.to(node, { y: -16, x: dx || 0, opacity: 0, duration: 0.16, ease: 'none' }, at);
-  }
-
   function killIdle() {
     var gsap = window.gsap;
     (motion.idle || []).forEach(function (tw) {
@@ -948,109 +934,25 @@ window.Cbx300Case = (function () {
   }
 
   function wireScene(tl, pin) {
-    var inv015 = layer(pin, 's01-inv-015');
-    var inv014 = layer(pin, 's01-inv-014');
-    var inv012 = layer(pin, 's01-inv-012');
-    var arrow = layer(pin, 's01-arrow');
-    var draw = layer(pin, 's01-arrow-draw');
-    var head = layer(pin, 's01-arrow-head');
-    var lina = layer(pin, 's02-lina');
-    var s02arrows = layer(pin, 's02-arrows');
-    var shared = layer(pin, 's02-card-shared');
-    var payday = layer(pin, 's02-card-payday');
-    var freeAfter = layer(pin, 's02-card-free');
-    var sideL = layer(pin, 's03-side-l');
-    var sideR = layer(pin, 's03-side-r');
-    var row = layer(pin, 's03-row');
-    var bench = layer(pin, 's03-bench');
-    var payroll = layer(pin, 's03-card-payroll');
-    var supplier = layer(pin, 's03-card-supplier');
-    var pill = layer(pin, 's03-pill');
+    /* Cards and people are not on this timeline. A scrubbed opacity
+       left a stopped wheel on a half-faded card. applyBeat snaps them. */
     var legs = layer(pin, 'desk-legs');
     var shift = layer(pin, 'floor-shift');
-    var enter01 = Math.max(0, RISE_DUR - 0.86);
-    var t12 = RISE_DUR + STAGE_HOLD;
-    var t23 = t12 + TRANS_12 + STAGE_HOLD;
+    var t23 = RISE_DUR + STAGE_HOLD + TRANS_12 + STAGE_HOLD;
     var legShort = (LEG_FULL - FLOOR_DROP) / LEG_FULL;
-
-    if (legs) tl.set(legs, { scaleY: legShort, svgOrigin: LEG_ORIGIN }, 0);
-    if (shift) tl.set(shift, { y: FLOOR_ROOT }, 0);
-    if (draw) tl.set(draw, { strokeDashoffset: 0 }, 0);
-    if (head) tl.set(head, { opacity: 1 }, 0);
-    ['aisha', 'desk', 'mug', 'plant', 'lamp', 's01-inv-015', 's01-inv-014', 's01-inv-012'].forEach(function (name) {
-      var node = layer(pin, name);
-      if (node) tl.set(node, { opacity: 1, y: 0, rotation: 0 }, 0);
-    });
-    void enter01;
-
-    floatOut(tl, inv015, t12, -12);
-    floatOut(tl, inv014, t12 + 0.04, 14);
-    floatOut(tl, inv012, t12 + 0.08, 18);
-    if (arrow) floatOut(tl, arrow, t12, 0);
-    if (lina) {
-      tl.fromTo(lina,
-        { x: LINA_X + 48, opacity: 0 },
-        { x: LINA_X, opacity: 1, duration: 0.4, ease: 'power3.out' },
-        t12 + 0.12
-      );
-    }
-    dropIn(tl, shared, t12 + 0.22, -4);
-    dropIn(tl, payday, t12 + 0.3, -7);
-    dropIn(tl, freeAfter, t12 + 0.38, 6);
-    if (s02arrows) {
-      tl.fromTo(s02arrows, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power3.out' }, t12 + 0.4);
-    }
-
-    if (shift) {
-      tl.to(shift, { y: 0, duration: 0.42, ease: 'power3.out' }, t23);
-    }
     if (legs) {
+      tl.set(legs, { scaleY: legShort, svgOrigin: LEG_ORIGIN }, 0);
       tl.to(legs, { scaleY: 1, svgOrigin: LEG_ORIGIN, duration: 0.42, ease: 'power3.out' }, t23);
     }
-    floatOut(tl, lina, t23, LINA_X);
-    floatOut(tl, shared, t23, 0);
-    floatOut(tl, payday, t23 + 0.04, -12);
-    floatOut(tl, freeAfter, t23 + 0.08, 12);
-    if (s02arrows) floatOut(tl, s02arrows, t23, 0);
-    if (sideL) {
-      tl.fromTo(sideL,
-        { x: SIDE_L_X, y: 22, opacity: 0 },
-        { x: SIDE_L_X, y: 0, opacity: 1, duration: 0.32, ease: 'power3.out' },
-        t23 + 0.16
-      );
+    if (shift) {
+      tl.set(shift, { y: FLOOR_ROOT }, 0);
+      tl.to(shift, { y: 0, duration: 0.42, ease: 'power3.out' }, t23);
     }
-    if (sideR) {
-      tl.fromTo(sideR, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'power3.out' }, t23 + 0.32);
-    }
-    if (row) {
-      tl.fromTo(row, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: 'power3.out' }, t23 + 0.34);
-    }
-    if (bench) {
-      tl.fromTo(bench, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power3.out' }, t23 + 0.38);
-    }
-    dropIn(tl, payroll, t23 + 0.52, -7);
-    dropIn(tl, supplier, t23 + 0.6, 6);
-    if (pill) {
-      tl.fromTo(pill, { opacity: 0, scale: 0.88 }, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.22,
-        ease: 'power3.out'
-      }, t23 + 0.74);
-    }
-    var shiftNow = shift && window.gsap ? window.gsap.getProperty(shift, 'y') : FLOOR_ROOT;
-    seatConnectors(pin, shiftNow == null ? FLOOR_ROOT : shiftNow);
+    seatConnectors(pin, FLOOR_ROOT);
   }
 
   function tickMorph(pin, morphP, riseTarget, self) {
     applyBeat(pin, beatIndexFromProgress(morphP));
-    var settled = stageCenterIndex(morphP);
-    if (settled >= 0) {
-      if (pin._cbxPosed !== settled) {
-        pin._cbxPosed = settled;
-        poseSettledBeat(pin, settled);
-      }
-    } else pin._cbxPosed = -1;
     if (motion.reduce) {
       posePersist(pin, beatIndexFromProgress(morphP));
     } else {
@@ -1251,6 +1153,22 @@ window.Cbx300Case = (function () {
     return 0;
   }
 
+  function snapScene(pin, index) {
+    var gsap = window.gsap;
+    if (!gsap || !pin) return;
+    var s;
+    for (s = 0; s < STAGE_BITS.length; s += 1) {
+      var nodes = stageNodes(pin, s, STAGE_BITS);
+      if (!nodes.length) continue;
+      if (s === index) showStageBits(pin, s);
+      else gsap.set(nodes, { opacity: 0 });
+    }
+    for (s = 0; s < STAGE_TOPS.length; s += 1) {
+      var tops = stageNodes(pin, s, STAGE_TOPS);
+      if (tops.length) gsap.set(tops, { opacity: s === index ? 1 : 0 });
+    }
+  }
+
   function showStageBits(pin, index) {
     var gsap = window.gsap;
     var bits = stageNodes(pin, index, STAGE_BITS);
@@ -1301,48 +1219,6 @@ window.Cbx300Case = (function () {
       if (nodes[i]) flat.push(nodes[i]);
     }
     if (flat.length) gsap.set(flat, { clearProps: 'transform,will-change' });
-  }
-
-  function poseSettledBeat(pin, index) {
-    var gsap = window.gsap;
-    if (!gsap || !pin || index < 0) return;
-    var beats = pin.querySelectorAll('[data-cbx-beat]');
-    Array.prototype.forEach.call(beats, function (beat, i) {
-      var bits = copyBits(beat);
-      if (bits.length) gsap.set(bits, { opacity: i === index ? 1 : 0, y: 0 });
-      var rule = beat.querySelector('.cbx-growth__rule');
-      if (rule) gsap.set(rule, { scaleX: i === index ? 1 : 0, opacity: i === index ? 1 : 0 });
-      gsap.set(beat, { opacity: i === index ? 1 : 0 });
-    });
-    var s;
-    for (s = 0; s < STAGE_TOPS.length; s += 1) {
-      var tops = stageNodes(pin, s, STAGE_TOPS);
-      if (tops.length) gsap.set(tops, { opacity: s === index ? 1 : 0, y: 0 });
-    }
-    for (s = 0; s < STAGE_BITS.length; s += 1) {
-      var cards = stageNodes(pin, s, STAGE_BITS);
-      if (cards.length) gsap.set(cards, { opacity: s === index ? 1 : 0, y: 0 });
-    }
-    showStageBits(pin, index);
-    posePersist(pin, index);
-    var ink = pin.querySelector('[data-cbx-rail-ink]');
-    if (ink) gsap.set(ink, { xPercent: index * 100 });
-    applyBeat(pin, index);
-  }
-
-  function stageCenterIndex(morphP) {
-    var t = Math.max(0, morphP) * MORPH_VH;
-    var centers = [
-      STAGE_HOLD * 0.5,
-      STAGE_HOLD + TRANS_12 + STAGE_HOLD * 0.5,
-      STAGE_HOLD + TRANS_12 + STAGE_HOLD + TRANS_23 + STAGE_HOLD * 0.5
-    ];
-    var i;
-    for (i = 0; i < centers.length; i += 1) {
-      if (Math.abs(t - centers[i]) <= 0.05) return i;
-    }
-    if (morphP >= 1) return centers.length - 1;
-    return -1;
   }
 
   function resumeIdle() {
@@ -1440,6 +1316,7 @@ window.Cbx300Case = (function () {
       step.classList.toggle('is-on', i === index);
       step.classList.toggle('is-past', i < index);
     });
+    snapScene(pane, index);
   }
 
   function setupStatic(pin) {

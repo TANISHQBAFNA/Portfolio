@@ -73,14 +73,14 @@ check('wires CBX300 cover into existing ProjectStudy router', function () {
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
   assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
   assert.ok(index.indexOf('cbx300-case.css?v=s57') !== -1, 'index.html missing growth cache-bust');
-  assert.ok(index.indexOf('cbx300-case.js?v=s57') !== -1, 'index.html missing growth js cache-bust');
+  assert.ok(index.indexOf('cbx300-case.js?v=s58') !== -1, 'index.html missing growth js cache-bust');
   assert.ok(index.indexOf('cbx300-answers.js?v=s52') !== -1, 'index.html missing answers module');
-  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv28') !== -1, 'index.html must load the Multiverse case skin');
+  assert.ok(index.indexOf('cbx300-case-multiverse.css?v=mv29') !== -1, 'index.html must load the Multiverse case skin');
   assert.ok(index.indexOf('cbx300-finish.js?v=s25') !== -1, 'index.html missing finish module');
   assert.ok(mvIndex.indexOf('cbx300-case.css?v=s57') !== -1, 'multiverse missing growth css cache-bust');
-  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s57') !== -1, 'multiverse missing growth cache-bust');
+  assert.ok(mvIndex.indexOf('cbx300-case.js?v=s58') !== -1, 'multiverse missing growth cache-bust');
   assert.ok(mvIndex.indexOf('cbx300-answers.js?v=s52') !== -1, 'multiverse missing answers module');
-  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv28') !== -1, 'multiverse missing case skin');
+  assert.ok(mvIndex.indexOf('cbx300-case-multiverse.css?v=mv29') !== -1, 'multiverse missing case skin');
   assert.ok(mvIndex.indexOf('cbx300-finish.js?v=s25') !== -1, 'multiverse missing finish module');
   assert.ok(index.indexOf('project-study.js?v=s47') !== -1, 'index.html missing study cache-bust');
   assert.ok(mvIndex.indexOf('project-study.js?v=s47') !== -1, 'multiverse missing study cache-bust');
@@ -903,7 +903,8 @@ check('coffee curtain docks with landing projects softness', function () {
   assert.ok(css.indexOf('inset: 0') !== -1, 'coffee panel must meet the viewport edge');
   assert.ok(css.indexOf('height: 100vh') !== -1, 'coffee panel must fill the viewport');
   assert.ok(pages.indexOf('RISE_DUR + STAGE_HOLD') !== -1, '01→02 must wait until after the 01 hold');
-  assert.ok(pages.indexOf('RISE_DUR - 0.86') !== -1, 'stage 01 enter must finish before the curtain docks');
+  assert.ok(pages.indexOf('function snapScene') !== -1, 'Aisha cards snap with the beat');
+  assert.ok(pages.indexOf('opacity: 0, duration') === -1, 'card opacity must not scrub');
   assert.ok(landing.indexOf('duration: opts.duration || 0.7') !== -1, 'landing tweenBento 0.7 must still be source');
   assert.ok(landing.indexOf("ease: opts.ease || 'power3.out'") !== -1, 'landing tweenBento power3.out must still be source');
 });

@@ -250,8 +250,7 @@ html.is-multiverse .cbx-growth .is-mv-flick {
 }
 
 @keyframes cbx-mv-card {
-  0% { opacity: 0.82; }
-  100% { opacity: 1; }
+  0%, 100% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
