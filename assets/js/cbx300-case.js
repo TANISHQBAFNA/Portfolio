@@ -34,6 +34,7 @@ window.Cbx300Poster = (function () {
   }
 
   function morph(frames) {
+    var wrap = el('div', 'cbx-spot');
     var fig = el('figure', 'cbx-device is-phone');
     var screen = el('div', 'cbx-device__screen cbx-morph');
     frames.forEach(function (frame, i) {
@@ -58,8 +59,9 @@ window.Cbx300Poster = (function () {
       btn.setAttribute('aria-label', frame.alt || ('Stage ' + (i + 1)));
       pills.appendChild(btn);
     });
-    fig.appendChild(pills);
-    return fig;
+    wrap.appendChild(fig);
+    wrap.appendChild(pills);
+    return wrap;
   }
 
   function sceneSlot() {
@@ -100,6 +102,8 @@ window.Cbx300Poster = (function () {
     if (p.hook) node.setAttribute('data-cbx-hook', p.hook);
     if (p.chain) node.setAttribute('data-cbx-chain', p.chain);
     if (p.motion) node.setAttribute('data-cbx-motion', p.motion);
+    var act = p.scene ? 'story' : p.frames ? 'spot' : p.chain === 'trust' ? 'trust' : p.answers ? 'close' : p.src ? 'work' : '';
+    if (act) node.setAttribute('data-cbx-act', act);
     node.setAttribute('data-cbx-poster', '');
 
     var mark = el('p', 'cbx-poster__mark');
@@ -502,10 +506,13 @@ window.Cbx300Case = (function () {
       return;
     }
     if (linked) {
-      var frame = showRig(before);
+      var kind = rigKind(slide);
+      var frame = motion.rig.classList.contains('is-on')
+        ? motion.rig.querySelector(kind === 'mac' ? '.is-mac' : '.is-phone')
+        : showRig(before);
+      before.classList.add('is-rigged');
       slide.classList.add('is-rigged');
       paintRigScreen(frame, (slide.querySelector('.cbx-device img') || {}).src || '', slide.getAttribute('data-cbx-motion'), dir);
-      motion.rigTimer = window.setTimeout(function () { showRig(slide); }, 480);
       return;
     }
     motion.rig.classList.remove('is-on');
@@ -561,12 +568,6 @@ window.Cbx300Case = (function () {
     var prev = el('button', 'cbx-deck__prev', '\u2190');
     prev.type = 'button';
     prev.setAttribute('aria-label', 'Previous slide');
-    var count = el('p', 'cbx-deck__count');
-    var now = el('span', 'cbx-deck__now', '01');
-    var total = el('span', 'cbx-deck__total', pad(slides.length));
-    count.appendChild(now);
-    count.appendChild(document.createTextNode(' / '));
-    count.appendChild(total);
     var next = el('button', 'cbx-deck__next', '\u2192');
     next.type = 'button';
     next.setAttribute('aria-label', 'Next slide');
@@ -575,7 +576,6 @@ window.Cbx300Case = (function () {
     var fill = el('i');
     bar.appendChild(fill);
     nav.appendChild(prev);
-    nav.appendChild(count);
     nav.appendChild(hook);
     nav.appendChild(next);
     nav.appendChild(bar);
@@ -588,7 +588,7 @@ window.Cbx300Case = (function () {
     motion.slides = slides;
     motion.track = track;
     motion.deck = deck;
-    motion.now = now;
+    motion.now = null;
     motion.fill = fill;
     motion.prevBtn = prev;
     motion.nextBtn = next;

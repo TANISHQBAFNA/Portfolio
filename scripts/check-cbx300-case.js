@@ -45,11 +45,11 @@ function check(name, fn) {
 check('cache busters', function () {
   ['index.html', 'index-multiverse.html'].forEach(function (file) {
     var html = file === 'index.html' ? index : mvIndex;
-    assert.ok(html.indexOf('cbx300-case.css?v=s67') !== -1, file);
-    assert.ok(html.indexOf('cbx300-case.js?v=s67') !== -1, file);
-    assert.ok(html.indexOf('cbx300-answers.js?v=s67') !== -1, file);
-    assert.ok(html.indexOf('cbx300-finish.js?v=s67') !== -1, file);
-    assert.ok(html.indexOf('cbx300-case-multiverse.css?v=mv33') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case.css?v=s68') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case.js?v=s68') !== -1, file);
+    assert.ok(html.indexOf('cbx300-answers.js?v=s68') !== -1, file);
+    assert.ok(html.indexOf('cbx300-finish.js?v=s68') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case-multiverse.css?v=mv34') !== -1, file);
   });
   assert.ok(index.indexOf('landing.js?v=aeo35') !== -1);
   assert.ok(index.indexOf('landing-multiverse.js?v=mv22') !== -1);
@@ -72,7 +72,7 @@ check('no pin, scrub, or wheel hijack', function () {
 check('one device per poster, phone and mac sizes', function () {
   assert.ok(answers.indexOf("hero:") === -1);
   assert.ok(finish.indexOf("hero:") === -1);
-  assert.ok(css.indexOf('min(620px, calc(100dvh - 300px))') !== -1);
+  assert.ok(css.indexOf('min(620px, 100dvh - 300px)') !== -1);
   assert.ok(css.indexOf('min(82vw, 310px)') !== -1);
   assert.ok(css.indexOf('min(100%, 760px, calc((100svh - 340px) * 1.66))') !== -1);
   assert.ok(css.indexOf('min(94vw, 560px)') !== -1);
@@ -128,6 +128,10 @@ check('locked copy and names', function () {
   assert.ok(answers.indexOf('One glance between jobs.') !== -1);
   assert.ok(pages.indexOf('header-mvdark.png') !== -1);
   assert.ok(pages.indexOf('illo-d2-scene.svg?v=s10cards') !== -1);
+  assert.ok(pages.indexOf('cbx-deck__count') === -1);
+  assert.ok(css.indexOf('max-height: 34svh') !== -1);
+  assert.ok(css.indexOf('aspect-ratio: 9 / 19.5') !== -1);
+  assert.ok(css.indexOf('repeat(3, minmax(0, 1fr))') !== -1);
   assert.ok(pages.indexOf('illo-d2-1.svg') === -1);
   assert.ok(pages.indexOf('data-cbx-chain') !== -1);
   assert.ok(answers.indexOf("device: 'desk'") !== -1);
