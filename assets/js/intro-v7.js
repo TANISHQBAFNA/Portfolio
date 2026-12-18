@@ -899,9 +899,22 @@
     curtain.style.display = 'none';
   }
 
+  function restoreHome() {
+    releaseWeb();
+    if (stageEl) { stageEl.style.opacity = ''; stageEl.style.transform = ''; }
+    if (splashWeb()) {
+      atmoBits().forEach(function (el) { el.style.opacity = ''; el.style.transform = ''; });
+      if (atmoEl) atmoEl.style.removeProperty('--atmo');
+    } else if (atmoEl) {
+      atmoEl.style.opacity = '';
+      atmoEl.style.transform = '';
+    }
+  }
+
   function haltIntro() {
     ended = true;
     hideCurtain();
+    restoreHome();
     document.documentElement.classList.remove('is-intro', 'is-intro-on', 'is-curtain');
     if (host.parentNode) host.parentNode.removeChild(host);
   }

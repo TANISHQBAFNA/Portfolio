@@ -687,6 +687,7 @@
             var link = slot.querySelector('[data-folder]');
             if (link) link.setAttribute('aria-expanded', 'false');
           });
+          if (stage) { stage.style.opacity = ''; stage.style.transform = ''; }
           unlockHomeScroll();
         }
       })
