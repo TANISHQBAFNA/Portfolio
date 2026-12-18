@@ -266,12 +266,12 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must bump iris-motion-multiverse.js cache to mv13'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv16/.test(index),
-    'index.html must bump landing-multiverse.js cache to mv16'
+    /landing-multiverse\.js\?v=mv17/.test(index),
+    'index.html must bump landing-multiverse.js cache to mv17'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv16/.test(mvIndex),
-    'index-multiverse.html must bump landing-multiverse.js cache to mv16'
+    /landing-multiverse\.js\?v=mv17/.test(mvIndex),
+    'index-multiverse.html must bump landing-multiverse.js cache to mv17'
   );
   assert.ok(
     /project-study\.js\?v=s47/.test(index),
@@ -294,7 +294,7 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must load the v7 intro at cache v7c'
   );
   assert.ok(
-    /landing\.js\?v=aeo34/.test(index),
+    /landing\.js\?v=aeo35/.test(index),
     'index.html must bump landing.js cache for the v7 intro handoff'
   );
 });

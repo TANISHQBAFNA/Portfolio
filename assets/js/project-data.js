@@ -59,7 +59,7 @@ window.PORTFOLIO_PROJECTS = [
     category: 'Fintech Product Design',
     hook: 'Banking that grows with the business.',
     blurb: 'Banking that grows with the business. CBX300 SME banking across web and phone.',
-    detail: 'CBX300 helps a growing business understand money, pay, approve, and share access. Lisa Charlie bank is a demo brand. Aisha is a representative story. 259 web · 377 mobile · ~147 flows.',
+    detail: 'CBX300 helps a growing business understand money, pay, approve, and share access. Lisa Charlie is the bank in the screens. Aisha is a representative story. 259 web · 377 mobile · ~147 flows.',
     slides: [
       {
         title: "Context",
@@ -190,7 +190,7 @@ window.PORTFOLIO_PROJECTS = [
     scope: 'Web + phone, design system',
     href: '?open=sme',
     cover: 'assets/img/covers/cover-01.svg',
-    coverTag: 'CBX300 · 259 web · 377 mobile · Lisa Charlie demo',
+    coverTag: 'CBX300 · 259 web · 377 mobile · Lisa Charlie',
     status: 'live'
   },
   {

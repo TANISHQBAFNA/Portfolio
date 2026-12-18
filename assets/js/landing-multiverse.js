@@ -17,7 +17,7 @@
     {
       re: /sme banking/i,
       cardTitle: 'SME Banking',
-      cardCaption: 'Intellect · Fintech · Money flows that finish',
+      cardCaption: 'SME Banking · Fintech · Money flows that finish',
       cardImage: 'assets/img/work/cin-work-sme.png',
       cardImageDark: 'assets/img/work/cin-work-sme-mvdark.png',
       cardSrcsetDark: 'assets/img/work/cin-work-sme-mvdark.png 1x, assets/img/work/cin-work-sme-mvdark@2x.png 2x',
