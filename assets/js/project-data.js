@@ -468,11 +468,11 @@ window.PORTFOLIO_PROJECTS = [
     title: 'Agentic AI Workflow Design',
     studyTemplate: 'msock',
     tone: 'sage',
-    tools: ['MSOCK', 'Gemini', 'Figma'],
-    category: 'Research & Automation · MSOCK + AIDLC',
+    tools: ['Intelligence layer', 'Gemini', 'Figma'],
+    category: 'Research & Automation · Intelligence layer + AIDLC',
     hook: 'AI can draw a screen. It cannot know which screen is allowed.',
-    blurb: 'A unified design system, encoded in MSOCK, so Gemini draws on one grammar.',
-    detail: 'AI can generate a screen. It cannot know which screen is allowed. I used MSOCK to turn the design system into connected knowledge, then generated from that capture — the sme-gemini Multiverse study is that output.',
+    blurb: 'A unified design system, encoded in a Multi Dimensional Intelligence Layer, so Gemini draws on one grammar.',
+    detail: 'AI can generate a screen. It cannot know which screen is allowed. I used a Multi Dimensional Intelligence Layer to turn the design system into connected knowledge, then generated from that capture — the sme-gemini Multiverse study is that output.',
     slides: [
       {
         title: "Context",
@@ -564,10 +564,10 @@ window.PORTFOLIO_PROJECTS = [
     ],
     year: 'Ongoing',
     role: 'Design Technologist',
-    scope: 'MSOCK knowledge layer + Gemini generation',
+    scope: 'Multi Dimensional Intelligence Layer + Gemini generation',
     href: '#',
     cover: 'assets/img/covers/cover-03.svg',
-    coverTag: 'MSOCK · Design system',
+    coverTag: 'Intelligence layer · Design system',
     status: 'live'
   }
 

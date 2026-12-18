@@ -1,5 +1,6 @@
 /**
- * AI workflow film — MSOCK as the design-system under Gemini.
+ * AI workflow film — Multi Dimensional Intelligence Layer under Gemini.
+ * User-facing name is never MSOCK.
  * Story grammar from Echo/Chris: claim first, Finding → Choice, no invented results.
  * Experience grammar from Iris: Infoviz scroll, cream paper, transform not fade.
  * sme-gemini / index-multiverse.html is the generated study, not a live bank.
@@ -9,8 +10,8 @@ window.MsockCase = (function () {
 
   var META = {
     hook: 'AI can draw a screen. It cannot know which screen is allowed.',
-    promise: 'I used MSOCK to turn the design system into connected knowledge — so generated UI stays on one grammar.',
-    product: 'Agentic AI workflow · MSOCK + Gemini · design system as knowledge, not a prompt',
+    promise: 'I used a Multi Dimensional Intelligence Layer to turn the design system into connected knowledge — so generated UI stays on one grammar.',
+    product: 'Agentic AI workflow · Multi Dimensional Intelligence Layer + Gemini · design system as knowledge, not a prompt',
     role: 'Design technologist — encode the design system, then generate from it',
     duration: 'Ongoing',
     status: 'System in use. Generated study exists. Measured outcomes still blank.',
@@ -26,7 +27,7 @@ window.MsockCase = (function () {
       recipe: 'cover',
       pin: true,
       layout: 'cover',
-      captions: ['MSOCK under Gemini. Generated screens sit on one system.']
+      captions: ['Multi Dimensional Intelligence Layer under Gemini. Generated screens sit on one system.']
     },
     {
       id: 'scatter',
@@ -52,7 +53,7 @@ window.MsockCase = (function () {
       id: 'sock',
       num: '02',
       title: 'One capture, not a pile.',
-      body: 'MSOCK starts with SOCK — a System of Connected Knowledge. Lists do not tell a model what depends on what.',
+      body: 'The Multi Dimensional Intelligence Layer starts with connected knowledge. Lists do not tell a model what depends on what.',
       recipe: 'sock',
       pin: true,
       decision: {
@@ -118,13 +119,13 @@ window.MsockCase = (function () {
       decision: {
         kind: 'Finding',
         finding: 'A prompt-in, screen-out tool treats every task the same. Banking UI is not a blank canvas.',
-        choice: 'Gemini draws on MSOCK. The sme-gemini Multiverse study is that output.',
+        choice: 'Gemini draws on the Multi Dimensional Intelligence Layer. The sme-gemini Multiverse study is that output.',
         ruledOut: 'Ruled out: prompting Gemini as if the bank were empty.'
       },
       captions: [
         'Four machines. One knowledge foundation.',
         'BUILD is the job here: new surfaces on the live grammar.',
-        'Without MSOCK the model invents. With it, it reuses.',
+        'Without the layer the model invents. With it, it reuses.',
         'Keep the agents. Keep AIDLC. Add the knowledge layer.'
       ],
       ask: 'Who still has to say yes?'
@@ -197,7 +198,7 @@ window.MsockCase = (function () {
 
   var GATES = [
     { id: 'g1', name: 'Ideation', who: 'Product + design' },
-    { id: 'g2', name: 'Construction', who: 'Gemini on MSOCK' },
+    { id: 'g2', name: 'Construction', who: 'Gemini on the layer' },
     { id: 'g3', name: 'Validation', who: 'Design signs drift' },
     { id: 'g4', name: 'Release', who: 'A person still signs' }
   ];
@@ -391,10 +392,10 @@ window.MsockCase = (function () {
     a.appendChild(el('p', 'film-ui-empty', 'Invented layout'));
     a.appendChild(paperNote('No capture behind it'));
     blank.appendChild(a);
-    blank.appendChild(el('figcaption', '', 'Without MSOCK'));
+    blank.appendChild(el('figcaption', '', 'Without the layer'));
     var on = el('figure');
     var b = el('div', 'film-screen film-paper');
-    b.appendChild(el('p', 'film-ui-kicker', 'On MSOCK'));
+    b.appendChild(el('p', 'film-ui-kicker', 'On the layer'));
     b.appendChild(uiBand('film-ui-band--teal'));
     b.appendChild(uiBand('film-ui-band--lg'));
     b.appendChild(paperNote('sme-gemini Multiverse'));

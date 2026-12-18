@@ -25,7 +25,7 @@
     {
       re: /agentic|workflow/i,
       cardTitle: 'AI workflow',
-      cardCaption: 'MSOCK · Design system · Generated screens on one grammar',
+      cardCaption: 'Intelligence layer · Design system · Generated screens on one grammar',
       cardImage: 'assets/img/work/cin-work-helix.png',
       tone: 'cream',
       studyTemplate: 'msock'

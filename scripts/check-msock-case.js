@@ -58,7 +58,7 @@ check('eight beats cover through close', function () {
 
 check('Chris hook and system claims', function () {
   assert.ok(pages.indexOf('AI can draw a screen. It cannot know which screen is allowed.') !== -1, 'missing hook');
-  assert.ok(pages.indexOf('I used MSOCK') !== -1, 'must say used, not invented');
+  assert.ok(pages.indexOf('I used a Multi Dimensional Intelligence Layer') !== -1, 'must say used the layer, not invented');
   assert.ok(pages.indexOf('Prompts without a system.') !== -1, 'missing problem title');
   assert.ok(pages.indexOf('One capture, not a pile.') !== -1, 'missing SOCK title');
   assert.ok(pages.indexOf('Same object. Different questions.') !== -1, 'missing graph title');
@@ -76,7 +76,7 @@ check('kit has MSOCK recipes with transform, not only fades', function () {
   assert.ok(kit.indexOf('scatter: 2.8') !== -1, 'END_RATIO missing scatter');
 });
 
-check('used MSOCK; no invented outcomes; generated study labelled', function () {
+check('named Multi Dimensional Intelligence Layer; no invented outcomes', function () {
   assert.ok(/generated study/i.test(pages), 'sme-gemini not labelled study');
   assert.ok(pages.indexOf('not a live bank') !== -1, 'missing live-bank disclaimer');
   assert.ok(!/\bNPS\b/.test(pages), 'invented NPS');
@@ -84,6 +84,11 @@ check('used MSOCK; no invented outcomes; generated study labelled', function () 
   assert.ok(!/adoption rate/i.test(pages), 'invented adoption');
   assert.ok(pages.indexOf('Hours saved stay blank') !== -1, 'missing honest results line');
   assert.ok(!/I invented MSOCK|I built MSOCK/i.test(pages), 'claims invention');
+  assert.ok(pages.indexOf('Multi Dimensional Intelligence Layer') !== -1, 'missing new name');
+  assert.ok(!/'[^']*\bMSOCK\b[^']*'/.test(pages.replace(/User-facing name is never MSOCK\./, '')), 'MSOCK leaked into a string');
+  assert.ok(!/\bMSOCK\b/.test(data), 'MSOCK leaked into project-data');
+  assert.ok(!/\bMSOCK\b/.test(landing), 'MSOCK leaked into cream landing copy');
+  assert.ok(!/\bMSOCK\b/.test(mvLanding), 'MSOCK leaked into Multiverse landing copy');
 });
 
 check('Echo avoid-list stays off the film', function () {
@@ -101,9 +106,10 @@ check('Decision layer on six chapters, not cover or scale', function () {
 });
 
 check('brief locks the story', function () {
-  assert.ok(brief.indexOf('He did not invent it') !== -1, 'brief missing used-not-invented lock');
+  assert.ok(brief.indexOf('He did not invent the platform') !== -1, 'brief missing used-not-invented lock');
   assert.ok(brief.indexOf('sme-gemini') !== -1, 'brief missing sme-gemini');
   assert.ok(brief.indexOf('No glitch theatre') !== -1, 'brief missing calm-film lock');
+  assert.ok(brief.indexOf('Never print MSOCK') !== -1, 'brief missing name lock');
 });
 
 check('css exists and does not add glitch', function () {

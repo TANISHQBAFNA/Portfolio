@@ -279,12 +279,12 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must bump iris-motion-multiverse.js cache to mv9'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv11/.test(index),
-    'index.html must bump landing-multiverse.js cache to mv11'
+    /landing-multiverse\.js\?v=mv12/.test(index),
+    'index.html must bump landing-multiverse.js cache to mv12'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv11/.test(mvIndex),
-    'index-multiverse.html must bump landing-multiverse.js cache to mv11'
+    /landing-multiverse\.js\?v=mv12/.test(mvIndex),
+    'index-multiverse.html must bump landing-multiverse.js cache to mv12'
   );
   assert.ok(
     /project-study\.js\?v=film11/.test(index),
@@ -303,7 +303,7 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index.html must keep beyond-transition.js cache at bx20 (Go Home FOUC cover)'
   );
   assert.ok(
-    /landing\.js\?v=aeo33/.test(index),
+    /landing\.js\?v=aeo34/.test(index),
     'index.html must bump landing.js cache for cream curtain mark-size lock'
   );
 });
