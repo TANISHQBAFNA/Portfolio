@@ -134,7 +134,6 @@ window.Cbx300Poster = (function () {
       head.appendChild(stamp);
     }
     var sheet = el('div', 'cbx-sheet');
-    sheet.appendChild(head);
 
     var row = el('div', 'cbx-poster__row');
     if (p.frames) row.appendChild(morph(p.frames));
@@ -143,8 +142,15 @@ window.Cbx300Poster = (function () {
     else if (p.src) row.appendChild(device(p.device, p.src, p.alt));
 
     var copy = el('div', 'cbx-poster__copy');
+    copy.appendChild(head);
     if (p.worry) copy.appendChild(el('p', 'cbx-poster__worry', p.worry));
-    if (p.lead) copy.appendChild(el('p', 'cbx-poster__lead', p.lead));
+    if (p.points && p.points.length) {
+      var points = el('ul', 'cbx-points');
+      p.points.forEach(function (line) {
+        points.appendChild(el('li', '', line));
+      });
+      copy.appendChild(points);
+    } else if (p.lead) copy.appendChild(el('p', 'cbx-poster__lead', p.lead));
     if (p.does) copy.appendChild(el('p', 'cbx-poster__does', p.does));
     if (p.why) {
       var why = el('p', 'cbx-why');
@@ -195,7 +201,11 @@ window.Cbx300Case = (function () {
       kicker: '01 Freelancer',
       ask: 'Year one. Just her.',
       worry: 'Did the client pay yet?',
-      sub: 'Between client sites, Aisha checks her phone in the cab. No finance team\u2014just her, a laptop, and invoices that decide next week\u2019s cash.',
+      points: [
+        'She checks her phone between client sites.',
+        'No finance team. Just her and a laptop.',
+        'Invoices decide next week\u2019s cash.'
+      ],
       hook: 'Then the work doubles. She makes her first hire.',
       scene: true
     },
@@ -206,7 +216,11 @@ window.Cbx300Case = (function () {
       kicker: '02 Shop of two',
       ask: 'Two desks. One payroll.',
       worry: 'Can I afford her salary this month?',
-      sub: 'Hiring Lina changes the weight of the balance. A number that includes borrowed credit isn\u2019t comfort\u2014it\u2019s a trap.',
+      points: [
+        'Hiring Lina changes the weight of the balance.',
+        'Borrowed credit in that number is a trap.',
+        'Salary has to come from money that is hers.'
+      ],
       hook: 'A year later, two people become eight.',
       scene: true
     },
@@ -217,7 +231,11 @@ window.Cbx300Case = (function () {
       kicker: '03 Mid-size',
       ask: 'Eight people. One bottleneck.',
       worry: 'Who\u2019s waiting on me today?',
-      sub: 'Vendors, payroll, and team requests hit from every channel. Growth shouldn\u2019t turn the founder into a full-time approver.',
+      points: [
+        'Vendors, payroll, and requests hit every channel.',
+        'Growth should not make her a full-time approver.',
+        'The same bank stays with her at every jump.'
+      ],
       hook: 'Most banks force a migration at every jump. Here is how Lisa Charlie answers each moment in place.',
       scene: true
     }
@@ -282,7 +300,7 @@ window.Cbx300Case = (function () {
         kicker: beat.kicker,
         ask: beat.ask,
         worry: beat.worry,
-        lead: beat.sub,
+        points: beat.points,
         hook: beat.hook,
         scene: beat.scene,
         alt: beat.label,
@@ -387,13 +405,18 @@ window.Cbx300Case = (function () {
     var was = before && before.getAttribute('data-cbx-story');
     if (!motion.scene) return;
     if (!story) {
-      motion.scene.classList.remove('is-on');
+      motion.scene.classList.remove('is-on', 'is-rise');
       return;
     }
     var slot = slide.querySelector('.cbx-scene-slot');
     var hold = story && was && dir;
     if (!hold && slot) pinBox(motion.scene, dir && !was ? restingBox(slot, motion.deck, dir) : boxOf(slot, motion.deck));
     motion.scene.classList.add('is-on');
+    motion.scene.classList.remove('is-rise');
+    if (dir) {
+      void motion.scene.offsetWidth;
+      motion.scene.classList.add('is-rise');
+    }
     paintStage(story, !!(dir && was && was !== story));
   }
 
@@ -462,6 +485,8 @@ window.Cbx300Case = (function () {
     frame.classList.toggle('is-pan', pan);
     frame.classList.toggle('is-sheet', fit === 'sheet');
     if (pan) {
+      live.style.clipPath = '';
+      live.style.transition = '';
       live.src = src;
       live.classList.add('is-front');
       next.classList.remove('is-front', 'is-enter');
@@ -478,17 +503,23 @@ window.Cbx300Case = (function () {
     next.src = src;
     next.classList.remove('is-front');
     next.classList.add('is-enter');
-    next.style.transform = dir > 0 ? 'translate3d(100%,0,0)' : 'translate3d(-100%,0,0)';
+    next.style.transform = '';
+    live.style.transform = '';
+    next.style.clipPath = 'inset(100% 0 0 0)';
     void next.offsetWidth;
     window.requestAnimationFrame(function () {
-      next.style.transform = 'translate3d(0,0,0)';
-      live.style.transform = dir > 0 ? 'translate3d(-100%,0,0)' : 'translate3d(100%,0,0)';
+      next.style.transition = 'clip-path 450ms cubic-bezier(0.22, 0.8, 0.24, 1)';
+      live.style.transition = 'clip-path 450ms cubic-bezier(0.22, 0.8, 0.24, 1)';
+      next.style.clipPath = 'inset(0% 0 0 0)';
+      live.style.clipPath = 'inset(0 0 100% 0)';
       window.setTimeout(function () {
         live.classList.remove('is-front');
-        live.style.transform = '';
+        live.style.clipPath = '';
+        live.style.transition = '';
         next.classList.remove('is-enter');
         next.classList.add('is-front');
-        next.style.transform = '';
+        next.style.clipPath = '';
+        next.style.transition = '';
       }, 460);
     });
   }
@@ -718,15 +749,32 @@ window.Cbx300Case = (function () {
       else if (key === 'Home') { event.preventDefault(); if (!motion.lock) { motion.lock = true; show(0, -1); window.setTimeout(function () { motion.lock = false; }, 420); } }
       else if (key === 'End') { event.preventDefault(); if (!motion.lock) { motion.lock = true; show((motion.slides.length || 1) - 1, 1); window.setTimeout(function () { motion.lock = false; }, 420); } }
     };
+    motion.wheelAt = 0;
+    motion.wheelDelta = 0;
+    motion.wheelDir = 0;
+    motion.wheelLockUntil = 0;
     motion.onWheel = function (event) {
       if (!motion.deck) return;
       var dx = event.deltaX;
       var dy = event.deltaY;
+      if (event.deltaMode === 1) { dx *= 16; dy *= 16; }
+      else if (event.deltaMode === 2) { dx *= window.innerWidth; dy *= window.innerHeight; }
       var delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
-      if (event.deltaMode === 1) delta *= 16;
-      if (Math.abs(delta) < 28) return;
+      if (Math.abs(delta) < 6) return;
       event.preventDefault();
-      step(delta > 0 ? 1 : -1);
+      var now = Date.now();
+      var dir = delta > 0 ? 1 : -1;
+      var gap = now - (motion.wheelAt || 0);
+      var mag = Math.abs(delta);
+      var spike = mag > (motion.wheelDelta || 0) * 1.6 && mag > 24;
+      var reverse = motion.wheelDir && dir !== motion.wheelDir;
+      var fresh = gap >= 140 || spike || reverse;
+      motion.wheelAt = now;
+      motion.wheelDelta = mag;
+      motion.wheelDir = dir;
+      if (!fresh || now < (motion.wheelLockUntil || 0)) return;
+      motion.wheelLockUntil = now + 650;
+      step(dir);
     };
     motion.touchX = null;
     motion.onTouchStart = function (event) {

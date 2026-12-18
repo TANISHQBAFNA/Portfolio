@@ -45,11 +45,11 @@ function check(name, fn) {
 check('cache busters', function () {
   ['index.html', 'index-multiverse.html'].forEach(function (file) {
     var html = file === 'index.html' ? index : mvIndex;
-    assert.ok(html.indexOf('cbx300-case.css?v=s70') !== -1, file);
-    assert.ok(html.indexOf('cbx300-case.js?v=s70') !== -1, file);
-    assert.ok(html.indexOf('cbx300-answers.js?v=s70') !== -1, file);
-    assert.ok(html.indexOf('cbx300-finish.js?v=s70') !== -1, file);
-    assert.ok(html.indexOf('cbx300-case-multiverse.css?v=mv36') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case.css?v=s71') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case.js?v=s71') !== -1, file);
+    assert.ok(html.indexOf('cbx300-answers.js?v=s71') !== -1, file);
+    assert.ok(html.indexOf('cbx300-finish.js?v=s71') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case-multiverse.css?v=mv37') !== -1, file);
   });
   assert.ok(index.indexOf('landing.js?v=aeo35') !== -1);
   assert.ok(index.indexOf('landing-multiverse.js?v=mv22') !== -1);

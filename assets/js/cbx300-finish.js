@@ -25,8 +25,6 @@ window.Cbx300Finish = (function () {
     }
   ];
 
-  var LEAD = 'As Aisha’s business grows, the home screen does not get busier. The same layout keeps her money first, then the people she pays, then the bills that repeat. New tools appear as she needs them, in the places she already looks.';
-
   var TRUST = [
     {
       worry: 'Who has access?',
@@ -84,17 +82,17 @@ window.Cbx300Finish = (function () {
   var TRUST_BEATS = [
     {
       heading: 'Know who holds the keys.',
-      copy: 'Before handing off payments, Aisha needs certainty. Active Users and Pending Approval show everyone in the account and their exact role.',
+      points: ['Active Users and Pending Approval.', 'Everyone in the account, with their role.', 'Certainty before she hands off a payment.'],
       hook: 'Adding a new teammate shouldn\u2019t require a ticket to IT.'
     },
     {
       heading: 'Invite in one flow. Scope from day one.',
-      copy: 'Aisha sets role, group, and sign-in method in a single form\u2014each hire gets only what their job needs.',
+      points: ['Role, group, and sign-in in one form.', 'Each hire gets only what the job needs.', 'No ticket to add someone.'],
       hook: 'Trust is easier when the downside is capped.'
     },
     {
       heading: 'Delegate the routine. Cap the mistake.',
-      copy: 'Daily and per-payment limits let the team pay routine bills without waking Aisha\u2014while keeping big money behind her approval.',
+      points: ['A limit per day and per payment.', 'The team pays the routine bills.', 'Big money stays behind her approval.'],
       hook: 'Three years of growth. Three worries answered.'
     }
   ];
@@ -105,7 +103,11 @@ window.Cbx300Finish = (function () {
       section: '04',
       live: true,
       ask: 'Growth without clutter.',
-      lead: 'Most enterprise tools punish growth with a busier screen. Here, Aisha\u2019s home screen keeps the exact same bones\u2014Cashflow first, then Send Money for one-tap repeats, then multi-entity cards and My Task (Oliver Davis) right where her thumb already goes.',
+      points: [
+        'Cashflow stays first as the business grows.',
+        'Send Money makes a repeat payment one tap.',
+        'Multi-entity cards and My Task (Oliver Davis) sit where her thumb already goes.'
+      ],
       hook: GROW_HOOK,
       frames: STEPS.map(function (step) {
         return { src: IMG + step.src, alt: step.alt };
@@ -118,7 +120,7 @@ window.Cbx300Finish = (function () {
         section: i === 0 ? '05' : '',
         live: i === 0,
         ask: beat.heading,
-        lead: beat.copy,
+        points: beat.points,
         why: point.why,
         hook: beat.hook,
         device: 'phone',
