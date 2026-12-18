@@ -551,7 +551,7 @@
   whenSyneReady(function () {
     fitHeroType();
     var curtainEl = document.getElementById('curtain');
-    if (curtainEl) {
+    if (curtainEl && !html.classList.contains('is-study-page')) {
       curtainEl.classList.remove('is-skipped', 'is-done', 'is-fading');
       curtainEl.style.display = '';
       curtainEl.style.opacity = '';
@@ -663,9 +663,19 @@
         projects: projects,
         onOpen: function (index) {
           if (window.IntroV7 && window.IntroV7.kill) window.IntroV7.kill();
-          html.classList.remove('is-intro', 'is-intro-on');
+          html.classList.remove('is-intro', 'is-intro-on', 'is-curtain');
           var intro = document.getElementById('intro-v7');
           if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+          var curtain = document.getElementById('curtain');
+          if (window.gsap && window.gsap.killTweensOf && curtain) window.gsap.killTweensOf(curtain);
+          if (curtain) {
+            curtain.classList.remove('is-lifting', 'is-hitching', 'is-fading');
+            curtain.classList.add('is-done', 'is-skipped');
+            curtain.style.opacity = '0';
+            curtain.style.pointerEvents = 'none';
+            curtain.style.visibility = 'hidden';
+            curtain.style.display = 'none';
+          }
           slots.forEach(function (slot, i) {
             var link = slot.querySelector('[data-folder]');
             if (link) link.setAttribute('aria-expanded', i === index ? 'true' : 'false');

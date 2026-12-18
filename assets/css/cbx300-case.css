@@ -45,6 +45,13 @@ html.is-study-page .study[data-template="cbx300"] .study__mark {
   pointer-events: auto;
 }
 
+html.is-study-page .curtain.curtain--ink {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 html.is-study-page #intro-v7 {
   display: none !important;
   visibility: hidden !important;

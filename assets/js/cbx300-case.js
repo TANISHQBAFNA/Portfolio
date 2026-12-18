@@ -62,7 +62,16 @@ window.Cbx300Poster = (function () {
       top.appendChild(kick);
       var stamp = el('button', 'cbx-poster__stamp');
       stamp.type = 'button';
-      stamp.addEventListener('mousedown', function (event) { event.preventDefault(); });
+      function holdScroll(event) {
+        event.preventDefault();
+        var x = window.scrollX;
+        var y = window.scrollY;
+        requestAnimationFrame(function () {
+          if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
+        });
+      }
+      stamp.addEventListener('pointerdown', holdScroll);
+      stamp.addEventListener('mousedown', holdScroll);
       stamp.appendChild(el('i'));
       stamp.appendChild(el('span', '', 'Timeline ' + p.timeline + ' · tap to shift'));
       top.appendChild(stamp);
@@ -124,6 +133,8 @@ window.Cbx300Case = (function () {
       var stamp = event.target.closest && event.target.closest('.cbx-poster__stamp');
       if (stamp && world.contains(stamp)) {
         event.preventDefault();
+        var x = window.scrollX;
+        var y = window.scrollY;
         var poster = stamp.closest('.cbx-poster');
         var on = poster.classList.toggle('is-shift');
         poster.classList.remove('is-glitch');
@@ -132,6 +143,10 @@ window.Cbx300Case = (function () {
         var label = stamp.querySelector('span');
         var timeline = (poster.querySelector('.cbx-poster__kicker span') || {}).textContent || '';
         if (label) label.textContent = timeline + ' · ' + (on ? 'shift back' : 'tap to shift');
+        if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
+        requestAnimationFrame(function () {
+          if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
+        });
         return;
       }
       var next = event.target.closest && event.target.closest('[data-cbx-next]');

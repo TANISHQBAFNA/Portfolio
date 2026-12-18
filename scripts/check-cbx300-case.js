@@ -45,15 +45,15 @@ function check(name, fn) {
 check('cache busters', function () {
   ['index.html', 'index-multiverse.html'].forEach(function (file) {
     var html = file === 'index.html' ? index : mvIndex;
-    assert.ok(html.indexOf('cbx300-case.css?v=s61') !== -1, file);
-    assert.ok(html.indexOf('cbx300-case.js?v=s61') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case.css?v=s62') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case.js?v=s62') !== -1, file);
     assert.ok(html.indexOf('cbx300-answers.js?v=s60') !== -1, file);
     assert.ok(html.indexOf('cbx300-finish.js?v=s60') !== -1, file);
     assert.ok(html.indexOf('cbx300-case-multiverse.css?v=mv31') !== -1, file);
   });
   assert.ok(index.indexOf('landing.js?v=aeo35') !== -1);
-  assert.ok(index.indexOf('landing-multiverse.js?v=mv18') !== -1);
-  assert.ok(mvIndex.indexOf('landing-multiverse.js?v=mv18') !== -1);
+  assert.ok(index.indexOf('landing-multiverse.js?v=mv19') !== -1);
+  assert.ok(mvIndex.indexOf('landing-multiverse.js?v=mv19') !== -1);
 });
 
 check('no pin, scrub, or wheel hijack', function () {

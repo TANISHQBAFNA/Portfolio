@@ -887,9 +887,22 @@
     markSeen();
   });
 
+  function hideCurtain() {
+    var curtain = document.getElementById('curtain');
+    if (window.gsap && window.gsap.killTweensOf && curtain) window.gsap.killTweensOf(curtain);
+    if (!curtain) return;
+    curtain.classList.remove('is-lifting', 'is-hitching', 'is-fading');
+    curtain.classList.add('is-done', 'is-skipped');
+    curtain.style.opacity = '0';
+    curtain.style.pointerEvents = 'none';
+    curtain.style.visibility = 'hidden';
+    curtain.style.display = 'none';
+  }
+
   function haltIntro() {
     ended = true;
-    document.documentElement.classList.remove('is-intro', 'is-intro-on');
+    hideCurtain();
+    document.documentElement.classList.remove('is-intro', 'is-intro-on', 'is-curtain');
     if (host.parentNode) host.parentNode.removeChild(host);
   }
 
