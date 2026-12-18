@@ -27,7 +27,7 @@ window.MsockCase = (function () {
       recipe: 'cover',
       pin: true,
       layout: 'cover',
-      captions: ['Multi Dimensional Intelligence Layer under Gemini. Generated screens sit on one system.']
+      captions: ['Generated study. Same cash and approval grammar as the live system.']
     },
     {
       id: 'scatter',
@@ -146,7 +146,8 @@ window.MsockCase = (function () {
         'Ideation — the job, not the vibe.',
         'Construction — generate against the capture.',
         'Validation — drift against the live grammar.',
-        'Release — a person still signs.'
+        'Release — a person still signs.',
+        'Job, capture, generate, sign, ship. The method travels with the work.'
       ],
       ask: 'What did this produce?'
     },
@@ -164,7 +165,7 @@ window.MsockCase = (function () {
         'The Multiverse study is generated output. Lisa Charlie remains a demo brand.'
       ],
       next: [
-        'Drop real sme-gemini frames into this film.',
+        'Swap these study screens for the live sme-gemini export when it lands.',
         'Measure drift between generated screens and the live system.',
         'Keep human gates. Do not let BUILD skip validation.',
         'Reuse the same capture for CHANGE, not only for new screens.'
@@ -244,6 +245,65 @@ window.MsockCase = (function () {
     return el('span', 'film-ui-band' + (mods ? ' ' + mods : ''));
   }
 
+  function uiCard(title, note) {
+    var card = el('div', 'film-ui-card');
+    if (title) card.appendChild(el('strong', '', title));
+    if (note) card.appendChild(el('span', '', note));
+    card.appendChild(uiBand('film-ui-band--lg'));
+    card.appendChild(uiBand());
+    return card;
+  }
+
+  function payRow(name, state, bad) {
+    var row = el('div', 'film-ui-line' + (bad ? ' is-bad' : ''));
+    row.appendChild(el('strong', '', name));
+    row.appendChild(el('span', '', state));
+    return row;
+  }
+
+  function generatedDash() {
+    var wrap = el('div', 'film-gen');
+    var hero = el('div', 'film-ui-hero');
+    hero.appendChild(el('p', 'film-ui-kicker', 'Company cash'));
+    hero.appendChild(el('strong', 'film-gen__sum', 'Spendable leads'));
+    hero.appendChild(uiBand('film-ui-band--teal'));
+    wrap.appendChild(hero);
+    var row = el('div', 'film-ui-row');
+    row.appendChild(uiCard('Spendable', 'What you can pay today'));
+    row.appendChild(uiCard('Approvals', 'Waiting on you'));
+    wrap.appendChild(row);
+    return wrap;
+  }
+
+  function generatedQueue() {
+    var wrap = el('div', 'film-gen');
+    wrap.appendChild(el('p', 'film-ui-kicker', 'Approvals'));
+    wrap.appendChild(el('strong', '', 'Approve (3)'));
+    var list = el('div', 'film-ui-stack');
+    list.appendChild(payRow('Vendor payout', 'Ready'));
+    list.appendChild(payRow('Salary file', 'Ready'));
+    list.appendChild(payRow('Tax payment', 'Ready'));
+    wrap.appendChild(list);
+    return wrap;
+  }
+
+  function inventedDash() {
+    var wrap = el('div', 'film-gen film-gen--invented');
+    wrap.appendChild(el('p', 'film-gen__hello', 'Welcome back'));
+    wrap.appendChild(el('p', 'film-gen__sub', 'Your all-in-one workspace'));
+    var row = el('div', 'film-ui-row film-ui-row--three');
+    ['Insights', 'Boost', 'Explore'].forEach(function (label) {
+      var card = el('div', 'film-ui-card');
+      card.appendChild(el('strong', '', label));
+      card.appendChild(el('span', '', 'Learn more'));
+      row.appendChild(card);
+    });
+    wrap.appendChild(row);
+    var cta = el('p', 'film-gen__cta', 'Get started');
+    wrap.appendChild(cta);
+    return wrap;
+  }
+
   function shot(id, inner) {
     var figure = el('figure', 'film-shot');
     figure.setAttribute('data-shot', id);
@@ -261,30 +321,17 @@ window.MsockCase = (function () {
     bar.appendChild(el('span', 'film-device__dot'));
     bar.appendChild(el('span', 'film-device__url', 'sme-gemini / index-multiverse'));
     var body = el('div', 'film-device__body');
-    body.appendChild(el('p', 'film-ui-kicker', 'Generated study'));
-    body.appendChild(uiBand('film-ui-band--teal'));
-    body.appendChild(uiBand('film-ui-band--lg'));
-    var row = el('div', 'film-ui-row');
-    ['Tokens', 'Journeys', 'Gates'].forEach(function (label) {
-      var card = el('div', 'film-ui-card');
-      card.appendChild(el('strong', '', label));
-      card.appendChild(uiBand());
-      row.appendChild(card);
-    });
-    body.appendChild(row);
+    body.appendChild(generatedDash());
     web.appendChild(bar);
     web.appendChild(body);
-    web.appendChild(paperNote('Generated Multiverse frame later'));
+    web.appendChild(paperNote('Generated study. Not a live bank.'));
     var phone = el('div', 'film-device film-device--phone film-paper');
     var pchrome = el('div', 'film-device__phone-bar');
     pchrome.appendChild(el('span', 'film-device__pill'));
     var pbody = el('div', 'film-device__body');
-    pbody.appendChild(el('p', 'film-ui-kicker', 'Same grammar'));
-    pbody.appendChild(uiBand('film-ui-band--teal'));
-    pbody.appendChild(uiBand());
+    pbody.appendChild(generatedQueue());
     phone.appendChild(pchrome);
     phone.appendChild(pbody);
-    phone.appendChild(paperNote('Phone study later'));
     board.appendChild(web);
     board.appendChild(phone);
     return board;
@@ -387,20 +434,15 @@ window.MsockCase = (function () {
   function promptPair() {
     var pair = el('div', 'film-pair');
     var blank = el('figure');
-    var a = el('div', 'film-screen film-paper');
-    a.appendChild(el('p', 'film-ui-kicker', 'Prompt only'));
-    a.appendChild(el('p', 'film-ui-empty', 'Invented layout'));
-    a.appendChild(paperNote('No capture behind it'));
+    var a = el('div', 'film-screen film-paper film-screen--invented');
+    a.appendChild(inventedDash());
     blank.appendChild(a);
-    blank.appendChild(el('figcaption', '', 'Without the layer'));
+    blank.appendChild(el('figcaption', '', 'Prompt only — invented layout'));
     var on = el('figure');
     var b = el('div', 'film-screen film-paper');
-    b.appendChild(el('p', 'film-ui-kicker', 'On the layer'));
-    b.appendChild(uiBand('film-ui-band--teal'));
-    b.appendChild(uiBand('film-ui-band--lg'));
-    b.appendChild(paperNote('sme-gemini Multiverse'));
+    b.appendChild(generatedDash());
     on.appendChild(b);
-    on.appendChild(el('figcaption', '', 'With the capture'));
+    on.appendChild(el('figcaption', '', 'On the layer — same grammar as the bank'));
     pair.appendChild(blank);
     pair.appendChild(on);
     return pair;
@@ -419,12 +461,44 @@ window.MsockCase = (function () {
     return board;
   }
 
+  function pipelineBoard() {
+    var board = el('div', 'film-board film-pipe');
+    [
+      { n: '01', name: 'Job', note: 'A screen is needed' },
+      { n: '02', name: 'Capture', note: 'The layer answers' },
+      { n: '03', name: 'Generate', note: 'Gemini draws' },
+      { n: '04', name: 'Sign', note: 'Design checks drift' },
+      { n: '05', name: 'Ship', note: 'A person still says yes' }
+    ].forEach(function (step, i) {
+      var card = el('article', 'film-pipe__step film-paper');
+      card.setAttribute('data-focus', 'p' + i);
+      card.appendChild(el('span', 'film-stage-card__num', step.n));
+      card.appendChild(el('strong', '', step.name));
+      card.appendChild(el('p', '', step.note));
+      board.appendChild(card);
+    });
+    return board;
+  }
+
   function contactSheet() {
-    var sheet = el('div', 'film-sheet');
-    for (var i = 0; i < 12; i += 1) {
-      sheet.appendChild(el('i', ''));
-    }
-    sheet.appendChild(paperNote('Generated frames later'));
+    var sheet = el('div', 'film-sheet film-sheet--gen');
+    [
+      { label: 'Cash', amount: 'Spendable' },
+      { label: 'Queue', amount: 'Approve (3)' },
+      { label: 'Pay', amount: 'Vendor payout' },
+      { label: 'Empty', amount: 'Nothing waiting' },
+      { label: 'Review', amount: 'Sign off' },
+      { label: 'Code', amount: 'Tokens live' },
+      { label: 'Done', amount: 'Released' },
+      { label: 'Phone', amount: 'Same grammar' }
+    ].forEach(function (item, i) {
+      var tile = el('article', 'film-mini film-paper');
+      tile.setAttribute('data-focus', item.label.toLowerCase());
+      tile.appendChild(el('p', 'film-ui-kicker', item.label));
+      tile.appendChild(el('strong', '', item.amount));
+      tile.appendChild(uiBand(i % 2 === 0 ? 'film-ui-band--teal' : ''));
+      sheet.appendChild(tile);
+    });
     return sheet;
   }
 
@@ -497,6 +571,7 @@ window.MsockCase = (function () {
         break;
       case 'govern':
         stack.appendChild(shot('govern', governBoard()));
+        stack.appendChild(shot('pipe', pipelineBoard()));
         break;
       case 'scale':
         stack.appendChild(shot('sheet', contactSheet()));

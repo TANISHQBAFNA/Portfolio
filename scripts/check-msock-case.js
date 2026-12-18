@@ -118,5 +118,15 @@ check('css exists and does not add glitch', function () {
   assert.ok(!/@keyframes\s+.*glitch/i.test(css), 'glitch keyframes in msock css');
 });
 
+check('generated proof boards, not grey tiles', function () {
+  assert.ok(pages.indexOf('Spendable leads') !== -1, 'cover missing spendable cash');
+  assert.ok(pages.indexOf('Approve (3)') !== -1, 'phone missing approval queue');
+  assert.ok(pages.indexOf('Welcome back') !== -1, 'missing invented prompt-only screen');
+  assert.ok(pages.indexOf('function pipelineBoard') !== -1, 'missing job-capture-generate pipeline');
+  assert.ok(pages.indexOf('Generated frames later') === -1, 'grey contact-sheet note still on film');
+  var ai = data.split("title: 'Agentic AI Workflow Design'")[1] || '';
+  assert.ok(ai.indexOf('[Where this sat') === -1, 'dummy slides still in AI workflow project-data');
+});
+
 console.log(passed + ' passed, ' + failed + ' failed');
 if (failed) process.exit(1);

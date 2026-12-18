@@ -39,4 +39,4 @@
 Six chapters carry Finding → Choice. Cover has none. Close is a finding. Ruled-out only on scatter and BUILD.
 
 ### Honest next
-Real sme-gemini frames in the film. Measure drift. Do not skip validation.
+Swap study screens for the live sme-gemini export. Measure drift. Do not skip validation.

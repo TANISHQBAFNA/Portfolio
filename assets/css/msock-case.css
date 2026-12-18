@@ -147,7 +147,8 @@
 
 .film-zone,
 .film-machine,
-.film-gate {
+.film-gate,
+.film-pipe__step {
   padding: 14px 16px;
 }
 
@@ -166,12 +167,95 @@
   font-size: 0.72rem;
 }
 
+.film-gen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+}
+
+.film-gen__sum {
+  font-family: "Syne", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+}
+
+.film-gen__hello {
+  margin: 4px 0 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.film-gen__sub,
+.film-gen__cta {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--film-faint);
+}
+
+.film-gen__cta {
+  margin-top: auto;
+  padding: 8px 12px;
+  border-radius: 99px;
+  background: var(--film-paper-3);
+  color: var(--film-ink);
+}
+
+.film-gen--invented .film-ui-card {
+  text-align: center;
+  justify-content: center;
+}
+
+.film-ui-row--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.film-screen--invented {
+  background: var(--film-paper-2);
+}
+
+.film-pipe {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  align-content: center;
+  padding: 8px;
+}
+
+.film-pipe__step {
+  padding: 14px 12px;
+  min-height: 120px;
+}
+
+.film-sheet--gen {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.film-mini {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-end;
+  min-height: 0;
+}
+
 @media (max-width: 960px) {
   .film-blast__zones,
   .film-machines,
   .film-govern,
   .film-scatter,
-  .film-graph__map {
+  .film-graph__map,
+  .film-pipe,
+  .film-sheet--gen,
+  .film-ui-row--three {
     grid-template-columns: 1fr;
   }
 

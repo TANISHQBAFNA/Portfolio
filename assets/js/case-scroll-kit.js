@@ -28,8 +28,8 @@ window.CaseScrollKit = (function () {
     sock: 3.4,
     graph: 2.9,
     blast: 2.85,
-    machines: 2.7,
-    govern: 3.1
+    machines: 3.05,
+    govern: 3.55
   };
 
   function reduceQuery() {
@@ -118,7 +118,7 @@ window.CaseScrollKit = (function () {
   function resetPage(page) {
     pinStage(page, false);
     page.classList.remove('is-static');
-    qq(page, '[data-film-stage], [data-film-hold], .film-board, [data-focus], [data-shot], [data-caption], [data-film-ask], [data-film-decision], [data-film-ruled], [data-film-track], .film-sheet, .film-sheet i, .film-action, .film-ladder, .film-ladder__world, .film-ladder__row, .film-ladder__fill, .film-cell, .film-grid__head, .film-balance, .film-job__screen, .film-device, .film-ui-band, .film-empty article, .film-step, .film-chip, .film-layer, .film-node, .film-edge, .film-ring, .film-zone, .film-machine, .film-gate, .film-link').forEach(function (el) {
+    qq(page, '[data-film-stage], [data-film-hold], .film-board, [data-focus], [data-shot], [data-caption], [data-film-ask], [data-film-decision], [data-film-ruled], [data-film-track], .film-sheet, .film-sheet i, .film-mini, .film-action, .film-ladder, .film-ladder__world, .film-ladder__row, .film-ladder__fill, .film-cell, .film-grid__head, .film-balance, .film-job__screen, .film-device, .film-ui-band, .film-empty article, .film-step, .film-chip, .film-layer, .film-node, .film-edge, .film-ring, .film-zone, .film-machine, .film-gate, .film-pipe__step, .film-link').forEach(function (el) {
       window.gsap.set(el, { clearProps: CLEAR });
     });
   }
@@ -636,7 +636,7 @@ window.CaseScrollKit = (function () {
 
   function bindFinding(page, tl) {
     var sheet = q(page, '.film-sheet');
-    var tiles = qq(page, '.film-sheet i');
+    var tiles = qq(page, '.film-sheet i, .film-mini');
     var caps = captions(page);
     if (caps.length) setCaption(caps, 0);
     if (!sheet) return;
@@ -874,7 +874,23 @@ window.CaseScrollKit = (function () {
     var tBack = t0 + gates.length * 0.62;
     tl.to(gates, { scale: 1, y: 0, duration: 0.4 }, tBack);
     captionAt(tl, caps, 0, tBack);
-    askAt(tl, page, tBack + 0.2);
+
+    var shotEls = shots(page);
+    var steps = qq(page, '.film-pipe__step');
+    if (shotEls.length > 1) {
+      window.gsap.set(shotEls[0], { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0%)' });
+      cropIn(tl, shotEls[0], shotEls[1], tBack + 0.35);
+      if (steps.length) {
+        window.gsap.set(steps, { scale: 0.86, y: 20, transformOrigin: '50% 80%' });
+        steps.forEach(function (step, i) {
+          tl.to(step, { scale: 1, y: 0, duration: 0.28 }, tBack + 0.55 + i * 0.12);
+        });
+      }
+      captionAt(tl, caps, Math.min(4, caps.length - 1), tBack + 0.4);
+      askAt(tl, page, tBack + 1.1);
+    } else {
+      askAt(tl, page, tBack + 0.2);
+    }
   }
 
   function recipeFor(name) {
