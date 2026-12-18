@@ -466,11 +466,13 @@ window.PORTFOLIO_PROJECTS = [
   {
     index: '05',
     title: 'Agentic AI Workflow Design',
+    studyTemplate: 'msock',
     tone: 'sage',
-    tools: ['Figma', 'n8n', 'Claude'],
-    category: 'Research & Automation · October + AIDLC',
-    blurb: 'Teaching software to do the repetitive parts of design work. No screens to show.',
-    detail: 'Research and automation work on agentic AI workflows with October and AIDLC. This is a systems and process piece rather than a screen-design project, so there is no interface work to show. Replace this paragraph with the framing you prefer.',
+    tools: ['MSOCK', 'Gemini', 'Figma'],
+    category: 'Research & Automation · MSOCK + AIDLC',
+    hook: 'AI can draw a screen. It cannot know which screen is allowed.',
+    blurb: 'A unified design system, encoded in MSOCK, so Gemini draws on one grammar.',
+    detail: 'AI can generate a screen. It cannot know which screen is allowed. I used MSOCK to turn the design system into connected knowledge, then generated from that capture — the sme-gemini Multiverse study is that output.',
     slides: [
       {
         title: "Context",
@@ -562,11 +564,11 @@ window.PORTFOLIO_PROJECTS = [
     ],
     year: 'Ongoing',
     role: 'Design Technologist',
-    scope: 'Research + automation · no screen designs',
+    scope: 'MSOCK knowledge layer + Gemini generation',
     href: '#',
     cover: 'assets/img/covers/cover-03.svg',
-    coverTag: 'Research · Automation',
-    status: 'placeholder'
+    coverTag: 'MSOCK · Design system',
+    status: 'live'
   }
 
   /* ── Older case studies that already exist on the site, ready to paste in ──

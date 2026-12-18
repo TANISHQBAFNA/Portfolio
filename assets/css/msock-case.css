@@ -1,0 +1,188 @@
+/* MSOCK AI-workflow film boards.
+   Tokens and chrome live on .study[data-template="msock"] in cbx300-case.css. */
+
+.film-beat[data-recipe="sock"] .film-viz,
+.film-beat[data-recipe="sock"] .film-shot-stack,
+.film-beat[data-recipe="sock"] .film-board,
+.film-beat[data-recipe="sock"] .film-shot,
+.film-beat[data-recipe="scatter"] .film-viz,
+.film-beat[data-recipe="scatter"] .film-shot-stack,
+.film-beat[data-recipe="blast"] .film-viz,
+.film-beat[data-recipe="blast"] .film-shot-stack,
+.film-beat[data-recipe="blast"] .film-board {
+  overflow: visible;
+}
+
+.film-scatter,
+.film-sock,
+.film-graph,
+.film-blast,
+.film-machines,
+.film-govern {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding: 8px;
+}
+
+.film-scatter {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 280px;
+}
+
+.film-chip {
+  padding: 14px 16px;
+  min-height: 72px;
+}
+
+.film-chip strong {
+  display: block;
+  font-family: "Syne", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+.film-chip p,
+.film-layer p,
+.film-node p,
+.film-zone p,
+.film-machine p,
+.film-gate p {
+  margin: 6px 0 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: var(--film-muted);
+}
+
+.film-chip--hub {
+  grid-column: 1 / -1;
+  background: var(--film-paper-2);
+  border-color: var(--film-teal);
+}
+
+.film-sock__world {
+  position: relative;
+  min-height: 280px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.film-layer {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  padding: 16px 18px;
+  transform-style: preserve-3d;
+}
+
+.film-layer:nth-child(1) { top: 0; }
+.film-layer:nth-child(2) { top: 32px; }
+.film-layer:nth-child(3) { top: 64px; }
+.film-layer:nth-child(4) { top: 96px; }
+.film-layer:nth-child(5) { top: 128px; }
+.film-layer:nth-child(6) { top: 160px; }
+.film-layer:nth-child(7) { top: 192px; }
+
+.film-graph__map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.film-node {
+  padding: 16px 18px;
+  min-height: 96px;
+}
+
+.film-node small {
+  display: block;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--film-teal);
+}
+
+.film-graph__note {
+  margin: 4px 0 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--film-faint);
+}
+
+.film-blast {
+  position: relative;
+  place-items: center;
+  min-height: 300px;
+}
+
+.film-blast .film-chip--hub {
+  position: relative;
+  z-index: 3;
+  grid-column: auto;
+  text-align: center;
+  min-width: 8.5rem;
+}
+
+.film-ring {
+  position: absolute;
+  inset: 18%;
+  border: 1px solid var(--film-teal);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.film-ring--2 { inset: 10%; opacity: 0.22; }
+.film-ring--3 { inset: 2%; opacity: 0.12; }
+
+.film-blast__zones {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.film-zone,
+.film-machine,
+.film-gate {
+  padding: 14px 16px;
+}
+
+.film-machines,
+.film-govern {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.film-machine[data-focus="build"],
+.film-gate:last-child {
+  border-color: rgba(0, 160, 160, 0.45);
+}
+
+.film-msock-cover .film-device__url {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 960px) {
+  .film-blast__zones,
+  .film-machines,
+  .film-govern,
+  .film-scatter,
+  .film-graph__map {
+    grid-template-columns: 1fr;
+  }
+
+  .film-layer {
+    position: relative;
+    left: 0;
+    right: 0;
+    top: auto !important;
+  }
+
+  .film-sock__world {
+    min-height: 0;
+  }
+}

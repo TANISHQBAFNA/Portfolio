@@ -23,7 +23,13 @@ window.CaseScrollKit = (function () {
     money: 2.6,
     verbs: 2.8,
     ending: 3.15,
-    finding: 2.0
+    finding: 2.0,
+    scatter: 2.8,
+    sock: 3.4,
+    graph: 2.9,
+    blast: 2.85,
+    machines: 2.7,
+    govern: 3.1
   };
 
   function reduceQuery() {
@@ -112,7 +118,7 @@ window.CaseScrollKit = (function () {
   function resetPage(page) {
     pinStage(page, false);
     page.classList.remove('is-static');
-    qq(page, '[data-film-stage], [data-film-hold], .film-board, [data-focus], [data-shot], [data-caption], [data-film-ask], [data-film-decision], [data-film-ruled], [data-film-track], .film-sheet, .film-sheet i, .film-action, .film-ladder, .film-ladder__world, .film-ladder__row, .film-ladder__fill, .film-cell, .film-grid__head, .film-balance, .film-job__screen, .film-device, .film-ui-band, .film-empty article, .film-step').forEach(function (el) {
+    qq(page, '[data-film-stage], [data-film-hold], .film-board, [data-focus], [data-shot], [data-caption], [data-film-ask], [data-film-decision], [data-film-ruled], [data-film-track], .film-sheet, .film-sheet i, .film-action, .film-ladder, .film-ladder__world, .film-ladder__row, .film-ladder__fill, .film-cell, .film-grid__head, .film-balance, .film-job__screen, .film-device, .film-ui-band, .film-empty article, .film-step, .film-chip, .film-layer, .film-node, .film-edge, .film-ring, .film-zone, .film-machine, .film-gate, .film-link').forEach(function (el) {
       window.gsap.set(el, { clearProps: CLEAR });
     });
   }
@@ -124,7 +130,7 @@ window.CaseScrollKit = (function () {
       qq(page, '[data-caption], [data-film-ask], [data-film-decision], [data-film-ruled]').forEach(function (cap) {
         window.gsap.set(cap, { autoAlpha: 1, y: 0, clearProps: 'visibility' });
       });
-      qq(page, '[data-focus], [data-shot], .film-board, [data-film-track], .film-sheet, .film-sheet i, .film-cell, .film-device, .film-empty article, .film-step, .film-ladder__row, .film-ladder__world, .film-ladder__fill').forEach(function (el) {
+      qq(page, '[data-focus], [data-shot], .film-board, [data-film-track], .film-sheet, .film-sheet i, .film-cell, .film-device, .film-empty article, .film-step, .film-ladder__row, .film-ladder__world, .film-ladder__fill, .film-chip, .film-layer, .film-node, .film-ring, .film-zone, .film-machine, .film-gate').forEach(function (el) {
         window.gsap.set(el, {
           autoAlpha: 1, scale: 1, scaleX: 1, scaleY: 1,
           x: 0, y: 0, z: 0, rotationX: 0, rotationY: 0,
@@ -645,6 +651,232 @@ window.CaseScrollKit = (function () {
     captionAt(tl, caps, 0, 1.15);
   }
 
+  function bindScatter(page, tl) {
+    var t0 = leadDecision(tl, page);
+    var chips = qq(page, '.film-chip');
+    var hub = q(page, '[data-focus="hub"]');
+    var caps = captions(page);
+    var ask = askEl(page);
+    var ruled = q(page, '[data-film-ruled]');
+    if (caps.length) setCaption(caps, 0);
+    if (ask) window.gsap.set(ask, { autoAlpha: 0, y: 8 });
+
+    chips.forEach(function (el, i) {
+      var side = i % 2 === 0 ? -1 : 1;
+      window.gsap.set(el, {
+        x: side * (72 + i * 18),
+        y: (i - 2) * 36,
+        rotation: side * (8 + i),
+        scale: 0.82,
+        transformOrigin: '50% 50%'
+      });
+    });
+    chips.forEach(function (el, i) {
+      tl.to(el, {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scale: 1,
+        duration: 0.45
+      }, t0 + i * 0.12);
+    });
+    captionAt(tl, caps, Math.min(1, caps.length - 1), t0 + 0.2);
+
+    if (hub) {
+      window.gsap.set(hub, { scale: 0.7, y: 24, transformOrigin: '50% 50%' });
+      tl.to(hub, { scale: 1.08, y: -6, duration: 0.5 }, t0 + 1.05);
+      tl.to(chips, { scale: 0.92, y: 8, duration: 0.4 }, t0 + 1.05);
+      tl.to(hub, { scale: 1, y: 0, duration: 0.28 }, t0 + 1.55);
+      captionAt(tl, caps, Math.min(2, caps.length - 1), t0 + 1.1);
+    }
+    if (ruled) tl.to(ruled, { autoAlpha: 1, y: 0, duration: 0.35 }, t0 + 1.4);
+    askAt(tl, page, t0 + 1.7);
+  }
+
+  function bindSock(page, tl) {
+    var t0 = leadDecision(tl, page);
+    var layers = qq(page, '.film-layer');
+    var world = q(page, '[data-sock-world]');
+    var caps = captions(page);
+    var ask = askEl(page);
+    var n = layers.length;
+    if (caps.length) setCaption(caps, 0);
+    if (ask) window.gsap.set(ask, { autoAlpha: 0, y: 8 });
+    if (world) window.gsap.set(world, { perspective: 1400, transformStyle: 'preserve-3d' });
+
+    function pose(i, focus) {
+      var d = i - focus;
+      var abs = d < 0 ? -d : d;
+      return {
+        y: d * 42,
+        z: d === 0 ? 80 : -abs * 90,
+        scale: abs === 0 ? 1.08 : Math.max(0.78, 0.96 - abs * 0.08),
+        autoAlpha: abs === 0 ? 1 : abs === 1 ? 0.78 : 0.32
+      };
+    }
+
+    layers.forEach(function (el, i) {
+      var p = pose(i, 0);
+      window.gsap.set(el, p);
+    });
+
+    layers.forEach(function (el, focus) {
+      var at = t0 + focus * 0.55;
+      layers.forEach(function (layer, i) {
+        var p = pose(i, focus);
+        tl.set(layer, { zIndex: i === focus ? 24 : 12 - Math.abs(i - focus) }, at);
+        tl.to(layer, {
+          y: p.y,
+          z: p.z,
+          scale: p.scale,
+          autoAlpha: p.autoAlpha,
+          duration: 0.48
+        }, at);
+      });
+      captionAt(tl, caps, Math.min(focus, caps.length - 1), at);
+    });
+    askAt(tl, page, t0 + n * 0.55);
+  }
+
+  function bindGraph(page, tl) {
+    var t0 = leadDecision(tl, page);
+    var nodes = qq(page, '.film-node');
+    var shotEls = shots(page);
+    var caps = captions(page);
+    var ask = askEl(page);
+    if (caps.length) setCaption(caps, 0);
+    if (ask) window.gsap.set(ask, { autoAlpha: 0, y: 8 });
+
+    window.gsap.set(nodes, { scale: 0.7, y: 22, transformOrigin: '50% 50%' });
+    nodes.forEach(function (el, i) {
+      tl.to(el, { scale: 1, y: 0, duration: 0.32 }, t0 + i * 0.1);
+    });
+    captionAt(tl, caps, Math.min(1, caps.length - 1), t0);
+
+    var tFocus = t0 + 0.85;
+    nodes.forEach(function (el, i) {
+      var on = el.getAttribute('data-focus') === 'journey';
+      tl.to(el, {
+        scale: on ? 1.16 : 0.88,
+        y: on ? -10 : 8,
+        duration: 0.4
+      }, tFocus);
+    });
+    captionAt(tl, caps, Math.min(2, caps.length - 1), tFocus);
+
+    if (shotEls.length > 1) {
+      window.gsap.set(shotEls[0], { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0%)' });
+      cropIn(tl, shotEls[0], shotEls[1], tFocus + 0.7);
+      captionAt(tl, caps, Math.min(3, caps.length - 1), tFocus + 0.8);
+      askAt(tl, page, tFocus + 1.25);
+    } else {
+      askAt(tl, page, tFocus + 0.6);
+    }
+  }
+
+  function bindBlast(page, tl) {
+    var t0 = leadDecision(tl, page);
+    var change = q(page, '[data-focus="change"]');
+    var rings = qq(page, '.film-ring');
+    var zones = qq(page, '.film-zone');
+    var caps = captions(page);
+    var ask = askEl(page);
+    if (caps.length) setCaption(caps, 0);
+    if (ask) window.gsap.set(ask, { autoAlpha: 0, y: 8 });
+
+    if (change) {
+      window.gsap.set(change, { scale: 0.84, transformOrigin: '50% 50%' });
+      tl.to(change, { scale: 1.12, duration: 0.45 }, t0);
+      tl.to(change, { scale: 1, duration: 0.22 }, t0 + 0.45);
+    }
+    rings.forEach(function (el, i) {
+      window.gsap.set(el, { scale: 0.2, transformOrigin: '50% 50%' });
+      tl.to(el, { scale: 1, duration: 0.5 }, t0 + 0.2 + i * 0.18);
+    });
+    captionAt(tl, caps, Math.min(1, caps.length - 1), t0 + 0.25);
+
+    zones.forEach(function (el, i) {
+      var at = t0 + 1.05 + i * 0.55;
+      zones.forEach(function (zone, j) {
+        var on = i === j;
+        tl.to(zone, {
+          scale: on ? 1.08 : 0.92,
+          y: on ? -8 : 6,
+          duration: 0.4
+        }, at);
+      });
+      captionAt(tl, caps, Math.min(i + 1, caps.length - 1), at);
+    });
+    askAt(tl, page, t0 + 1.05 + zones.length * 0.55);
+  }
+
+  function bindMachines(page, tl) {
+    var t0 = leadDecision(tl, page);
+    var items = qq(page, '.film-machine');
+    var shotEls = shots(page);
+    var caps = captions(page);
+    var ask = askEl(page);
+    var ruled = q(page, '[data-film-ruled]');
+    if (caps.length) setCaption(caps, 0);
+    if (ask) window.gsap.set(ask, { autoAlpha: 0, y: 8 });
+
+    window.gsap.set(items, { scale: 0.8, y: 36, transformOrigin: '50% 80%' });
+    items.forEach(function (el, i) {
+      tl.to(el, { scale: 1, y: 0, duration: 0.36 }, t0 + i * 0.12);
+    });
+    captionAt(tl, caps, Math.min(1, caps.length - 1), t0 + 0.15);
+
+    var build = q(page, '[data-focus="build"]');
+    var tBuild = t0 + 0.85;
+    items.forEach(function (el) {
+      var on = el === build;
+      tl.to(el, {
+        scale: on ? 1.16 : 0.86,
+        y: on ? -14 : 12,
+        duration: 0.5
+      }, tBuild);
+    });
+    captionAt(tl, caps, Math.min(2, caps.length - 1), tBuild);
+
+    if (shotEls.length > 1) {
+      window.gsap.set(shotEls[0], { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0%)' });
+      wipeSplit(tl, shotEls[0], shotEls[1], tBuild + 0.7);
+      captionAt(tl, caps, Math.min(3, caps.length - 1), tBuild + 0.75);
+      if (ruled) tl.to(ruled, { autoAlpha: 1, y: 0, duration: 0.35 }, tBuild + 1.05);
+      askAt(tl, page, tBuild + 1.3);
+    } else {
+      askAt(tl, page, tBuild + 0.7);
+    }
+  }
+
+  function bindGovern(page, tl) {
+    var t0 = leadDecision(tl, page);
+    var gates = qq(page, '.film-gate');
+    var caps = captions(page);
+    var ask = askEl(page);
+    if (caps.length) setCaption(caps, 0);
+    if (ask) window.gsap.set(ask, { autoAlpha: 0, y: 8 });
+
+    window.gsap.set(gates, { scale: 0.88, y: 28, transformOrigin: '50% 70%' });
+    gates.forEach(function (el, i) {
+      var at = t0 + i * 0.62;
+      gates.forEach(function (gate, j) {
+        var on = i === j;
+        var passed = j < i;
+        tl.to(gate, {
+          scale: on ? 1.12 : passed ? 1 : 0.88,
+          y: on ? -10 : passed ? 0 : 18,
+          duration: 0.4
+        }, at);
+      });
+      captionAt(tl, caps, Math.min(i, caps.length - 1), at);
+    });
+    var tBack = t0 + gates.length * 0.62;
+    tl.to(gates, { scale: 1, y: 0, duration: 0.4 }, tBack);
+    captionAt(tl, caps, 0, tBack);
+    askAt(tl, page, tBack + 0.2);
+  }
+
   function recipeFor(name) {
     switch (name) {
       case 'cover':
@@ -663,8 +895,25 @@ window.CaseScrollKit = (function () {
         return bindEnding;
       case 'finding':
         return bindFinding;
-      default:
+      case 'scatter':
+        return bindScatter;
+      case 'sock':
+        return bindSock;
+      case 'graph':
+        return bindGraph;
+      case 'blast':
+        return bindBlast;
+      case 'machines':
+        return bindMachines;
+      case 'govern':
+        return bindGovern;
+      default: {
+        var unknown = name;
+        if (typeof console !== 'undefined' && console.warn) {
+          console.warn('Unknown film recipe, using ends:', unknown);
+        }
         return bindEnds;
+      }
     }
   }
 

@@ -25,9 +25,10 @@
     {
       re: /agentic|workflow/i,
       cardTitle: 'AI workflow',
-      cardCaption: 'AI · Banking · Surfaces that explain themselves',
+      cardCaption: 'MSOCK · Design system · Generated screens on one grammar',
       cardImage: 'assets/img/work/cin-work-helix.png',
-      tone: 'cream'
+      tone: 'cream',
+      studyTemplate: 'msock'
     },
     {
       re: /plootus/i,
