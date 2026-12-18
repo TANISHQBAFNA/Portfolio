@@ -305,17 +305,22 @@
     tweenBento(1, true);
   }
 
+  function pinWorkGrid() {
+    var work = document.getElementById('work');
+    if (!work) return;
+    var y = Math.round(work.getBoundingClientRect().top + window.scrollY);
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+    tweenBento(1, true);
+  }
+
   function unlockHomeScroll() {
-    if (!isDesktop()) {
-      var work = document.getElementById('work');
-      if (work) window.scrollTo(0, work.getBoundingClientRect().top + window.scrollY);
-      return;
-    }
-    enableHomeScroll();
-    if (html.classList.contains('is-home-scroll')) {
-      window.scrollTo(0, riseMax());
-      tweenBento(1, true);
-    }
+    pullLock = true;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    pinWorkGrid();
+    [80, 400, 900, 1600, 2400, 3200].forEach(function (ms) {
+      window.setTimeout(pinWorkGrid, ms);
+    });
+    window.setTimeout(function () { pullLock = false; }, 3600);
   }
 
   function systemDark() {

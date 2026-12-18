@@ -80,56 +80,72 @@ window.Cbx300Finish = (function () {
     return band;
   }
 
+  var GROW_HOOK = 'The last step of growing up isn\u2019t approving faster\u2014it\u2019s letting go safely.';
+  var TRUST_BEATS = [
+    {
+      heading: 'Know who holds the keys.',
+      copy: 'Before handing off payments, Aisha needs certainty. Active Users and Pending Approval show everyone in the account and their exact role.',
+      hook: 'Adding a new teammate shouldn\u2019t require a ticket to IT.'
+    },
+    {
+      heading: 'Invite in one flow. Scope from day one.',
+      copy: 'Aisha sets role, group, and sign-in method in a single form\u2014each hire gets only what their job needs.',
+      hook: 'Trust is easier when the downside is capped.'
+    },
+    {
+      heading: 'Delegate the routine. Cap the mistake.',
+      copy: 'Daily and per-payment limits let the team pay routine bills without waking Aisha\u2014while keeping big money behind her approval.',
+      hook: 'Three years of growth. Three worries answered.'
+    }
+  ];
+
   function build(world) {
     if (!world) return;
-    STEPS.forEach(function (step, i) {
-      add(world, {
-        section: i === 0 ? '04' : '',
-        live: i === 0,
-        kicker: '04 · The app grows with her',
-        ask: i === 0 ? 'Her business got bigger. The app kept up.' : step.cap,
-        lead: i === 0 ? LEAD : '',
-        does: i === 0 ? step.cap : '',
-        device: 'phone',
-        src: IMG + step.src,
-        alt: step.alt,
-        stamp: true,
-        mark: 'The app grows with her'
-      });
+    add(world, {
+      section: '04',
+      live: true,
+      ask: 'Growth without clutter.',
+      lead: 'Most enterprise tools punish growth with a busier screen. Here, Aisha\u2019s home screen keeps the exact same bones\u2014Cashflow first, then Send Money for one-tap repeats, then multi-entity cards and My Task (Oliver Davis) right where her thumb already goes.',
+      hook: GROW_HOOK,
+      frames: STEPS.map(function (step) {
+        return { src: IMG + step.src, alt: step.alt };
+      }),
+      mark: 'Growth without clutter.'
     });
     TRUST.forEach(function (point, i) {
+      var beat = TRUST_BEATS[i];
       add(world, {
         section: i === 0 ? '05' : '',
         live: i === 0,
-        kicker: i === 0 ? '05 · Trust and team' : '05 · Who is on my team?',
-        ask: i === 0 ? 'Who is on my team?' : point.worry,
-        does: i === 0 ? point.worry + ' ' + point.does : point.does,
+        ask: beat.heading,
+        lead: beat.copy,
         why: point.why,
+        hook: beat.hook,
         device: 'phone',
         src: point.src,
         alt: point.alt,
+        chain: 'trust',
+        motion: 'push',
         stamp: true,
-        mark: 'Trust and team'
+        mark: beat.heading
       });
     });
-    QS.forEach(function (item, i) {
-      add(world, {
-        section: i === 0 ? '06' : '',
-        live: i === 0,
-        kicker: '06 · Her business got bigger',
-        ask: i === 0 ? 'Her business got bigger. Her worries got smaller.' : item.q,
-        does: item.q + ' ' + item.a,
-        device: 'phone',
-        src: IMG + item.src,
-        alt: item.alt,
-        stamp: true,
-        mark: 'Her worries got smaller'
-      });
+    add(world, {
+      section: '06',
+      live: true,
+      ask: 'One bank. Three chapters. Zero migrations.',
+      answers: [
+        { num: '01 Freelancer', text: 'Earnings sits under her balance.' },
+        { num: '02 Shop of two', text: 'She can see what is really hers, and a payment can repeat monthly.' },
+        { num: '03 Mid-size', text: 'One list, one slide.' }
+      ],
+      mark: 'Three chapters'
     });
-    world.appendChild(endCard());
-    var end = world.lastElementChild;
-    var prev = end && end.previousElementSibling;
-    if (prev && !prev.classList.contains('is-band')) end.classList.add('is-band');
+    var end = endCard();
+    end.classList.add('is-band');
+    var sub = el('p', 'cbx-poster__lead', 'AI \u00b7 Sales \u00b7 Agents that call, dashboards that read.');
+    end.insertBefore(sub, end.querySelector('button'));
+    world.appendChild(end);
   }
 
   function bind() {

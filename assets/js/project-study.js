@@ -787,8 +787,7 @@ window.ProjectStudy = (function () {
     function bindCbx300() {
       var world = root.querySelector('[data-world="cbx300"]');
       if (!world) return;
-      var live = world.querySelectorAll('[data-cbx-live]');
-      setTotal(live.length || (caseMount && caseMount.pageCount ? caseMount.pageCount() : 2));
+      setTotal(caseMount && caseMount.pageCount ? caseMount.pageCount() : 19);
       setStep(0);
       html.classList.add('is-study-page');
       window.scrollTo(0, 0);

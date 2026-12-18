@@ -266,16 +266,16 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must bump iris-motion-multiverse.js cache to mv13'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv20/.test(index),
-    'index.html must bump landing-multiverse.js cache to mv20'
+    /landing-multiverse\.js\?v=mv22/.test(index),
+    'index.html must bump landing-multiverse.js cache to mv22'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv20/.test(mvIndex),
-    'index-multiverse.html must bump landing-multiverse.js cache to mv20'
+    /landing-multiverse\.js\?v=mv22/.test(mvIndex),
+    'index-multiverse.html must bump landing-multiverse.js cache to mv22'
   );
   assert.ok(
-    /project-study\.js\?v=s47/.test(index),
-    'index.html must bump project-study.js cache to s47'
+    /project-study\.js\?v=s48/.test(index),
+    'index.html must bump project-study.js cache to s48'
   );
   assert.ok(
     /landing\.css\?v=aeo36/.test(index),
