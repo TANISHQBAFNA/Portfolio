@@ -3200,6 +3200,9 @@ html.is-multiverse .multiverse-tab {
   display: none;
 }
 html.is-multiverse .home-tab {
+  display: none !important;
+}
+html.is-multiverse .home-tab--unused {
   position: relative;
   right: auto;
   bottom: auto;

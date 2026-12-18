@@ -41,12 +41,12 @@ check('wires MSOCK film into ProjectStudy + both landings', function () {
   assert.ok(study.indexOf("template === 'msock'") !== -1, 'project-study missing msock bind');
   assert.ok(study.indexOf('MsockCase.mount') !== -1, 'does not mount MsockCase');
   assert.ok(study.indexOf("bindFilmWorld(template)") !== -1, 'missing shared film binder');
-  assert.ok(landing.indexOf("studyTemplate: 'msock'") !== -1, 'cream landing missing msock template');
+  assert.ok(landing.indexOf("studyTemplate: 'msock'") !== -1, 'landing.js missing msock template');
   assert.ok(mvLanding.indexOf("studyTemplate: 'msock'") !== -1, 'multiverse landing missing msock template');
   assert.ok(index.indexOf('data-world="msock"') !== -1, 'index.html missing msock world');
-  assert.ok(mvIndex.indexOf('data-world="msock"') !== -1, 'index-multiverse.html missing msock world');
   assert.ok(index.indexOf('msock-case.css') !== -1, 'index missing msock css');
-  assert.ok(mvIndex.indexOf('msock-case.js') !== -1, 'multiverse missing msock js');
+  assert.ok(index.indexOf('msock-case.js') !== -1, 'index missing msock js');
+  assert.ok(/location\.replace\(\s*['"]\.\//.test(mvIndex), 'index-multiverse.html must redirect to the main landing');
   assert.ok(data.indexOf("studyTemplate: 'msock'") !== -1, 'project-data missing msock template');
 });
 
@@ -108,8 +108,15 @@ check('Decision layer on six chapters, not cover or scale', function () {
 check('brief locks the story', function () {
   assert.ok(brief.indexOf('He did not invent the platform') !== -1, 'brief missing used-not-invented lock');
   assert.ok(brief.indexOf('sme-gemini') !== -1, 'brief missing sme-gemini');
-  assert.ok(brief.indexOf('No glitch theatre') !== -1, 'brief missing calm-film lock');
+  assert.ok(/no glitch theatre/i.test(brief), 'brief missing calm-film lock');
   assert.ok(brief.indexOf('Never print MSOCK') !== -1, 'brief missing name lock');
+});
+
+check('lives on the one Multiverse landing, light and dark', function () {
+  assert.ok(/classList\.add\(\s*['"]is-multiverse['"]\s*\)/.test(index), 'index must boot Multiverse');
+  assert.ok(!/is-light-home/.test(index), 'index must not keep a cream home world');
+  assert.ok(/data-theme-toggle/.test(index), 'missing light/dark toggle');
+  assert.ok(css.indexOf('html.is-multiverse.is-dark') !== -1 || /html\.is-multiverse\.is-dark/.test(read('assets/css/cbx300-case.css')), 'film missing Multiverse dark tokens');
 });
 
 check('css exists and does not add glitch', function () {

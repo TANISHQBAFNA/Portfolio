@@ -2,7 +2,7 @@
  * AI workflow film — Multi Dimensional Intelligence Layer under Gemini.
  * User-facing name is never MSOCK.
  * Story grammar from Echo/Chris: claim first, Finding → Choice, no invented results.
- * Experience grammar from Iris: Infoviz scroll, cream paper, transform not fade.
+ * Experience grammar from Iris: Infoviz scroll, Multiverse light/dark, transform not fade.
  * sme-gemini / index-multiverse.html is the generated study, not a live bank.
  */
 window.MsockCase = (function () {

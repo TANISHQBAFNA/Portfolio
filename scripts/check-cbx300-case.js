@@ -46,7 +46,7 @@ check('wires CBX300 film into existing ProjectStudy router', function () {
   assert.ok(study.indexOf('CaseScrollKit.bind') !== -1, 'does not bind shared kit');
   assert.ok(landing.indexOf("studyTemplate: 'cbx300'") !== -1, 'landing does not set studyTemplate');
   assert.ok(index.indexOf('data-world="cbx300"') !== -1, 'index.html missing cbx300 world');
-  assert.ok(mvIndex.indexOf('data-world="cbx300"') !== -1, 'index-multiverse.html missing cbx300 world');
+  assert.ok(/location\.replace\(\s*['"]\.\//.test(mvIndex), 'index-multiverse.html must redirect to the main landing');
   assert.ok(index.indexOf('cbx300-case.css') !== -1, 'index.html missing film css');
   assert.ok(index.indexOf('case-scroll-kit.js') !== -1, 'index.html missing scroll kit');
   assert.ok(index.indexOf('cbx300-case.js') !== -1, 'index.html missing case js');
@@ -214,7 +214,6 @@ check('redesign bar is the experience lock', function () {
 check('viewport is the film scroller; GSAP is local; Safari clip is gone', function () {
   assert.ok(index.indexOf('assets/vendor/gsap.min.js') !== -1, 'index missing local GSAP');
   assert.ok(index.indexOf('assets/vendor/ScrollTrigger.min.js') !== -1, 'index missing local ScrollTrigger');
-  assert.ok(mvIndex.indexOf('assets/vendor/gsap.min.js') !== -1, 'multiverse missing local GSAP');
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/gsap.min.js')), 'vendored gsap.min.js missing');
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/vendor/ScrollTrigger.min.js')), 'vendored ScrollTrigger.min.js missing');
   assert.ok(study.indexOf("scroller: null") !== -1, 'cbx300 must bind viewport scroller, not nested .study');
