@@ -1,6 +1,7 @@
 /**
- * CBX300 case study. Direction C posters. Normal document scroll.
- * One mockup per band. No pin, no scrub, no wheel capture.
+ * CBX300 case study. Story from the pinned study, laid out as normal scroll.
+ * One mockup per beat. No pin, no scrub, no wheel capture.
+ * Lisa Charlie stays the bank in the screens. Aisha is the story.
  */
 window.Cbx300Poster = (function () {
   function el(tag, className, text) {
@@ -12,6 +13,8 @@ window.Cbx300Poster = (function () {
 
   var band = 0;
 
+  function reset() { band = 0; }
+
   function device(kind, src, alt) {
     var mac = kind === 'desk' || kind === 'mac';
     var fig = el('figure', 'cbx-device is-' + (mac ? 'mac' : 'phone'));
@@ -22,11 +25,21 @@ window.Cbx300Poster = (function () {
     img.decoding = 'async';
     screen.appendChild(img);
     fig.appendChild(screen);
-    if (kind === 'phone') {
+    if (!mac) {
       var island = el('i', 'cbx-device__island');
       island.setAttribute('aria-hidden', 'true');
       fig.appendChild(island);
     }
+    return fig;
+  }
+
+  function illo(src, alt) {
+    var fig = el('figure', 'cbx-illo');
+    var img = el('img');
+    img.src = src;
+    img.alt = alt || '';
+    img.decoding = 'async';
+    fig.appendChild(img);
     return fig;
   }
 
@@ -45,21 +58,22 @@ window.Cbx300Poster = (function () {
 
   function make(p) {
     band += 1;
-    var node = el('section', 'cbx-poster' + (p.cover ? ' is-cover' : '') + (band % 2 ? '' : ' is-band'));
+    var node = el('section', 'cbx-poster' + (band % 2 ? '' : ' is-band'));
     if (p.section) node.setAttribute('data-cbx-section', p.section);
     if (p.live) node.setAttribute('data-cbx-live', '');
+    if (p.story) node.setAttribute('data-cbx-story', p.story);
     node.setAttribute('data-cbx-poster', '');
-    if (!p.cover) {
-      var mark = el('p', 'cbx-poster__mark');
-      mark.setAttribute('aria-hidden', 'true');
-      mark.appendChild(el('span', 'is-now', p.mark));
-      mark.appendChild(el('span', 'is-alt', 'Before this design'));
-      node.appendChild(mark);
-      var top = el('div', 'cbx-poster__top');
-      var kick = el('p', 'cbx-poster__kicker');
-      kick.appendChild(el('span', '', 'Timeline ' + p.timeline));
-      kick.appendChild(document.createTextNode(' · ' + p.stage));
-      top.appendChild(kick);
+
+    var mark = el('p', 'cbx-poster__mark');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.appendChild(el('span', 'is-now', p.mark || ''));
+    mark.appendChild(el('span', 'is-alt', 'Before this design'));
+    node.appendChild(mark);
+
+    var head = el('header', 'cbx-poster__head');
+    if (p.kicker) head.appendChild(el('p', 'cbx-poster__kicker', p.kicker));
+    head.appendChild(ask(p.ask, p.em));
+    if (p.stamp) {
       var stamp = el('button', 'cbx-poster__stamp');
       stamp.type = 'button';
       function holdScroll(event) {
@@ -73,28 +87,43 @@ window.Cbx300Poster = (function () {
       stamp.addEventListener('pointerdown', holdScroll);
       stamp.addEventListener('mousedown', holdScroll);
       stamp.appendChild(el('i'));
-      stamp.appendChild(el('span', '', 'Timeline ' + p.timeline + ' · tap to shift'));
-      top.appendChild(stamp);
-      node.appendChild(top);
-      node.appendChild(el('p', 'cbx-poster__coord', '25.2048° N · 55.2708° E'));
-      node.appendChild(device(p.device, p.src, p.alt));
-    } else {
-      var coverKick = el('p', 'cbx-poster__kicker');
-      coverKick.appendChild(el('span', '', 'CBX300'));
-      coverKick.appendChild(document.createTextNode(' · Lisa Charlie'));
-      node.appendChild(coverKick);
-      if (p.src) node.appendChild(device(p.device || 'phone', p.src, p.alt));
+      stamp.appendChild(el('span', '', 'tap to shift'));
+      head.appendChild(stamp);
     }
+    var sheet = el('div', 'cbx-sheet');
+    sheet.appendChild(head);
+
+    var row = el('div', 'cbx-poster__row');
+    if (p.illo) row.appendChild(illo(p.illo, p.alt));
+    else row.appendChild(device(p.device, p.src, p.alt));
+
     var copy = el('div', 'cbx-poster__copy');
-    copy.appendChild(ask(p.ask, p.em));
+    if (p.lead) copy.appendChild(el('p', 'cbx-poster__lead', p.lead));
     if (p.does) copy.appendChild(el('p', 'cbx-poster__does', p.does));
-    if (p.why) copy.appendChild(el('p', 'cbx-poster__why', p.why));
-    if (p.trade) copy.appendChild(el('p', 'cbx-poster__trade', p.trade));
-    node.appendChild(copy);
+    if (p.why) {
+      var why = el('p', 'cbx-why');
+      why.setAttribute('data-cbx-why', '');
+      why.appendChild(el('span', 'cbx-why__k', 'Why this design'));
+      why.appendChild(document.createTextNode(p.why));
+      copy.appendChild(why);
+    }
+    if (p.steps) {
+      var rail = el('ol', 'cbx-progress');
+      rail.setAttribute('aria-label', 'Aisha grows through three stages');
+      p.steps.forEach(function (step) {
+        rail.appendChild(el('li', step.on ? 'is-on' : '', step.num + ' ' + step.name));
+      });
+      copy.appendChild(rail);
+    }
+    if (p.stamp) copy.appendChild(el('p', 'cbx-poster__trade', ''));
+    row.appendChild(copy);
+    sheet.appendChild(row);
+    node.appendChild(sheet);
+    node.appendChild(el('p', 'cbx-poster__coord', '25.2048° N · 55.2708° E'));
     return node;
   }
 
-  return { make: make };
+  return { make: make, reset: reset };
 })();
 
 window.Cbx300Case = (function () {
@@ -102,12 +131,128 @@ window.Cbx300Case = (function () {
 
   var motion = { onScroll: null, onClick: null, world: null };
 
+  var BEATS = [
+    {
+      id: 'freelancer',
+      label: 'Freelancer',
+      num: '01',
+      kicker: 'Her worry, every morning',
+      ask: 'Did the client pay\u00a0yet?',
+      sub: 'Just her, a laptop, and money coming in.',
+      illo: 'assets/img/aisha-growth/illo-d2-1.svg'
+    },
+    {
+      id: 'sole',
+      label: 'Shop of two',
+      num: '02',
+      kicker: 'Her worry, once she hires',
+      ask: 'Can I afford her salary this month?',
+      sub: 'One hire, one shared account, and salary every month.',
+      illo: 'assets/img/aisha-growth/illo-d2-2.svg'
+    },
+    {
+      id: 'mid',
+      label: 'Mid-size',
+      num: '03',
+      kicker: 'Her worry, with a team',
+      ask: "Who's waiting on me today?",
+      sub: 'Eight people, and most of them need her yes.',
+      illo: 'assets/img/aisha-growth/illo-d2-3.svg'
+    }
+  ];
+
+  var FACTS = [
+    { lab: 'Role', text: 'Lead product designer, design system and end-to-end screens' },
+    { lab: 'When', text: 'Jan 2026 – present' },
+    { lab: 'Scope', text: 'Mobile and web, design system to delivery' }
+  ];
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
   function armGlitch() {}
 
   function paintHandoff() {}
 
   function syncCloseInk() {
     document.documentElement.classList.remove('is-cbx-close-light');
+  }
+
+  function buildCover() {
+    var section = el('section', 'cbx-cover');
+    section.setAttribute('data-cbx-section', '01');
+    section.setAttribute('data-cbx-live', '');
+    section.setAttribute('aria-labelledby', 'cbx-cover-heading');
+
+    var inner = el('div', 'cbx-cover__inner cbx-sheet');
+    var media = el('figure', 'cbx-cover__media');
+    var img = el('img');
+    img.src = 'assets/img/cbx300/header-mvdark.png';
+    img.srcset = 'assets/img/cbx300/header-mvdark.png 1x, assets/img/cbx300/header-mvdark@2x.png 2x';
+    img.alt = 'CBX300 on a laptop and a phone';
+    img.width = 1600;
+    img.height = 900;
+    media.appendChild(img);
+
+    var type = el('div', 'cbx-cover__type');
+    type.appendChild(el('p', 'cbx-poster__kicker', 'CBX300 · Lisa Charlie'));
+    var stages = el('ol', 'cbx-cover__stages');
+    BEATS.forEach(function (beat) {
+      var item = el('li', 'cbx-cover__stage');
+      item.appendChild(el('span', 'cbx-cover__stage-num', beat.num));
+      item.appendChild(el('span', 'cbx-cover__stage-name', beat.label));
+      stages.appendChild(item);
+    });
+    type.appendChild(stages);
+
+    var heading = el('h1', 'cbx-cover__heading');
+    heading.id = 'cbx-cover-heading';
+    heading.appendChild(el('span', 'cbx-cover__line cbx-cover__line--kicker', 'Banking that'));
+    heading.appendChild(el('span', 'cbx-cover__line cbx-cover__line--accent', 'Grows with'));
+    heading.appendChild(el('span', 'cbx-cover__line cbx-cover__line--word', 'the Business'));
+    type.appendChild(heading);
+
+    var facts = el('ul', 'cbx-cover__facts');
+    FACTS.forEach(function (fact) {
+      var item = el('li');
+      item.appendChild(el('b', '', fact.lab));
+      item.appendChild(el('span', '', fact.text));
+      facts.appendChild(item);
+    });
+    type.appendChild(facts);
+
+    inner.appendChild(media);
+    inner.appendChild(type);
+    section.appendChild(inner);
+    return section;
+  }
+
+  function buildStory() {
+    var frag = document.createDocumentFragment();
+    var steps = BEATS.map(function (beat) {
+      return { num: beat.num, name: beat.label };
+    });
+    BEATS.forEach(function (beat, i) {
+      frag.appendChild(window.Cbx300Poster.make({
+        section: i === 0 ? '02' : '',
+        live: i === 0,
+        story: beat.id,
+        kicker: '02 · ' + beat.kicker,
+        ask: beat.ask,
+        does: beat.sub,
+        illo: beat.illo,
+        alt: beat.label,
+        mark: beat.label,
+        steps: steps.map(function (step, n) {
+          return { num: step.num, name: step.name, on: n === i };
+        })
+      }));
+    });
+    return frag;
   }
 
   function spy(world, onStep) {
@@ -141,8 +286,7 @@ window.Cbx300Case = (function () {
         void poster.offsetWidth;
         poster.classList.add('is-glitch');
         var label = stamp.querySelector('span');
-        var timeline = (poster.querySelector('.cbx-poster__kicker span') || {}).textContent || '';
-        if (label) label.textContent = timeline + ' · ' + (on ? 'shift back' : 'tap to shift');
+        if (label) label.textContent = on ? 'shift back' : 'tap to shift';
         if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
         requestAnimationFrame(function () {
           if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
@@ -177,17 +321,9 @@ window.Cbx300Case = (function () {
     kill();
     world.innerHTML = '';
     world.classList.add('cbx-world');
-    world.appendChild(window.Cbx300Poster.make({
-      cover: true,
-      live: true,
-      section: '01',
-      device: 'phone',
-      src: 'assets/img/cbx300/s03-ch1-phone-home.png',
-      alt: 'Phone home, earnings under the balance',
-      ask: 'Banking that grows with the business.',
-      em: 'grows',
-      does: 'One product, from a freelancer’s first balance to a team that needs her yes.'
-    }));
+    window.Cbx300Poster.reset();
+    world.appendChild(buildCover());
+    world.appendChild(buildStory());
     if (window.Cbx300Answers && window.Cbx300Answers.build) {
       world.appendChild(window.Cbx300Answers.build());
     }

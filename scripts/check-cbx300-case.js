@@ -45,10 +45,10 @@ function check(name, fn) {
 check('cache busters', function () {
   ['index.html', 'index-multiverse.html'].forEach(function (file) {
     var html = file === 'index.html' ? index : mvIndex;
-    assert.ok(html.indexOf('cbx300-case.css?v=s63') !== -1, file);
-    assert.ok(html.indexOf('cbx300-case.js?v=s62') !== -1, file);
-    assert.ok(html.indexOf('cbx300-answers.js?v=s60') !== -1, file);
-    assert.ok(html.indexOf('cbx300-finish.js?v=s60') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case.css?v=s64') !== -1, file);
+    assert.ok(html.indexOf('cbx300-case.js?v=s64') !== -1, file);
+    assert.ok(html.indexOf('cbx300-answers.js?v=s64') !== -1, file);
+    assert.ok(html.indexOf('cbx300-finish.js?v=s64') !== -1, file);
     assert.ok(html.indexOf('cbx300-case-multiverse.css?v=mv31') !== -1, file);
   });
   assert.ok(index.indexOf('landing.js?v=aeo35') !== -1);
@@ -70,10 +70,10 @@ check('no pin, scrub, or wheel hijack', function () {
 check('one device per poster, phone and mac sizes', function () {
   assert.ok(answers.indexOf("hero:") === -1);
   assert.ok(finish.indexOf("hero:") === -1);
-  assert.ok(css.indexOf('min(56vh, 340px)') !== -1);
+  assert.ok(css.indexOf('min(540px, calc(100svh - 340px))') !== -1);
   assert.ok(css.indexOf('min(82vw, 310px)') !== -1);
-  assert.ok(css.indexOf('min(70vw, 920px)') !== -1);
-  assert.ok(css.indexOf('width: 94vw') !== -1);
+  assert.ok(css.indexOf('min(100%, 760px, calc((100svh - 340px) * 1.66))') !== -1);
+  assert.ok(css.indexOf('min(94vw, 560px)') !== -1);
   assert.ok(css.indexOf('drop-shadow(0 40px 80px rgba(0, 0, 0, 0.65))') !== -1);
   assert.ok(css.indexOf('drop-shadow(0 50px 90px rgba(0, 0, 0, 0.7))') !== -1);
   assert.ok(css.indexOf('top: -300px') === -1 && css.indexOf('top: -70px') === -1);
@@ -84,8 +84,9 @@ check('palette, type, watermark, stamp', function () {
   assert.ok(css.indexOf('#080a10') !== -1 && css.indexOf('#0e1018') !== -1);
   assert.ok(css.indexOf('#f3eee4') !== -1 && css.indexOf('#3de8f5') !== -1);
   assert.ok(css.indexOf('#1e1510') === -1 && css.indexOf('#2A1E17') === -1);
-  assert.ok(css.indexOf('clamp(38px, 5vw, 76px)') !== -1);
-  assert.ok(css.indexOf('clamp(34px, 9.5vw, 48px)') !== -1);
+  assert.ok(css.indexOf('clamp(28px, 3.1vw, 56px)') !== -1);
+  assert.ok(css.indexOf('clamp(28px, 6.4vw, 44px)') !== -1);
+  assert.ok(css.indexOf('min(1520px, 100%)') !== -1);
   assert.ok(css.indexOf('clamp(120px, 18vw, 280px)') !== -1);
   assert.ok(css.indexOf('opacity: 0.055') !== -1);
   assert.ok(css.indexOf('25.2048° N · 55.2708° E') !== -1 || pages.indexOf('25.2048° N · 55.2708° E') !== -1);
@@ -104,6 +105,26 @@ check('locked copy and names', function () {
   assert.ok(answers.indexOf('Al Futtaim Group LLC') !== -1);
   assert.ok(finish.indexOf('Oliver Davis') !== -1);
   assert.ok(pages.indexOf('Lisa Charlie') !== -1);
+  assert.ok(pages.indexOf('hero__') === -1);
+  assert.ok(css.indexOf('cbx-cover__line') !== -1);
+  assert.ok(pages.indexOf('Banking that') !== -1);
+  assert.ok(pages.indexOf('Grows with') !== -1);
+  assert.ok(pages.indexOf('Just her, a laptop, and money coming in.') !== -1);
+  assert.ok(pages.indexOf('One hire, one shared account, and salary every month.') !== -1);
+  assert.ok(pages.indexOf('Eight people, and most of them need her yes.') !== -1);
+  assert.ok(pages.indexOf('Shop of two') !== -1);
+  assert.ok(pages.indexOf('Why this design') !== -1);
+  assert.ok((answers.match(/why: '/g) || []).length === 9);
+  assert.ok((finish.match(/why: '/g) || []).length === 3);
+  assert.ok(answers.indexOf('How our bank answers her') !== -1);
+  assert.ok(answers.indexOf('Did the client pay') !== -1);
+  assert.ok(answers.indexOf('Can I afford her salary this month?') !== -1);
+  assert.ok(finish.indexOf('Her business got bigger. The app kept up.') !== -1);
+  assert.ok(finish.indexOf('Who is on my team?') !== -1);
+  assert.ok(finish.indexOf('Her business got bigger. Her worries got smaller.') !== -1);
+  assert.ok(pages.indexOf('header-mvdark.png') !== -1);
+  assert.ok(answers.indexOf("device: 'desk'") !== -1);
+  assert.ok(answers.indexOf("device: 'phone'") !== -1);
   assert.ok(answers.indexOf('s03-ch1-phone-home.png') !== -1);
   assert.ok(answers.indexOf('s03-ch1-web-dashboard.png') !== -1);
   assert.ok(answers.indexOf('s03-ch3-web-approve-payment.png') !== -1);
