@@ -102,6 +102,7 @@ window.Cbx300Poster = (function () {
     if (p.hook) node.setAttribute('data-cbx-hook', p.hook);
     if (p.chain) node.setAttribute('data-cbx-chain', p.chain);
     if (p.motion) node.setAttribute('data-cbx-motion', p.motion);
+    if (p.fit) node.setAttribute('data-cbx-fit', p.fit);
     var act = p.scene ? 'story' : p.frames ? 'spot' : p.chain === 'trust' ? 'trust' : p.answers ? 'close' : p.src ? 'work' : '';
     if (act) node.setAttribute('data-cbx-act', act);
     node.setAttribute('data-cbx-poster', '');
@@ -452,13 +453,14 @@ window.Cbx300Case = (function () {
     return frame;
   }
 
-  function paintRigScreen(frame, src, mode, dir) {
+  function paintRigScreen(frame, src, mode, dir, fit) {
     if (!frame) return;
     var imgs = frame.querySelectorAll('img');
     var live = imgs[0].classList.contains('is-front') || !imgs[1].classList.contains('is-front') ? imgs[0] : imgs[1];
     var next = live === imgs[0] ? imgs[1] : imgs[0];
     var pan = mode === 'pan-top' || mode === 'pan-down';
     frame.classList.toggle('is-pan', pan);
+    frame.classList.toggle('is-sheet', fit === 'sheet');
     if (pan) {
       live.src = src;
       live.classList.add('is-front');
@@ -512,7 +514,7 @@ window.Cbx300Case = (function () {
         : showRig(before);
       before.classList.add('is-rigged');
       slide.classList.add('is-rigged');
-      paintRigScreen(frame, (slide.querySelector('.cbx-device img') || {}).src || '', slide.getAttribute('data-cbx-motion'), dir);
+      paintRigScreen(frame, (slide.querySelector('.cbx-device img') || {}).src || '', slide.getAttribute('data-cbx-motion'), dir, slide.getAttribute('data-cbx-fit'));
       return;
     }
     motion.rig.classList.remove('is-on');
@@ -520,7 +522,7 @@ window.Cbx300Case = (function () {
     motion.rigTimer = window.setTimeout(function () {
       if ((motion.slides[motion.index] || {}).getAttribute && motion.slides[motion.index].getAttribute('data-cbx-chain') === chain) {
         var frame = showRig(slide);
-        paintRigScreen(frame, (slide.querySelector('.cbx-device img') || {}).src || '', slide.getAttribute('data-cbx-motion'), 0);
+        paintRigScreen(frame, (slide.querySelector('.cbx-device img') || {}).src || '', slide.getAttribute('data-cbx-motion'), 0, slide.getAttribute('data-cbx-fit'));
       }
     }, dir ? 480 : 0);
   }
@@ -623,7 +625,6 @@ window.Cbx300Case = (function () {
     if (motion.hook) {
       var line = slides[next].getAttribute('data-cbx-hook') || '';
       motion.hook.textContent = line;
-      motion.hook.hidden = !line;
     }
     if (enteringCurtain) {
       motion.deck.classList.remove('is-curtain');

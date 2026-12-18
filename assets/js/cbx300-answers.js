@@ -33,7 +33,7 @@ window.Cbx300Answers = (function () {
       pointers: [
         { heading: 'Never pay salary from an overdraft.', copy: 'Payday is three days away. Aisha checks Liquidity: her real usable cash (7,106,211.00 AED) is cleanly separated from her credit line.', hook: 'She knows what\u2019s hers today\u2014now she needs to know what unlocks before rent is due.', why: 'An overdraft looks like money but isn\'t hers. We split her own cash from her credit line, so salary never comes out of borrowed money by mistake.', shot: 'liq', device: 'phone', chain: 'shop', motion: 'pan-top' },
         { heading: 'Locked money gets a countdown.', copy: 'Fixed deposits don\u2019t help if she can\u2019t see when they clear. Right below her cash, Deposits show what frees up in 7 days and 30 days.', hook: 'She can cover Lina\u2019s salary. Now she never wants to repeat this math on the 28th again.', why: 'Payday is fixed; deposits are not. Showing when locked money frees up turns "can I?" into "when can I?".', shot: 'liq', device: 'phone', chain: 'shop', motion: 'pan-down' },
-        { heading: 'Set once. Never miss payday.', copy: 'Aisha sets Lina\u2019s transfer to Frequency: Monthly and closes the app. One less date to carry in her head.', hook: 'That worked for two people. Six hires later, the problem isn\u2019t one salary\u2014it\u2019s twenty requests a day.', why: 'Salary is the same every month. Setting it once removes a monthly chore and the risk of a missed payday.', shot: 'recur', device: 'phone', chain: 'shop', motion: 'push' }
+        { heading: 'Set once. Never miss payday.', copy: 'Aisha sets Lina\u2019s transfer to Frequency: Monthly and closes the app. One less date to carry in her head.', hook: 'That worked for two people. Six hires later, the problem isn\u2019t one salary\u2014it\u2019s twenty requests a day.', why: 'Salary is the same every month. Setting it once removes a monthly chore and the risk of a missed payday.', shot: 'recur', device: 'phone', chain: 'shop', motion: 'push', fit: 'sheet' }
       ]
     },
     {
@@ -83,6 +83,7 @@ window.Cbx300Answers = (function () {
           alt: shot.alt,
           chain: point.chain,
           motion: point.motion,
+          fit: point.fit,
           stamp: true,
           mark: point.heading
         });
