@@ -25,9 +25,10 @@
     {
       re: /agentic|workflow/i,
       cardTitle: 'AI workflow',
-      cardCaption: 'AI · Banking · Surfaces that explain themselves',
+      cardCaption: 'Intelligence layer · Design system · Generated screens on one grammar',
       cardImage: 'assets/img/work/cin-work-helix.png',
-      tone: 'cream'
+      tone: 'cream',
+      studyTemplate: 'msock'
     },
     {
       re: /plootus/i,
@@ -320,7 +321,20 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 
-  function applyTheme(dark) {
+  function readSavedTheme() {
+    try {
+      var saved = sessionStorage.getItem('tb-world-theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+    } catch (err) { /* ignore */ }
+    return systemDark();
+  }
+
+  function persistTheme(dark) {
+    try { sessionStorage.setItem('tb-world-theme', dark ? 'dark' : 'light'); } catch (err) { /* ignore */ }
+  }
+
+  function applyTheme(dark, persist) {
     html.classList.toggle('is-dark', !!dark);
     html.classList.toggle('is-print', !dark);
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -330,19 +344,23 @@
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
       btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
+    if (persist) persistTheme(dark);
   }
 
   function wireTheme() {
-    applyTheme(systemDark());
+    applyTheme(readSavedTheme(), false);
     var btn = document.querySelector('[data-theme-toggle]');
     if (btn) {
       btn.addEventListener('click', function () {
-        applyTheme(!html.classList.contains('is-dark'));
+        applyTheme(!html.classList.contains('is-dark'), true);
       });
     }
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     function onSystem(e) {
-      applyTheme(e.matches);
+      try {
+        if (sessionStorage.getItem('tb-world-theme')) return;
+      } catch (err) { /* ignore */ }
+      applyTheme(e.matches, false);
     }
     if (media.addEventListener) media.addEventListener('change', onSystem);
     else if (media.addListener) media.addListener(onSystem);

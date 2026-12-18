@@ -4,6 +4,7 @@
  *
  * Cut / Tunnel / Helix / Deck / Type — motion skins.
  * cbx300 — cream Infoviz scroll film (bank-calm, no glitch theatre).
+ * msock — AI workflow film on the same kit.
  */
 window.ProjectStudy = (function () {
   'use strict';
@@ -729,8 +730,8 @@ window.ProjectStudy = (function () {
       });
     }
 
-    function bindCbx300() {
-      var world = root.querySelector('[data-world="cbx300"]');
+    function bindFilmWorld(name) {
+      var world = root.querySelector('[data-world="' + name + '"]');
       if (!world || !window.CaseScrollKit) return;
       var beats = world.querySelectorAll('[data-film-beat]');
       setTotal(beats.length);
@@ -753,8 +754,8 @@ window.ProjectStudy = (function () {
     function bindMotion() {
       killMotion();
       syncHead();
-      if (template === 'cbx300') {
-        bindCbx300();
+      if (template === 'cbx300' || template === 'msock') {
+        bindFilmWorld(template);
         afterLayout(function () {
           if (window.ScrollTrigger) ScrollTrigger.refresh();
         });
@@ -1205,6 +1206,13 @@ window.ProjectStudy = (function () {
         var caseWorld = root.querySelector('[data-world="cbx300"]');
         var caseBeats = caseWorld ? caseWorld.querySelectorAll('[data-film-beat]') : [];
         setTotal(caseBeats.length);
+        setStep(0);
+      }
+      if (template === 'msock' && window.MsockCase) {
+        caseMount = window.MsockCase.mount(root.querySelector('[data-world="msock"]'), project);
+        var msockWorld = root.querySelector('[data-world="msock"]');
+        var msockBeats = msockWorld ? msockWorld.querySelectorAll('[data-film-beat]') : [];
+        setTotal(msockBeats.length);
         setStep(0);
       }
       root.scrollTop = 0;

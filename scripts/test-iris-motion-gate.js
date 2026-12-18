@@ -170,27 +170,15 @@ function htmlScriptSrcTags(html) {
   return html.match(/^\s*<script\s+src=["'][^"']+["'][^>]*>/gm) || [];
 }
 
-check('index.html loads Multiverse motion only when is-multiverse', function () {
+check('index.html always loads Multiverse motion and landing', function () {
   var tags = htmlScriptSrcTags(INDEX);
   assert.ok(
-    tags.every(function (tag) { return !/iris-motion-multiverse\.js/.test(tag); }),
-    'iris-motion-multiverse.js still loads unconditionally'
+    tags.some(function (tag) { return /iris-motion-multiverse\.js/.test(tag); }),
+    'index.html missing iris-motion-multiverse.js'
   );
   assert.ok(
-    /is-multiverse[\s\S]{0,400}iris-motion-multiverse\.js/.test(INDEX),
-    'index.html does not load iris-motion-multiverse.js behind is-multiverse'
-  );
-});
-
-check('index.html loads Multiverse landing only when is-multiverse', function () {
-  var tags = htmlScriptSrcTags(INDEX);
-  assert.ok(
-    tags.every(function (tag) { return !/landing-multiverse\.js/.test(tag); }),
-    'landing-multiverse.js still loads unconditionally'
-  );
-  assert.ok(
-    /is-multiverse[\s\S]{0,400}landing-multiverse\.js/.test(INDEX),
-    'index.html does not load landing-multiverse.js behind is-multiverse'
+    tags.some(function (tag) { return /landing-multiverse\.js/.test(tag); }),
+    'index.html missing landing-multiverse.js'
   );
 });
 

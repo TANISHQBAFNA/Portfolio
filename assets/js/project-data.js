@@ -466,107 +466,43 @@ window.PORTFOLIO_PROJECTS = [
   {
     index: '05',
     title: 'Agentic AI Workflow Design',
+    studyTemplate: 'msock',
     tone: 'sage',
-    tools: ['Figma', 'n8n', 'Claude'],
-    category: 'Research & Automation · October + AIDLC',
-    blurb: 'Teaching software to do the repetitive parts of design work. No screens to show.',
-    detail: 'Research and automation work on agentic AI workflows with October and AIDLC. This is a systems and process piece rather than a screen-design project, so there is no interface work to show. Replace this paragraph with the framing you prefer.',
+    tools: ['Intelligence layer', 'Gemini', 'Figma'],
+    category: 'Research & Automation · Intelligence layer + AIDLC',
+    hook: 'AI can draw a screen. It cannot know which screen is allowed.',
+    blurb: 'A unified design system, encoded in a Multi Dimensional Intelligence Layer, so Gemini draws on one grammar.',
+    detail: 'AI can generate a screen. It cannot know which screen is allowed. I used a Multi Dimensional Intelligence Layer to turn the design system into connected knowledge, then generated from that capture — the sme-gemini Multiverse study is that output.',
     slides: [
       {
-        title: "Context",
-        headline: "Repetitive design work, and whether *software could take it*",
-        body: "[Where this sat - company, product, moment. Who asked for it and why. What existed before you started.]",
+        title: 'The problem',
+        type: 'statement',
+        headline: 'AI can draw a screen. It cannot know which screen is *allowed*',
+        body: 'Gemini can paint a dashboard in a pass. Without the live grammar underneath, the next pass invents a different one.'
       },
       {
-        title: "The problem",
-        type: "statement",
-        headline: "The same work, done by hand, every time",
-        body: "[What was broken, in one plain line. Who it hurt and how often. Why the obvious fix would not work.]",
-        images: [
-          { src: "assets/img/slides/slide-01.svg", alt: "", caption: "Where it broke, marked up" },
-          { src: "assets/img/slides/slide-02.svg", alt: "", caption: "The path that failed, drawn as steps" }
-        ],
+        title: 'Capture',
+        headline: 'One capture, not a pile',
+        body: 'I used a *Multi Dimensional Intelligence Layer* to encode tokens, journeys, and rules as connected knowledge — from the user’s screen down to the rule that allows it.'
       },
       {
-        title: "What we automated",
-        headline: "What we handed to software, and what we kept",
-        body: "[The main task, step by step. What you removed to shorten it. What you deliberately kept.]",
-        images: [
-          { src: "assets/img/slides/slide-01.svg", alt: "", caption: "Before" },
-          { src: "assets/img/slides/slide-01.svg", alt: "", caption: "After" }
-        ],
+        title: 'Generate',
+        headline: 'Generate from the system, not the void',
+        body: 'A prompt-only pass invents a workspace. A pass on the layer reuses cash and approvals. The sme-gemini Multiverse study is that output.'
       },
       {
-        title: "The pipeline",
-        headline: "How a request becomes finished work",
-        body: "[The path someone takes, start to finish. Where it used to break. What you changed about it.]",
-        images: [
-          { src: "assets/img/slides/slide-02.svg", alt: "", caption: "Stage pipeline" },
-          { src: "assets/img/slides/slide-04.svg", alt: "", caption: "Decision points" }
-        ],
-      },
-      {
-        title: "Guardrails",
-        type: "full",
-        headline: "What stops it doing the wrong thing confidently",
-        body: "[What the system is not allowed to do. How you make that visible. What happens when it goes wrong.]",
-        images: [
-          { src: "assets/img/slides/slide-04.svg", alt: "", caption: "Control layers" }
-        ]
-      },
-      {
-        title: "Where humans decide",
-        type: "full",
-        headline: "The points where a person still has to choose",
-        body: "[What stays a human decision. What the machine prepares for them. Why that line sits there.]",
-        images: [
-          { src: "assets/img/slides/slide-04.svg", alt: "", caption: "Division of labour" }
-        ]
-      },
-      {
-        title: "Measuring it",
-        headline: "[How we knew whether it was working]",
-        body: "[What you tracked. What it told you. What you would measure next time.]",
-        images: [
-          { src: "assets/img/slides/slide-01.svg", alt: "", caption: "The numbers you watched" },
-          { src: "assets/img/slides/slide-04.svg", alt: "", caption: "What you would measure next" }
-        ],
-      },
-      {
-        title: "What broke",
-        headline: "[What went wrong, and what it taught us]",
-        body: "[What went wrong. Why. What you changed.]",
-        images: [
-          { src: "assets/img/slides/slide-01.svg", alt: "", caption: "The failure, as the user met it" },
-          { src: "assets/img/slides/slide-02.svg", alt: "", caption: "Why it happened" }
-        ],
-      },
-      {
-        title: "Outcome",
-        type: "full",
-        headline: "[What this changed for the team]",
-        body: "[What shipped. What changed for the people using it. Add a real number, or say it was not measured.]",
-        images: [
-          { src: "assets/img/slides/slide-02.svg", alt: "", caption: "Current workflow" }
-        ]
-      },
-      {
-        title: "Next",
-        headline: "[Where this goes next]",
-        body: "[What is next. What would have to be true first. How you would know it worked.]",
-        images: [
-          { src: "assets/img/slides/slide-04.svg", alt: "", caption: "What comes next" },
-          { src: "assets/img/slides/slide-01.svg", alt: "", caption: "A rough frame of it" }
-        ],
+        title: 'Gates',
+        headline: 'AI does not ship the screen',
+        body: 'Job, capture, generate, sign, ship. Design still checks drift. A person still says yes. Hours saved stay blank until they are measured.'
       }
     ],
     year: 'Ongoing',
     role: 'Design Technologist',
-    scope: 'Research + automation · no screen designs',
+    scope: 'Multi Dimensional Intelligence Layer + Gemini generation',
     href: '#',
     cover: 'assets/img/covers/cover-03.svg',
-    coverTag: 'Research · Automation',
-    status: 'placeholder'
+    coverTag: 'Intelligence layer · Design system',
+    status: 'live'
   }
 
   /* ── Older case studies that already exist on the site, ready to paste in ──
