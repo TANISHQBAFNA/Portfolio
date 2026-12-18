@@ -650,6 +650,27 @@ html.is-study-page .cbx-world {
   background: #080a10;
 }
 
+/* Curtain is still dropping or lifting. The active slide sets visibility:visible
+   and would paint through the hidden world, and the study shell would cover home. */
+html.is-study-wipe .study[data-template="cbx300"] {
+  position: fixed !important;
+  inset: 0 !important;
+  background: transparent !important;
+}
+
+html.is-study-wipe .study[data-template="cbx300"] .study__chrome,
+html.is-study-wipe .study[data-template="cbx300"] .study-world,
+html.is-study-wipe .cbx-world,
+html.is-study-wipe .cbx-world .cbx-slide,
+html.is-study-wipe .cbx-world .cbx-slide.is-on,
+html.is-study-wipe .cbx-world .cbx-slide.is-leave,
+html.is-study-wipe [data-study-fly],
+html.is-study-wipe [data-study-project] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .cbx-deck {
   position: absolute;
   inset: 0;
