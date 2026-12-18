@@ -94,7 +94,6 @@ window.Cbx300Case = (function () {
   var STAGE_HOLD = 0.84;
   var TRANS_12 = 0;
   var TRANS_23 = 0;
-  var FADE_VH = 0.15;
   var INTRO_VH = 0.8;
   var MORPH_VH = STAGE_HOLD * 3 + TRANS_12 + TRANS_23;
   var FLOOR_DROP = 60;
@@ -228,81 +227,76 @@ window.Cbx300Case = (function () {
     el.style.pointerEvents = hidden ? 'none' : '';
   }
 
-  /* fadeIn false: fully shown until the last `fade` px, then out.
-     fadeIn true: in over the first `fade`, out over the last. */
-  function rangeOp(y, start, end, fade, fadeIn) {
-    if (!(end > start + 1)) return 0;
-    if (y < start || y >= end) return 0;
-    var inn = fadeIn ? Math.min(fade, (end - start) * 0.49) : 0;
-    var out = Math.min(fade, (end - start) * 0.49);
-    if (inn && y < start + inn) return (y - start) / inn;
-    if (out && y > end - out) return Math.max(0, (end - y) / out);
-    return 1;
+  function measureFlow() {
+    var y = window.scrollY || 0;
+    var hold = document.querySelector('.cbx-intro-hold');
+    motion.flowCover = document.querySelector('.cbx-cover');
+    motion.flowGrowth = motion.pin || document.querySelector('[data-cbx-growth]');
+    motion.flowRuns = document.querySelectorAll('.cbx-world .cbx-run');
+    motion.flowLive = document.querySelectorAll('.cbx-world [data-cbx-live]');
+    motion.holdTop = hold ? hold.getBoundingClientRect().top + y : 0;
+    motion.holdH = hold ? hold.offsetHeight : 0;
+    motion.phone = window.innerWidth <= 720;
   }
 
   function paintHandoff() {
     if (motion.reduce) return;
-    var y = window.scrollY || window.pageYOffset || 0;
-    var fade = viewH() * FADE_VH;
-    var hold = document.querySelector('.cbx-intro-hold');
-    var cover = document.querySelector('.cbx-cover');
-    var growth = motion.pin || document.querySelector('[data-cbx-growth]');
+    if (motion.holdTop == null) measureFlow();
+    var y = window.scrollY || 0;
+    var holdTop = motion.holdTop;
     var gst = motion.growthST;
-    var holdTop = hold ? hold.getBoundingClientRect().top + y : 0;
+    var growth = motion.flowGrowth;
+    var cover = motion.flowCover;
     var ready = gst && gst.end > gst.start + 8;
-    var g1 = ready ? gst.end : holdTop + (hold ? hold.offsetHeight : viewH());
+    var g1 = ready ? gst.end : holdTop + (motion.holdH || viewH());
+    var risePx = motion.phone ? 1 : Math.max(1, viewH() * 0.6);
+    var riseEnd = holdTop + risePx;
+    var p = y <= holdTop ? 0 : (y >= riseEnd ? 1 : (y - holdTop) / risePx);
+    var runs = motion.flowRuns;
+    var live = motion.flowLive;
     var slots = [];
-    function add(el, o) { if (el) slots.push({ el: el, o: o }); }
-    var runs = document.querySelectorAll('.cbx-world .cbx-run');
     var i;
+    var s;
     for (i = 0; i < runs.length; i += 1) {
       var run = runs[i];
       var plate = run._cbxPlate;
       var st = run._cbxST;
       if (!plate || !st || plate === growth) continue;
       if (plate.getAttribute('data-cbx-section') === '03' && !plate._cbxShots) {
-        plate.style.opacity = '0';
-        plate.style.visibility = 'visible';
-        plate.style.pointerEvents = 'none';
-        plate._cbxOp = 'wait';
+        setOp(plate, 0);
         continue;
       }
-      if (run._cbxHold) {
-        var inn = Math.min(fade, Math.max(1, st.end - st.start));
-        add(plate, y < st.start ? 0 : (y < st.start + inn ? (y - st.start) / inn : 1));
-        continue;
-      }
-      add(plate, rangeOp(y, st.start, st.end, fade, true));
+      var on = run._cbxHold ? y >= st.start : (y >= st.start && y < st.end);
+      slots.push({ el: plate, o: on ? 1 : 0, start: st.start });
     }
     var later = 0;
     for (i = slots.length - 1; i >= 0; i -= 1) {
-      if (later > 0.02) slots[i].o = 0;
-      else if (slots[i].o > 0.02) later = slots[i].o;
+      if (later) slots[i].o = 0;
+      else if (slots[i].o) later = 1;
     }
-    for (i = 0; i < slots.length; i += 1) setOp(slots[i].el, slots[i].o);
-    var risePx = Math.max(1, viewH() * 0.6);
-    var riseEnd = holdTop + risePx;
-    var p = y <= holdTop ? 0 : (y >= riseEnd ? 1 : (y - holdTop) / risePx);
-    var growthOp = p <= 0 ? 0 : 1;
-    if (ready && y > g1 - fade) growthOp = Math.max(0, (g1 - y) / Math.max(1, fade));
+    var growthOp = (p > 0 && !(ready && y >= g1)) ? 1 : 0;
     var coverOp = y < riseEnd ? 1 : 0;
     var blocked = false;
-    var s;
-    for (s = 0; s < slots.length; s += 1) {
-      if (slots[s].o > 0.02) blocked = true;
-    }
+    for (i = 0; i < slots.length; i += 1) if (slots[i].o) blocked = true;
     if (blocked) { growthOp = 0; coverOp = 0; }
+    else if (!growthOp && !coverOp && slots.length) {
+      var pick = -1;
+      for (i = 0; i < slots.length; i += 1) if (slots[i].start <= y) pick = i;
+      if (pick >= 0) slots[pick].o = 1;
+      else growthOp = y >= riseEnd ? 1 : 0;
+      if (pick < 0 && y < riseEnd) coverOp = 1;
+    }
+    for (i = 0; i < slots.length; i += 1) setOp(slots[i].el, slots[i].o);
     if (growth) {
       growth.style.transform = 'translate3d(0,' + ((1 - p) * 100).toFixed(2) + '%,0)';
       growth.style.zIndex = p < 1 ? '12' : '';
     }
     setOp(cover, coverOp);
     setOp(growth, growthOp);
-    var live = document.querySelectorAll('.cbx-world [data-cbx-live]');
     var shown = coverOp > 0.5 && p < 1 ? 0 : -1;
     if (growthOp > 0.5 && p >= 1) shown = 1;
     for (s = 0; s < slots.length; s += 1) {
-      if (slots[s].o <= 0.5 || !slots[s].el) continue;
+      if (!slots[s].o || !slots[s].el) continue;
       var found = -1;
       for (i = 0; i < live.length; i += 1) if (live[i] === slots[s].el) found = i;
       if (found >= 0) shown = found;
@@ -315,8 +309,6 @@ window.Cbx300Case = (function () {
     syncCoverParticles(coverOp);
     syncCloseInk();
   }
-
-  function syncFlow() { paintHandoff(); }
 
   function plateRunner(section) {
     if (!section || !section.parentNode) return section;
@@ -791,6 +783,8 @@ window.Cbx300Case = (function () {
       return Math.round((y - drop) * 10) / 10;
     }
     var arrowD = 'M470 ' + yAt(176) + ' C 450 ' + yAt(240) + ', 410 290, 362 328';
+    if (root._cbxArrow === arrowD) return;
+    root._cbxArrow = arrowD;
     var arrow = layer(root, 's01-arrow');
     var line = arrow && arrow.querySelector('path[mask]');
     var draw = layer(root, 's01-arrow-draw');
@@ -1051,7 +1045,12 @@ window.Cbx300Case = (function () {
   function tickMorph(pin, morphP, riseTarget, self) {
     applyBeat(pin, beatIndexFromProgress(morphP));
     var settled = stageCenterIndex(morphP);
-    if (settled >= 0) poseSettledBeat(pin, settled);
+    if (settled >= 0) {
+      if (pin._cbxPosed !== settled) {
+        pin._cbxPosed = settled;
+        poseSettledBeat(pin, settled);
+      }
+    } else pin._cbxPosed = -1;
     if (motion.reduce) {
       posePersist(pin, beatIndexFromProgress(morphP));
     } else {
@@ -1062,10 +1061,9 @@ window.Cbx300Case = (function () {
       if (morphT >= STAGE_HOLD + TRANS_12 + STAGE_HOLD + TRANS_23) pulseOnce('pill', layer(pin, 's03-pill'));
       else resetPulse('pill', layer(pin, 's03-pill'));
       var shift = layer(pin, 'floor-shift');
-      var shiftY = shift && window.gsap ? window.gsap.getProperty(shift, 'y') : 0;
-      seatConnectors(pin, shiftY);
+      seatConnectors(pin, shift && window.gsap ? window.gsap.getProperty(shift, 'y') : 0);
     }
-    setIdlePlaying(!!(self && self.isActive) && riseTarget >= 0.92 && !motion.reduce);
+    setIdlePlaying(!!(self && self.isActive) && riseTarget >= 0.92 && !motion.reduce && !motion.scrollHold);
   }
 
   function releaseGrowth(pin, on) {
@@ -1137,6 +1135,7 @@ window.Cbx300Case = (function () {
           }
         );
       }
+      motion.pin._cbxBeat = -1;
       applyBeat(motion.pin, 0);
     }
     motion.pin = null;
@@ -1386,7 +1385,7 @@ window.Cbx300Case = (function () {
     var prev = pane.querySelector('.is-mv-flick');
     if (prev && prev !== card) prev.classList.remove('is-mv-flick');
     pane.classList.remove('is-mv-burst');
-    if (pane.offsetWidth >= 0) pane.classList.add('is-mv-burst');
+    pane.classList.add('is-mv-burst');
     if (mvBurstTimer) window.clearTimeout(mvBurstTimer);
     mvBurstTimer = window.setTimeout(function () {
       pane.classList.remove('is-mv-burst');
@@ -1394,7 +1393,7 @@ window.Cbx300Case = (function () {
     }, 420);
     if (!card) return;
     card.classList.remove('is-mv-flick');
-    if (card.offsetWidth >= 0) card.classList.add('is-mv-flick');
+    card.classList.add('is-mv-flick');
     if (mvFlickTimer) window.clearTimeout(mvFlickTimer);
     mvFlickTimer = window.setTimeout(function () {
       card.classList.remove('is-mv-flick');
@@ -1408,6 +1407,8 @@ window.Cbx300Case = (function () {
       pane = root.closest('[data-cbx-growth]');
     }
     if (!pane) return;
+    if (pane._cbxBeat === index) return;
+    pane._cbxBeat = index;
     var arrived = pane.getAttribute('data-cbx-mv-seen') !== String(index);
     pane.setAttribute('data-cbx-live-beat', String(index));
     if (arrived) {
@@ -1505,6 +1506,7 @@ window.Cbx300Case = (function () {
         refreshPriority: 1,
         onRefresh: function () {
           sizePane(stage);
+          motion.holdTop = null;
           motion.flowY = -1;
         },
         onToggle: function (self) {
@@ -1542,10 +1544,7 @@ window.Cbx300Case = (function () {
     if (tl.scrollTrigger) motion.triggers.push(tl.scrollTrigger);
     motion.growthST = tl.scrollTrigger || null;
     motion.curtain = -1;
-    if (!motion.flowTick && gsap.ticker) {
-      motion.flowTick = syncFlow;
-      gsap.ticker.add(motion.flowTick);
-    }
+    motion.holdTop = null;
     motion.onStep = onStep;
     bindStageStep();
     publishSectionStep();
@@ -1595,6 +1594,7 @@ window.Cbx300Case = (function () {
     motion.scrollOff = window.setTimeout(function () {
       motion.scrollHold = false;
       html.classList.remove('is-cbx-scrolling');
+      resumeIdle();
       var rise = 1;
       var raw = html.style.getPropertyValue('--cbx-rise');
       if (raw) rise = parseFloat(raw);
@@ -1608,6 +1608,7 @@ window.Cbx300Case = (function () {
     motion.scrollOn = function () {
       if (motion.lenis) return;
       noteScrolling();
+      paintHandoff();
     };
     window.addEventListener('scroll', motion.scrollOn, { passive: true });
   }
@@ -1615,8 +1616,8 @@ window.Cbx300Case = (function () {
   function bindLenis() {
     if (motion.reduce || motion.lenis || !window.Lenis || !window.gsap) return;
     var lenis = new window.Lenis({
-      lerp: 0.09,
-      wheelMultiplier: 0.9,
+      lerp: 0.18,
+      wheelMultiplier: 1,
       smoothTouch: false,
       syncTouch: false,
       autoRaf: false
@@ -1624,6 +1625,7 @@ window.Cbx300Case = (function () {
     lenis.on('scroll', function () {
       if (window.ScrollTrigger) window.ScrollTrigger.update();
       noteScrolling();
+      paintHandoff();
     });
     motion.lenisRaf = function (time) { lenis.raf(time * 1000); };
     window.gsap.ticker.add(motion.lenisRaf);

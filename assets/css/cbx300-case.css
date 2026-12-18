@@ -645,14 +645,12 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-after.is-covere
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 280ms ease, visibility 0s linear 280ms;
 }
 
 .cbx-growth__beat.is-on {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 280ms ease, visibility 0s linear 0s;
 }
 
 .cbx-growth__lab {
@@ -787,14 +785,12 @@ html.is-study-page .study[data-template="cbx300"] .cbx-growth.is-after.is-covere
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 280ms ease, visibility 0s linear 280ms;
 }
 
 .cbx-growth__illo.is-on {
   opacity: 1;
   visibility: visible;
   z-index: 1;
-  transition: opacity 280ms ease, visibility 0s linear 0s;
 }
 
 .cbx-growth__illo svg,
@@ -4533,7 +4529,7 @@ html.is-study-page.is-multiverse.is-print.is-cbx-close-light .study[data-templat
   }
   html.is-study-page .study[data-template="cbx300"] .cbx-cover .hero__heading .hero__accent,
   html.is-study-page .study[data-template="cbx300"] .cbx-cover .hero__heading .hero__word {
-    font-size: min(9.3vw, 64px) !important;
+    font-size: min(8vw, 52px) !important;
     line-height: 0.903 !important;
     letter-spacing: -0.045em;
     width: max-content !important;
@@ -4575,10 +4571,10 @@ html.is-study-page .study[data-template="cbx300"] .study__chrome::before {
 @media (max-width: 720px) {
   html.is-study-page .study[data-template="cbx300"] .study__chrome::before { height: 62px; }
   html.is-study-page .study[data-template="cbx300"] .study__chrome-row {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 6px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
   }
-  html.is-study-page .study[data-template="cbx300"] .study__mark { justify-self: center; }
+  html.is-study-page .study[data-template="cbx300"] .study__mark { justify-self: center; min-width: 0; }
 }
 
 /* 390 answers: heading, then both devices, then the caption. Fixed per worry. */

@@ -306,6 +306,11 @@
   }
 
   function unlockHomeScroll() {
+    if (!isDesktop()) {
+      var work = document.getElementById('work');
+      if (work) window.scrollTo(0, work.getBoundingClientRect().top + window.scrollY);
+      return;
+    }
     enableHomeScroll();
     if (html.classList.contains('is-home-scroll')) {
       window.scrollTo(0, riseMax());
