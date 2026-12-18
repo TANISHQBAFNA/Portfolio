@@ -1233,6 +1233,34 @@ html.is-study-wipe [data-study-project] {
   max-height: none;
 }
 
+@media (min-width: 768px) {
+  .cbx-slide[data-cbx-act="spot"] .cbx-poster__row {
+    grid-template-columns: auto minmax(280px, 420px);
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    align-content: center;
+    gap: clamp(40px, 5vw, 72px);
+  }
+
+  .cbx-slide[data-cbx-act="spot"] .cbx-poster__head,
+  .cbx-slide[data-cbx-act="spot"] .cbx-poster__copy,
+  .cbx-slide[data-cbx-act="spot"] .cbx-poster__ask {
+    text-align: left;
+  }
+
+  .cbx-slide[data-cbx-act="spot"] .cbx-poster__ask,
+  .cbx-slide[data-cbx-act="spot"] .cbx-points { margin-inline: 0; }
+
+  .cbx-slide[data-cbx-act="spot"] .cbx-device.is-phone {
+    width: auto;
+    height: min(520px, calc(100dvh - 280px));
+    aspect-ratio: 613 / 1271;
+    max-width: none;
+    max-height: none;
+  }
+}
+
 .cbx-slide[data-cbx-act="trust"]::before {
   background:
     radial-gradient(ellipse 40% 58% at 74% 48%, rgba(167, 139, 250, 0.16), transparent 70%),
