@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -72 860 700" width="100%" height="100%" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <mask id="cbx-s01-arrow-mask" maskUnits="userSpaceOnUse">
+      <rect x="-50" y="-50" width="700" height="740" fill="black"/>
+      <path data-cbx-layer="s01-arrow-draw" pathLength="1" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M470 176 C 450 240, 410 290, 362 328" stroke-dasharray="1" stroke-dashoffset="1"/>
+    </mask>
+  
+    <pattern id="cbx-scan-dark" width="4" height="5" patternUnits="userSpaceOnUse">
+      <rect x="0" y="4" width="4" height="1" fill="#000" fill-opacity="0.45"/>
+    </pattern>
+    <pattern id="cbx-scan-blue" width="4" height="17" patternUnits="userSpaceOnUse">
+      <rect x="0" y="16" width="4" height="1" fill="#3d7eff" fill-opacity="0.045"/>
+    </pattern>
+    <linearGradient id="cbx-scan-fringe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff003c" stop-opacity="0.05"/>
+      <stop offset="0.46" stop-color="#ff003c" stop-opacity="0"/>
+      <stop offset="0.54" stop-color="#3d7eff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3d7eff" stop-opacity="0.045"/>
+    </linearGradient>
+  </defs>
+
+  <g data-cbx-layer="glow">
+    <rect data-cbx-ink="panel" x="-400" y="-220" width="1600" height="1400" fill="#2A1E17"/>
+    <rect data-cbx-ink="floor" x="-400" y="520" width="1600" height="520" fill="#241913"/>
+    <ellipse data-cbx-ink="rug" cx="315" cy="606" rx="300" ry="16" fill="#2E211A"/>
+    <ellipse data-cbx-ink="rug-ring" cx="315" cy="606" rx="230" ry="10" fill="none" stroke="#3A2A20" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <circle data-cbx-ink="halo" cx="300" cy="280" r="200" fill="#33251C"/>
+  </g>
+
+  <g data-cbx-layer="s03-sides">
+    <g data-cbx-layer="s03-side-l">
+      <g transform="translate(82,374) scale(0.86)">
+        <path data-cbx-ink="shirt-side-l" d="M-58 90 C-58 30 -36 6 0 6 C36 6 58 30 58 90 Z" fill="#E9A15B"/>
+        <circle cx="0" cy="-22" r="30" fill="#C98E6B"/>
+        <path d="M-31 -18 C-34 -60 34 -60 31 -18 C30 -4 20 2 0 2 C-20 2 -30 -4 -31 -18 Z" fill="#2B1B12"/>
+      </g>
+    </g>
+    <g data-cbx-layer="s03-side-r">
+      <g transform="translate(518,374) scale(0.86)">
+        <path data-cbx-ink="shirt-side-r" d="M-58 90 C-58 30 -36 6 0 6 C36 6 58 30 58 90 Z" fill="#9C7BA0"/>
+        <circle cx="0" cy="-22" r="30" fill="#A86F52"/>
+        <path d="M-31 -18 C-34 -60 34 -60 31 -18 C30 -4 20 2 0 2 C-20 2 -30 -4 -31 -18 Z" fill="#1B120D"/>
+      </g>
+    </g>
+  </g>
+
+  <g data-cbx-layer="floor-shift">
+  <g data-cbx-layer="persist">
+    <g data-cbx-scale="cast" transform="translate(0,56) translate(300,398) scale(1.16) translate(-300,-398)">
+    <g data-cbx-layer="aisha">
+      <path data-cbx-ink="shirt-aisha" d="M238 398 C238 318 256 280 300 280 C344 280 362 318 362 398 Z" fill="#E9C85A"/>
+      <path data-cbx-ink="neck" d="M286 280 Q300 294 314 280" fill="none" stroke="#C9A640" stroke-width="3"/>
+      <rect x="289" y="258" width="22" height="26" rx="8" fill="#C98E6B"/>
+      <path d="M256 222 C250 162 350 162 344 222 L346 260 C330 266 322 248 322 248 L278 248 C278 248 270 266 254 260 Z" fill="#1B120D"/>
+      <ellipse cx="300" cy="228" rx="31" ry="36" fill="#C98E6B"/>
+      <path d="M267 220 C270 184 320 176 334 216 C314 202 290 198 267 220 Z" fill="#1B120D"/>
+      <circle cx="287" cy="230" r="9" fill="none" stroke="#1E1510" stroke-width="2.5"/>
+      <circle cx="313" cy="230" r="9" fill="none" stroke="#1E1510" stroke-width="2.5"/>
+      <path d="M296 230 H304" stroke="#1E1510" stroke-width="2.5"/>
+      <path d="M293 250 Q300 255 307 250" fill="none" stroke="#8A4E36" stroke-width="2.5" stroke-linecap="round"/>
+      <path data-cbx-ink="laptop" d="M242 398 L250 326 H350 L358 398 Z" fill="#D9D0C3"/>
+      <circle data-cbx-ink="laptop-dot" cx="300" cy="360" r="7" fill="#E8A96B"/>
+      <rect data-cbx-ink="laptop-base" x="230" y="394" width="140" height="8" rx="3" fill="#BDB2A3"/>
+    </g>
+    <g data-cbx-layer="desk">
+      <rect data-cbx-ink="desk" x="80" y="398" width="440" height="18" rx="4" fill="#6E4630"/>
+      <g data-cbx-layer="desk-legs">
+        <rect data-cbx-ink="desk-leg" x="100" y="416" width="12" height="104" fill="#5A3826"/>
+        <rect data-cbx-ink="desk-leg" x="488" y="416" width="12" height="104" fill="#5A3826"/>
+      </g>
+    </g>
+    <g data-cbx-layer="mug">
+      <rect data-cbx-ink="mug" x="380" y="364" width="28" height="34" rx="5" fill="#F4EFE6"/>
+      <path data-cbx-ink="mug-handle" d="M408 372 q14 0 14 10 t-14 10" fill="none" stroke="#F4EFE6" stroke-width="4"/>
+      <path data-cbx-layer="steam-a" data-cbx-ink="steam" d="M388 363 q-6 -8 0 -16" fill="none" stroke="rgba(244,239,230,.82)" stroke-width="2.5" stroke-linecap="round"/>
+      <path data-cbx-layer="steam-b" data-cbx-ink="steam" d="M398 363 q-6 -8 0 -16" fill="none" stroke="rgba(244,239,230,.82)" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g data-cbx-layer="plant">
+      <g transform="translate(40,0)">
+      <path data-cbx-ink="pot" d="M122 358 H158 L153 398 H127 Z" fill="#C8664A"/>
+      <path data-cbx-ink="leaf-a" d="M140 358 C110 328 106 298 132 286 C136 312 140 338 140 358 Z" fill="#8FA58A"/>
+      <path data-cbx-ink="leaf-b" d="M140 358 C168 338 180 306 158 294 C150 318 144 338 140 358 Z" fill="#6F8A6B"/>
+      </g>
+    </g>
+    </g>
+  </g>
+
+  <g data-cbx-layer="s02-lina">
+    <g data-cbx-scale="lina" transform="translate(0,56) translate(404,398) scale(1.16) translate(-404,-398)">
+    <path data-cbx-ink="shirt-lina" d="M346 398 C346 320 364 286 404 286 C444 286 462 320 462 398 Z" fill="#8FA58A"/>
+    <rect x="394" y="264" width="20" height="26" rx="8" fill="#A86F52"/>
+    <circle cx="404" cy="184" r="18" fill="#3A2418"/>
+    <ellipse cx="404" cy="234" rx="30" ry="35" fill="#A86F52"/>
+    <path d="M372 230 C370 188 438 188 436 230 C422 212 394 208 372 230 Z" fill="#3A2418"/>
+    <circle cx="393" cy="238" r="3.2" fill="#1E1510"/>
+    <circle cx="415" cy="238" r="3.2" fill="#1E1510"/>
+    <path d="M397 255 Q404 261 411 255" fill="none" stroke="#5E3322" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(404,398)">
+      <rect data-cbx-ink="laptop-base" x="-44" y="-10" width="88" height="10" rx="3" fill="#BDB2A3"/>
+      <path data-cbx-ink="laptop" d="M-36 -10 L-30 -58 H30 L36 -10 Z" fill="#D9D0C3"/>
+      <circle data-cbx-ink="laptop-dot" cx="0" cy="-34" r="6" fill="#E8A96B"/>
+    </g>
+    </g>
+  </g>
+  <g data-cbx-layer="s01-arrow">
+    <path data-cbx-ink="arrow" mask="url(#cbx-s01-arrow-mask)" d="M470 176 C 450 240, 410 290, 362 328" fill="none" stroke="#E8A96B" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <path data-cbx-layer="s01-arrow-head" data-cbx-ink="arrow" d="M362 312 L358 332 L378 330" fill="none" stroke="#E8A96B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+
+  <g data-cbx-layer="s02-arrows">
+    <path data-cbx-connector="aisha" data-cbx-ink="arrow" d="M240 166 C 205 260, 175 370, 255 406" fill="none" stroke="#E8A96B" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle data-cbx-ink="arrow-dot" cx="255" cy="406" r="2" fill="#E8A96B"/>
+    <path data-cbx-connector="lina" data-cbx-ink="arrow" d="M372 157 C 448 200, 415 365, 478 408" fill="none" stroke="#E8A96B" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle data-cbx-ink="arrow-dot" cx="478" cy="408" r="2" fill="#E8A96B"/>
+  </g>
+
+  
+
+  
+
+  <g data-cbx-layer="s03-row">
+    <g transform="translate(64,516) scale(0.96)">
+      <path data-cbx-ink="row-1" d="M-58 90 C-58 30 -36 6 0 6 C36 6 58 30 58 90 Z" fill="#8FA58A"/>
+      <circle cx="0" cy="-22" r="30" fill="#A86F52"/>
+      <path d="M-31 -18 C-34 -60 34 -60 31 -18 C30 -4 20 2 0 2 C-20 2 -30 -4 -31 -18 Z" fill="#2B1B12"/>
+    </g>
+    <g transform="translate(182,522) scale(0.94)">
+      <path data-cbx-ink="row-2" d="M-58 90 C-58 30 -36 6 0 6 C36 6 58 30 58 90 Z" fill="#C8664A"/>
+      <circle cx="0" cy="-22" r="30" fill="#C98E6B"/>
+      <path d="M-31 -18 C-34 -60 34 -60 31 -18 C30 -4 20 2 0 2 C-20 2 -30 -4 -31 -18 Z" fill="#4A2E1E"/>
+    </g>
+    <g transform="translate(300,526) scale(0.92)">
+      <path data-cbx-ink="row-3" d="M-58 90 C-58 30 -36 6 0 6 C36 6 58 30 58 90 Z" fill="#D9D0C3"/>
+      <circle cx="0" cy="-22" r="30" fill="#8A5A40"/>
+      <path d="M-31 -18 C-34 -60 34 -60 31 -18 C30 -4 20 2 0 2 C-20 2 -30 -4 -31 -18 Z" fill="#3A2418"/>
+    </g>
+    <g transform="translate(418,522) scale(0.94)">
+      <path data-cbx-ink="row-4" d="M-58 90 C-58 30 -36 6 0 6 C36 6 58 30 58 90 Z" fill="#7C8FB0"/>
+      <circle cx="0" cy="-22" r="30" fill="#B67E5E"/>
+      <path d="M-31 -18 C-34 -60 34 -60 31 -18 C30 -4 20 2 0 2 C-20 2 -30 -4 -31 -18 Z" fill="#1B120D"/>
+    </g>
+    <g transform="translate(536,516) scale(0.96)">
+      <path data-cbx-ink="row-5" d="M-58 90 C-58 30 -36 6 0 6 C36 6 58 30 58 90 Z" fill="#E9C85A"/>
+      <circle cx="0" cy="-22" r="30" fill="#A86F52"/>
+      <path d="M-31 -18 C-34 -60 34 -60 31 -18 C30 -4 20 2 0 2 C-20 2 -30 -4 -31 -18 Z" fill="#4A2E1E"/>
+    </g>
+  </g>
+  <g data-cbx-layer="s03-bench">
+    <rect data-cbx-ink="bench" x="-50" y="590" width="700" height="16" fill="#6E4630"/>
+    <rect data-cbx-ink="bench-edge" x="-50" y="606" width="700" height="8" fill="#5A3826"/>
+  </g>
+  <g data-cbx-layer="lamp">
+    <g data-cbx-idle="lamp">
+      <path d="M300 -64 V10" stroke="#5A3826" stroke-width="3" data-cbx-ink="lamp-cord"/>
+      <path d="M270 44 L282 10 H318 L330 44 Z" fill="#E8A96B" data-cbx-ink="lamp-shade"/>
+      <ellipse cx="300" cy="46" rx="12" ry="6" fill="#F3D7A8" data-cbx-ink="lamp-bulb"/>
+    </g>
+  </g>
+
+  <g data-cbx-scan="1" opacity="0" pointer-events="none">
+    <rect x="-500" y="-300" width="1800" height="1600" fill="url(#cbx-scan-fringe)"/>
+    <rect x="-500" y="-300" width="1800" height="1600" fill="url(#cbx-scan-dark)"/>
+    <rect x="-500" y="-300" width="1800" height="1600" fill="url(#cbx-scan-blue)"/>
+  </g>
+
+<g data-cbx-layer="s01">
+    <g data-cbx-layer="s01-inv-015">
+      <g data-cbx-idle="card">
+        <g transform="translate(145,150) rotate(-6) scale(1.16) translate(-108.6,-58.4)"><rect x="0" y="3.8" width="217.1" height="116.8" rx="14.7" fill="#000" opacity=".3"/><rect x="0" y="0" width="217.1" height="116.8" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c1-current-accounts.svg" width="217.1" height="116.8" preserveAspectRatio="none"/></g>
+      </g>
+    </g>
+    <g data-cbx-layer="s01-inv-014">
+      <g data-cbx-idle="card">
+        <g transform="translate(488,128) rotate(6) scale(1.16) translate(-111.6,-93.6)"><rect x="0" y="3.7" width="223.2" height="187.2" rx="21.6" fill="#000" opacity=".3"/><rect x="0" y="0" width="223.2" height="187.2" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c2-cashflow.svg" width="223.2" height="187.2" preserveAspectRatio="none"/></g>
+      </g>
+    </g>
+    <g data-cbx-layer="s01-inv-012">
+      <g data-cbx-idle="card">
+        <g transform="translate(512,330) rotate(-4) scale(1.16) translate(-92.2,-40.0)"><g data-cbx-layer="s01-late"><rect x="0" y="3.2" width="184.3" height="79.9" rx="11.5" fill="#000" opacity=".3"/><rect x="0" y="0" width="184.3" height="79.9" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c3-cash-overview.svg" width="184.3" height="79.9" preserveAspectRatio="none"/></g></g>
+      </g>
+    </g>
+  </g>
+<g data-cbx-layer="s02">
+    <g data-cbx-layer="s02-card-shared">
+      <g data-cbx-idle="card">
+        <g transform="translate(320,96) rotate(-3) scale(1.16) translate(-99.0,-42.3)"><rect x="0" y="2.8" width="198.0" height="84.6" rx="9.6" fill="#000" opacity=".3"/><rect x="0" y="0" width="198.0" height="84.6" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c5-current-overdraft.svg" width="198.0" height="84.6" preserveAspectRatio="none"/></g>
+      </g>
+    </g>
+    <g data-cbx-layer="s02-card-payday">
+      <g data-cbx-idle="card">
+        <g transform="translate(122,215) rotate(-6) scale(1.16) translate(-92.2,-83.5)"><rect x="0" y="3.2" width="184.3" height="167.0" rx="17.3" fill="#000" opacity=".3"/><rect x="0" y="0" width="184.3" height="167.0" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c4-recurring.svg" width="184.3" height="167.0" preserveAspectRatio="none"/></g>
+      </g>
+    </g>
+    <g data-cbx-layer="s02-card-free">
+      <g data-cbx-idle="card">
+        <g transform="translate(530,110) rotate(5) scale(1.16) translate(-74.9,-37.4)"><rect x="0" y="3.1" width="149.8" height="74.9" rx="11.2" fill="#000" opacity=".3"/><rect x="0" y="0" width="149.8" height="74.9" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c6-deposits.svg" width="149.8" height="74.9" preserveAspectRatio="none"/></g>
+      </g>
+    </g>
+  </g>
+<g data-cbx-layer="s03">
+    <g data-cbx-layer="s03-card-payroll">
+      <g data-cbx-idle="card">
+        <g transform="translate(150,165) rotate(-6) scale(1.16) translate(-96.9,-49.6)"><rect x="0" y="3.2" width="193.9" height="99.2" rx="17.8" fill="#000" opacity=".3"/><rect x="0" y="0" width="193.9" height="99.2" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c7-salary-payment.svg" width="193.9" height="99.2" preserveAspectRatio="none"/></g>
+      </g>
+    </g>
+    <g data-cbx-layer="s03-card-supplier">
+      <g data-cbx-idle="card">
+        <g transform="translate(470,165) rotate(5) scale(1.16) translate(-96.9,-47.7)"><rect x="0" y="3.2" width="193.9" height="95.5" rx="17.8" fill="#000" opacity=".3"/><rect x="0" y="0" width="193.9" height="95.5" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c8-dewa-utilities-bill.svg" width="193.9" height="95.5" preserveAspectRatio="none"/></g>
+      </g>
+    </g>
+    <g data-cbx-layer="s03-pill"><g transform="translate(300,84) rotate(0) scale(1.16) translate(-74.9,-16.1)"><rect x="0" y="3.1" width="149.8" height="32.2" rx="8.4" fill="#000" opacity=".3"/><rect x="0" y="0" width="149.8" height="32.2" rx="12" fill="#ffffff"/><image href="assets/img/aisha-growth/cards/c9-pending-15.svg" width="149.8" height="32.2" preserveAspectRatio="none"/></g></g>
+  </g>
+
+  
+</svg>

@@ -1,0 +1,30 @@
+/* Multiverse pulse for the timeline stamp. Layout lives in cbx300-case.css. */
+
+html.is-multiverse .cbx-poster.is-glitch .cbx-poster__ask {
+  animation: cbx-shift 420ms steps(2, end) 1;
+}
+
+html.is-multiverse .cbx-poster.is-shift.is-glitch .cbx-device__screen img {
+  animation: cbx-dimension 420ms steps(2, end) 1;
+}
+
+@keyframes cbx-shift {
+  0% {
+    text-shadow:
+      -3px 0 0 rgba(255, 0, 60, 0.72),
+      3px 0 0 rgba(61, 126, 255, 0.62);
+  }
+  100% { text-shadow: none; }
+}
+
+@keyframes cbx-dimension {
+  0% { filter: grayscale(0.9) contrast(1.3) hue-rotate(28deg); }
+  100% { filter: grayscale(0.9) contrast(1.3); }
+}
+
+html.is-multiverse .cbx-deck__hook { color: rgba(244, 246, 248, 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-multiverse .cbx-poster.is-glitch .cbx-poster__ask,
+  html.is-multiverse .cbx-poster.is-shift.is-glitch .cbx-device__screen img { animation: none; }
+}

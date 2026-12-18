@@ -3043,6 +3043,18 @@ html.is-multiverse {
   --projects-panel: #12141c;
   --panel-radius: 4px;
   --panel-flush: 0;
+  --work-frame-pad-top: 14px;
+  --work-frame-pad-x: 14px;
+  --work-frame-pad-bottom: 16px;
+  --work-frame-pad: var(--work-frame-pad-top) var(--work-frame-pad-x) var(--work-frame-pad-bottom);
+  --work-frame-radius: 0px;
+  --work-frame-bg: var(--cream);
+  --work-frame-ink: var(--ink);
+  --work-frame-border: 4px solid var(--ink);
+  --work-frame-shadow: 7px 7px 0 var(--cyan), 10px 10px 0 var(--ink);
+  --work-frame-media-radius: 0px;
+  --work-frame-media-bg: rgba(30, 21, 16, 0.06);
+  --work-frame-media-border: 3px solid var(--ink);
   --on-dark: var(--cream);
   --accent: var(--cyan);
   --accent-soft: var(--cyan);
@@ -3146,8 +3158,7 @@ html.is-multiverse.is-curtain .hero__heading,
 html.is-multiverse.is-curtain .hero__support,
 html.is-multiverse.is-curtain .masthead__nav li,
 html.is-multiverse.is-curtain .theme-tab,
-html.is-multiverse.is-curtain .edge-dock,
-html.is-multiverse.is-curtain .home-tab {
+html.is-multiverse.is-curtain .edge-dock {
   opacity: 0;
   transform: translate3d(0, 36px, 0);
   pointer-events: none;
@@ -3198,51 +3209,6 @@ html.is-multiverse .masthead__nav a:hover .masthead__nav-num { color: var(--acce
 
 html.is-multiverse .multiverse-tab {
   display: none;
-}
-html.is-multiverse .home-tab {
-  position: relative;
-  right: auto;
-  bottom: auto;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: calc(44px + env(safe-area-inset-bottom, 0px));
-  padding: 0 0 env(safe-area-inset-bottom, 0px);
-  margin: 0;
-  border: 1px solid var(--fg);
-  border-bottom: 0;
-  border-radius: 14px 14px 0 0;
-  background: var(--fg);
-  color: var(--bg);
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 -8px 24px rgba(30, 21, 16, 0.12);
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.45s ease, transform 0.45s ease;
-}
-html.is-multiverse .home-tab:hover,
-html.is-multiverse .home-tab:focus-visible {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: var(--cream);
-  outline: none;
-}
-html.is-multiverse .home-tab:focus-visible {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--teal);
-}
-html.is-multiverse.is-dark .home-tab {
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
-}
-html.is-multiverse .home-tab__icon {
-  display: flex;
-  width: 22px;
-  height: 22px;
-}
-html.is-multiverse .home-tab__icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 html.is-multiverse .theme-tab {
   position: relative;
@@ -3297,10 +3263,8 @@ html.is-multiverse.is-dark .theme-tab {
 }
 html.is-multiverse.is-projects-in .theme-tab,
 html.is-multiverse.is-projects-in .edge-dock,
-html.is-multiverse.is-projects-in .home-tab,
 html.is-multiverse .stage.is-detail .theme-tab,
-html.is-multiverse .stage.is-detail .edge-dock,
-html.is-multiverse .stage.is-detail .home-tab {
+html.is-multiverse .stage.is-detail .edge-dock {
   opacity: 0;
   pointer-events: none;
 }
@@ -3596,23 +3560,25 @@ html.is-multiverse .work-card[data-tone] {
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  padding: 14px 14px 16px;
-  border-radius: 22px;
+  padding: var(--work-frame-pad);
+  border: var(--work-frame-border);
+  border-radius: var(--work-frame-radius);
   overflow: hidden;
   text-decoration: none;
-  background: var(--cream);
-  color: var(--coffee);
+  background: var(--work-frame-bg);
+  color: var(--work-frame-ink);
   transform: none;
   filter: none;
-  box-shadow: none;
+  box-shadow: var(--work-frame-shadow);
 }
 html.is-multiverse .work-card__media {
   display: block;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  border-radius: 14px;
-  background: rgba(30, 21, 16, 0.06);
+  border: var(--work-frame-media-border);
+  border-radius: var(--work-frame-media-radius);
+  background: var(--work-frame-media-bg);
 }
 html.is-multiverse .work-card__img {
   width: 100%;
@@ -3623,6 +3589,67 @@ html.is-multiverse .work-card__img {
 }
 html.is-multiverse .work-card:hover .work-card__img {
   transform: scale(1.06);
+}
+
+/* SME card, Multiverse dark only. The banner is real text on the photo.
+   Print, cream, and the other work cards do not get it. */
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__media {
+  position: relative;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__img {
+  position: relative;
+  z-index: 0;
+  object-position: 50% 50%;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 14px 16px 16px;
+  background: #0e1018;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
+  transform: none;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme:hover .work-card__banner {
+  transform: none;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner-kicker {
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: rgba(243, 238, 228, 0.72);
+  white-space: nowrap;
+}
+html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner-line {
+  font-family: "Syne", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #f3eee4;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner {
+    gap: 4px;
+    padding: 16px 18px 18px;
+  }
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner-kicker {
+    font-size: 18px;
+  }
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__banner-line {
+    font-size: 26px;
+  }
 }
 html.is-multiverse .work-card__cap {
   display: flex;
@@ -3749,10 +3776,6 @@ html.is-multiverse .work-card__caption {
     height: var(--dock-h);
     right: auto;
   }
-  html.is-multiverse .home-tab {
-    width: 46px;
-    height: var(--dock-h);
-  }
   html.is-multiverse .rail.bento,
   html.is-multiverse .rail {
     position: relative !important;
@@ -3794,6 +3817,13 @@ html.is-multiverse .work-card__caption {
   html.is-multiverse .work-card__media {
     flex: 0 0 190px;
     height: 190px;
+  }
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__media {
+    flex: 0 0 300px;
+    height: 300px;
+  }
+  html.is-multiverse.is-dark:not(.is-print) .work-card--sme .work-card__img {
+    object-position: 50% 100%;
   }
 }
 
@@ -4082,7 +4112,6 @@ html.is-study body {
 }
 html.is-study .theme-tab,
 html.is-study .edge-dock,
-html.is-study .home-tab,
 html.is-study .work-cta,
 html.is-study .stage,
 html.is-study .scroll-run,
@@ -4091,7 +4120,6 @@ html.is-study .atmosphere {
 }
 html.is-study .theme-tab,
 html.is-study .edge-dock,
-html.is-study .home-tab,
 html.is-study .work-cta { opacity: 0; }
 html.is-study .stage,
 html.is-study .scroll-run,
@@ -4131,7 +4159,6 @@ html.is-study-wipe .atmosphere {
 }
 html.is-study-wipe .theme-tab,
 html.is-study-wipe .edge-dock,
-html.is-study-wipe .home-tab,
 html.is-study-wipe .work-cta {
   opacity: 0;
   pointer-events: none;
@@ -4516,24 +4543,33 @@ html.is-dark .study__chrome {
 
 .study-frame {
   position: relative;
-  background: var(--coffee, #1E1510);
-  border-radius: 28px;
+  background: var(--work-frame-bg);
+  border: var(--work-frame-border);
+  border-radius: var(--work-frame-radius);
+  box-shadow: var(--work-frame-shadow);
   overflow: hidden;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
 }
 html.is-dark .study-frame {
-  background: var(--cream, #f4efe6);
+  background: var(--work-frame-bg);
+  border: var(--work-frame-border);
+  box-shadow: var(--work-frame-shadow);
 }
 .study-frame__core {
   position: absolute;
-  inset: 14px;
-  border-radius: 16px;
-  background: var(--cream, #f4efe6);
+  top: var(--work-frame-pad-top);
+  right: var(--work-frame-pad-x);
+  bottom: var(--work-frame-pad-bottom);
+  left: var(--work-frame-pad-x);
+  border: var(--work-frame-media-border);
+  border-radius: var(--work-frame-media-radius);
+  background: var(--work-frame-media-bg);
   transform-origin: 50% 50%;
 }
 html.is-dark .study-frame__core {
-  background: var(--coffee, #1E1510);
+  background: var(--work-frame-media-bg);
+  border: var(--work-frame-media-border);
 }
 
 .study-frame--hero {
@@ -4551,7 +4587,7 @@ html.is-dark .study-frame__core {
 .study-frame--bleed {
   width: 100%;
   height: var(--study-stage);
-  border-radius: 28px;
+  border-radius: var(--work-frame-radius);
 }
 .study-frame--grid {
   height: min(32vh, 280px);
@@ -4872,7 +4908,7 @@ html.is-dark .study-phone__island {
 .study-card .study-frame--bleed {
   width: min(82vw, 980px);
   height: min(62vh, 560px);
-  border-radius: 28px;
+  border-radius: var(--work-frame-radius);
 }
 .study-helix-item .study-frame--strip {
   flex: none;
@@ -5390,7 +5426,6 @@ html.is-multiverse .masthead__nav a.is-magnet {
   transform: translate(var(--mx, 0), var(--my, 0));
 }
 
-html.is-multiverse .home-tab,
 html.is-multiverse .theme-tab {
   border-radius: 0;
   border-width: 2px;
@@ -5398,8 +5433,6 @@ html.is-multiverse .theme-tab {
   color: var(--bg);
   box-shadow: 4px 0 0 var(--cyan), 6px 0 0 var(--ink);
 }
-html.is-multiverse .home-tab:hover,
-html.is-multiverse .home-tab:focus-visible,
 html.is-multiverse .theme-tab:hover,
 html.is-multiverse .theme-tab:focus-visible {
   background: var(--cyan);
@@ -5507,13 +5540,11 @@ html.is-multiverse .work-card,
 html.is-multiverse .work-card[data-tone] {
   position: relative;
   isolation: isolate;
-  border: 4px solid var(--ink);
-  border-radius: 0 !important;
-  background: var(--cream);
-  color: var(--ink);
-  box-shadow:
-    7px 7px 0 var(--cyan),
-    10px 10px 0 var(--ink);
+  border: var(--work-frame-border);
+  border-radius: var(--work-frame-radius) !important;
+  background: var(--work-frame-bg);
+  color: var(--work-frame-ink);
+  box-shadow: var(--work-frame-shadow);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
 }
 html.is-multiverse .work-card__cap {
@@ -5545,8 +5576,8 @@ html.is-multiverse.is-projects-hitching .work-card {
     3px 0 0 rgba(61, 126, 255, 0.35);
 }
 html.is-multiverse .work-card__media {
-  border-radius: 0 !important;
-  border: 3px solid var(--ink);
+  border-radius: var(--work-frame-media-radius) !important;
+  border: var(--work-frame-media-border);
 }
 html.is-multiverse .work-card__title {
   color: var(--ink) !important;

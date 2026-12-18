@@ -37,14 +37,65 @@ window.FolderCard = (function () {
       link.dataset.tone = project.bentoTone;
     }
 
+    if (project.studyTemplate === 'cbx300') link.classList.add('work-card--sme');
+
     var image = slot.querySelector('.work-card__img');
-    var src = project.cardImage || project.cover;
+    var lightCard = project.cardImage || project.cover;
+    var darkCard = project.cardImageDark || '';
+    var html = document.documentElement;
+    var mvDark = html.classList.contains('is-multiverse')
+      && html.classList.contains('is-dark')
+      && !html.classList.contains('is-print');
+    var src = (darkCard && mvDark) ? darkCard : lightCard;
     if (image && src) {
       image.src = src;
       image.alt = '';
+      if (darkCard) {
+        image.dataset.cardLight = lightCard;
+        image.dataset.cardDark = darkCard;
+        if (project.cardSrcsetDark) image.dataset.cardDarkSet = project.cardSrcsetDark;
+        if (mvDark && project.cardSrcsetDark) image.srcset = project.cardSrcsetDark;
+      }
     }
 
+    var media = slot.querySelector('.work-card__media');
+    if (link.classList.contains('work-card--sme') && media) mountSmeBanner(media, smeBannerOn());
+
     return slot;
+  }
+
+  function smeBannerOn() {
+    var html = document.documentElement;
+    return html.classList.contains('is-multiverse')
+      && html.classList.contains('is-dark')
+      && !html.classList.contains('is-print');
+  }
+
+  function mountSmeBanner(media, show) {
+    var banner = media.querySelector('.work-card__banner');
+    if (!show) {
+      if (banner) banner.remove();
+      return;
+    }
+    if (banner) return;
+    banner = document.createElement('span');
+    banner.className = 'work-card__banner';
+    var kicker = document.createElement('span');
+    kicker.className = 'work-card__banner-kicker';
+    kicker.textContent = 'SME banking';
+    var line = document.createElement('span');
+    line.className = 'work-card__banner-line';
+    line.textContent = 'For a growing business';
+    banner.appendChild(kicker);
+    banner.appendChild(line);
+    media.appendChild(banner);
+  }
+
+  function syncSmeBanners() {
+    var show = smeBannerOn();
+    document.querySelectorAll('.work-card--sme .work-card__media').forEach(function (media) {
+      mountSmeBanner(media, show);
+    });
   }
 
   function createDocked(project) {
@@ -59,5 +110,5 @@ window.FolderCard = (function () {
     return docked;
   }
 
-  return { create: create, createDocked: createDocked };
+  return { create: create, createDocked: createDocked, syncSmeBanners: syncSmeBanners };
 })();

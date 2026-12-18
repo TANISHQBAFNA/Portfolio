@@ -5,6 +5,37 @@
     return;
   }
 
+  var coverHold = false;
+  var particlePause = function () {};
+  var particlePlay = function () {};
+  var webSplit = true;
+  var webHitch = -1;
+  var webGain = 1;
+  var webZones = [];
+  var zonesSeeded = false;
+  var webReseed = null;
+  var paintWebNow = function () {};
+  var eraseWeb = function () {};
+
+  function inWebZone(node) {
+    if (!webZones.length || !node) return false;
+    var x = node.ox;
+    var y = node.oy;
+    var z;
+    var b;
+    for (z = 0; z < webZones.length; z++) {
+      b = webZones[z];
+      if (x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1) return true;
+    }
+    return false;
+  }
+
+  function setCoverPaused(on) {
+    coverHold = !!on;
+    if (coverHold) particlePause();
+    else particlePlay();
+  }
+
   var glitchTimers = [];
   var scriptTimers = new WeakMap();
   var SCRIPT_MAPS = {
@@ -396,10 +427,13 @@
    * Night tints cream on ink; print/light uses production coffee mesh + teal glow.
    */
   function wireParticles(reduceMotion) {
+    if (wireParticles.started) return;
     var canvas = document.querySelector("[data-particles]");
-    if (!canvas || reduceMotion.matches) return;
+    if (!canvas) return;
+    var reduce = reduceMotion && reduceMotion.matches;
     var ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
     if (!ctx) return;
+    wireParticles.started = true;
     var finePointer = window.matchMedia("(pointer: fine)").matches;
 
     var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
@@ -452,6 +486,7 @@
     }
 
     function hitchLevel() {
+      if (webHitch >= 0) return webHitch;
       var now = performance.now();
       if (now >= hitchUntil || now < hitchBorn) return 0;
       var local = (now - hitchBorn) / Math.max(1, hitchUntil - hitchBorn);
@@ -491,6 +526,7 @@
       var ok;
       for (t = 0; t < tries; t++) {
         idx = Math.floor(Math.random() * nodes.length);
+        if (inWebZone(nodes[idx])) continue;
         score = 1;
         ok = true;
         for (n = 0; n < avoidHubs.length; n++) {
@@ -511,6 +547,11 @@
           best = idx;
         }
       }
+      if (inWebZone(nodes[best])) {
+        for (n = 0; n < nodes.length; n++) {
+          if (!inWebZone(nodes[n])) { best = n; break; }
+        }
+      }
       return best;
     }
 
@@ -522,7 +563,7 @@
       var n;
       for (n = 0; n < avoidHubs.length; n++) used[avoidHubs[n]] = true;
       for (i = 0; i < nodes.length; i++) {
-        if (i === hub || used[i]) continue;
+        if (i === hub || used[i] || inWebZone(nodes[i])) continue;
         d = distNodes(hub, i);
         if (d > 8 && d < LINK * 2.1) near.push({ i: i, d: d });
       }
@@ -783,7 +824,7 @@
       if ((graphClock & 15) === 0) {
         tintDark = document.documentElement.classList.contains("is-dark");
       }
-      var tint = tintDark ? [244, 239, 230] : [120, 88, 62];
+      var tint = (!webSplit || tintDark) ? [244, 239, 230] : [120, 88, 62];
       if (mx > -1000) {
         if (smx < -1000) { smx = mx; smy = my; }
         else {
@@ -934,16 +975,24 @@
         var lg = ga > 0.04 && gb > 0.04 ? Math.max(ga, gb) : Math.max(ga, gb) * 0.3;
         var hg = Math.max(hoverN[i] || 0, hoverN[j] || 0);
 
-        if (lg > 0.05) {
-          var rgb = 4.4 + lg * 5.2;
-          ctx.globalCompositeOperation = "lighter";
-          ctx.strokeStyle = rgba(RED, (0.18 + t * 0.05 + lg * 0.5) * strength);
-          ctx.lineWidth = 1.15 + t * 0.22 + lg * 1.4;
+        var onCover = canvas.classList.contains("is-study-cover");
+        if (lg > 0.05 && !webSplit) {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = rgba(tint, Math.min(0.92, (0.22 + t * 0.06 + lg * 0.55) * strength));
+          ctx.lineWidth = 1.2 + t * 0.22 + lg * 1.2;
+          strokeLink(ax, ay, cx, cy, bx, by);
+        } else if (lg > 0.05) {
+          var coverA = onCover ? 0.16 : 1;
+          var coverW = onCover ? 0.38 : 1;
+          var rgb = (4.4 + lg * 5.2) * (onCover ? 0.32 : 1);
+          ctx.globalCompositeOperation = onCover ? "source-over" : "lighter";
+          ctx.strokeStyle = rgba(RED, (0.18 + t * 0.05 + lg * 0.5) * strength * coverA);
+          ctx.lineWidth = (1.15 + t * 0.22 + lg * 1.4) * coverW;
           strokeLink(ax - rgb, ay, cx - rgb, cy, bx - rgb, by);
-          ctx.strokeStyle = rgba(BLUE, (0.18 + t * 0.05 + lg * 0.5) * strength);
+          ctx.strokeStyle = rgba(BLUE, (0.18 + t * 0.05 + lg * 0.5) * strength * coverA);
           strokeLink(ax + rgb, ay, cx + rgb, cy, bx + rgb, by);
-          ctx.strokeStyle = rgba(PINK, (0.14 + t * 0.04 + lg * 0.38) * strength);
-          ctx.lineWidth = 0.75 + t * 0.18 + lg * 1;
+          ctx.strokeStyle = rgba(PINK, (0.14 + t * 0.04 + lg * 0.38) * strength * coverA);
+          ctx.lineWidth = (0.75 + t * 0.18 + lg * 1) * coverW;
           strokeLink(ax, ay + 1.2, cx, cy + 1.2, bx, by + 1.2);
           ctx.globalCompositeOperation = "source-over";
         } else if (hg > 0.06) {
@@ -951,12 +1000,12 @@
           ctx.lineWidth = 0.7 + t * 0.18 + hg * 0.85;
           strokeLink(ax, ay, cx, cy, bx, by);
         } else {
-          ctx.strokeStyle = rgba(tint, (0.028 + t * 0.03) * strength);
+          ctx.strokeStyle = rgba(tint, (0.028 + t * 0.03) * strength * webGain);
           ctx.lineWidth = 0.55 + t * 0.16;
           strokeLink(ax, ay, cx, cy, bx, by);
         }
 
-        if (hitch > 0.12 && lg > 0.05) {
+        if (webSplit && hitch > 0.12 && lg > 0.05 && !onCover) {
           var split = 1.8 + hitch * 7.4;
           ctx.globalCompositeOperation = "lighter";
           ctx.strokeStyle = rgba(RED, (0.07 + hitch * 0.24) * strength);
@@ -972,20 +1021,28 @@
         a = nodes[i];
         glow = glowN[i] || 0;
         md = hoverN[i] || 0;
-        if (glow > 0.05) {
-          var nSplit = 3.6 + glow * 4.8;
-          ctx.globalCompositeOperation = "lighter";
-          ctx.fillStyle = rgba(RED, 0.55 + glow * 0.4);
+        var dotCover = canvas.classList.contains("is-study-cover");
+        if (glow > 0.05 && !webSplit) {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = rgba(tint, Math.min(1, 0.55 + glow * 0.4));
           ctx.beginPath();
-          ctx.arc(a.gx - nSplit, a.gy, a.r * 1.12 + glow * 1.8, 0, Math.PI * 2);
+          ctx.arc(a.gx, a.gy, a.r * 1.35 + glow * 1.7, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = rgba(BLUE, 0.55 + glow * 0.4);
+        } else if (glow > 0.05) {
+          var nSplit = (3.6 + glow * 4.8) * (dotCover ? 0.32 : 1);
+          var dotA = dotCover ? 0.22 : 1;
+          ctx.globalCompositeOperation = dotCover ? "source-over" : "lighter";
+          ctx.fillStyle = rgba(RED, (0.55 + glow * 0.4) * dotA);
           ctx.beginPath();
-          ctx.arc(a.gx + nSplit, a.gy, a.r * 1.12 + glow * 1.8, 0, Math.PI * 2);
+          ctx.arc(a.gx - nSplit, a.gy, (a.r * 1.12 + glow * 1.8) * (dotCover ? 0.7 : 1), 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = rgba(PINK, 0.62 + glow * 0.3);
+          ctx.fillStyle = rgba(BLUE, (0.55 + glow * 0.4) * dotA);
           ctx.beginPath();
-          ctx.arc(a.gx, a.gy + 1.4, a.r * 1.02 + glow * 1.35, 0, Math.PI * 2);
+          ctx.arc(a.gx + nSplit, a.gy, (a.r * 1.12 + glow * 1.8) * (dotCover ? 0.7 : 1), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = rgba(PINK, (0.62 + glow * 0.3) * dotA);
+          ctx.beginPath();
+          ctx.arc(a.gx, a.gy + 1.4, (a.r * 1.02 + glow * 1.35) * (dotCover ? 0.7 : 1), 0, Math.PI * 2);
           ctx.fill();
           ctx.globalCompositeOperation = "source-over";
         } else if (md > 0.05) {
@@ -994,7 +1051,7 @@
           ctx.arc(a.gx, a.gy, a.r * 1.06 + md * 1.35, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = rgba(tint, 0.10);
+          ctx.fillStyle = rgba(tint, Math.min(1, 0.10 * webGain));
           ctx.beginPath();
           ctx.arc(a.gx, a.gy, a.r * 1.08, 0, Math.PI * 2);
           ctx.fill();
@@ -1005,6 +1062,7 @@
     }
 
     function play() {
+      if (reduce || coverHold || document.hidden) return;
       if (running) return;
       running = true;
       raf = requestAnimationFrame(tick);
@@ -1054,13 +1112,28 @@
     window.addEventListener("resize", function () {
       resize();
       spawn();
+      if (reduce) paintWebNow();
     });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) pause();
       else play();
     });
+    particlePause = pause;
+    particlePlay = play;
     resize();
     spawn();
+    webReseed = function () { seedEmbers((performance.now() || 0) * 0.001); };
+    paintWebNow = function () {
+      var was = running;
+      running = false;
+      tick(performance.now());
+      running = was;
+    };
+    eraseWeb = function () {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    };
+    if (reduce) return;
     armHitchCycle(true);
     armHitchSlam(true);
     play();
@@ -1109,6 +1182,19 @@
   global.IrisMotion = {
     revealLanding: revealLanding,
     wireParticles: wireParticles,
+    setWebSplit: function (on) { webSplit = !!on; },
+    setWebHitch: function (level) { webHitch = level; },
+    setWebGain: function (gain) { webGain = gain > 0 ? gain : 1; },
+    setWebZones: function (zones) {
+      webZones = zones || [];
+      if (webZones.length && webReseed && !zonesSeeded) {
+        zonesSeeded = true;
+        webReseed();
+      }
+    },
+    drawWebFrame: function () { paintWebNow(); },
+    clearWeb: function () { eraseWeb(); },
+    setCoverPaused: setCoverPaused,
     burstGlitch: burstGlitch,
     burstWorkCta: burstWorkCta,
     burstBig: burstBig,
