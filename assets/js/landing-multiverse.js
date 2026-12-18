@@ -385,7 +385,7 @@
     var curtain = document.getElementById('curtain');
     var logo = document.querySelector('.masthead__name');
     var identity = document.querySelector('.masthead__identity');
-    var skip = /[?&]open=/.test(location.search);
+    var skip = /[?&]open=/.test(location.search) || html.classList.contains('is-study-page');
 
     function revealMasthead() {
       if (logo) {
@@ -662,6 +662,10 @@
         root: studyRoot,
         projects: projects,
         onOpen: function (index) {
+          if (window.IntroV7 && window.IntroV7.kill) window.IntroV7.kill();
+          html.classList.remove('is-intro', 'is-intro-on');
+          var intro = document.getElementById('intro-v7');
+          if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
           slots.forEach(function (slot, i) {
             var link = slot.querySelector('[data-folder]');
             if (link) link.setAttribute('aria-expanded', i === index ? 'true' : 'false');

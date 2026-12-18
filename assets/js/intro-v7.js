@@ -870,6 +870,10 @@
   var capNow = 0;
   function tick() {
     if (ended) return;
+    if (!host.parentNode || document.documentElement.classList.contains('is-study-page')) {
+      haltIntro();
+      return;
+    }
     curT = offset + (nowSec() - t0);
     render(curT);
     if (!ended && curT < 200) requestAnimationFrame(tick);
@@ -883,7 +887,17 @@
     markSeen();
   });
 
+  function haltIntro() {
+    ended = true;
+    document.documentElement.classList.remove('is-intro', 'is-intro-on');
+    if (host.parentNode) host.parentNode.removeChild(host);
+  }
+
   function boot() {
+    if (ended || !host.parentNode || document.documentElement.classList.contains('is-study-page')) {
+      haltIntro();
+      return;
+    }
     document.documentElement.classList.add('is-intro-on');
     document.documentElement.dataset.introMode = MODE;
     layout();
@@ -923,5 +937,5 @@
     }
     go();
   }
-  window.IntroV7 = { start: start };
+  window.IntroV7 = { start: start, kill: haltIntro };
 })();

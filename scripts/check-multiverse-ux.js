@@ -266,12 +266,12 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must bump iris-motion-multiverse.js cache to mv13'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv17/.test(index),
-    'index.html must bump landing-multiverse.js cache to mv17'
+    /landing-multiverse\.js\?v=mv18/.test(index),
+    'index.html must bump landing-multiverse.js cache to mv18'
   );
   assert.ok(
-    /landing-multiverse\.js\?v=mv17/.test(mvIndex),
-    'index-multiverse.html must bump landing-multiverse.js cache to mv17'
+    /landing-multiverse\.js\?v=mv18/.test(mvIndex),
+    'index-multiverse.html must bump landing-multiverse.js cache to mv18'
   );
   assert.ok(
     /project-study\.js\?v=s47/.test(index),
@@ -286,12 +286,12 @@ check('cache queries bumped for My Work glitch skin', function () {
     'index-multiverse.html must load shared landing.css (aeo36)'
   );
   assert.ok(
-    /intro-v7\.js\?v=v7c/.test(index) && /intro-v7\.css\?v=v7c/.test(index),
-    'index.html must load the v7 intro at cache v7c'
+    /intro-v7\.js\?v=v7d/.test(index) && /intro-v7\.css\?v=v7c/.test(index),
+    'index.html must load the v7 intro at cache v7d'
   );
   assert.ok(
-    /intro-v7\.js\?v=v7c/.test(mvIndex) && /intro-v7\.css\?v=v7c/.test(mvIndex),
-    'index-multiverse.html must load the v7 intro at cache v7c'
+    /intro-v7\.js\?v=v7d/.test(mvIndex) && /intro-v7\.css\?v=v7c/.test(mvIndex),
+    'index-multiverse.html must load the v7 intro at cache v7d'
   );
   assert.ok(
     /landing\.js\?v=aeo35/.test(index),

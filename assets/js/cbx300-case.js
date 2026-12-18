@@ -62,6 +62,7 @@ window.Cbx300Poster = (function () {
       top.appendChild(kick);
       var stamp = el('button', 'cbx-poster__stamp');
       stamp.type = 'button';
+      stamp.addEventListener('mousedown', function (event) { event.preventDefault(); });
       stamp.appendChild(el('i'));
       stamp.appendChild(el('span', '', 'Timeline ' + p.timeline + ' · tap to shift'));
       top.appendChild(stamp);
@@ -73,6 +74,7 @@ window.Cbx300Poster = (function () {
       coverKick.appendChild(el('span', '', 'CBX300'));
       coverKick.appendChild(document.createTextNode(' · Lisa Charlie'));
       node.appendChild(coverKick);
+      if (p.src) node.appendChild(device(p.device || 'phone', p.src, p.alt));
     }
     var copy = el('div', 'cbx-poster__copy');
     copy.appendChild(ask(p.ask, p.em));
@@ -121,6 +123,7 @@ window.Cbx300Case = (function () {
     motion.onClick = function (event) {
       var stamp = event.target.closest && event.target.closest('.cbx-poster__stamp');
       if (stamp && world.contains(stamp)) {
+        event.preventDefault();
         var poster = stamp.closest('.cbx-poster');
         var on = poster.classList.toggle('is-shift');
         poster.classList.remove('is-glitch');
@@ -163,6 +166,9 @@ window.Cbx300Case = (function () {
       cover: true,
       live: true,
       section: '01',
+      device: 'phone',
+      src: 'assets/img/cbx300/s03-ch1-phone-home.png',
+      alt: 'Phone home, earnings under the balance',
       ask: 'Banking that grows with the business.',
       em: 'grows',
       does: 'One product, from a freelancer’s first balance to a team that needs her yes.'
