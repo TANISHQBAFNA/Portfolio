@@ -1,0 +1,144 @@
+/* Comic-book print across the whole site: dots only, two colours a few px apart.
+   Background only, it never sits on content. Textures: scripts/make-comic-textures.js */
+
+.atmosphere__desk::before,
+.atmosphere__desk::after,
+.rail::before,
+.rail::after,
+.cbx-deck::before,
+.cbx-deck::after,
+.study:not([data-template="sme"]) .study-world::before,
+.study:not([data-template="sme"]) .study-world::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: left bottom, right top;
+  background-size: 560px;
+  opacity: 0.18;
+}
+
+.atmosphere__desk::before,
+.rail::before,
+.cbx-deck::before,
+.study:not([data-template="sme"]) .study-world::before {
+  background-image: url("../img/comic/dots-pink-bl.svg"), url("../img/comic/dots-pink-tr.svg");
+}
+
+.atmosphere__desk::after,
+.rail::after,
+.cbx-deck::after,
+.study:not([data-template="sme"]) .study-world::after {
+  background-image: url("../img/comic/dots-cyan-bl.svg"), url("../img/comic/dots-cyan-tr.svg");
+  translate: 3px 2px;
+}
+
+.cbx-deck::before, .cbx-deck::after { z-index: -1; }   /* on the desk, behind the chapter's book */
+
+/* Reading pages: the print stays faint under body copy. */
+.leaf-page .atmosphere__desk::before,
+.leaf-page .atmosphere__desk::after { opacity: 0.12; }
+
+/* Work panel: the same print, underneath the cards. */
+.rail::before,
+.rail::after { position: absolute; z-index: 0; }
+
+.rail > * { position: relative; z-index: 1; }
+
+/* The role line reads as a comic caption box. */
+.landing .hero__role {
+  align-self: flex-start;
+  width: fit-content;
+  padding: 6px 12px;
+  border: 2px solid #10112a;
+  background: #ffd84a;
+  box-shadow: 4px 4px 0 #ff2e88;
+  color: #10112a !important;
+  -webkit-text-fill-color: #10112a;
+  rotate: -1.2deg;
+}
+
+.landing .hero__role span { color: #10112a !important; -webkit-text-fill-color: #10112a; }
+
+/* Glitches are overlapping dots, not scan lines. */
+html.is-multiverse .atmosphere__scan { display: none; }
+
+html.is-multiverse .curtain__hitch,
+html.is-multiverse .study__veil-hitch {
+  background-image:
+    url("../img/comic/dots-pink-bl.svg"), url("../img/comic/dots-cyan-bl.svg"),
+    url("../img/comic/dots-pink-tr.svg"), url("../img/comic/dots-cyan-tr.svg");
+  background-repeat: no-repeat;
+  background-position: left bottom, left 14px bottom 4px, right top, right 14px top 4px;
+  background-size: 560px;
+}
+
+@media (max-width: 767px) {
+  .atmosphere__desk::before,
+  .atmosphere__desk::after,
+  .rail::before,
+  .rail::after { background-size: 300px; }
+  .landing .hero__role { padding: 5px 10px; }
+}
+
+/* ── Comic-matched skeleton loading for lazy/pending mockup images ── */
+@keyframes comic-skel-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.cbx-shot__screen[data-img-state="loading"],
+.study-mock__media[data-img-state="loading"],
+.work-card__media[data-img-state="loading"],
+.comic-shot__frame[data-img-state="loading"] {
+  background-image: linear-gradient(
+    110deg,
+    #eae2d3 25%,
+    #f7f2e8 45%,
+    #eae2d3 65%
+  );
+  background-size: 240% 100%;
+  animation: comic-skel-shimmer 1.35s ease-in-out infinite;
+}
+
+html.is-dark .cbx-shot__screen[data-img-state="loading"],
+html.is-dark .study-mock__media[data-img-state="loading"],
+html.is-dark .work-card__media[data-img-state="loading"],
+html.is-dark .comic-shot__frame[data-img-state="loading"] {
+  background-image: linear-gradient(
+    110deg,
+    #181a3d 25%,
+    #25285a 45%,
+    #181a3d 65%
+  );
+}
+
+.cbx-shot__screen img,
+.study-mock__media img,
+.work-card__media img,
+.comic-shot__frame img {
+  transition: opacity 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.cbx-shot__screen img[data-img-pending],
+.study-mock__media img[data-img-pending],
+.work-card__media img[data-img-pending],
+.comic-shot__frame img[data-img-pending] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbx-shot__screen[data-img-state="loading"],
+  .study-mock__media[data-img-state="loading"],
+  .work-card__media[data-img-state="loading"],
+  .comic-shot__frame[data-img-state="loading"] {
+    animation: none;
+  }
+  .cbx-shot__screen img,
+  .study-mock__media img,
+  .work-card__media img,
+  .comic-shot__frame img {
+    transition: none;
+  }
+}

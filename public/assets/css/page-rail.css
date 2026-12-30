@@ -1,0 +1,59 @@
+/* The dot rail down the left edge, made easy to see, and the page number. */
+
+/* One straight line of dots, centred in the margin between the window and the page. The button stays 24px wide, so it is easy to hit.
+   A long chapter in a short window closes the dots up rather than running off the screen. */
+.cbx-dots { --margin: var(--book-edge, var(--edge, 18px)); top: 50%; max-height: calc(100svh - 2 * var(--margin)); }
+.cbx-dots .cbx-dot { flex: 0 1 26px; align-items: center; justify-content: flex-start; box-sizing: border-box; min-height: 0; padding: 0 0 0 calc((var(--margin) - 10px) / 2); }
+.cbx-dots .cbx-dot.is-on { flex: 0 0 42px; }
+/* Comic stickers: white dots ringed in ink, so they stand off the halftone in either theme; the page you are on is a tall pink one. */
+.cbx-dots .cbx-dot::before { flex: none; width: 10px; height: 10px; border-radius: 5px; background: #fff; box-shadow: 0 0 0 2px #10112a; }
+.cbx-dots .cbx-dot:hover::before { background: #ffd84a; }
+.cbx-dots .cbx-dot.is-on::before { height: 28px; background: #ff2e88; }
+
+.page-rail { position: fixed; z-index: 8999; left: 0; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; }
+/* The dots' own shape is in sme-case.css, which About, Resume and Contact do not load. */
+.page-rail .cbx-dot { position: relative; display: flex; width: max(24px, var(--margin)); border: 0; background: none; cursor: pointer; }
+.page-rail .cbx-dot::before { content: ""; }
+.page-rail .cbx-dot:focus-visible { outline: 3px solid #007f8c; outline-offset: 2px; }
+.page-rail .cbx-dot span { position: absolute; left: 100%; top: 50%; translate: 0 -50%; padding: 5px 9px; background: #10112a; color: #f4f6f8; font: 500 13px Outfit, system-ui, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; }
+.page-rail .cbx-dot:is(:hover, :focus-visible) span { opacity: 1; }
+.page-rail[hidden], .page-no[hidden] { display: none; }
+
+.page-no { position: fixed; z-index: 8999; left: calc(var(--book-edge, var(--edge, 18px)) + 6px); bottom: max(1px, calc(var(--book-edge, var(--edge, 18px)) - 9px)); margin: 0; padding: 2px 8px; border: 1.5px solid #10112a; border-radius: 10px; background: #f7f2e6; color: #10112a; font: 700 11px/1.2 Outfit, system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+html.is-dark .page-no { border-color: #f3eee4; background: #1b1c39; color: #f3eee4; }
+
+/* One page at a time: no rail, and the number sits above the bookmarks. */
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .page-rail { display: none; }
+  .page-no { left: 50%; translate: -50% 0; bottom: calc(var(--foot, 0px) + var(--book-edge, var(--edge, 14px)) - 11px); font-size: 12px; line-height: 1.1; padding: 0 7px; }   /* astride the page's foot, clear of the words */
+}
+
+/* Breathing room: beside a spread the left margin is wider, so the dots sit clear of the window and the page. */
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  html[class] { --rail: 18px; }
+  html.is-multiverse[class] #work :is(.rail__track, .book-back, .book-shade),
+  html[class] .cbx-deck .cbx-book,
+  html[class].is-paged .leaf-rail :is(.rail__track, .book-back, .book-shade),
+  html[class].is-paged .leaf-rail .book::after { left: calc(var(--book-edge, var(--edge, 18px)) + var(--rail)); }
+  html[class] .cbx-dots { --margin: calc(var(--book-edge, var(--edge, 18px)) + var(--rail)); }
+  html[class] .page-no { left: calc(var(--book-edge, var(--edge, 18px)) + var(--rail) + 6px); }
+  /* the shut cover and the theme tab hanging on it are sized from the same margin */
+  html.is-multiverse.is-shut[class] .book-cover { width: calc((100% - 2 * var(--book-edge) - var(--rail) - var(--tabs)) / 2); }
+  html.is-multiverse.is-shut[class] .book-marks .theme-tab { translate: calc((var(--open) - 1) * (100vw - 2 * var(--book-edge) - var(--rail) - var(--tabs)) / 4) 0; }
+}
+
+/* The two arrows at the foot of the right-hand page, left of its turned corner. */
+.page-turn { position: fixed; z-index: 8999; display: flex; gap: 10px; right: calc(var(--book-edge, var(--edge, 18px)) + var(--tabs, 36px) + 50px); bottom: max(3px, calc(var(--book-edge, var(--edge, 18px)) - 11px)); }
+.page-turn[hidden] { display: none; }
+.page-turn button { position: relative; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 2px solid #10112a; border-radius: 50%; background: #ffd84a; color: #10112a; box-shadow: 2px 2px 0 #10112a; cursor: pointer; }
+.page-turn button::before { content: ""; position: absolute; inset: -5px; }   /* a 44px target */
+.page-turn button:hover:not(:disabled) { background: #fff; }
+.page-turn button:active:not(:disabled) { translate: 2px 2px; box-shadow: none; }
+.page-turn button:disabled { opacity: 0.35; cursor: default; }
+.page-turn button:focus-visible { outline: 3px solid #2fe0f2; outline-offset: 2px; }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {   /* just above the bookmarks */
+  .page-turn { right: calc(var(--book-edge, var(--edge, 14px)) + 34px); bottom: calc(var(--foot, 0px) + 2px); gap: 14px; }
+  .page-turn button { width: 30px; height: 30px; }
+  .page-turn button::before { inset: -7px; }
+}
+@media print { .page-turn { display: none; } }

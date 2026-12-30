@@ -1,0 +1,539 @@
+/* The portfolio is one comic book: cover, contents, three chapters, back cover. home.js drives it.
+   --open runs the cover: 0 shut and centred, 1 lying open. Only the multiverse home. */
+
+html.is-multiverse {
+  --open: 0;
+  --tabs: 36px;                                         /* room for the bookmarks, right of the book */
+  --foot: 0px;                                          /* room for them under the book, on upright screens */
+  --book-edge: clamp(14px, 1.3vw, 26px);                /* same as --edge in card-art.css */
+}
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  /* Bookmarks stand up from the top of the page, as they do in a real book: --crown is their room, --foot only the home indicator's. */
+  html.is-multiverse { --tabs: 0px; --crown: calc(50px + env(safe-area-inset-top, 0px)); --foot: env(safe-area-inset-bottom, 0px); }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+  html.is-multiverse { --tabs: 58px; }                  /* sideways: the labels lie flat */
+}
+
+/* ── the page is just the book ── */
+
+html.is-multiverse .atmosphere__particles, html.is-multiverse .atmosphere__scan, html.is-multiverse .atmosphere__chroma,
+html.is-multiverse #curtain, html.is-multiverse .scroll-run,
+html.is-multiverse .landing-screen > .masthead, html.is-multiverse .landing-screen > .hero,
+html.is-multiverse .work-cta, html.is-multiverse .multiverse-tab, html.is-multiverse .landing-chrome { display: none !important; }
+html.is-multiverse .landing-screen { display: contents !important; }
+
+html.is-multiverse:not(.is-study) { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
+html.is-multiverse:not(.is-study) body.landing { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+html.is-multiverse.is-shut:not(.is-study) { overflow: hidden !important; }
+html.is-multiverse:not(.is-study) body.landing .stage { display: block; position: relative !important; inset: auto !important; height: auto !important; min-height: 0 !important; overflow: visible !important; transform: none !important; }
+
+html.is-multiverse body.landing #work.rail {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  height: 100svh !important;   /* pages turn by gesture (work-book.js): nothing to scroll */
+  touch-action: pinch-zoom;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: clip !important;
+  transform: none !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto !important;
+  animation: none;
+}
+html.is-multiverse #work.rail::before, html.is-multiverse #work.rail::after { display: none; }
+html.is-multiverse #work .book { position: sticky !important; top: 0; height: 100svh !important; overflow: hidden; }
+html.is-multiverse.is-study body.landing #work.rail { position: fixed !important; inset: 0 0 auto !important; height: 100svh !important; visibility: hidden !important; }
+html.is-multiverse #work .rail__track,
+html.is-multiverse #work .book-back,
+html.is-multiverse #work .book-shade { inset: calc(var(--book-edge) + var(--crown, 0px)) calc(var(--book-edge) + var(--tabs)) calc(var(--book-edge) + var(--foot)) var(--book-edge); }
+html.is-multiverse #work .book-corner { right: calc(var(--book-edge) + var(--tabs)); bottom: calc(var(--book-edge) + var(--foot)); }
+html.is-multiverse.is-shut #work .book-corner { display: none; }
+
+/* ── the cover ── */
+
+html.is-multiverse .book-cover { display: none; }
+html.is-multiverse.is-shut #work .rail__track { translate: calc((var(--open) - 1) * 25%) 0; clip-path: inset(-80px -80px -80px 50%); }
+html.is-multiverse.is-shut .book-cover {
+  --ink: #10112a;
+  --paper: #f7f2e6;
+  position: absolute;
+  z-index: 6;
+  display: block;
+  top: calc(var(--book-edge) + var(--crown, 0px));
+  right: calc(var(--book-edge) + var(--tabs));
+  bottom: calc(var(--book-edge) + var(--foot));
+  width: calc((100% - 2 * var(--book-edge) - var(--tabs)) / 2);
+  cursor: pointer;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  translate: calc((var(--open) - 1) * 50%) 0;           /* shut, it sits in the middle */
+  transform: perspective(2600px) rotateY(calc(var(--open) * -180deg));
+}
+/* Which face shows is worked out from --open: Safari draws children of a "hidden" back face through the front. */
+/* Shut, only the cover casts the soft shadow: the page block behind is clipped at the spine, which cut its shadow into a hard edge. */
+html.is-multiverse.is-shut #work .rail__track::before { box-shadow: 0 0 0 2px var(--ink), 0 8px 22px rgba(16, 17, 42, 0.14); }
+.book-cover__front, .book-cover__back { position: absolute; inset: 0; background: var(--paper); color: var(--ink); }
+.book-cover__front {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 0.85vw, 15px);
+  padding: clamp(12px, 1.6vw, 26px);
+  opacity: clamp(0, calc((0.5 - var(--open)) * 1000), 1);
+  box-shadow: 0 0 0 2px var(--ink), 0 8px 22px rgba(16, 17, 42, 0.14);
+  container-type: size;
+}
+.book-cover__back { overflow: hidden; opacity: clamp(0, calc((var(--open) - 0.5) * 1000), 1); transform: rotateY(180deg); box-shadow: 0 0 0 2px var(--ink); }
+.book-cover__back .comic-page { width: 200%; will-change: auto; }
+.book-cover__back, .book-cover__back * { pointer-events: none !important; }
+/* A comic book's front, on one margin: the corner box beside the masthead (price, volume, date, where a newsstand cover puts them),
+   one line under them, then full-page art with a single burst in the empty sky beside the head. */
+.book-cover__front { --sky: #ffd84a; --sky-dots: url("../img/comic/cover-dots-day.svg"); --disc: #ff2e88; }
+html.is-dark .book-cover__front { --sky: #2b5fe8; --sky-dots: url("../img/comic/cover-dots-night.svg"); --disc: #fff3cf; }
+/* Dots large in the corners, specks behind the words (scripts/make-comic-textures.js). */
+.book-cover__front { background: var(--sky) var(--sky-dots) center / cover no-repeat; isolation: isolate; }
+.book-cover__front p { margin: 0; }
+/* The name takes the full width. Price and volume are small stamps in the space "Bafna" leaves, so they cost no height. */
+.book-cover__mast { flex: none; position: relative; display: flex; flex-direction: column; gap: 0.5em; --name: min(24cqi, 18cqh); }
+.book-cover__price { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 0.35em; color: #10112a; font: 400 calc(var(--name) * 0.108)/1.15 "Lilita One", sans-serif; text-align: center; text-transform: uppercase; }
+.book-cover__price b { display: grid; place-items: center; width: 2.5em; aspect-ratio: 1; border: 3px solid #10112a; border-radius: 50%; background: #fffdf6; font-weight: 400; font-size: 1.6em; }
+.book-cover__price span { padding: 0.2em 0.45em 0.25em; border: 2px solid #10112a; background: #fffdf6; white-space: nowrap; }
+/* A caption box, like the price stamps: small capitals straight on the dots cannot be read. */
+.book-cover__role { align-self: flex-start; padding: 0.35em 0.6em 0.4em; border: 2px solid #10112a; background: #fffdf6; color: #10112a; font: 700 clamp(12px, min(3.5cqi, 2cqh), 18px)/1.25 Outfit, system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+.book-cover__name { font: 400 var(--name)/0.9 "Lilita One", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; text-shadow: 0.04em 0.05em 0 #fffdf6; }
+html.is-dark .book-cover__name { text-shadow: 0.04em 0.05em 0 #10112a; }
+.book-cover__name span { display: block; }
+.book-cover__line { flex: none; padding-top: 0.55em; border-top: 3px solid currentColor; font: 600 clamp(12px, min(3.9cqi, 2.3cqh), 19px)/1.35 Outfit, system-ui, sans-serif; text-wrap: balance; }
+
+.book-cover .splash__art {
+  position: relative;
+  flex: 1 1 0;
+  container: art / size;
+  min-height: 0;
+  /* the sky is the whole cover's; the art bleeds to its margins */
+  margin: 0 calc(-1 * clamp(12px, 1.6vw, 26px)) calc(-1 * clamp(12px, 1.6vw, 26px));
+  overflow: hidden;
+}
+/* Sun by day, moon by night. */
+.book-cover .splash__art::after {
+  content: "";
+  position: absolute;
+  right: 8cqw;
+  bottom: 30cqh;
+  width: min(62cqh, 54cqw);
+  aspect-ratio: 1;
+  border: 3px solid #10112a;
+  border-radius: 50%;
+  background: var(--disc);
+}
+.splash__city, .splash__me { position: absolute; bottom: 0; max-width: none; }
+.splash__city { z-index: 1; left: -3%; width: 106%; height: 72cqh; object-fit: cover; object-position: 50% 100%; }
+.splash__me { z-index: 2; right: min(4cqw, 6cqh); width: min(78cqh, 72cqw); height: auto; bottom: -5cqh; }
+/* Beside a spread the art is short: stand him larger and let the desk edge take the crop, not his head. */
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  .book-cover .splash__me { width: min(90cqh, 72cqw); bottom: -14cqh; }
+}
+/* The one burst: the edition. */
+.book-cover__limited { position: absolute; z-index: 3; left: clamp(12px, 1.6vw, 26px); top: 7cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; width: clamp(100px, min(34cqw, 38cqh), 200px); aspect-ratio: 1; rotate: -8deg; isolation: isolate; color: #fff; font: 400 clamp(10px, min(2.9cqw, 3.2cqh), 17px)/1.15 "Lilita One", sans-serif; text-align: center; text-transform: uppercase; }
+.book-cover__limited strong { font-weight: 400; font-size: 2em; line-height: 1; }
+.book-cover__limited::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #ff2e88; clip-path: polygon(50% 0, 59% 9%, 71% 4%, 76% 16%, 89% 15%, 88% 28%, 99% 34%, 92% 44%, 100% 50%, 92% 58%, 99% 68%, 88% 72%, 89% 85%, 76% 84%, 71% 96%, 59% 91%, 50% 100%, 41% 91%, 29% 96%, 24% 84%, 11% 85%, 12% 72%, 1% 68%, 8% 58%, 0 50%, 8% 44%, 1% 34%, 12% 28%, 11% 15%, 24% 16%, 29% 4%, 41% 9%); }
+.book-cover__open {
+  position: absolute;
+  z-index: 3;
+  left: clamp(12px, 1.6vw, 26px);
+  bottom: clamp(12px, 1.6vw, 26px);
+  min-height: 44px;
+  padding: 0.5em 0.9em;
+  border: 3px solid var(--ink);
+  background: #ffd84a;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 700 clamp(17px, 3cqh, 24px)/1.1 "Comic Neue", "Comic Sans MS", cursive;
+  rotate: -1.5deg;
+  cursor: pointer;
+}
+.book-cover:hover .book-cover__open { translate: 3px -3px; box-shadow: 6px 6px 0 #ff2e88; }
+.book-cover__open:focus-visible { outline: 4px solid #ff2e88; outline-offset: 3px; }
+
+/* ── one page instead of a spread: the cover is the whole page and swings away ── */
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  html.is-multiverse.is-shut #work .rail__track { translate: none; clip-path: none; }
+  html.is-multiverse.is-shut .book-cover { left: var(--book-edge); width: auto; translate: none; }
+  .book-cover__back .comic-page { display: none; }
+}
+
+/* ── the contents: the headline, and every chapter at once ── */
+
+html.is-multiverse .comic-page.is-index .comic-page__leaf {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: calc(var(--gap) * 1.8);
+}
+html.is-multiverse .is-index .hero__type { display: block !important; align-self: stretch !important; width: 100% !important; max-width: none !important; margin: 0; padding: 0; transform: none; opacity: 1 !important; visibility: visible !important; }
+html.is-multiverse .is-index .hero__role, html.is-multiverse .is-index .hero__support { display: none !important; }
+html.is-multiverse .is-index .hero__heading, html.is-multiverse .is-index .hero__display { display: block !important; margin: 0 !important; padding: 0; color: var(--ink); opacity: 1 !important; visibility: visible !important; }
+html.is-multiverse .is-index :is(.hero__kicker, .hero__accent, .hero__word) { animation: none !important; display: block !important; width: max-content; margin: 0 !important; line-height: 1.04 !important; letter-spacing: -0.04em !important; white-space: nowrap; text-align: left; text-shadow: none !important; }
+html.is-multiverse .is-index :is(.hero__kicker, .hero__word) { color: var(--ink) !important; -webkit-text-fill-color: currentColor; }
+html.is-multiverse .is-index .hero__accent { color: #009999 !important; -webkit-text-fill-color: currentColor; }
+.toc__lede { align-self: stretch; max-width: 36ch; margin: 1.4em 0 0; font: 500 clamp(15px, 1.25vw, 20px)/1.45 Outfit, system-ui, sans-serif; }
+
+html.is-multiverse .comic-page.is-index .comic-page__leaf.is-right { container-type: size; }
+.toc { width: 100%; max-width: 38rem; margin: 0 auto; }
+.toc__head { margin: 0; padding: 0 0 0.25em; border-bottom: 4px solid var(--ink); font: 800 clamp(20px, min(7cqi, 6cqh), 40px)/1 "Lilita One", sans-serif; text-transform: uppercase; }
+.toc ol { display: grid; gap: clamp(8px, 2cqh, 18px); margin: clamp(10px, 2.4cqh, 24px) 0 0; padding: 0; list-style: none; }
+.toc a { color: var(--ink); text-decoration: none; pointer-events: auto; }
+.toc__issue { --h: clamp(72px, 22cqh, 176px); display: grid; grid-template-columns: min(calc(var(--h) * 4 / 3), 44%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: clamp(9px, 2.5cqi, 18px); height: var(--h); }
+.toc__shot { align-self: center; aspect-ratio: 4 / 3; min-height: 0; overflow: hidden; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }   /* the pictures are 4:3: shown whole */
+.toc__shot { background: radial-gradient(circle, rgba(16, 17, 42, 0.2) 1.2px, transparent 1.7px) 0 0 / 8px 8px var(--ground); }   /* drawn in the page, so the lettering uses the site's fonts */
+.toc__shot.is-sme { --ground: #3f6bff; }
+.toc__shot.is-plootus { --ground: #ff7a3d; }
+.toc__shot.is-ai { --ground: #e52682; }
+.toc__shot svg { display: block; width: 100%; height: 100%; }
+.toc__shot text { font-family: "Comic Neue", "Comic Sans MS", cursive; font-weight: 700; }
+.toc__text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(2px, 0.8cqh, 8px); min-width: 0; }
+.toc__name { font: 800 clamp(17px, min(5.6cqi, 3.8cqh), 30px)/1.1 "Lilita One", sans-serif; }
+.toc__hook { font: 400 clamp(12.5px, min(3.3cqi, 2.3cqh), 17px)/1.3 Outfit, system-ui, sans-serif; text-wrap: pretty; }
+.toc__read { padding: 0.15em 0.6em; border: 2px solid var(--ink); background: #ffd84a; font: 700 clamp(12px, 1.9cqh, 14px)/1.2 "Comic Neue", "Comic Sans MS", cursive; white-space: nowrap; }
+.toc__more { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(10px, 3cqh, 26px) 0 0; }
+.toc__more a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); background: #fff; box-shadow: 3px 3px 0 #2fe0f2; font: 600 15px/1 Outfit, system-ui, sans-serif; }
+.toc a:is(:hover, :focus-visible) .toc__name { color: #00706f; }
+.toc__issue:hover .toc__shot { box-shadow: 4px 4px 0 #ff2e88; }
+.toc a:focus-visible { outline: 4px solid #ff2e88; outline-offset: 3px; }
+@container (max-height: 400px) { .toc__hook { display: none; } }   /* a row this short holds the name and page count only */
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  html.is-multiverse .comic-page.is-index { grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: var(--gap); }
+  html.is-multiverse .comic-page.is-index .comic-page__leaf { height: 100%; padding: 4px; background: none; }
+  html.is-multiverse .comic-page.is-index .comic-page__leaf.is-left { display: none; }
+}
+/* A tall upright screen has room for the headline too. */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  html.is-multiverse .comic-page.is-index { grid-template-rows: auto minmax(0, 1fr); }
+  html.is-multiverse .comic-page.is-index .comic-page__leaf.is-left { display: flex; height: auto; padding: 16px; }
+  .toc__lede { display: none; }
+}
+
+/* A short, wide, narrow window (a small phone sideways, or a laptop at 200% zoom): headline and contents side by side. */
+@media (max-width: 767px) and (max-height: 520px) and (min-aspect-ratio: 1001/1000) {
+  html.is-multiverse .comic-page.is-index { grid-template: minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr); gap: 8px; }
+  html.is-multiverse .comic-page.is-index .comic-page__leaf.is-left { display: flex; padding: 8px; }
+  html.is-multiverse .folder-slot { overflow: clip; }   /* the page waiting underneath must not hang out below */
+  html.is-multiverse .is-index :is(.hero__kicker, .hero__accent, .hero__word) { font-size: 4.4vw !important; }
+  .toc__lede, .toc__head { display: none; }
+  .toc ol { margin-top: 0; gap: 6px; }
+  .toc__issue { --h: 27cqh; }
+  .toc__more { margin-top: 6px; }
+}
+
+/* ── the dividers: read the chapter, or skip it ── */
+
+html.is-multiverse .comic-page.is-divider { cursor: pointer; }
+.comic-page__line { margin-bottom: 0; }
+.comic-page__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 1.1em; }
+html.is-multiverse .comic-page__acts .comic-page__cta { margin-top: 0; text-decoration: none; }
+.comic-page__skip { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 600 clamp(14px, 1vw, 17px)/1.2 Outfit, system-ui, sans-serif; text-decoration: underline 2px; text-underline-offset: 4px; }
+.comic-page__skip::after { content: "\2192"; margin-left: 0.4em; }
+.comic-page__skip:hover { color: #00706f; }
+.comic-page__acts a:focus-visible { outline: 4px solid #ff2e88; outline-offset: 3px; }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .comic-page__acts { margin-top: 10px; gap: 2px 16px; }
+  .comic-page__acts .comic-page__skip { font-size: 14px; }
+}
+@media (max-width: 767px) and (max-height: 620px) {
+  .comic-page.is-divider .comic-page__text { padding-block: 10px; }
+  .comic-page.is-divider .comic-page__line { font-size: 14px; margin-top: 6px; }
+}
+
+/* ── the back cover: About, Resume, Contact ── */
+
+.comic-page.is-backcover .comic-page__leaf { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; min-height: 0; padding: calc(var(--gap) * 1.6); }
+html.is-multiverse .back__art { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.back__art .scene__who { left: auto; right: 6cqw; width: min(56cqw, 80cqh); height: min(70cqw, 100cqh - 6px); }
+.back__art .scene__says { left: 6cqw; top: 14cqh; bottom: auto; font-size: min(7.4cqw, 11cqh); }
+@container (max-height: 90px) { .back__art > * { display: none; } }
+.back__panel { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.6em; min-height: 0; padding: clamp(12px, 1.6vw, 26px); border: 3px solid var(--ink); background: #fff; }
+.comic-page__leaf.is-right .back__panel { flex: 1 1 auto; }
+.back__panel p { margin: 0; font-size: clamp(14px, min(1.15vw, 2.2vh), 19px); line-height: 1.45; }
+.back__head { font: 800 clamp(19px, min(2.2vw, 4.2vh), 36px)/1.1 "Lilita One", sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+.back__head em { font-style: normal; color: #00706f; }
+.back__panel .actions { margin-top: 0.3em !important; }
+.back__panel a:not(.comic-page__cta) { display: inline-flex; align-items: center; min-height: 44px; color: #00706f; font-weight: 600; text-underline-offset: 3px; }
+.back__panel .comic-page__cta { min-height: 44px; align-items: center; }
+.back__panel a:focus-visible { outline: 4px solid #007f8c; outline-offset: 3px; }
+.back__links { margin-top: 0 !important; }
+.is-back[data-part="about"] .back__panel[data-part="about"],
+.is-back[data-part="resume"] .back__panel[data-part="resume"],
+.is-back[data-part="contact"] .back__panel[data-part="contact"] { box-shadow: -5px -5px 0 #2fe0f2, 6px 6px 0 #ff2e88; }
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .comic-page.is-backcover { display: flex; flex-direction: column; justify-content: center; }
+  .comic-page.is-backcover .comic-page__leaf { display: contents; }
+  html.is-multiverse .back__art { display: none; }
+  .back__panel { flex: none !important; padding: 12px 14px; gap: 6px; }
+  .back__panel .comic-page__tag { display: none; }
+}
+@media (max-width: 767px) and (max-height: 700px), (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+  .back__panel p, .back__panel a { font-size: 13.5px; }
+  .back__head { font-size: 18px; }
+  .back__long { display: none; }
+  .back__panel .actions { gap: 2px 16px; margin-top: 0 !important; }
+  .back__panel .comic-page__cta { font-size: 14px; }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+  .comic-page.is-backcover .comic-page__leaf { justify-content: center; padding: 8px; gap: 8px; }
+  .back__panel { padding: 6px 12px; gap: 3px; }
+  .back__panel .comic-page__tag { display: none; }
+  .back__panel p, .back__panel a { font-size: 12.5px; }
+  .back__head { font-size: 16px; }
+}
+
+html.is-multiverse .folder-slot.is-back { overflow: clip; }   /* waiting under another page, it must not hang out */
+/* A tall upright screen has room for the drawing. */
+@media (max-aspect-ratio: 1/1) and (min-height: 940px) {
+  html.is-multiverse .comic-page.is-backcover .back__art { display: grid; flex: 1 1 0 !important; }
+}
+/* A small phone upright: smaller words, so all three fit. */
+@media (max-width: 767px) and (max-height: 600px) and (max-aspect-ratio: 1/1) {
+  .comic-page.is-backcover { gap: 7px; padding: 8px; }
+  .back__panel { padding: 8px 11px; gap: 3px; }
+  .back__panel p { font-size: 12.5px; line-height: 1.35; }
+  .back__panel a { font-size: 13px; min-height: 44px; }
+  .back__panel .comic-page__cta { padding: 0.55em 0.8em; }
+  .back__head { font-size: 16px; }
+}
+/* A small phone sideways: the back cover is two columns. */
+@media (max-width: 767px) and (min-aspect-ratio: 1001/1000) {
+  .comic-page.is-backcover { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 8px; }
+  .comic-page.is-backcover .comic-page__leaf { display: flex; justify-content: center; padding: 0; background: none; }
+  .back__panel { padding: 6px 10px; }
+  .back__panel .actions a { min-height: 44px; }
+}
+
+/* ── bookmarks: fixed to the window, the same place on the book and inside a chapter ── */
+
+.book-marks {
+  position: fixed;
+  z-index: 9000;                                        /* over the chapters (.study) */
+  top: calc(var(--book-edge) - 2px);                    /* home starts on the book's top line, not above it */
+  right: 0;
+  bottom: calc(var(--book-edge) - 2px);                 /* the theme tab ends on the book's bottom line */
+  width: calc(var(--book-edge) + var(--tabs));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+  view-transition-name: marks;                          /* they stay put while a chapter turns */
+}
+.book-marks > * { pointer-events: auto; }
+html.is-shut .book-marks button[data-go] { visibility: hidden; }
+html.is-naming .book-marks, html.is-arriving-chapter :is(#work, .book-marks) { opacity: 0 !important; }
+.book-marks button[data-go] {
+  --fill: #2fe0f2;
+  --text: #10112a;
+  flex: 1 1 auto;
+  width: calc(var(--tabs) - 8px);
+  min-height: 0;
+  max-height: 130px;
+  padding: 0;
+  border: 2px solid #10112a;
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--fill) 16%, #2a2c52);
+  box-shadow: inset -5px 0 0 var(--fill);
+  color: #f3eee4;
+  font: 700 11px/1 "Lilita One", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+  transition: width 0.2s, background-color 0.2s, max-height 0.25s, max-width 0.25s, margin 0.25s;
+}
+html.is-print .book-marks button[data-go] { background: color-mix(in srgb, var(--fill) 22%, #fffaf0); color: #10112a; }
+.book-marks button[data-go="sme"] { --fill: #2fbf8f; }
+.book-marks button[data-go="plootus"] { --fill: #b9a4ff; }
+.book-marks button[data-go="ai"] { --fill: #ffd84a; }
+.book-marks button[data-go="about"] { --fill: #ff8a4c; }
+.book-marks button[data-go="resume"] { --fill: #2b5fe8; }
+.book-marks button[data-go="contact"] { --fill: #d81f6c; }
+.book-marks button[data-go="resume"], .book-marks button[data-go="contact"] { --text: #fff; }
+.book-marks button[data-go]:hover { width: calc(var(--tabs) - 2px); }
+/* The one you are on: dressed like the rest, it just sticks out furthest. */
+.book-marks button[data-go][aria-current] { width: calc(var(--tabs) + var(--book-edge) - 5px); }
+.book-marks button:focus-visible { outline: 3px solid #2fe0f2; outline-offset: 2px; }
+
+/* The three projects always show. The person's stack fans out when you are inside it (or point at it, or
+   tab into it); otherwise its first bookmark sits in front and the others only peek out behind. */
+.marks-stack { display: contents; }
+.marks-stack > button { position: relative; z-index: 3; }
+.marks-stack > button + button { z-index: 2; }
+.marks-stack > button + button + button { z-index: 1; }
+.marks-stack > button + button + button + button { z-index: 0; }
+/* Home is an icon, not a tab that stretches. */
+html .book-marks button[data-go="contents"] { display: inline-flex; flex: none; align-items: center; justify-content: center; height: 44px; }
+/* On the contents page home only takes its full colour: same 2px ink edge as the rest, no paper rim or drop shadow. */
+html .book-marks button[data-go="contents"][aria-current] { border: 2px solid #10112a !important; border-left: 0 !important; box-shadow: none !important; }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  html .book-marks button[data-go="contents"][aria-current] { border-left: 2px solid #10112a !important; border-bottom: 0 !important; }
+}
+/* Home matches the resting bookmarks, current or not: it never sticks out past them, sideways or downward. */
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  html .book-marks button[data-go="contents"] { width: calc(var(--tabs) - 8px) !important; }
+}
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  html .book-marks button[data-go="contents"] { height: 44px !important; min-width: 44px; }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  html .book-marks .marks-stack:not(:hover, :has(:focus-visible)):not(:has([aria-current])) button[data-go] + button[data-go] { width: calc(var(--tabs) - 11px); max-height: 22px; margin-top: -20px; overflow: hidden; background: var(--fill); font-size: 0; }
+  html .book-marks .marks-stack:not(:hover, :has(:focus-visible)):not(:has([aria-current])) button[data-go] + button + button[data-go] { width: calc(var(--tabs) - 14px); }
+  html .book-marks .marks-stack:not(:hover, :has(:focus-visible)):not(:has([aria-current])) button[data-go] + button + button + button[data-go] { width: calc(var(--tabs) - 17px); }
+  /* One height, sized so all seven fit: opening a stack never resizes the tabs, so none slides out from under the pointer. */
+  html .book-marks button[data-go]:not([data-go="contents"]) { flex: none; height: min(96px, (100svh - 202px) / 7); }
+  .marks-stack:hover > button::before { content: ""; position: absolute; inset: 100% 0 auto; height: 8px; }   /* no dead gap between bookmarks */
+}
+
+/* The theme button is the last bookmark, inside a chapter too. */
+html.is-multiverse .book-marks .theme-tab { position: static !important; inset: auto !important; flex: none; display: inline-flex !important; align-items: center; justify-content: center; width: calc(var(--tabs) - 2px) !important; height: 44px !important; min-width: 0 !important; min-height: 0 !important; margin: auto 0 0 !important; padding: 0 !important; border: 2px solid #10112a; border-left: 0; border-radius: 0 8px 8px 0; box-shadow: 3px 3px 0 rgba(16, 17, 42, 0.5); transform: none !important; translate: none; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+  .book-marks { gap: 3px; bottom: 4px; }
+  .book-marks button[data-go] { width: calc(var(--tabs) - 6px); writing-mode: horizontal-tb; font-family: Outfit, system-ui, sans-serif; letter-spacing: 0; text-transform: none; font-size: 11px; }
+  .book-marks button[data-go]:hover { width: calc(var(--tabs) - 2px); }
+  html.is-multiverse .book-marks .theme-tab { height: 34px !important; }
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) and (min-height: 521px) and (max-height: 720px) {
+  html .book-marks button[data-go]:not([data-go="contents"])[data-go] { font-size: 9.5px; letter-spacing: 0; }
+}
+
+/* A phone on its side: whole tabs down the edge too, tall enough for a finger. */
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+  html .book-marks button[data-go]:not([data-go="contents"]) { flex: 1 1 0; height: auto; min-height: 0; max-height: 72px; margin: 0; }
+  html .book-marks .marks-stack:not(:hover, :has([aria-current], :focus-visible)) > button ~ button { display: none; }
+  html.is-multiverse .book-marks button.theme-tab { height: 44px !important; }
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .book-marks { top: calc(var(--crown) + var(--book-edge) - 48px); left: calc(var(--book-edge) - 8px); right: calc(var(--book-edge) - 8px); bottom: auto; width: auto; height: 48px; flex-direction: row; align-items: flex-end; gap: 3px; }
+  .book-marks button[data-go], .book-marks button[data-go]:hover { flex: 1 1 auto; width: auto; height: 44px; min-width: 44px; padding: 0 2px; border-left: 2px solid #10112a; border-top: 2px solid #10112a; border-bottom: 0; border-radius: 8px 8px 0 0; box-shadow: inset 0 5px 0 var(--fill); writing-mode: horizontal-tb; font: 600 12px/1 Outfit, system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+  .book-marks button[data-go][aria-current] { width: auto; height: 48px; }
+  html .book-marks button[data-go]:not([data-go="contents"]) { flex: 1 1 0; min-width: min-content; }
+  /* Room for a finger: the stack is one tab here, the one you are on, or About striped with what is inside.
+     The other two are reached from the pages themselves. */
+  html .book-marks .marks-stack:not(:has([aria-current], :focus-visible)) > button ~ button { display: none; }
+  html .book-marks .marks-stack:has([aria-current]):not(:has(:focus-visible)) > button:not([aria-current]) { display: none; }
+  html .book-marks .marks-stack:not(:has([aria-current], :focus-visible)) > button[data-go="about"] { box-shadow: none; background-image: linear-gradient(90deg, var(--one) 0 33.4%, var(--two) 0 66.7%, var(--three) 0); background-position: top; background-size: 100% 6px; background-repeat: no-repeat; }
+  .book-marks button[data-go="about"] { --one: #ff8a4c; --two: #2b5fe8; --three: #d81f6c; }
+  html.is-multiverse .book-marks .theme-tab { width: 44px !important; height: 44px !important; margin: 0 0 0 auto !important; border: 2px solid #10112a; border-bottom: 0; border-radius: 8px 8px 0 0; }
+}
+@media (max-width: 359px) {   /* the narrowest phones: six words and two icons */
+  .book-marks { gap: 2px; }
+  html .book-marks button[data-go]:not([data-go="contents"]) { font-size: 10.5px; padding: 0; }
+  html .book-marks button[data-go="contents"] { min-width: 40px; }
+  html.is-multiverse .book-marks button.theme-tab { width: 40px !important; }
+}
+
+/* ── inside a chapter: the pages leave the bookmarks their room ── */
+
+html.is-multiverse .study__veil { display: none; }
+#work .leaf-flow { display: none !important; }   /* the source panels: pages.js has laid them into pages */
+/* The bookmarks' room comes out of the page: on the shortest phones the cover keeps Role and Scope only. */
+@media (max-width: 720px) and (max-height: 600px) and (max-aspect-ratio: 1/1) {
+  html.is-multiverse .cbx-deck .cbx-cover__meta > div:nth-child(n+3) { display: none; }
+}   /* the case's old curtain: a chapter tears in instead */
+
+html.is-multiverse .cbx-deck .cbx-book { right: calc(var(--edge) + var(--tabs)); }
+html.is-multiverse .cbx-deck .cbx-corner { right: calc(var(--edge) + var(--tabs)); }
+html.is-multiverse .cbx-deck .cbx-corner[hidden] { display: block; }   /* the last page turns too: on to the next chapter */
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  html.is-multiverse .cbx-deck .cbx-book, html.is-multiverse .cbx-deck .cbx-corner { bottom: calc(var(--foot) + var(--edge)); }
+  html.is-multiverse .cbx-deck .cbx-book { top: calc(var(--head) + var(--crown)); }
+}
+
+/* ── into and out of a chapter: the same leaf as every other page turn, blank on its back ── */
+/* As long as a turn by scroll: TURN in work-book.js. The fold runs from the right edge to the spine; the leaf's back is the paper showing between old and new. */
+
+html[data-turn]::view-transition-image-pair(root) {
+  --rim: clamp(14px, 1.3vw, 26px);
+  background:
+    linear-gradient(#10112a, #10112a) 0 0 / 100% var(--rim) no-repeat,
+    linear-gradient(#10112a, #10112a) 0 100% / 100% var(--rim) no-repeat,
+    linear-gradient(90deg, transparent calc(100% - 110px), rgba(var(--shade, 52, 43, 24), calc(0.3 * var(--shade-k, 1))) calc(100% - 2px), #10112a calc(100% - 2px)) -4vw 0 / 100% 100% no-repeat,
+    #f7f2e6;
+  animation: 0.4s cubic-bezier(0.37, 0, 0.63, 1) both leaf-shade;
+}
+html[data-turn="back"]::view-transition-image-pair(root) { animation-direction: reverse; }
+@keyframes leaf-shade { from { background-position: 0 0, 0 100%, -4vw 0; } to { background-position: 0 0, 0 100%, -51vw 0; } }
+html[data-turn]::view-transition-old(root), html[data-turn]::view-transition-new(root) { mix-blend-mode: normal; animation: 0.4s cubic-bezier(0.37, 0, 0.63, 1) both; }
+html[data-turn="on"]::view-transition-old(root) { animation-name: leaf-lifts; }
+html[data-turn="on"]::view-transition-new(root) { animation-name: leaf-uncovers; }
+html[data-turn="back"]::view-transition-new(root) { animation-name: leaf-lifts; animation-direction: reverse; }
+html[data-turn="back"]::view-transition-old(root) { animation-name: leaf-uncovers; animation-direction: reverse; }
+@keyframes leaf-lifts { from { clip-path: polygon(0 0, 99% 0, 96% 100%, 0 100%); } to { clip-path: polygon(0 0, 1.3% 0, 1.3% 100%, 0 100%); } }
+@keyframes leaf-uncovers { from { clip-path: polygon(99% 0, 100% 0, 100% 100%, 96% 100%); } to { clip-path: polygon(49% 0, 100% 0, 100% 100%, 49% 100%); } }
+/* One page at a time: no spine to stop at, the leaf leaves past the left edge. */
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  @keyframes leaf-shade { from { background-position: 0 0, 0 100%, -4vw 0; } to { background-position: 0 0, 0 100%, -100vw 0; } }
+  @keyframes leaf-lifts { from { clip-path: polygon(-99% 0, 99% 0, 96% 100%, -99% 100%); } to { clip-path: polygon(-99% 0, -96% 0, -96% 100%, -99% 100%); } }
+  @keyframes leaf-uncovers { from { clip-path: polygon(99% 0, 100% 0, 100% 100%, 96% 100%); } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+}
+
+/* ── the name, five seconds ── */
+
+/* The old opening's size and type ("a signature, not a billboard"), with no plate behind it. */
+html.is-naming #work { opacity: 0 !important; }
+.name-intro { position: fixed; inset: 0; z-index: 2147483001; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 20px; color: #f3eee4; cursor: pointer; }
+html.is-print .name-intro { color: #10112a; }
+.name-intro p { margin: 0; text-align: center; }
+.name-intro__name { font: 800 clamp(24px, 2.6vw, 38px)/0.98 "Lilita One", sans-serif; letter-spacing: -0.035em; white-space: nowrap; }
+.name-intro__name span { display: inline-block; white-space: pre; vertical-align: baseline; }
+.name-intro__role { font: 500 clamp(14px, 1.15vw, 17px)/1.4 Outfit, system-ui, sans-serif; letter-spacing: 0.04em; opacity: 0.78; }
+.name-intro__skip { position: absolute; top: 20px; right: 20px; min-width: 72px; min-height: 44px; padding: 0 20px; border: 1px solid rgba(127, 127, 150, 0.5); border-radius: 4px; background: none; color: inherit; font: 500 16px/1 Outfit, system-ui, sans-serif; letter-spacing: 0.02em; cursor: pointer; }
+.name-intro__skip:hover, .name-intro__skip:focus-visible { border-color: #2fe0f2; outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .book-marks button, .book-cover__open { transition: none !important; animation: none !important; }
+}
+
+/* Shut, the theme tab hangs off the closed cover's edge, as it does off the open page: it slides half a cover in,
+   by the same --open sum that centres the cover. */
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  html.is-multiverse.is-shut .book-marks .theme-tab { translate: calc((var(--open) - 1) * (100vw - 2 * var(--book-edge) - var(--tabs)) / 4) 0; }
+}
+
+/* The theme button is drawn like a resting bookmark: same tint, 2px ink edge, colour stripe, width and hover. */
+html.is-multiverse .book-marks button.theme-tab {
+  --fill: #2fe0f2;
+  width: calc(var(--tabs) - 8px) !important;
+  border: 2px solid #10112a !important;
+  border-left: 0 !important;
+  border-radius: 0 8px 8px 0 !important;
+  background: color-mix(in srgb, var(--fill) 16%, #2a2c52) !important;
+  box-shadow: inset -5px 0 0 var(--fill) !important;
+  color: #f3eee4 !important;
+  padding: 0 5px 0 0 !important;
+  transition: width 0.2s;
+}
+html.is-multiverse.is-print .book-marks button.theme-tab { background: color-mix(in srgb, var(--fill) 22%, #fffaf0) !important; color: #10112a !important; }
+html.is-multiverse .book-marks button.theme-tab:hover { width: calc(var(--tabs) - 2px) !important; }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  html.is-multiverse .book-marks button.theme-tab, html.is-multiverse .book-marks button.theme-tab:hover {
+    width: 44px !important;
+    border-left: 2px solid #10112a !important;
+    border-bottom: 0 !important;
+    border-radius: 8px 8px 0 0 !important;
+    box-shadow: inset 0 5px 0 var(--fill) !important;
+    padding: 5px 0 0 !important;
+  }
+}

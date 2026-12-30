@@ -1,0 +1,64 @@
+/* Dark mode: the book's paper and text panels turn navy, their words cream. Art, screens, speech
+   bubbles and coloured labels stay as printed. Load after the other stylesheets. */
+
+html.is-dark { --night-paper: #1b1c39; --night-panel: #262850; --night-type: #f3eee4; --night-edge: #3a3d6b; --night-link: #2fe0f2; }
+/* Spine and page-turn shadows: navy and much fainter, so words crossing the fold stay readable. */
+html.is-dark { --shade: 16, 17, 42; --shade-k: 0.25; }
+
+/* ── paper ── */
+html.is-dark.is-multiverse.is-shut .book-cover,
+html.is-dark[class] #work.rail,
+html.is-dark :is(.cbx-deck, .leaf-page, .chapter) { --paper: var(--night-paper); }
+html.is-dark[data-turn]::view-transition-image-pair(root) { background-color: var(--night-paper); }
+
+/* the stacked page edges under the book */
+html.is-dark.is-multiverse #work .rail__track::before,
+html.is-dark .leaf-rail .rail__track::before,
+html.is-dark .cbx-book::before {
+  box-shadow: 0 0 0 2px var(--ink), 0 8px 22px rgba(16, 17, 42, 0.14);
+}
+
+/* ── words on paper ── */
+html.is-dark :is(.book-cover__front, .book-cover__back, .comic-page, .cbx-deck, .chapter, .leaf-rail) { color: var(--night-type); }
+html.is-dark .comic-page__title,
+html.is-dark.is-multiverse .is-index :is(.hero__heading, .hero__display, .hero__kicker, .hero__word),
+html.is-dark .toc a,
+html.is-dark .comic-page__skip,
+html.is-dark .cbx-reach a,
+html.is-dark .cbx-progress .is-on,
+html.is-dark :is(.leaf-page, .chapter) :is(.end__next, .end__more a) { color: var(--night-type) !important; }
+html.is-dark .toc__head { border-color: var(--night-type); }
+
+/* ── text panels ── */
+html.is-dark :is(.comic-page__text, .cbx-scene__head, .cbx-cover__type, .toc__more a, .back__panel, .cbx-cover__meta > div, .cbx-map10__levels li,
+  .cbx-shot__notes li, .cbx-shot__notes.is-scene, .cbx-points li, .cbx-resolve li, .cbx-ux__row, .cbx-why,
+  .cbx-map li:not(:is(.is-out li:nth-child(2))), .cbx-chain li),
+html.is-dark :is(.leaf-page, .chapter) .frame:not(.is-head, .is-end) { background-color: var(--night-panel); color: var(--night-type); }
+html.is-dark .cbx-map .is-lane ol, html.is-dark .cbx-map .is-plugin ol { background: var(--night-paper); }
+html.is-dark :is(.leaf-page, .chapter) .frame .project { color: #c9c6dc; }
+
+/* coloured labels keep navy words */
+html.is-dark :is(.comic-page__tag, .comic-shot__cap, .cbx-scene__tag, .cbx-map10__bar,
+  .cbx-map10__levels em, .cbx-map10__ask div, .cbx-pin, .cbx-shot__notes b, .cbx-pan__label, .cbx-ux div:not(.is-decision) dt,
+  .cbx-poster__next, .tag, .toc__read, .cbx-scene__chap, .hero__role) { color: var(--ink); }
+
+/* ── buttons and links ── */
+html.is-dark :is(.comic-page__cta, .cbx-cover__cue) { background: var(--night-type); color: #10112a; }
+html.is-dark .comic-page__cta:hover,
+html.is-dark .comic-page:is(:hover, :focus-visible) .comic-page__cta { background: #2fe0f2 !important; }
+html.is-dark .book-next { background: var(--night-panel); color: var(--night-type); }
+html.is-dark .book-next:hover { background: #ffd84a; color: #10112a; }
+html.is-dark .leaf-page, html.is-dark .chapter { --link: var(--night-link); }
+html.is-dark :is(.back__head em, .back__panel a:not(.comic-page__cta), .comic-page__title em, .comic-page__skip:hover),
+html.is-dark .toc a:is(:hover, :focus-visible) .toc__name { color: var(--night-link) !important; }
+html.is-dark .cbx-map10__zone { color: var(--night-type); }   /* dots, not a fill: cream */
+html.is-dark :is(.cbx-progress li:not(.is-on), .egg-note) { color: #c9c6dc; }
+html.is-dark .cbx-progress b { color: var(--night-link); }
+html.is-dark .cbx-cover__line--accent { color: var(--night-link) !important; -webkit-text-fill-color: currentColor; }
+html.is-dark .cbx-road :is(strong, em),
+html.is-dark .cbx-road li::before { color: var(--ink); }   /* white stickers and arrows on the road stay white */
+html.is-dark .cbx-resolve b { color: #b9a4ff; }
+
+/* White stickers on About, Resume and 404 stay white, so their words stay navy. */
+html.is-dark :is(.leaf-page, .chapter) .scene__part { color: #10112a; }
+html.is-dark .cbx-deck .cbx-notes.is-comic .cbx-shot__notes li { background: none; color: var(--ink); }   /* they sit in a yellow box */

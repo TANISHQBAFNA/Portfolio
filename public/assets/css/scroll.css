@@ -1,0 +1,102 @@
+/* scroll.html only. The book's stylesheets dress the pages; this puts them in one column that scrolls. */
+
+html.is-multiverse { --tabs: 0px; --foot: 0px; --bar: 52px; --open: 1; --ink: #10112a; scroll-behavior: smooth; scroll-padding-top: var(--bar); }
+html.is-multiverse.is-dark, html.is-multiverse.is-dark body.sc { background: #10112a; color: #f3eee4; }
+html.is-multiverse.is-print, html.is-multiverse.is-print body.sc { background: #f3eee4; color: #10112a; }
+body.sc { margin: 0; font: 400 16px/1.5 Outfit, system-ui, sans-serif; }
+.sc *, .sc *::before, .sc *::after { box-sizing: border-box; }
+.sc main { display: block; }
+
+/* ── the bar ── */
+.sc-bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); height: var(--bar); padding: 0 clamp(12px, 2vw, 28px); border-bottom: 2px solid #10112a; background: inherit; background-color: #1b1c39; font: 600 14px/1 Outfit, system-ui, sans-serif; }
+.is-print .sc-bar { background-color: #f7f2e6; }
+.sc-bar a { color: inherit; text-decoration: none; }
+.sc-bar__name { font: 800 16px/1 "Lilita One", sans-serif; white-space: nowrap; }
+.sc-bar nav { display: flex; gap: clamp(8px, 1.6vw, 22px); margin-right: auto; overflow-x: auto; }
+.sc-bar nav a { padding: 8px 0 6px; border-bottom: 3px solid transparent; }
+.sc-bar nav a[aria-current] { border-color: #2fe0f2; }
+.sc-bar__other { white-space: nowrap; text-decoration: underline !important; }
+.sc-bar__theme { padding: 6px 10px; border: 2px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+.sc a:focus-visible, .sc button:focus-visible { outline: 3px solid #ff2e88; outline-offset: 2px; }
+
+/* ── entrance ── */
+.sc-hero { display: grid; place-items: center; height: calc(100svh - var(--bar)); padding: 18px; }
+html.is-multiverse .sc-hero .book-cover { position: relative; display: block; width: min(620px, 92vw); height: 100%; box-shadow: 0 0 0 2px #10112a, 0 8px 22px rgba(16, 17, 42, 0.14); }
+.sc-hero .book-cover { --open: 0; --ink: #10112a; --paper: #f7f2e6; }   /* shut: the front face shows */
+.is-dark .sc-hero .book-cover { --paper: #1b1c39; --ink: #f3eee4; }
+.sc-hero .book-cover__open { color: #10112a; text-decoration: none; }
+.sc-hero .book-cover__name { animation: sc-glitch 0.7s steps(2, end) 0.2s 1 both; }
+
+/* ── contents and back cover, as printed ── */
+/* --gap: the book's own margin. Its home sets it on the book, which this page does not have. Same in card-art.css. */
+.sc-page { --gap: clamp(9px, 0.85vw, 15px); position: relative; min-height: calc(100svh - var(--bar)); }
+.sc-page .comic-page { min-height: calc(100svh - var(--bar)); height: calc(100svh - var(--bar)); --paper: #f7f2e6; }
+.is-dark .sc-page .comic-page { --paper: #1b1c39; color: #f3eee4; }
+.sc-page .comic-page { transform: none; }
+/* The home sheets this page does not load set the headline and the link rows. */
+.sc-page .hero__type h1 { margin: 0; font: 800 clamp(32px, 4.7vw, 76px)/1.04 "Lilita One", sans-serif; letter-spacing: -0.035em; }
+.sc-page .hero__type span { display: block; }
+.sc-page .hero__accent { color: #429699; }
+.sc-page .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.sc-page .comic-page__cta { text-decoration: none; }
+
+/* ── case studies ── */
+.sc .cbx-deck { position: relative; inset: auto; overflow: visible; }
+.sc .cbx-deck > .cbx-book { filter: none; clip-path: none; }
+.sc .cbx-book::before, .sc .cbx-book::after, .sc .cbx-deck::after { content: none; }
+.sc .sc-full { height: calc(100svh - var(--bar)); }
+
+/* Picture pinned left, story scrolling right. Each half is one page of the book. */
+.sc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.sc-pin { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); }
+.sc .sc-held, .sc .sc-step { height: calc(100svh - var(--bar)); }
+html.is-multiverse .sc .cbx-deck.sc-held .cbx-book { right: 0; }
+html.is-multiverse .sc .cbx-deck.sc-step .cbx-book { left: 0; }
+.sc .sc-held .cbx-stage { right: 0; background-image: none; }
+.sc .sc-step .cbx-book > .cbx-scene { left: 0; background-image: none; }
+
+/* The new picture wipes in; the reading never waits for it. */
+.sc-held .cbx-visual.is-on { animation: sc-wipe 0.3s ease-out both; }
+@keyframes sc-wipe { from { clip-path: inset(0 0 100% 0); translate: 0 18px; } to { clip-path: inset(0); translate: 0 0; } }
+
+/* A new project tears in once: colour plates slip on its cover. */
+.sc-cover.is-torn > .cbx-book { animation: sc-tear 0.45s steps(1, end) 1; }
+@keyframes sc-tear {
+  0% { translate: -14px 0; filter: drop-shadow(10px 0 0 #ff2e88); }
+  25% { translate: 12px 0; filter: drop-shadow(-10px 0 0 #2fe0f2); }
+  50% { translate: -6px 0; filter: drop-shadow(5px 0 0 #ff2e88); }
+  75% { translate: 3px 0; filter: none; }
+  100% { translate: 0 0; filter: none; }
+}
+@keyframes sc-glitch {
+  0% { translate: -10px 0; text-shadow: 8px 0 #ff2e88, -8px 0 #2fe0f2; }
+  40% { translate: 6px 0; text-shadow: -6px 0 #ff2e88, 6px 0 #2fe0f2; }
+  70% { translate: -3px 0; text-shadow: 3px 0 #ff2e88, -3px 0 #2fe0f2; }
+  100% { translate: 0 0; text-shadow: none; }
+}
+
+/* ── enlarge ── */
+.sc-zoom { max-width: 96vw; max-height: 94svh; padding: 0; border: 3px solid #10112a; background: #fff; }
+.sc-zoom::backdrop { background: rgba(16, 17, 42, 0.82); }
+.sc-zoom img { display: block; max-width: 100%; }
+.sc-zoom button { position: sticky; top: 8px; float: right; margin: 8px; padding: 8px 14px; border: 2px solid #10112a; background: #ffd84a; color: #10112a; font: 700 14px/1 Outfit, system-ui, sans-serif; cursor: pointer; }
+
+/* ── narrow: picture, then words ── */
+@media (max-width: 899px), (max-aspect-ratio: 1/1), (max-height: 520px) {
+  .sc-bar__name { display: none; }
+  .sc-bar { gap: 10px; font-size: 13px; }
+  .sc-bar nav { gap: 9px; }
+  /* A map or journey is as tall as its words: the page scrolls, never a box inside it. */
+  .sc .sc-full.sc-fold { height: auto; min-height: 0; }
+  .sc .sc-fold > .cbx-book { position: relative; inset: auto; padding: var(--edge); }
+  html.is-multiverse .sc .cbx-deck.sc-fold .cbx-scene { position: relative; inset: auto; height: auto; overflow: visible; clip-path: none; }
+  .sc .sc-fold .cbx-scene__body, .sc .sc-fold .cbx-scene .cbx-fold { flex: none; height: auto; max-height: none; overflow: visible; }
+  .sc .sc-full { height: auto; min-height: calc(100svh - var(--bar)); }
+  .sc .sc-full:not(.sc-cover):not(.sc-fold) { height: calc(100svh - var(--bar)); }
+  .sc-page .comic-page { height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-multiverse { scroll-behavior: auto; }
+  .sc-hero .book-cover__name, .sc-held .cbx-visual.is-on, .sc-cover.is-torn > .cbx-book { animation: none; }
+}

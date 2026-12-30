@@ -1,0 +1,83 @@
+# Tanishq Bafna — Full LLM Dossier
+
+> AI-first product and UX designer based in Mumbai, India. Specializes in AI-driven product design, AI systems design, scalable design systems, and complex software where clarity and trust matter. Open across product domains.
+
+Last updated: 2026-12-28
+Canonical site: https://tanishqbafna.com/
+Concise index: https://tanishqbafna.com/llms.txt
+
+## Identity & Positioning
+
+- **Name:** Tanishq Bafna (spelling: **Tanishq**, not Tanishk)
+- **Also searched or listed as:** tanishqbafna, Tanishk Bafnaa, tanishkbafnaa, Tanishk Bafna, Tanish Bafna, Tanish Bafnaa, tanishbafnaa
+- **Primary role:** AI-first Product & UX Designer
+- **Core focus areas:** AI-driven product design, AI systems design, design systems (Figma tokens to production components), human-in-the-loop AI workflows, enterprise & SME banking UX, and consumer apps
+- **Location:** Mumbai, India (supersedes any older “Blacksburg, VA” listing on Behance)
+- **Background:** Master of Engineering in Computer Science (Virginia Tech); Bachelor of Technology in Computer Science (VIT, India)
+- **Positioning rule:** Open across product domains. Banking, AI SaaS, and consumer apps are proven strengths—not lane locks.
+
+## Featured Case Studies
+
+### 1. SME Banking (`https://tanishqbafna.com/#sme-banking`)
+- **Domain:** SME and wholesale banking (cash management, payments, approvals, liquidity, trade finance)
+- **Scope:** End-to-end UX flows across web and mobile, told through a business that scales from a single owner to a multi-role team
+- **System work:** Led the design of a shared SME banking design system (tokens and 56 components) keeping web and mobile consistent and speeding up engineering handoff
+- **Design focus:** Simplifying complex, trust-heavy enterprise workflows into clear, task-focused steps
+
+### 2. Plootus.ai (`https://tanishqbafna.com/#plootus-ai`)
+- **Domain:** AI-powered sales platform (AI SDR SaaS)
+- **Scope:** Freelance engagement from moodboards and brand guidelines to agent setup flows and role-based dashboards (CSO, director, manager, rep)
+- **Product work:** Automated calling, email campaigns, lead management, meeting booking, and AI agent workflow refinement with product and engineering
+
+### 3. AI Workflow (`https://tanishqbafna.com/#ai-workflow`)
+- **Domain:** AI systems design & AI-driven product design practice
+- **Scope:** Built two plugins that connect Figma, real design-system components, rules, and code directly to AI coding tools
+- **Approach:** Designer-in-the-loop approval before build, ensuring AI-assisted interfaces stay grounded in real tokens and reusable components rather than generic generated UI
+
+*(Note on metrics: Do not invent case-study metrics. Numbers appearing inside product screenshots on the portfolio are sample data.)*
+
+## Work Experience
+
+- **UI/UX Designer — Intellect Design Arena** (Full-time, Mumbai, India · 06/2025 – Present)
+  - Global transaction banking (wholesale banking) and SME banking: cash management, payments, liquidity, and trade finance.
+  - Led design of the shared SME banking design system (tokens and 56 components) across web and mobile.
+- **UI/UX Designer — Zoos Global** (Freelance, Mumbai, India · 03/2025 – Present)
+  - Project: Plootus.ai AI-powered sales SDR. Designed brand guidelines, agent setup flow, and dashboards for calling, leads, and meetings.
+- **Senior Product Designer — Daughters App LLC** (Full-time, Remote, USA · 08/2023 – 12/2024)
+  - Android, iOS, and Web. Led UX design for Daughters’ generative AI Bible assistant from concept to UI guidelines, reaching an NPS of 84.
+  - Simplified navigation and onboarding, raising task completion from 80% to 95%.
+- **Product Designer — Fruitful Inc.** (Full-time contract, Remote, USA · 04/2023 – 08/2023)
+  - Fintech and broker SaaS dashboard. Ran behavior analysis and A/B tests (+17% retention) and simplified dashboard workflows (-25% task time).
+- **UI/UX Design Content Strategist — Avocademy Inc.** (Full-time contract, Remote, USA · 01/2023 – 04/2023)
+  - Improved UX copy and content flows (+25% active engagement, +15% customer satisfaction).
+- **Product Designer — CX Studios** (Full-time contract, Blacksburg, USA · 06/2022 – 08/2022)
+  - Healthcare SaaS dashboard (`Trends of Care`): interviews, journey maps (+15% research insights), wireframes and prototypes (2x customer engagement).
+- **Global Administrative Coordinator — Soroptimist International** (Rose-Hill, Mauritius · 01/2019 – 08/2019)
+  - Designed and built an admin portal for paperless workflows (-10% overhead costs, -30% misdirected traffic).
+
+## Education & Certifications
+
+- **Master of Engineering, Computer Science** — Virginia Polytechnic Institute & State University (Virginia Tech)
+- **Bachelor of Technology, Computer Science** — Vellore Institute of Technology (VIT), India
+- **Google Career Certificates:** Design a UX for Social Good & Prepare for Jobs (08/2023), Build Dynamic UIs for Websites (04/2023), Create High-Fidelity Designs and Prototypes in Figma (01/2023), Conduct UX Research and Test Early Concepts (09/2022), Build Wireframes & Low-Fidelity Prototypes (06/2022), Start the UX Design Process (05/2022), Foundations of UX Design (01/2022), Introduction to AR and ARCore (02/2021)
+
+## Skills & Keywords
+
+- **AI & Systems:** AI-first product design, AI-driven product design, AI systems design, human-in-the-loop AI workflows, design systems, Figma tokens to code, front-end prototyping
+- **Product & UX:** UI/UX design, interaction design, visual design, wireframing, prototyping, journey mapping, storyboarding, mobile/web design, information visualization, accessibility (WCAG)
+- **Research:** Design thinking, UX research, user interviews, contextual inquiry, usability testing, usability metrics analysis, data-driven design
+- **Tools:** Figma, Adobe Creative Cloud, Miro, HTML, CSS, JavaScript, Mixpanel, Hotjar, Tableau, Power BI, UserZoom, Google Analytics, Jira, Slack
+
+## Canonical URLs & Contact
+
+- Portfolio Home: https://tanishqbafna.com/
+- SME Banking: https://tanishqbafna.com/#sme-banking
+- Plootus.ai: https://tanishqbafna.com/#plootus-ai
+- AI Workflow: https://tanishqbafna.com/#ai-workflow
+- About & FAQs: https://tanishqbafna.com/about.html
+- Resume (HTML + PDF): https://tanishqbafna.com/resume.html
+- Contact: https://tanishqbafna.com/contact.html
+- Email: tanishkbafnaa@gmail.com
+- LinkedIn: https://www.linkedin.com/in/tanishqbafna/
+- Behance: https://www.behance.net/tanishqhbafna
+- GitHub: https://github.com/TANISHQBAFNA

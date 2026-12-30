@@ -1,0 +1,143 @@
+/* Easter eggs: quiet until someone gets curious. See assets/js/eggs.js. */
+
+/* Comic hit-frames (eggs.js). Stepped, "on twos": it snaps in, holds, and cuts out. */
+.sfx { position: fixed; z-index: 2147483000; pointer-events: none; translate: -50% -50%; animation-timing-function: step-end; animation-fill-mode: both; }
+.sfx svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sfx__word text { font: italic 400 46px Bangers, "Comic Neue", "Comic Sans MS", cursive; letter-spacing: 0.02em; text-anchor: middle; dominant-baseline: central; }
+.sfx--tap { width: clamp(46px, 3.6vw, 54px); animation-name: sfx-hit; animation-duration: 0.3s; }
+.sfx--tap .sfx__word text { font-size: 62px; }   /* the star is tiny: the word fills it */
+/* The page turn sits beside the pointer (eggs.js). With none seen yet: a lower corner, on the side the page turns to. */
+.sfx--turn { --dir: 1; --w: clamp(64px, 6vw, 84px); width: var(--w); top: calc(100% - var(--w) * 0.38 - 76px); left: calc(100% - var(--w) / 2 - 60px); animation-name: sfx-turn; animation-duration: 0.38s; view-transition-name: tb-sfx; }
+.sfx--turn.is-back { --dir: -1; left: calc(var(--w) / 2 + 24px); }
+/* A chapter turn is a view transition: the sound stays live, on top of it. */
+::view-transition-group(tb-sfx) { z-index: 20; animation: none; }
+::view-transition-old(tb-sfx) { display: none; }
+::view-transition-new(tb-sfx) { animation: none; mix-blend-mode: normal; }
+
+@keyframes sfx-hit {
+  0% { transform: scale(0.7); }
+  25% { transform: scale(1.06); }
+  50% { transform: scale(1); }
+  80% { transform: scale(0.85); }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+@keyframes sfx-turn {
+  0% { transform: translateX(calc(var(--dir) * 18px)) scale(0.85); }
+  20% { transform: translateX(0) scale(1.04); }
+  40% { transform: translateX(0) scale(1); }
+  75% { transform: translateX(calc(var(--dir) * -12px)); }
+  100% { transform: translateX(calc(var(--dir) * -22px)) scale(0.9); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), print { .sfx { display: none; } }
+
+.egg-issue,
+.egg-note,
+.egg-back {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+
+
+/* Cover corner box, like a comic's issue box. */
+.egg-issue {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--gap) * 1.6);
+  left: calc(var(--gap) * 1.6);
+  display: flex;
+  align-items: baseline;
+  gap: 0 0.8em;
+  margin: 0;
+  padding: 0.45em 0.9em 0.5em;
+  border: 3px solid #10112a;
+  background: #ffd84a;
+  color: #10112a;
+  font: 700 calc(15 * var(--u))/1.1 "Comic Neue", "Comic Sans MS", cursive;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.egg-issue i { font-style: normal; font-weight: 400; }
+
+.cbx-scene .egg-note { flex: none; margin: 0; font-size: 13px; font-style: italic; letter-spacing: 0; color: #5a5a66; }
+
+@media (max-width: 720px) {
+  .egg-issue { top: 8px; left: 8px; font-size: 14px; }
+}
+
+.egg-back {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin: 48px 0 24px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: inherit;
+}
+
+.egg-back p { margin: 0; }
+.egg-back__ad { padding: 8px 12px; border: 1px dashed currentColor; }
+
+
+/* The other dimension: the same page with its colours turned. */
+.egg-wave {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  -webkit-backdrop-filter: hue-rotate(140deg) saturate(1.3);
+  backdrop-filter: hue-rotate(140deg) saturate(1.3);
+  animation: egg-wave 0.9s steps(9, end) both;
+}
+
+@keyframes egg-wave {
+  0% { clip-path: inset(0 0 100% 0); translate: -18px 0; }
+  60% { clip-path: inset(0 0 30% 0); translate: 14px 0; }
+  100% { clip-path: inset(0); translate: 0 0; }
+}
+
+.egg-breach {
+  position: fixed;
+  z-index: 9999;
+  left: 50%;
+  top: 72px;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 3px solid #10112a;
+  background: #fdf8ea;
+  box-shadow: 6px 6px 0 #ff2e88;
+  color: #10112a;
+  font: 700 15px "Comic Neue", "Comic Sans MS", cursive;
+}
+
+.egg-breach button {
+  min-height: 44px;
+  padding: 5px 14px;
+  border: 2px solid #10112a;
+  background: #ffd84a;
+  color: #10112a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.egg-breach button:focus-visible { outline: 2px solid #3de8f5; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-wave { animation: none; }
+}
+
+@media print {
+  .egg-back { display: none; }
+}
+
+/* Phones: the bottom row is all buttons, so the stamp sits under the name instead. */

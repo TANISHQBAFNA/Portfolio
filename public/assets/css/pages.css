@@ -1,0 +1,268 @@
+/* About, Resume, Contact and 404: each is one comic book. Scroll turns its pages, like My Work,
+   with the home book's bookmarks; the bar on top (Close, title, page count) is only for a page with no script.
+   Paper, panels, scenes, page fold and slip come from card-art.css. Layout into pages, motion: pages.js. */
+.leaf-page, .chapter { --bg: #10112a; --fg: #f3eee4; --head: 56px;
+  --ink: #10112a; --paper: #f7f2e6; --pink: #ff2e88; --cyan: #2fe0f2; --yellow: #ffd84a; --link: #00706f;
+  --gap: clamp(9px, 0.85vw, 15px); --edge: clamp(14px, 1.3vw, 26px); --gutter: clamp(20px, 4vw, 64px); }
+html.is-print .leaf-page { --bg: #f3eee4; --fg: #10112a; }
+html:has(.leaf-page) { color-scheme: dark; background: #10112a; }
+html.is-print:has(.leaf-page) { color-scheme: light; background: #f3eee4; }
+
+.leaf-page, .leaf-page *, .leaf-page *::before, .leaf-page *::after, .chapter, .chapter *, .chapter *::before, .chapter *::after { box-sizing: border-box; }
+:where(.leaf-page, .chapter) :where(h1, h2, h3, p, ul, ol, dl, dd, li) { margin: 0; padding: 0; }
+:where(.leaf-page, .chapter) :where(ul, ol) { list-style: none; }
+body.leaf-page { margin: 0; min-height: 100svh; background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.5 Outfit, system-ui, sans-serif; overflow-x: clip; }
+.leaf-page .atmosphere__desk::before, .leaf-page .atmosphere__desk::after { z-index: 0; opacity: 0.18; }
+.leaf-page .skip { position: absolute; left: -999px; top: 8px; z-index: 50; padding: 8px 14px; background: var(--yellow); color: var(--ink); }
+.leaf-page .skip:focus { left: 8px; }
+.leaf-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ── the case study's bar: same sizes as .study__chrome in sme-case.css ── */
+.leaf-bar { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: var(--head); padding: 0 var(--gutter); background: var(--bg); }
+.leaf-close { position: relative; justify-self: start; padding: 6px 12px; border-radius: 4px; background: #3de8f5; color: #10112a; font: 700 13px/16px "Lilita One", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+.leaf-close::before { content: ""; position: absolute; inset: -9px -8px; }   /* a full-size tap target */
+.leaf-close:hover { background: var(--yellow); }
+.leaf-close:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.leaf-bar__title { font: 800 clamp(17px, 2vw, 28px)/1 "Lilita One", sans-serif; letter-spacing: -0.035em; white-space: nowrap; }
+.leaf-bar__count { grid-column: 3; justify-self: end; font: 700 13px/1 "Lilita One", sans-serif; letter-spacing: 0.08em; white-space: nowrap; }
+
+.chapter { color: var(--ink); font: 400 1.0625rem/1.5 Outfit, system-ui, sans-serif; }
+
+/* ── the book ── */
+.leaf-rail { position: relative; z-index: 1; color: var(--ink); }
+.is-paged .leaf-rail { height: calc(100svh + var(--book-run, 0px)); }
+.is-paged .leaf-rail .book { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.is-paged .leaf-rail :is(.rail__track, .book-back, .book-shade), .is-paged .leaf-rail .book::after { position: absolute; inset: var(--head) var(--edge) var(--edge); }
+.is-paged .leaf-rail .folder-slot { position: absolute; inset: 0; }
+.is-paged .leaf-flow { display: none; }
+.leaf-rail [hidden] { display: none !important; }
+.leaf-rail .rail__track::before { content: ""; position: absolute; inset: 0; background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ink), 0 8px 22px rgba(16, 17, 42, 0.14); }
+
+/* The theme button: a bookmark at the foot of the book, the size and place of the one on the home page. */
+.leaf-theme { position: fixed; z-index: 50; right: calc(var(--edge) + 8px); bottom: calc(var(--edge) - 2px); width: 28px; height: 44px; display: grid; place-items: center; padding: 0 5px 0 0; border: 2px solid #10112a; border-left: 0; border-radius: 0 8px 8px 0; background: color-mix(in srgb, #2fe0f2 16%, #2a2c52); box-shadow: inset -5px 0 0 #2fe0f2; color: #f3eee4; cursor: pointer; }
+html.is-print .leaf-theme { background: color-mix(in srgb, #2fe0f2 22%, #fffaf0); color: #10112a; }
+.leaf-theme:focus-visible { outline: 3px solid #2fe0f2; outline-offset: 2px; }
+html.is-dark .leaf-theme__moon, html:not(.is-dark) .leaf-theme__sun { display: none; }
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {   /* room for it right of the book */
+  .is-paged .leaf-rail :is(.rail__track, .book-back, .book-shade), .is-paged .leaf-rail .book::after { right: calc(var(--edge) + 36px); }
+  .is-paged .leaf-rail .book-corner { right: calc(var(--edge) + 36px); }
+  html:not(.is-paged) .leaf-rail { padding-right: calc(var(--edge) + 36px); }
+}
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {   /* no room beside the book: in the head, after the page count */
+  .leaf-theme { right: var(--gutter); bottom: auto; top: calc((var(--head) - 34px) / 2); width: 34px; height: 34px; padding: 0 0 5px; border-left: 2px solid #10112a; border-radius: 8px; box-shadow: inset 0 -5px 0 #2fe0f2; }
+  .leaf-page .leaf-bar { padding-right: calc(var(--gutter) + 46px); }
+}
+
+/* Without the script: the cover, then the panels in a plain grid. */
+html:not(.is-paged) .leaf-rail { padding: var(--head) var(--edge) var(--edge); }
+html:not(.is-paged) .leaf-rail .rail__track { position: relative; }
+html:not(.is-paged) .leaf-rail .folder-slot .comic-page { min-height: calc(100svh - var(--head) - 2 * var(--edge)); }
+.leaf-flow { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--gap); padding: calc(var(--gap) * 1.6); }
+
+:is(.leaf-page, .chapter) .comic-page__title { margin-top: 0.36em; font-size: var(--title, min(12.6cqi, 21cqh)); text-wrap: balance; }
+:is(.leaf-page, .chapter) .comic-page__title em { font-style: normal; color: #00706f; }
+:is(.leaf-page, .chapter) .comic-page__line { margin-top: 0.75em; max-width: 42ch; }
+:is(.leaf-page, .chapter) .comic-page__cta { display: inline-flex; margin: 0; text-decoration: none; }
+:is(.leaf-page, .chapter) .comic-page:hover .comic-page__cta:not(:hover) { translate: none; background: var(--ink); box-shadow: 4px 4px 0 var(--cyan); }
+:is(.leaf-page, .chapter) .comic-page:hover .comic-page__cta:not(:hover)::after { translate: none; }
+:is(.leaf-page, .chapter) .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 1.15em; }
+:is(.leaf-page, .chapter) .actions a:not(.comic-page__cta) { padding-block: 9px; }
+:is(.leaf-page main, .chapter) a:not(.comic-page__cta, .comic-shot, .end__next) { color: var(--link); font-weight: 500; text-underline-offset: 3px; }
+:is(.leaf-page main, .chapter) a:focus-visible { outline: 4px solid #007f8c; outline-offset: 3px; }
+
+/* The big panel */
+.is-about { --ground: #2a63e8; --dot: #173fa8; }
+.is-resume { --ground: #ff6a5c; --dot: #d63f3a; }
+.is-contact { --ground: #ff4f9a; --dot: #c81f68; }
+.is-missing { --ground: #7c5cff; --dot: #4d32c4; }
+:is(.leaf-page, .chapter) .comic-page__art { --ground: inherit; --dot: inherit; }
+:is(.leaf-page, .chapter) .scene__part { padding: 0 6px; text-align: center; font: 800 min(4.4cqw, 5cqh)/1.1 "Lilita One", sans-serif; letter-spacing: -0.02em; }
+:is(.leaf-page, .chapter) .is-four .scene__part:has(small) { font: 500 min(3.7cqw, 4cqh)/1.15 Outfit, sans-serif; letter-spacing: 0; text-wrap: balance; }
+:is(.leaf-page, .chapter) .scene__part small { display: block; margin-bottom: 0.25em; font: 700 min(3.3cqw, 3.6cqh)/1 "Comic Neue", "Comic Sans MS", cursive; letter-spacing: 0.02em; color: #4a4a55; }
+:is(.leaf-page, .chapter) .scene__part > span { min-width: 0; }
+:is(.leaf-page, .chapter) .scene__parts.is-four { grid-template-rows: repeat(4, minmax(0, 1fr)); height: min(72cqh, 82cqw); }
+:is(.leaf-page, .chapter) .scene__parts:has(.scene__label) { grid-template-rows: auto repeat(3, minmax(0, 1fr)); height: min(66cqh, 74cqw); }
+:is(.leaf-page, .chapter) .scene__parts.is-one { height: min(40cqh, 44cqw); bottom: 18cqh; grid-template-rows: minmax(0, 1fr); }
+:is(.leaf-page, .chapter) .is-one .scene__part { font-size: min(12.5cqw, 20cqh); }
+/* One person, one line, nothing else. */
+.is-solo .scene__who { left: 50%; width: min(82cqw, 74cqh); height: min(80cqw, 74cqh); translate: -50% 0 !important; }
+.is-solo .scene__says { left: max(6cqw, 50cqw - 40cqh); bottom: calc(min(80cqw, 74cqh) + 3cqh); }
+
+/* Slanted panels that are links */
+.comic-page__shots.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(.leaf-page, .chapter) .comic-page__shots.is-three:has(img) { --s: 10px; }   /* a gentle slant: the screens fill the panels and keep their edges */
+:is(.leaf-page, .chapter) .is-three .comic-shot + .comic-shot { margin-left: calc(var(--gap) - var(--s)); }
+:is(.leaf-page, .chapter) .is-three .comic-shot:nth-child(2) .comic-shot__frame { --cut: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); }
+/* A plain strip under each picture, so its label never sits on the screen's own words. */
+:is(.leaf-page, .chapter) .is-three .comic-shot__frame:has(img)::after { content: ""; position: absolute; inset: 3px; clip-path: var(--cut); background: linear-gradient(transparent calc(100% - 52px), var(--ink) 0 calc(100% - 49px), #fff 0); }
+:is(.leaf-page, .chapter) .is-three .comic-shot__frame img { box-sizing: border-box; padding-bottom: 49px; }
+:is(.leaf-page, .chapter) a.comic-shot { display: block; color: var(--ink); text-decoration: none; }
+:is(.leaf-page, .chapter) .comic-shot .comic-shot__cap { inset: auto auto 12px 12px; background: var(--yellow); transition: translate 0.2s, background 0.2s; }
+:is(.leaf-page, .chapter) .comic-shot + .comic-shot .comic-shot__cap { left: calc(var(--s) * 0.6 + 6px); }
+:is(.leaf-page, .chapter) .comic-shot:is(:hover, :focus-visible) .comic-shot__cap { translate: 0 -4px; background: #fff; }
+/* A whole screen on the project's colour: sized to fit inside the slanted panel, above its caption, so no edge cuts it. */
+:is(.leaf-page, .chapter) .is-three .comic-shot__frame.is-mock::before { content: ""; position: absolute; inset: 3px; clip-path: var(--cut); background: radial-gradient(circle, var(--dot) 28%, transparent 31%) 0 0 / 9px 9px, var(--ground); }
+:is(.leaf-page, .chapter) .is-three .comic-shot__frame.is-mock img { inset: calc(50% - 25px) auto auto 50%; translate: -50% -50%; box-sizing: content-box; width: auto; height: auto; max-width: calc(100% - var(--s) * 2 - 14px); max-height: calc(100% - 82px); padding: 0; border: 3px solid var(--ink); clip-path: none; box-shadow: -4px 3px 0 var(--cyan), 6px 6px 0 var(--ink); }
+:is(.leaf-page, .chapter) .is-three .comic-shot__frame.is-mock img.is-phone { border-radius: 12% / 5.6%; rotate: -3deg; }
+:is(.leaf-page, .chapter) .is-three .comic-shot__frame.is-mock img.is-window { border-top-width: 10px; border-radius: 6px; rotate: 3deg; }
+.comic-shot__word { position: absolute; inset: 3px; display: grid; place-items: center; padding-bottom: 0.4em; background: var(--fill); clip-path: var(--cut); color: var(--ink); font: 800 clamp(1rem, 1.45vw, 1.75rem)/1 "Lilita One", sans-serif; letter-spacing: -0.03em; }
+
+/* ── reading pages: panels stack down each leaf ── */
+.comic-page.is-text .comic-page__leaf { display: flex; flex-direction: column; min-height: 0; }
+.comic-page.is-text .comic-page__art { flex: 1; }
+:is(.leaf-page, .chapter) .frame { position: relative; flex: 1 0 auto; border: 3px solid var(--ink); background: #fff; padding: clamp(14px, min(1.9vw, 3vh), 32px) clamp(14px, 1.9vw, 32px); font-size: calc(var(--grow, 1) * clamp(1rem, min(1.25vw, 2.2vh), 1.5rem)); }   /* --grow: pages.js fills a page that has room */
+:is(.leaf-page, .chapter) .frame > * { position: relative; z-index: 1; }
+:is(.leaf-page, .chapter) .frame :is(p, li) { max-width: 66ch; }
+:is(.leaf-page, .chapter) .frame p + p, :is(.leaf-page, .chapter) .frame p + ul, :is(.leaf-page, .chapter) .frame ul + p { margin-top: 0.6em; }
+:is(.leaf-page, .chapter) .frame h3 { font: 700 1.3em/1.12 "Lilita One", sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+:is(.leaf-page, .chapter) .frame h3 + * { margin-top: 0.45em; }
+:is(.leaf-page, .chapter) .frame ul:not(.chips, .certs) { padding-left: 18px; list-style: disc; }
+:is(.leaf-page, .chapter) .frame li + li { margin-top: 0.45em; }
+:is(.leaf-page, .chapter) .frame .where { font-weight: 600; }
+:is(.leaf-page, .chapter) .frame .project { color: #3b3f4a; }
+:is(.leaf-page, .chapter) .tag { display: table; margin: 0 0 0.8em; padding: 0.42em 0.8em; border: 2px solid var(--ink); background: var(--yellow); box-shadow: 4px 4px 0 var(--pink); font: 700 0.95em/1.1 "Comic Neue", "Comic Sans MS", cursive; letter-spacing: 0.02em; rotate: -1.2deg; }
+:is(.leaf-page, .chapter) .frame:is(.is-head, .is-end) { background: var(--ground); overflow: hidden; }
+:is(.leaf-page, .chapter) .frame:is(.is-head, .is-end)::before { content: ""; position: absolute; inset: 0; background: var(--dot); -webkit-mask: var(--dots-tr) right top / auto 190% no-repeat; mask: var(--dots-tr) right top / auto 190% no-repeat; }
+:is(.leaf-page, .chapter) .frame.is-head { display: grid; align-content: center; }
+:is(.leaf-page, .chapter) .frame.is-head h2 { max-width: 15ch; font: 800 clamp(1.7rem, min(3.5vw, 6.4vh), 4.4rem)/1 "Lilita One", sans-serif; letter-spacing: -0.035em; text-wrap: balance; }
+:is(.is-about, .is-missing) .frame.is-head h2 { color: #fff; }
+/* Where a page opens a chapter, the colour takes the spare room, not the words. */
+.comic-page.is-text .frame.is-head:first-child { flex-grow: 6; }
+:is(.leaf-page, .chapter) .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+:is(.leaf-page, .chapter) .chips li + li, :is(.leaf-page, .chapter) .certs li + li { margin-top: 0; }
+:is(.leaf-page, .chapter) .chips li { padding: 0.15em 0.65em; border: 2px solid var(--ink); }
+:is(.leaf-page, .chapter) .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.7em 24px; }
+:is(.leaf-page, .chapter) .bubble { position: relative; z-index: 2; align-self: flex-start; margin: 4px 0 6px 12px; padding: 0.45em 0.9em 0.5em; border: 4px solid var(--ink); border-radius: 1.1em; background: #fff; color: #10112a; box-shadow: 6px 6px 0 var(--ink); font: 700 clamp(1.15rem, min(1.9vw, 3.4vh), 2.2rem)/1.12 "Comic Neue", "Comic Sans MS", cursive; }
+
+/* The last panel: where to next. */
+:is(.leaf-page, .chapter) .frame.is-end::before { -webkit-mask-size: auto min(70%, 420px); mask-size: auto min(70%, 420px); }
+:is(.leaf-page, .chapter) .frame.is-end { flex-grow: 3; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+:is(.leaf-page, .chapter) .end__next { color: var(--ink); font: 800 clamp(2.1rem, min(4.8vw, 10vh), 6rem)/1 "Lilita One", sans-serif; letter-spacing: -0.04em; white-space: nowrap; text-decoration: none; }
+:is(.leaf-page, .chapter) .end__next::after { content: " \2192"; }
+:is(.leaf-page, .chapter) .end__next:hover { translate: 6px 0; }
+:is(.leaf-page, .chapter) .is-end .end__more { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 0.8em; }
+:is(.leaf-page, .chapter) main .end__more a { padding-block: 9px; color: var(--ink); font-weight: 600; }
+.is-about .is-end :is(.end__next, .end__more a, .egg-back, .egg-back a) { color: #fff !important; }
+:is(.leaf-page, .chapter) .leaf-foot .egg-back { margin: 1.2em 0 0; }
+:is(.leaf-page, .chapter) .leaf-foot .egg-back a { color: inherit; }
+/* A tiny screen that still cannot hold its panel gets smaller print, never cut words. */
+.comic-page.is-text .is-tight .frame { padding: 10px 12px; font-size: 0.875rem; }
+
+
+/* ── upright screens: one page at a time ── */
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .comic-page.is-text { grid-template: minmax(0, 1fr) / minmax(0, 1fr) !important; }
+  .comic-page.is-text .comic-page__leaf { padding: 0; background: none; }
+  :is(.leaf-page, .chapter) .comic-page__title { font-size: var(--title-up, 12.6cqi); }
+  :is(.leaf-page, .chapter) .comic-page:not(.is-text, :has(.comic-page__shots)) { grid-template-rows: auto minmax(0, 1fr); }
+  html:not(.is-paged) .leaf-page .comic-page__art { height: min(88vw, 62svh); }
+  :is(.leaf-page, .chapter) .comic-shot__cap { font-size: 13px; }
+  :is(.leaf-page, .chapter) .comic-shot__word { font-size: min(3.5vw, 1.6rem); }
+}
+@media (max-width: 767px) {
+  .leaf-page { --head: 52px; --gutter: 20px; }
+  /* The four facts need the room more than the case links do. */
+  .is-resume .comic-page:not(.is-text) { grid-template-rows: auto minmax(0, 1fr) !important; }
+  .is-resume .comic-page__shots { display: none !important; }
+}
+/* A phone on its side: title and scene only. */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .leaf-page { --head: 46px; }
+  :is(.leaf-page, .chapter) .comic-page__tag { display: none; }
+  :is(.leaf-page, .chapter) .comic-page__title { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.leaf-page, .chapter) * { transition: none !important; animation: none !important; } }
+@media print {
+  html[class] .leaf-page { --bg: #fff; --fg: #10112a; --head: 0px; }
+  html:has(.leaf-page) { background: #fff !important; }
+  .leaf-theme, .book-back, .book-shade, .book-corner, .leaf-close, .leaf-bar__count, .leaf-page .is-end, .atmosphere__desk { display: none !important; }
+  .leaf-bar, .is-paged .leaf-rail .book, .is-paged .leaf-rail .rail__track, .is-paged .leaf-rail .folder-slot { position: static; }
+  .is-paged .leaf-rail, .is-paged .leaf-rail .book { height: auto; overflow: visible; }
+  .is-paged .leaf-rail .folder-slot { visibility: visible !important; clip-path: none !important; }
+  .leaf-rail .folder-slot:first-child .comic-page { display: block; height: auto; }
+  .leaf-rail .folder-slot:first-child :is(.comic-page__text, .comic-page__art) { container-type: inline-size; height: auto; padding: 24px; }
+  .leaf-rail .folder-slot:first-child :is(.comic-page__art, .comic-page__shots) { display: none; }
+  .leaf-rail .comic-page.is-text { height: auto; }
+  .leaf-page .frame { break-inside: avoid; }
+}
+
+/* A short phone leaves the drawing about 170px: the four cards keep their facts and drop their small headings. */
+@container (max-height: 250px) {
+  :is(.leaf-page, .chapter) .scene__parts.is-four { height: 90cqh; }
+  :is(.leaf-page, .chapter) .is-four .scene__part:has(small) { font-size: 11px; line-height: 1.1; }
+  :is(.leaf-page, .chapter) .is-four .scene__part small { display: none; }
+}
+
+/* ── the first spread of About and Resume, drawn like a project's cover: chapter tab in the corner, big
+   headline, the person filling the facing page. .book-print is the same page on the back of a turning leaf. ── */
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  :is(body:is(.is-about, .is-resume) :is(.folder-slot, .book-print), :is(.folder-slot, .book-print):is(.is-about, .is-resume)):not(.is-made, .is-back) .comic-page__text > .comic-page__tag {
+    position: absolute; z-index: 2; top: -3px; left: -3px; rotate: none; box-shadow: none; border-width: 3px; padding: 0.55em 1.1em; }
+  :is(.folder-slot, .book-print).is-about:not(.is-made, .is-back) .comic-page__tag::before { content: "Chapter 4\2003"; }
+  :is(.folder-slot, .book-print).is-resume:not(.is-made) .comic-page__tag::before { content: "Chapter 5\2003"; }
+  /* The introduction takes the height its words need; the headline has the rest. */
+  :is(body.is-about :is(.folder-slot, .book-print), :is(.folder-slot, .book-print).is-about):not(.is-made, .is-back) .comic-page__leaf.is-left { grid-template-rows: minmax(0, 1fr) auto; }
+
+  :is(body.is-about .folder-slot, .folder-slot.is-about):not(.is-made, .is-back) .comic-page__art { --w: min(84cqw, 60cqh); }
+  :is(body.is-about .folder-slot, .folder-slot.is-about):not(.is-made, .is-back) .scene__who { left: calc(50cqw - var(--w) / 2); width: var(--w); height: calc(var(--w) * 1.29); }
+  :is(body.is-about .folder-slot, .folder-slot.is-about):not(.is-made, .is-back) .scene__says { left: 6cqw; bottom: calc(var(--w) * 1.29 + 2cqh); }
+  /* Where trust matters: a caption strip across the foot of the picture. */
+  :is(body.is-about .folder-slot, .folder-slot.is-about):not(.is-made, .is-back) .scene__parts { left: 4cqw; right: 4cqw; bottom: 3cqh; width: auto; height: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(44px, 9cqh); gap: 1.4cqh 2.4cqw; }
+  :is(body.is-about .folder-slot, .folder-slot.is-about):not(.is-made, .is-back) .scene__parts .scene__part { font-size: min(3.7cqw, 3.8cqh); line-height: 1.05; }
+  :is(body.is-about .folder-slot, .folder-slot.is-about):not(.is-made, .is-back) .scene__label { grid-column: 1 / -1; }
+
+  /* Resume: the four facts sit in a square under the drawing, like a cover's facts. */
+  :is(body.is-resume .folder-slot, .folder-slot.is-resume):not(.is-made) .comic-page__art { --w: min(64cqw, 38cqh); }
+  :is(body.is-resume .folder-slot, .folder-slot.is-resume):not(.is-made) .scene__who { left: calc(50cqw - var(--w) / 2); bottom: 34cqh; width: var(--w); height: calc(var(--w) * 1.32); }
+  :is(body.is-resume .folder-slot, .folder-slot.is-resume):not(.is-made) .scene__says { left: 5cqw; bottom: auto; top: 3cqh; font-size: max(10px, min(5cqw, 4.4cqh)); }
+  :is(body.is-resume .folder-slot, .folder-slot.is-resume):not(.is-made) .scene__parts { left: 4cqw; right: 4cqw; bottom: 3cqh; width: auto; height: 31cqh;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 2cqh 3cqw; }
+  :is(body.is-resume .folder-slot, .folder-slot.is-resume):not(.is-made) .scene__parts .scene__part { font-size: min(3.3cqw, 3.2cqh); }
+  :is(body.is-resume .folder-slot, .folder-slot.is-resume):not(.is-made) .scene__parts small { margin-bottom: 0.1em; font-size: min(2.9cqw, 2.8cqh); }
+}
+
+/* Phones, either way up: buttons a finger can hit, and no label under 12px. */
+@media (max-width: 767px), (max-height: 520px) {
+  :is(.leaf-page, .chapter) .comic-page__cta { min-height: 44px; align-items: center; }
+  :is(.leaf-page, .chapter) .scene__label { font-size: max(12px, min(3.7cqw, 4.2cqh)); }
+  :is(.leaf-page, .chapter) .is-four .scene__part:has(small) { font-size: max(12px, min(3.7cqw, 4cqh)); }
+  :is(.leaf-page, .chapter) .scene__part small { font-size: max(12px, min(3.3cqw, 3.6cqh)); margin-bottom: 0.1em; }
+  :is(.leaf-page, .chapter) .scene__line { font-size: max(12px, 1em); }
+}
+
+/* ── the home book's frame (pages.js adds the bookmarks): no top bar, the book takes the room they leave ── */
+@media screen {
+  html.has-marks .leaf-page { --head: var(--edge); }
+  html.has-marks .leaf-bar { display: none; }
+  html.has-marks .leaf-page main .actions a { text-decoration: none; }
+}
+@media screen and (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  html.has-marks .leaf-rail :is(.rail__track, .book-back, .book-shade), html.has-marks.is-paged .leaf-rail .book::after { right: calc(var(--edge) + var(--tabs)); }
+  html.has-marks .leaf-rail .book-corner { right: calc(var(--edge) + var(--tabs)); }
+}
+@media screen and (max-width: 767px), screen and (max-aspect-ratio: 1/1) {
+  html.has-marks .leaf-rail :is(.rail__track, .book-back, .book-shade), html.has-marks.is-paged .leaf-rail .book::after { bottom: calc(var(--foot) + var(--edge)); }
+  html.has-marks .leaf-rail .book-corner { bottom: calc(var(--foot) + var(--edge)); }
+  html.has-marks .leaf-rail :is(.rail__track, .book-back, .book-shade), html.has-marks.is-paged .leaf-rail .book::after { top: calc(var(--edge) + var(--crown)); }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  body.is-about .folder-slot:not(.is-made) .comic-page__tag::before { content: "Chapter 4\2003"; }
+  body.is-resume .folder-slot:not(.is-made) .comic-page__tag::before { content: "Chapter 5\2003"; }
+  body.is-contact .folder-slot:not(.is-made) .comic-page__tag::before { content: "Chapter 6\2003"; }
+}
+
+/* ── the 404: a torn-out page, drawn like the other chapter openers ── */
+@media (min-width: 768px) and (min-aspect-ratio: 1001/1000) {
+  .is-missing .comic-page__text > .comic-page__tag { position: absolute; z-index: 2; top: -3px; left: -3px; rotate: none; box-shadow: none; border-width: 3px; padding: 0.55em 1.1em; }
+  .is-missing .comic-page__art { --w: min(84cqw, 60cqh); }
+  .is-missing .scene__who { left: calc(46cqw - var(--w) / 2); width: var(--w); height: calc(var(--w) * 1.29); }
+  .is-missing .scene__says { left: 6cqw; bottom: calc(var(--w) * 1.29 + 2cqh); }
+  /* the page number, stuck on like a price sticker */
+  .is-missing .scene__parts.is-one { left: auto; right: 5cqw; bottom: 5cqh; width: 30cqw; height: 16cqh; rotate: -4deg; }
+  .is-missing .is-one .scene__part { background: #ffd84a; font-size: min(10cqw, 7cqh); line-height: 1; }
+  .is-missing .is-one .scene__part small { margin-bottom: 0.1em; font-size: 0.36em; color: #10112a; }
+}
+.is-missing .is-one .scene__part small { display: block; font-size: 0.36em; }
+.is-missing .is-one .scene__part { background: #ffd84a; color: #10112a; }

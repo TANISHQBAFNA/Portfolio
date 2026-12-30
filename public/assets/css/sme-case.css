@@ -1,0 +1,1057 @@
+/* SME case study as a comic book: picture on the left page, story on the right, one spread
+   per gesture. Same paper, plates and page turn as My Work (card-art.css) and pages.css. */
+
+html.is-study.is-study-page,
+html.is-study.is-study-page body,
+html.is-study-page,
+html.is-study-page body {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  overscroll-behavior: auto !important;
+  overscroll-behavior-y: auto !important;
+  background: #10112a;
+}
+
+html.is-study.is-study-page .study[data-template="sme"],
+html.is-study-page .study[data-template="sme"] {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  touch-action: pan-y;
+  background: #10112a;
+  color: #f3eee4;
+}
+
+/* One book: a chapter has no bar of its own. Contents and the bookmarks do the job, Escape too. */
+html.is-study-page .study[data-template="sme"] .study__chrome { display: none !important; }
+
+html.is-study-page .curtain.curtain--ink {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html.is-study-page #intro-v7 {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+html.is-study-page.is-intro,
+html.is-study-page.is-intro body,
+html.is-study-page.is-intro body.landing {
+  overflow: auto !important;
+  overflow-y: auto !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+html.is-study-page .study[data-template="sme"] .study__temps,
+html.is-study-page .study[data-template="sme"] .study__progress {
+  display: none;
+}
+
+html.is-study-page .study[data-template="sme"] .study__temps {
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+html.is-study-page .study[data-template="sme"] .study__temps::-webkit-scrollbar {
+  display: none;
+}
+
+html.is-study-page .study[data-template="sme"] .study__temps button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.cbx-world {
+  background: #10112a;
+  color: #f3eee4;
+}
+
+html.is-study-page,
+html.is-study-page body {
+  overflow: hidden !important;
+}
+
+html.is-study-page .cbx-world {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+}
+
+/* Curtain is still dropping or lifting. Nothing of the case may show through. */
+html.is-study-wipe .study[data-template="sme"] {
+  position: fixed !important;
+  inset: 0 !important;
+  background: transparent !important;
+}
+
+html.is-study-wipe .study[data-template="sme"] .study__chrome,
+html.is-study-wipe .study[data-template="sme"] .study-world,
+html.is-study-wipe .cbx-world,
+html.is-study-wipe [data-study-fly],
+html.is-study-wipe [data-study-project] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
+/* ---------- The book ---------- */
+
+.cbx-deck {
+  --cbx-tint: #3de8f5;
+  --ink: #10112a;
+  --paper: #f7f2e6;
+  --pink: #ff2e88;
+  --cyan: #2fe0f2;
+  --yellow: #ffd84a;
+  --gap: clamp(9px, 0.85vw, 15px);
+  --edge: clamp(14px, 1.3vw, 26px);
+  --head: var(--edge);
+  /* One design pixel at 1440x820. Bigger windows scale type and mockups with it. */
+  --u: clamp(0.9px, min(100vw / 1440, 100svh / 820), 1.5px);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #10112a;
+  color: var(--ink);
+  font-family: Outfit, system-ui, sans-serif;
+}
+.cbx-deck *, .cbx-deck *::before, .cbx-deck *::after { box-sizing: border-box; }
+/* Light theme: the desk under a chapter is the same paper as the one under the contents page. */
+html.is-print :is(.cbx-deck, .cbx-world),
+html.is-print.is-study-page :is(body, .study[data-template="sme"]) { background: #f3eee4 !important; }
+.cbx-deck [hidden] { display: none; }
+
+/* Chapter colours: the ground behind the screens. The cover keeps the project's colour from My Work. */
+.cbx-deck, .cbx-scene, .cbx-cover { --cbx-tint: #35c9dc; }
+[data-act="story"] { --cbx-tint: #ffb84d; }
+[data-act="growth"] { --cbx-tint: #2fbf8f; }
+[data-act="trust"] { --cbx-tint: #a78bfa; }
+[data-act="system"] { --cbx-tint: #ff7d5c; }
+.cbx-cover { --ground: #0d6b57; --dot: #07392e; }
+[data-book="plootus"] .cbx-cover { --ground: #cdbfff; --dot: #9a83f0; }
+[data-book="aiworkflow"] .cbx-cover { --ground: #ffd84a; --dot: #f0a21c; }
+
+.cbx-book { position: absolute; inset: var(--head) var(--edge) var(--edge); }
+.cbx-book::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ink), 0 8px 22px rgba(16, 17, 42, 0.14);
+}
+
+/* The two pages. Paper falls away into the spine. */
+.cbx-stage, .cbx-scene, .cbx-cover { position: absolute; inset: 0; margin: 0; background-color: var(--paper); }
+.cbx-stage { right: 50%; padding: calc(var(--gap) * 1.6); background-image: linear-gradient(270deg, rgba(var(--shade, 52, 43, 24), calc(0.4 * var(--shade-k, 1))), rgba(var(--shade, 52, 43, 24), calc(0.1 * var(--shade-k, 1))) 18px, transparent 60px); }
+.cbx-scene { left: 50%; padding: calc(var(--gap) * 1.6); background-image: linear-gradient(90deg, rgba(var(--shade, 52, 43, 24), calc(0.5 * var(--shade-k, 1))), rgba(var(--shade, 52, 43, 24), calc(0.13 * var(--shade-k, 1))) 18px, transparent 70px); }
+.cbx-scene, .cbx-cover { visibility: hidden; }
+:is(.cbx-scene, .cbx-cover).is-on { visibility: inherit; }
+.is-cover .cbx-book > .cbx-stage { visibility: hidden; }
+
+/* A panel: white, inked, the site's corner print in it. */
+.cbx-scene__head, .cbx-cover__type {
+  position: relative;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+.cbx-scene__head::before, .cbx-scene__head::after,
+.cbx-cover__type::before, .cbx-cover__type::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/comic/dots-pink-tr.svg") right top / auto min(420px, 130%) no-repeat;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.cbx-scene__head::after, .cbx-cover__type::after { background-image: url("../img/comic/dots-cyan-tr.svg"); translate: 3px 2px; clip-path: inset(0 3px 2px 0); }
+:is(.cbx-scene__head, .cbx-cover__type) > * { position: relative; z-index: 1; }
+
+/* ---------- Cover: the first spread ---------- */
+
+.cbx-cover {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr));
+  gap: var(--gap) calc(var(--gap) * 3.2);
+  padding: calc(var(--gap) * 1.6);
+  overflow: hidden;
+  background-image: linear-gradient(90deg, transparent calc(50% - 60px), rgba(var(--shade, 52, 43, 24), calc(0.1 * var(--shade-k, 1))) calc(50% - 18px), rgba(var(--shade, 52, 43, 24), calc(0.45 * var(--shade-k, 1))) 50%, rgba(var(--shade, 52, 43, 24), calc(0.13 * var(--shade-k, 1))) calc(50% + 18px), transparent calc(50% + 70px));
+}
+.cbx-cover__type { display: flex; flex-direction: column; justify-content: center; container-type: inline-size; padding: calc(64 * var(--u)) clamp(16px, 2vw, 36px) calc(20 * var(--u)); }
+.cbx-cover__media { position: relative; grid-area: 1 / 2 / 3 / 3; display: grid; place-items: center; margin: 0; min-height: 0; container-type: size; }
+/* A drawn cover: one scene over three layers, each on its own ground. The drawings are never cut. */
+.cbx-cover__media.is-art { grid-template: minmax(0, 1.55fr) minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); gap: var(--gap); place-items: stretch; }
+.cbx-cover__pan { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 3px solid var(--ink); background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 27%, transparent 30%) 0 0 / 9px 9px, var(--ground); }
+.cbx-cover__pan.is-scene { --ground: #2a63e8; grid-column: 1 / -1; }
+.cbx-cover__pan.is-rules { --ground: #2fe0f2; }
+.cbx-cover__pan.is-map { --ground: #ff8a4c; }
+.cbx-cover__pan.is-parts { --ground: #b9a4ff; }
+.cbx-cover__pan b, .cbx-cover__pan i { flex: none; padding: 0 0.15em; background: #fff; color: var(--ink); text-align: center; white-space: nowrap; }
+.cbx-cover__pan b { padding-top: 0.3em; font: 800 clamp(14px, 3.4cqw, 26px)/1.1 "Lilita One", sans-serif; }
+.cbx-cover__pan i { padding-bottom: 0.4em; border-bottom: 3px solid var(--ink); font: 700 clamp(12px, 2.5cqw, 17px)/1.2 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-cover__pan svg { flex: 1; display: block; width: 100%; min-height: 0; }
+.cbx-cover__pan:not(.is-scene) svg { box-sizing: border-box; padding: clamp(5px, 1.6cqw, 14px); }
+
+.cbx-cover__heading { margin: 0; font: 800 min(100cqi / (var(--letters) * 0.58), 12vh)/0.98 "Lilita One", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.03em; }
+.cbx-cover__line { display: block; white-space: pre; }
+.cbx-cover__line--kicker { margin-bottom: 0.16em; font-size: max(12px, 0.46em); letter-spacing: -0.02em; }
+.cbx-cover__line--accent { color: #00706f; }
+.cbx-cover__comma { margin-left: -0.05em; }
+.cbx-cover__hook { max-width: 40ch; margin: 1em 0 0; font-size: calc(24 * var(--u)); line-height: 1.38; text-wrap: pretty; }
+
+/* A still cue: the arrow nods three times, then rests. */
+.cbx-cover__cue { align-self: flex-start; margin: 1.1em 0 0; padding: 0.68em 1.1em; background: var(--ink); color: #fffdf6; box-shadow: 4px 4px 0 var(--cyan); font-size: calc(19 * var(--u)); font-weight: 600; line-height: 1; }
+.cbx-cover__cue::after { content: "\2192"; display: inline-block; margin-left: 0.6em; }
+.cbx-deck.is-live .cbx-cover__cue::after { animation: cbx-nod 1.2s 1.6s ease-in-out 3; }
+@keyframes cbx-nod { 50% { translate: 5px 0; } }
+
+.cbx-cover__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: 0; }
+.cbx-cover__meta > div { padding: calc(9 * var(--u)) calc(14 * var(--u)) calc(11 * var(--u)); border: 3px solid var(--ink); background: #fff; }
+.cbx-cover__meta dd { margin: 0; font-size: calc(16 * var(--u)); font-weight: 500; line-height: 1.3; }
+
+/* Held until the curtain lifts, then the words land. */
+.cbx-deck:not(.is-live) .cbx-cover__type > * { opacity: 0; }
+.cbx-deck.is-live .cbx-book > .cbx-cover .cbx-cover__line { animation: cbx-line-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.cbx-deck.is-live .cbx-book > .cbx-cover .cbx-cover__line--accent { animation-delay: 0.08s; }
+.cbx-deck.is-live .cbx-book > .cbx-cover .cbx-cover__line--word { animation-delay: 0.16s; }
+@keyframes cbx-line-in {
+  from { opacity: 0; transform: translate3d(-40px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Left page: a drawn panel, or real screens on the chapter's colour ---------- */
+
+.cbx-stage__box { position: relative; width: 100%; height: 100%; container-type: size; }
+.cbx-visual { position: absolute; z-index: 1; top: 50%; left: 50%; margin: 0; visibility: hidden; transform: translate(-50%, -50%); }
+.cbx-visual.is-on { visibility: inherit; }
+.cbx-visual.cbx-illo:has(~ .cbx-notes.is-on) { visibility: hidden; }   /* or the drawing shows through the gaps between the panels */
+.cbx-illo { width: min(100cqw, 100cqh * 720 / 660); aspect-ratio: 720 / 660; }
+/* A turning page's copy borrows the dot pattern from the hidden drawing: keep it painting. */
+.cbx-illo defs, .cbx-illo defs * { visibility: visible; }
+/* Safari only: a layer for the drawing, or it is redrawn on every frame of a turn. Chrome is fast without it, and sharper. */
+@supports (font: -apple-system-body) { .cbx-illo { will-change: transform; } }
+.cbx-illo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- Comic sections filled with the real screens ---------- */
+
+/* Ten steps of complexity: three bands that overlap, what each step is, and four questions to place a feature. */
+.cbx-map10 { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--gap); margin: 0; min-width: 0; }
+.cbx-map10__chart { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: calc(22 * var(--u)) repeat(3, calc(42 * var(--u))) calc(34 * var(--u)) auto; row-gap: calc(6 * var(--u)); }
+.cbx-map10__zone { grid-row: 1 / 5; z-index: 0; border: dashed var(--ink); border-width: 0 2px; background: radial-gradient(circle, rgba(255, 46, 136, 0.45) 1.6px, transparent 2.2px) 0 0 / 10px 10px; font: 700 calc(14 * var(--u))/1.4 "Comic Neue", "Comic Sans MS", cursive; text-align: center; text-transform: uppercase; }
+.cbx-map10__zone:nth-of-type(1) { grid-column: 3 / 5; }
+.cbx-map10__zone:nth-of-type(2) { grid-column: 7 / 9; }
+.cbx-map10__bar { z-index: 1; display: flex; align-items: center; justify-content: center; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font: 800 calc(17 * var(--u))/1 "Lilita One", sans-serif; white-space: nowrap; }
+.cbx-map10__bar.is-retail { grid-area: 2 / 1 / 3 / 5; background: #b9a4ff; }
+.cbx-map10__bar.is-sme { grid-area: 3 / 3 / 4 / 9; background: #ffd84a; }
+.cbx-map10__bar.is-corp { grid-area: 4 / 7 / 5 / 11; background: #ff9cc6; }
+.cbx-map10__tick { grid-row: 6; border-top: 5px solid var(--ink); text-align: center; font: 700 calc(16 * var(--u))/1.6 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-map10__levels { display: grid; flex: 1 0 auto; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.cbx-map10__levels li { display: flex; flex-direction: column; gap: calc(7 * var(--u)); padding: calc(10 * var(--u)); border: 3px solid var(--ink); background: #fff; font-size: calc(18 * var(--u)); line-height: 1.34; }
+.cbx-map10__levels li.is-scope { background: #fff0f6; box-shadow: 5px 5px 0 var(--pink); }
+html .cbx-map10__levels li.is-excluded { border: 3px dashed #8a89a6; background: transparent; }
+/* What this app covers, under the bands it cuts across; the dots over 7 and 8 go grey: not ours. */
+.cbx-map10__scope { grid-area: 5 / 3 / 6 / 7; z-index: 1; display: flex; align-items: center; justify-content: center; border: 3px solid var(--pink); border-radius: 999px; background: #10112a; color: #fff; font: 800 calc(15 * var(--u))/1 "Lilita One", sans-serif; white-space: nowrap; }
+.cbx-map10__zone:nth-of-type(2) { background-image: radial-gradient(circle, rgba(138, 137, 166, 0.6) 1.6px, transparent 2.2px); white-space: nowrap; }
+.cbx-map10__levels p { margin: 0; }
+.cbx-map10__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.cbx-map10__head b { font: 800 calc(24 * var(--u))/1.1 "Lilita One", sans-serif; }
+.cbx-map10__head strong { padding: 0.1em 0.5em; background: var(--ink); color: #fff; font: 700 calc(15 * var(--u))/1.35 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-map10__who { font-weight: 600; }
+.cbx-map10__break { padding-top: calc(6 * var(--u)); border-top: 2px dashed var(--ink); font: 700 calc(17.5 * var(--u))/1.25 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-map10__levels em { align-self: flex-start; margin-top: auto; padding: 0.1em 0.55em; border: 2px solid var(--ink); background: var(--yellow); font: 700 calc(14 * var(--u))/1.4 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-map10__ask { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; }
+.cbx-map10__ask div { padding: calc(8 * var(--u)) calc(10 * var(--u)); border: 3px solid var(--ink); background: var(--cyan); }
+.cbx-map10__ask dt { font: 700 calc(16 * var(--u))/1.3 "Comic Neue", "Comic Sans MS", cursive; text-transform: uppercase; }
+.cbx-map10__ask dd { margin: 0; font-size: calc(16.5 * var(--u)); line-height: 1.3; }
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  .cbx-map10.cbx-fold { flex: none; }   /* full height, so the closing line comes after the cards */
+  .cbx-map10__chart { grid-template-rows: 34px repeat(3, 30px) 28px auto; }
+  .cbx-map10__zone, .cbx-map10__zone:nth-of-type(2) { font-size: 12px; line-height: 1.3; white-space: normal; }
+  .cbx-map10__scope { border-width: 2px; font-size: 12.5px; }
+  .cbx-map10__bar { font-size: 12.5px; box-shadow: 2px 2px 0 var(--ink); }
+  .cbx-map10__tick { font-size: 13px; }
+  .cbx-map10__levels, .cbx-map10__ask { grid-template-columns: minmax(0, 1fr); }
+  .cbx-map10__levels li { font-size: 14px; }
+  .cbx-map10__head b { font-size: 20px; }
+  .cbx-map10__head strong, .cbx-map10__break, .cbx-map10__levels em, .cbx-map10__ask dt { font-size: 13px; }
+  .cbx-map10__ask dd { font-size: 13.5px; }
+}
+
+/* Question-first pages: a short title panel, a flat caption for the topic. */
+.cbx-scene.is-noted .cbx-scene__head { flex: 0 0 auto; padding-block: calc(16 * var(--u)) calc(18 * var(--u)); }
+.cbx-scene__tag { margin: 0 0 calc(10 * var(--u)); padding: 0.25em 0.7em; border: 3px solid var(--ink); background: var(--yellow); box-shadow: 4px 4px 0 var(--ink); font: 700 calc(17 * var(--u))/1.3 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-scene.is-fold.is-noted .cbx-scene__tag { margin: 0; }
+@media (min-width: 721px) and (min-aspect-ratio: 1/1) { .cbx-deck .cbx-scene.is-noted .cbx-poster__ask { font-size: clamp(22px, min(2.35vw, 4.2vh), 50px); } }   /* a question stays on two lines */
+
+/* A comic panel holding the real screen, pinned, with the design choice written beside each pin. */
+.cbx-notes { display: flex; gap: calc(18 * var(--u)); box-sizing: border-box; margin: 0; min-width: 0; min-height: 0; padding: calc(18 * var(--u)); border: 3px solid var(--ink); background: radial-gradient(circle, rgba(16, 17, 42, 0.16) 1.5px, transparent 2px) 0 0 / 12px 12px, var(--cbx-tint); }
+.cbx-notes.cbx-visual { top: 0; left: 0; width: 100%; height: 100%; transform: none; }
+.cbx-notes.cbx-fold { flex: 1 1 0; min-height: 360px; }
+.cbx-shot { display: flex; flex: 1 1 0; flex-direction: column; gap: calc(14 * var(--u)); min-width: 0; min-height: 0; }
+.cbx-notes.is-one.is-phone .cbx-shot { flex-direction: row; }
+.cbx-notes.is-many.is-web { display: grid; grid-template: none / repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+.cbx-notes.is-many.is-web > :nth-child(3):last-child { grid-column: 1 / -1; }
+.cbx-notes.cbx-visual.is-many.is-web > :nth-child(1):nth-last-child(2), .cbx-notes.cbx-visual.is-many.is-web > :nth-child(2):last-child { grid-column: 1 / -1; }
+.cbx-notes.cbx-fold.is-many.is-web .cbx-shot:nth-child(n) { flex-direction: row; }
+.cbx-notes.cbx-fold.is-many.is-web .cbx-shot__fit { flex-grow: 1.8; }
+.cbx-notes.cbx-fold.is-many.is-web .cbx-shot__notes { flex: 1 1 0; min-width: 0; }
+.cbx-shot__notes.is-scene { display: none; }
+.cbx-shot__fit { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-width: 0; min-height: 0; container-type: size; }
+.cbx-notes.is-one.is-phone .cbx-shot__fit { flex-grow: 1.7; }
+.cbx-notes .cbx-shot__screen { flex: none; width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); }
+.cbx-pin { position: absolute; z-index: 2; translate: -50% -50%; width: calc(30 * var(--u)); height: calc(30 * var(--u)); min-width: 20px; min-height: 20px; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 50%; background: var(--pink); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); font: 800 calc(16 * var(--u))/1 Outfit, system-ui, sans-serif; font-style: normal; }
+.cbx-shot__notes { display: flex; flex: 0 0 auto; flex-direction: column; justify-content: center; gap: calc(12 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.cbx-notes.is-one.is-phone .cbx-shot__notes { flex: 1 1 0; min-width: 0; }
+.cbx-notes.is-one.is-web .cbx-shot__notes { flex-direction: row; align-items: stretch; }
+.cbx-notes.is-one.is-web .cbx-shot__notes li { flex: 1 1 0; }
+.cbx-shot__notes li { display: flex; align-items: flex-start; gap: calc(9 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u)); border: 3px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); color: var(--ink); font: 700 calc(19 * var(--u))/1.25 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-shot__notes b { flex: none; min-width: 1.5em; border-radius: 1em; background: var(--pink); text-align: center; }
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  .cbx-scene__tag { margin-bottom: 7px; padding: 0.2em 0.6em; font-size: 13px; box-shadow: 2px 2px 0 var(--ink); }
+  .cbx-scene.is-noted .cbx-scene__head { padding-block: 9px 10px; }
+  .cbx-notes { gap: 8px; padding: 8px; }
+  .cbx-shot { gap: 6px; }
+  .cbx-shot__notes { gap: 6px; }
+  .cbx-shot__notes li { gap: 6px; padding: 5px 7px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); font-size: 13px; }
+  .cbx-pin { width: 20px; height: 20px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); font-size: 12px; }
+  .cbx-notes.cbx-fold { flex: none; flex-direction: column; }
+  .cbx-notes.cbx-fold .cbx-shot { flex: none; flex-direction: row; height: 320px; }
+  .cbx-notes.cbx-fold .cbx-shot__fit { flex-grow: 1.4; }
+  .cbx-notes.cbx-fold .cbx-shot__notes { flex: 1 1 0; }
+  .cbx-notes.cbx-visual .cbx-shot__notes { display: none; }
+  .cbx-notes.cbx-visual.is-phone { flex-direction: row; }
+  .cbx-notes.cbx-visual.is-phone .cbx-shot { flex-direction: column; }
+  .cbx-shot__notes.is-scene { display: flex; gap: 3px; padding: 6px 8px; border: 3px solid var(--ink); background: #fff; }
+  .cbx-shot__notes.is-scene li { padding: 0; border: 0; box-shadow: none; font-size: 12.5px; }
+  .cbx-notes.cbx-fold.is-phone { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cbx-notes.cbx-fold.is-phone .cbx-shot { flex-direction: column; height: 290px; }
+  .cbx-notes.cbx-fold.is-phone .cbx-shot:nth-child(3):last-child { grid-column: 1 / -1; }
+  .cbx-notes.cbx-fold.is-phone .cbx-shot__notes { flex: none; }
+  .cbx-notes.cbx-fold.is-many.is-web { display: flex; }
+  .cbx-notes.cbx-fold.is-many.is-web .cbx-shot:nth-child(n) { flex-direction: column; height: auto; }
+  .cbx-notes.cbx-fold.is-many.is-web .cbx-shot__fit { flex: none; height: 180px; }
+  .cbx-notes.cbx-fold.is-many.is-web .cbx-shot__notes { flex: none; }
+}
+
+@media (min-width: 721px) and (max-height: 760px) and (min-aspect-ratio: 1/1) { .cbx-points li { padding-block: 6px; } }   /* 1280x720: three points without a scroll */
+@media (min-width: 721px) and (min-aspect-ratio: 1/1) { .cbx-deck .cbx-scene.is-long .cbx-poster__ask { font-size: clamp(22px, min(2.5vw, 4.4vh), 52px); } }
+/* Sideways phones: the screens fill the left page, the notes go under the question. */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .cbx-notes { gap: 8px; padding: 8px; }
+  .cbx-notes.cbx-visual .cbx-shot__notes { display: none; }
+  .cbx-notes.cbx-visual.is-phone { flex-direction: row; }
+  .cbx-notes.cbx-visual.is-phone .cbx-shot { flex-direction: column; }
+  .cbx-shot__notes.is-scene { display: flex; gap: 3px; padding: 5px 8px; border: 3px solid var(--ink); background: #fff; }
+  .cbx-shot__notes.is-scene li { gap: 6px; padding: 0; border: 0; box-shadow: none; font-size: 12px; }
+  .cbx-pin { width: 20px; height: 20px; min-width: 20px; min-height: 20px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); font-size: 12px; }
+}
+
+.cbx-grid { display: grid; gap: var(--gap); margin: 0; padding: 0; min-width: 0; min-height: 0; grid-template: var(--rows, minmax(0, 1fr)) / var(--cols, minmax(0, 1fr)); }
+.cbx-grid.cbx-visual { top: 0; left: 0; width: 100%; height: 100%; transform: none; }
+.cbx-grid:is(.is-top, .is-side, .is-quad) { grid-template: var(--rows, repeat(2, minmax(0, 1fr))) / var(--cols, repeat(2, minmax(0, 1fr))); }
+.cbx-grid.is-top > :first-child { grid-column: 1 / -1; }
+.cbx-grid.is-side > :first-child { grid-row: 1 / -1; }
+.cbx-grid:is(.is-stack, .is-flow) { grid-template-rows: var(--rows, none); grid-auto-rows: minmax(0, 1fr); }
+.cbx-grid.is-focal { grid-template-rows: var(--rows, minmax(0, 2.3fr) minmax(0, 1fr)); }
+.cbx-grid.is-row { grid-template: minmax(0, 1fr) / var(--cols, none); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+
+.cbx-pan { --cap: calc(29 * var(--u)); position: relative; display: block; box-sizing: border-box; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 3px solid var(--ink); border-radius: 0; background: #fff; box-shadow: 5px 5px 0 rgba(16, 17, 42, 0.2); color: var(--ink); font: inherit; text-align: left; cursor: zoom-in; }
+.cbx-pan:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.cbx-deck[data-book="plootus"] .cbx-pan { background: var(--ink); }   /* dark screens: no white sliver where a crop ends short */
+.cbx-pan__label { position: absolute; z-index: 2; top: 0; left: 0; isolation: isolate; display: flex; align-items: center; gap: 0.55em; box-sizing: border-box; height: var(--cap); max-width: calc(100% - 16px); border-bottom: 3px solid var(--ink); background: var(--yellow); font: italic 700 calc(14.5 * var(--u))/1.2 "Comic Neue", "Comic Sans MS", cursive; text-transform: uppercase; white-space: nowrap; }
+.cbx-pan__label::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: -3px; right: -9px; width: 18px; border: solid var(--ink); border-width: 0 3px 3px 0; background: var(--yellow); transform: skewX(-20deg); }
+.cbx-pan__label b { display: flex; align-self: stretch; align-items: center; padding: 0 0.55em; background: var(--ink); color: #fff; font-style: normal; }
+.cbx-pan__label span { overflow: hidden; text-overflow: ellipsis; padding-right: 0.3em; }
+.cbx-frame { position: absolute; inset: 0; display: block; overflow: hidden; container-type: size; }
+/* The picture is as wide as --s. It shows the chosen part (below the caption), and always covers the frame. */
+.cbx-canvas { --s: max(min(100cqw / var(--w), (100cqh - var(--cap)) * var(--ar) / var(--h), var(--most)), 100cqw, 100cqh * var(--ar)); --sh: calc(var(--s) / var(--ar)); position: absolute; display: block; width: var(--s);
+  left: clamp(100cqw - var(--s), max(0px, (100cqw - var(--w) * var(--s)) / 2) - var(--x) * var(--s), 0px);
+  top: clamp(100cqh - var(--sh), var(--cap) + max(0px, (100cqh - var(--cap) - var(--h) * var(--sh)) / 2) - var(--y) * var(--sh), 0px); }
+.cbx-canvas img { display: block; width: 100%; height: auto; max-width: none; }
+.is-window .cbx-canvas { --s: max(min(100cqw / var(--w), var(--most)), 100cqw, 100cqh * var(--ar)); top: clamp(100cqh - var(--sh), var(--cap) - var(--y) * var(--sh), 0px); }
+.is-window.is-end .cbx-canvas { top: clamp(100cqh - var(--sh), 100cqh - (1 - var(--y)) * var(--sh), 0px); }
+/* One part alone, centred on its own colour: nothing around it is left half showing. */
+.is-only .cbx-frame { background: var(--tone, #fff); }
+.is-only .cbx-canvas { --s: min(96cqw / var(--w), (100cqh - var(--cap)) * 0.94 * var(--ar) / var(--h), var(--most));
+  left: calc(50cqw - (var(--x) + var(--w) / 2) * var(--s)); top: calc(var(--cap) + (100cqh - var(--cap)) / 2 - (var(--y) + var(--h) / 2) * var(--sh));
+  clip-path: inset(calc(var(--y) * 100%) calc((1 - var(--x) - var(--w)) * 100%) calc((1 - var(--y) - var(--h)) * 100%) calc(var(--x) * 100%)); }
+/* Strips read in order. */
+.cbx-grid.is-flow .cbx-pan + .cbx-pan::before { content: "\2193"; position: absolute; z-index: 3; top: -24px; right: 9%; width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%; background: #fff; font: 800 20px/32px Outfit, system-ui, sans-serif; text-align: center; }
+/* Every section opens the whole screen. */
+.cbx-pan::after { content: "\2922"; position: absolute; z-index: 3; right: 0; bottom: 0; width: 24px; height: 24px; border: solid var(--ink); border-width: 2px 0 0 2px; background: #fff; font: 700 15px/21px Outfit, system-ui, sans-serif; text-align: center; }
+.cbx-pan:hover::after, .cbx-pan:focus-visible::after { content: "Enlarge"; width: 62px; background: var(--yellow); font: 700 13px/21px "Comic Neue", "Comic Sans MS", cursive; }
+/* One card laid over a drawn panel. */
+.cbx-grid.is-inset { z-index: 2; pointer-events: none; }
+.cbx-grid.cbx-visual.is-inset { top: auto; left: auto; right: 0; bottom: 0; width: 56%; height: 22%; }
+.is-inset .cbx-pan { pointer-events: auto; rotate: -1.4deg; }
+@media (max-width: 720px), (max-aspect-ratio: 1/1), (max-height: 520px) {
+  .cbx-pan { --cap: 19px; }
+  .cbx-pan__label { font-size: 12.5px; border-bottom-width: 2px; }
+  .cbx-grid.is-focal { grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .cbx-grid.cbx-visual.is-inset { width: 74%; height: 26%; }
+  .is-inset .cbx-pan { --cap: 0px; }
+  .is-inset .cbx-pan__label, .is-inset .cbx-pan::after { display: none; }
+}
+/* The page lands, the panels hit it one by one. */
+.cbx-deck.is-pop .cbx-book > .cbx-stage .cbx-grid.is-on .cbx-pan,
+.cbx-deck.is-pop .cbx-book > .cbx-scene.is-on .cbx-fold .cbx-pan { animation: cbx-pan-hit 0.42s calc(var(--n) * 0.09s) cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes cbx-pan-hit { from { scale: 0.95; } }
+
+/* ---------- Centerfold: one spread, both pages ---------- */
+
+.cbx-scene.is-fold { left: 0; background-image: none; }   /* both pages: its fold is in the middle (::after), not at the outer edge */
+.cbx-scene.is-fold::after { content: ""; position: absolute; z-index: 3; inset: 0; pointer-events: none; background-image: linear-gradient(90deg, transparent calc(50% - 46px), rgba(var(--shade, 52, 43, 24), calc(0.1 * var(--shade-k, 1))) calc(50% - 14px), rgba(var(--shade, 52, 43, 24), calc(0.32 * var(--shade-k, 1))) 50%, rgba(var(--shade, 52, 43, 24), calc(0.1 * var(--shade-k, 1))) calc(50% + 14px), transparent calc(50% + 46px)); }
+.is-fold .cbx-scene__body { flex: 1 1 0; min-height: 0; }
+.cbx-scene.is-fold .cbx-scene__head { flex: none; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 24px; padding-block: calc(10 * var(--u)); }
+.cbx-scene.is-fold .cbx-scene__head > * { margin-block: 0; }
+.cbx-scene.is-fold .cbx-poster__worry { margin-bottom: 6px; }
+.cbx-fold { position: relative; flex: 1 1 0; min-height: 0; }
+.is-fold :is(.cbx-ux, .cbx-points) { flex: none; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.is-fold .cbx-points li { font-size: calc(17 * var(--u)); line-height: 1.3; }
+.cbx-scene.is-fold .cbx-ux > .cbx-ux__row { grid-column: auto; justify-content: flex-start; padding: calc(30 * var(--u)) calc(14 * var(--u)) calc(9 * var(--u)); }
+.cbx-scene.is-fold .cbx-ux dd { font-size: calc(16 * var(--u)); line-height: 1.3; }
+
+/* The complexity scale: a ruler from 0 to 10. */
+
+/* The seven-step road: one panel a step, read left to right. */
+.cbx-road { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.cbx-road li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: calc(8 * var(--u)); min-width: 0; padding: calc(12 * var(--u)) calc(8 * var(--u)); border: 3px solid var(--ink); background: radial-gradient(circle, rgba(16, 17, 42, 0.2) 1.2px, transparent 1.7px) 0 0 / 9px 9px var(--tone, #ffd84a); text-align: center; }
+.cbx-road li.is-bot { --tone: #35c9dc; }
+.cbx-road li.is-both { --tone: #b9a4ff; }
+.cbx-road li.is-gate { --tone: #ff2e88; box-shadow: 0 0 0 4px var(--ink), 8px 8px 0 4px var(--yellow); z-index: 1; }
+.cbx-road li + li::before { content: "\2192"; position: absolute; z-index: 1; top: 42%; right: calc(100% - 9px); width: calc(var(--gap) + 18px); border: 2px solid var(--ink); border-radius: 99px; background: #fff; font: 700 16px/22px Outfit, sans-serif; }
+.cbx-road b { position: absolute; left: -3px; top: -3px; min-width: 1.6em; background: var(--ink); color: #fff; font: 800 calc(22 * var(--u))/1.6 "Lilita One", sans-serif; }
+.cbx-road em { position: absolute; top: calc(48 * var(--u)); padding: 0.25em 0.6em; border: 3px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); rotate: -4deg; font: 700 normal calc(16 * var(--u))/1.15 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-who { flex: 0 1 46%; display: flex; justify-content: center; align-items: flex-end; min-height: 0; width: 100%; }
+.cbx-who svg { display: block; flex: 1 1 0; min-width: 0; height: 100%; overflow: hidden; }
+.cbx-road__doc { flex: 0 1 42%; min-height: 0; max-width: 62%; aspect-ratio: 3 / 4; margin-bottom: 8%; border: 3px solid var(--ink); background: repeating-linear-gradient(#fff 0 11px, var(--ink) 11px 14px) center / 70% 62% no-repeat, #fff; box-shadow: 5px 5px 0 var(--ink); }
+.cbx-road strong { width: 100%; padding: 0.3em 0.2em; border: 2px solid var(--ink); background: #fff; font: 800 calc(14 * var(--u))/1.15 "Lilita One", sans-serif; letter-spacing: -0.03em; }
+.cbx-road span { padding: 0.1em 0.5em; background: var(--ink); color: #fff; font: 700 calc(14.5 * var(--u))/1.4 "Comic Neue", "Comic Sans MS", cursive; }
+
+/* The system map: in, three lanes with the plugin in the middle, out. */
+.cbx-map { display: grid; grid-template-columns: 1.1fr 1fr 1.15fr 1fr 1.1fr; gap: calc(34 * var(--u)); margin: 0; padding: calc(14 * var(--u)); border: 3px solid var(--ink); background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 1.2px, transparent 1.7px) 0 0 / 10px 10px #3b1a8f; }
+.cbx-map__col { position: relative; display: flex; flex-direction: column; min-height: 0; }
+.cbx-map ol { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: calc(12 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.cbx-map li { position: relative; padding: calc(12 * var(--u)) calc(8 * var(--u)); border: 3px solid var(--ink); background: #fff; box-shadow: 5px 5px 0 var(--ink); text-align: center; text-wrap: balance; font: 800 calc(19 * var(--u))/1.2 "Lilita One", sans-serif; }
+.cbx-map h3 { margin: 0; padding: 0.3em 0; border: 3px solid var(--ink); background: var(--ink); color: #fff; text-align: center; font: 700 calc(19 * var(--u))/1.2 "Comic Neue", "Comic Sans MS", cursive; letter-spacing: 0.06em; text-transform: uppercase; }
+.cbx-map .is-lane ol, .cbx-map .is-plugin ol { padding: calc(10 * var(--u)); border: 3px solid var(--ink); background: #fdf0d5; }
+.cbx-map .is-code ol { background: #dfeaff; }
+.cbx-map .is-plugin ol { background: #c9f5e4; }
+.cbx-map .is-plugin li { background: var(--yellow); }
+/* One way, step to step: an arrow in each gap, level with the step names. */
+.cbx-map__col + .cbx-map__col::before { content: "\2192"; position: absolute; z-index: 1; top: calc(20 * var(--u)); right: calc(100% + 17 * var(--u)); translate: 50% -50%; width: 32px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); text-align: center; font: 700 16px/20px Outfit, sans-serif; }
+.cbx-map :is(.is-in, .is-out) li + li::before { content: "\2193"; position: absolute; left: 50%; bottom: 100%; translate: -50% -6px; color: #fff; font: 800 calc(26 * var(--u))/1 Outfit, sans-serif; }
+.cbx-map .is-out li:nth-child(1) { background: var(--cyan); }
+.cbx-map .is-out li:nth-child(2) { background: #ff2e88; color: var(--ink); rotate: -2deg; }
+
+/* The token chain: three counts, then the chain itself. */
+.cbx-chain { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--gap); }
+.cbx-chain ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin: 0; padding: 0; list-style: none; }
+.cbx-chain li { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.5em; padding: calc(6 * var(--u)); border: 3px solid var(--ink); background: #fff; font: 700 calc(19 * var(--u))/1.2 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-chain li b { font: 800 calc(40 * var(--u))/1.05 "Lilita One", sans-serif; }
+.cbx-chain li + li::before { content: "\2192"; position: absolute; right: 100%; width: 34px; text-align: center; font: 700 26px/1 Outfit, sans-serif; }
+
+/* ---------- Enlarged screen ---------- */
+
+.cbx-zoom {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 68px 2vw 24px;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: auto;
+  background: #10112a;
+  cursor: zoom-out;
+}
+
+.cbx-zoom[open] { display: flex; }
+.cbx-zoom::backdrop { background: #10112a; }
+
+/* Auto margins centre the screen and still let a big one scroll from its corner. */
+.cbx-zoom img { display: block; flex: none; max-width: none; width: min(96vw, 1600px); height: auto; margin: auto; border-radius: 4px; }
+.cbx-zoom.is-phone img { width: auto; height: calc(100dvh - 92px); border-radius: 24px; }
+
+.cbx-zoom__close {
+  position: fixed;
+  z-index: 1;
+  top: 12px;
+  right: max(16px, 2vw);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 3px solid #10112a;
+  border-radius: 4px;
+  background: #ffd84a;
+  box-shadow: 4px 4px 0 #ff2e88;
+  color: #10112a;
+  font: 700 16px "Comic Neue", "Comic Sans MS", cursive;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .cbx-zoom { padding: 68px 0 24px; }
+  .cbx-zoom img { width: 100%; border-radius: 0; }
+  .cbx-zoom.is-phone img { width: 100%; height: auto; border-radius: 0; }
+}
+
+/* ---------- Right page: a title panel, then the story in panels ---------- */
+
+.cbx-scene { display: flex; flex-direction: column; gap: var(--gap); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.cbx-scene__body { flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--gap); }
+.cbx-scene__head { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: calc(18 * var(--u)) clamp(16px, 2vw, 34px); }
+
+/* The designer's cameo: a small inset panel in the corner of the title. */
+.cbx-scene__head > .cbx-scene__cameo { position: absolute; top: -3px; right: -3px; width: calc(84 * var(--u)); height: calc(84 * var(--u)); border: 3px solid var(--ink); background: var(--cbx-tint); object-fit: cover; object-position: 50% 0; }
+
+/* The chapter is a caption box. */
+.cbx-scene__chap {
+  margin: 0 0 calc(14 * var(--u));
+  padding: 0.42em 0.8em;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  box-shadow: 4px 4px 0 var(--pink);
+  rotate: -1.2deg;
+  font: 700 calc(15 * var(--u))/1.1 "Comic Neue", "Comic Sans MS", cursive;
+  letter-spacing: 0.02em;
+}
+/* The question being answered, asked out loud. */
+.cbx-scene[data-act="answers"] .cbx-scene__chap,
+.cbx-poster__worry {
+  position: relative;
+  margin: 0 0 calc(22 * var(--u));
+  padding: 0.5em 0.85em 0.55em;
+  border: 3px solid var(--ink);
+  border-radius: 1.1em;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+  rotate: 0deg;
+  font: 700 calc(20 * var(--u))/1.15 "Comic Neue", "Comic Sans MS", cursive;
+  letter-spacing: 0.01em;
+}
+.cbx-scene[data-act="answers"] .cbx-scene__chap { background: var(--yellow); }
+
+.cbx-scene .cbx-poster__ask { margin: 0; font: 800 clamp(24px, min(2.7vw, 4.7vh), 58px)/1.04 "Lilita One", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+/* Pages without the four-part reasoning have room for a louder title. */
+.cbx-scene:not(:has(.cbx-ux)) .cbx-poster__ask { font-size: clamp(24px, min(3.3vw, 5.8vh), 70px); }
+.cbx-poster__lead { margin: 0.8em 0 0; font-size: calc(21 * var(--u)); line-height: 1.42; }
+
+.cbx-points, .cbx-resolve, .cbx-ux { flex: 1 0 auto; display: grid; grid-auto-rows: 1fr; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.cbx-points li, .cbx-resolve li, .cbx-ux__row, .cbx-why { position: relative; display: flex; flex-direction: column; justify-content: center; border: 3px solid var(--ink); background: #fff; padding: calc(9 * var(--u)) calc(18 * var(--u)); }
+.cbx-points li { padding-left: calc(46 * var(--u)); font-size: calc(20.5 * var(--u)); line-height: 1.38; }
+.cbx-points b { font-weight: 700; }   /* the words to scan for */
+.cbx-points li::before { content: ""; position: absolute; left: calc(18 * var(--u)); top: 50%; width: 12px; height: 12px; border: 2px solid var(--ink); background: var(--cbx-tint); translate: 0 -50%; rotate: 45deg; }
+.cbx-why { font-size: calc(17 * var(--u)); line-height: 1.4; margin: 0; }
+
+.cbx-why__k, .cbx-resolve b, .cbx-ux dt, .cbx-cover__meta dt { font: 700 calc(14 * var(--u))/1.3 "Comic Neue", "Comic Sans MS", cursive; letter-spacing: 0.02em; }
+.cbx-resolve b { margin-bottom: 0.25em; color: #5b2fd0; }
+.cbx-resolve span { font-size: calc(19 * var(--u)); line-height: 1.38; }
+
+/* Problem, decision, trade-off, system. The label is a caption in the corner of its panel. */
+.cbx-ux { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; align-content: stretch; }
+.cbx-ux .is-problem, .cbx-ux .is-decision, .cbx-ux .is-tradeoff:last-child { grid-column: 1 / -1; }
+.cbx-ux__row { padding-top: calc(32 * var(--u)); }
+.cbx-ux dt { position: absolute; left: -3px; top: -3px; padding: 0.22em 0.7em 0.26em; border: 3px solid var(--ink); background: #ff9cc6; }
+.cbx-ux dd { margin: 0; font-size: calc(18.5 * var(--u)); line-height: 1.36; text-wrap: pretty; }
+.cbx-ux .is-decision { background: var(--yellow); }
+.cbx-ux .is-decision dt { background: var(--ink); color: #fff; }
+.cbx-ux .is-decision dd { font-weight: 600; }
+.cbx-ux .is-tradeoff dt { background: var(--cyan); }
+.cbx-ux .is-system dt { background: #d8ccff; }
+.cbx-ux .is-system dd { font-size: calc(17 * var(--u)); }
+
+/* The narrator, at the foot of the page. */
+.cbx-scene__hook { flex: none; margin: 0; padding: 0 clamp(60px, 5vw, 90px) 0 2px; font: 700 calc(17 * var(--u))/1.3 "Comic Neue", "Comic Sans MS", cursive; }
+
+.cbx-progress { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: calc(14 * var(--u)) 0 0; padding: 0; list-style: none; font: 700 calc(15 * var(--u))/1.3 "Comic Neue", "Comic Sans MS", cursive; color: #5a5a66; }
+.cbx-progress .is-on { color: var(--ink); text-decoration: underline 3px var(--pink); text-underline-offset: 5px; }
+
+/* The way onward is a sticker button, like every other main action on the site. */
+.cbx-poster__next { display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; margin: 2px 0 6px; padding: 8px 18px 10px; border: 3px solid var(--ink); background: var(--yellow); box-shadow: 5px 5px 0 var(--pink); font: inherit; letter-spacing: inherit; text-align: left; color: var(--ink); cursor: pointer; transition: translate 0.15s ease, box-shadow 0.15s ease; }
+.cbx-poster__arrow { transition: translate 0.15s ease; }
+.cbx-poster__next:hover { translate: -2px -2px; box-shadow: 8px 8px 0 var(--pink); }
+.cbx-poster__next:hover .cbx-poster__arrow { translate: 4px 0; }
+
+/* ---------- Turning ---------- */
+
+/* The corner turns the page. */
+.cbx-corner { position: absolute; z-index: 4; right: var(--edge); bottom: var(--edge); width: clamp(48px, 5vw, 80px); aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+.cbx-corner::before { content: ""; position: absolute; right: 0; bottom: 0; width: 30px; aspect-ratio: 1; background: linear-gradient(135deg, #e4dcc8 46%, var(--ink) 47% 52%, #10112a 53%); transition: width 0.2s ease; }
+.cbx-corner:hover::before { width: 46px; }
+
+.cbx-turn, .cbx-print, .cbx-shade, .cbx-back { position: absolute; inset: 0; pointer-events: none; }
+.cbx-turn { z-index: 3; }
+.cbx-turn:empty { display: none; }
+.cbx-print { isolation: isolate; }
+.cbx-print.is-sheet { will-change: transform; }   /* its own layer, so a turn only moves the cut */
+.cbx-back { transform-origin: 0 0; background: none; }
+.cbx-back .cbx-print { transform: scaleX(-1); --fold: 0px; --angle: 0deg; }   /* stops the moving fold values here, or Safari restyles every shape in the drawing on every frame */
+.cbx-back :is(.cbx-scene:not(.is-fold), .cbx-cover__media) { display: none; }
+.cbx-back .cbx-scene.is-fold { clip-path: inset(0 50% 0 0); background-color: var(--paper); }   /* its left half is the new left page */
+.cbx-back .cbx-cover { right: 50%; grid-template-columns: minmax(0, 1fr); background-image: linear-gradient(270deg, rgba(var(--shade, 52, 43, 24), calc(0.4 * var(--shade-k, 1))), rgba(var(--shade, 52, 43, 24), calc(0.1 * var(--shade-k, 1))) 18px, transparent 60px); }
+.cbx-back::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 50%;
+  background: linear-gradient(var(--angle), rgba(var(--shade, 52, 43, 24), calc(0.6 * var(--shade-k, 1))) calc(var(--fold) - 1px), rgba(var(--shade, 52, 43, 24), calc(0.22 * var(--shade-k, 1))) calc(var(--fold) + 16px), transparent calc(var(--fold) + 70px),
+    rgba(var(--shade, 52, 43, 24), calc(0.12 * var(--shade-k, 1))) calc(var(--fold) + 190px), transparent calc(var(--fold) + 420px)) 100% 0 / 200% 100%;
+}
+.cbx-shade {
+  background: linear-gradient(var(--angle), var(--pink) var(--fold), var(--pink) calc(var(--fold) + 3px), var(--cyan) calc(var(--fold) + 3px), var(--cyan) calc(var(--fold) + 6px),
+    rgba(16, 17, 42, 0.26) calc(var(--fold) + 6px), rgba(16, 17, 42, 0.07) calc(var(--fold) + 60px), transparent calc(var(--fold) + 190px));
+}
+
+/* Where you are in the book, in the margin. */
+.cbx-dots { position: absolute; z-index: 5; left: 0; top: calc(50% + var(--head) / 2); translate: 0 -50%; display: flex; flex-direction: column; }
+.cbx-dot { position: relative; display: flex; justify-content: center; width: max(24px, var(--edge)); padding: min(9px, 1.1vh) 0; border: 0; background: none; cursor: pointer; }
+.cbx-dot::before { content: ""; width: 5px; height: 6px; border-radius: 3px; background: rgba(244, 246, 248, 0.42); transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease; }
+.cbx-dot.is-on::before { height: 22px; background: #3de8f5; }
+.cbx-dot span { position: absolute; left: 100%; top: 50%; translate: 0 -50%; padding: 5px 9px; background: var(--ink); color: #f4f6f8; font: 500 13px Outfit, system-ui, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+.cbx-dot:hover span, .cbx-dot:focus-visible span { opacity: 1; }
+
+.cbx-corner:focus-visible, .cbx-dot:focus-visible, .cbx-poster__next:focus-visible, .cbx-zoom__close:focus-visible { outline: 3px solid #007f8c; outline-offset: 2px; }
+.cbx-dot:focus-visible { outline-color: #3de8f5; }
+
+/* ---------- Multiverse: a tear between chapters and between universes ---------- */
+
+
+
+
+/* ---------- Comic: Aisha's panels ---------- */
+
+/* The page is printed; only the words pop up once it lies open. */
+.cbx-panel { visibility: hidden; }
+.cbx-panel.is-live { visibility: inherit; }
+.cbx-panel.is-live .cbx-bubble { animation: cbx-pop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both; }
+.is-turning .cbx-panel .cbx-bubble { animation: none; }
+.is-turning :is(.is-new, .cbx-stage:not(.cbx-print *)) .cbx-bubble { opacity: 0; }
+
+.cbx-bubble { transform-box: fill-box; transform-origin: 50% 100%; }
+.cbx-boom { transform-box: fill-box; transform-origin: 50% 50%; }
+
+@keyframes cbx-pop {
+  from { opacity: 0; scale: 0.3; rotate: -8deg; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+/* The print slips when a page lands: the plates jump, and dots overlap a drawn picture.
+   Never over a real screen or the reasoning. */
+.cbx-book::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 50% 0 0;
+  background:
+    url("../img/comic/dots-pink-bl.svg") left bottom / 46% auto no-repeat, url("../img/comic/dots-cyan-bl.svg") left 12px bottom 4px / 46% auto no-repeat,
+    url("../img/comic/dots-pink-tr.svg") right top / 46% auto no-repeat, url("../img/comic/dots-cyan-tr.svg") right 12px top 4px / 46% auto no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+.cbx-deck[data-kind="illo"]:not(.is-cover).is-pop .cbx-book::after { animation: book-dots 0.68s steps(1); }
+.cbx-deck.is-pop .cbx-book::before { animation: book-plates 0.68s steps(1); }
+
+/* ---------- One page: upright screens. Picture on top, story below ---------- */
+
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  .cbx-dots { display: none; }
+  .cbx-book::after { inset: 0 0 57%; }
+  .cbx-stage { inset: 0 0 auto; height: 43%; padding-bottom: 0; background-image: none; }
+  .cbx-scene { inset: 43% 0 0; background-image: none; padding-top: var(--gap); }
+  .cbx-scene__head { padding-block: 12px; }
+  .cbx-cover { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: var(--gap); background-image: none; }
+  .cbx-cover__type { padding-block: 44px 16px; }
+  .cbx-cover__media { grid-area: 2 / 1 / 3 / 2; }
+  .cbx-cover__meta > div:last-child { padding-right: 30px; }   /* the page corner sits there */
+  .cbx-cover__media.is-art { grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); gap: 8px; }   /* a phone has room for the layers only */
+  .cbx-cover__pan.is-scene { display: none; }
+  .cbx-cover__heading { font-size: min(100cqi / (var(--letters) * 0.58), 6.4vh, 76px); }
+  .cbx-back .cbx-print { display: none; }
+  .cbx-back { background: url("../img/comic/dots-pink-bl.svg") left bottom / 90% auto no-repeat, url("../img/comic/dots-cyan-bl.svg") left 4px bottom 2px / 90% auto no-repeat, var(--paper); }
+  .cbx-back::after { inset: 0; background-size: 100% 100%; }
+  .cbx-scene.is-fold { inset: 0; background-image: none; }
+  .cbx-scene.is-fold::after { content: none; }
+  .is-fold .cbx-scene__body { flex: 1 0 auto; }
+  .cbx-fold.cbx-grid { flex: none; grid-template: none / repeat(2, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-rows: 330px; }
+  .cbx-fold.cbx-grid.is-quad { grid-template: none / minmax(0, 1fr); grid-auto-rows: 170px; }
+  .cbx-fold.cbx-grid:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }   /* three in a column, all at one zoom */
+  .cbx-chain .cbx-pan { min-height: 260px; }
+  .cbx-deck[data-kind="grid"] .cbx-book > .cbx-stage { height: 54%; }
+  .cbx-deck[data-kind="grid"] .cbx-book > .cbx-scene { top: 54%; }
+  .is-fold .cbx-ux { grid-template-columns: minmax(0, 1fr); }
+  .is-fold :is(.cbx-ux, .cbx-points) { grid-auto-flow: row; }
+  .cbx-road { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; }
+  .cbx-road li + li::before { content: none; }
+  .cbx-road em { display: none; }   /* it would cover the face; the step already says Approval */
+  .cbx-map { flex: none; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 30px 8px; padding: 10px; }
+  .cbx-map__col.is-in, .cbx-map__col.is-out { grid-column: 1 / -1; }
+  .cbx-map :is(.is-in, .is-out) ol { gap: 24px; }
+  /* The steps stack: down into the row of three, down out of it. */
+  .cbx-map__col:is(.is-lane, .is-code)::before { content: none; }
+  .cbx-map__col:is(.is-plugin, .is-out)::before { content: "\2193"; top: -15px; right: 50%; }
+  .cbx-map li { padding: 8px 2px; font: 700 12px/1.2 Outfit, system-ui, sans-serif; }
+  .cbx-map h3 { font-size: 14px; }
+  .cbx-chain { flex: none; grid-template-rows: auto 260px; }
+  .cbx-chain ol { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .cbx-chain li + li::before { content: none; }
+  .cbx-scene .cbx-poster__ask { font-size: clamp(22px, 4.4vw, 46px); }
+}
+
+@media (max-width: 720px) {
+  .cbx-deck { --gap: 7px; }
+  .cbx-stage, .cbx-scene, .cbx-cover { padding: 8px; }
+  .cbx-stage { height: 41%; padding-bottom: 0; }
+  .cbx-scene { inset: 41% 0 0; }
+  .cbx-scene__head { padding: 8px 14px 9px; }
+  .cbx-scene .cbx-poster__ask, .cbx-scene:not(:has(.cbx-ux)) .cbx-poster__ask { font-size: 21px; }
+  .cbx-scene__chap { margin-bottom: 9px; font-size: 14px; }
+  .cbx-scene__head > .cbx-scene__cameo { width: 56px; height: 56px; }
+  .cbx-scene[data-act="answers"] .cbx-scene__chap, .cbx-poster__worry { margin-bottom: 14px; padding: 0.35em 0.75em 0.4em; font-size: 16px; }
+  .cbx-points li, .cbx-resolve span, .cbx-poster__lead, .cbx-cover__hook { font-size: 16px; }
+  .cbx-points li { padding: 4px 12px 5px 36px; font-size: 15px; line-height: 1.3; }
+  .cbx-points li::before { left: 13px; }
+  .cbx-resolve li { padding: 6px 12px; }
+  .cbx-resolve b { margin: 0; }
+  /* The label sits in the line, so the proof fits under the picture. */
+  .cbx-ux { grid-template-columns: minmax(0, 1fr); }
+  .cbx-ux__row { display: block; padding: 4px 9px 5px; }
+  .cbx-ux dt { position: static; float: left; margin: -4px 8px 0 -9px; padding: 0.15em 0.6em; border-width: 0 3px 3px 0; font-size: 13px; }
+  .cbx-ux dd, .cbx-ux .is-system dd { font-size: 14px; line-height: 1.28; }
+  .cbx-scene__hook { padding-right: 34px; font-size: 14px; line-height: 1.2; }
+  .cbx-cover__meta > div { padding: 5px 9px 7px; }
+  .cbx-cover__meta dd { font-size: 14px; }
+  .cbx-cover__cue { margin-top: 0.8em; }
+}
+
+/* A phone with the browser's bars showing is short: a smaller picture and tighter panels, so the whole page is in view. */
+@media (max-width: 720px) and (max-height: 720px) and (max-aspect-ratio: 1/1) {
+  .cbx-deck { --gap: 5px; }
+  .cbx-stage { height: 37%; padding: 5px 8px; }
+  .cbx-scene { inset: 37% 0 0; padding: 5px 8px; }
+  .cbx-scene__head { flex-grow: 0; padding: 6px 12px 7px; }
+  .cbx-scene__chap { margin-bottom: 5px; font-size: 13px; }
+  .cbx-scene[data-act="answers"] .cbx-scene__chap, .cbx-poster__worry { margin-bottom: 9px; padding: 0.2em 0.6em 0.25em; font-size: 13.5px; }
+  .cbx-scene .cbx-poster__ask, .cbx-scene:not(:has(.cbx-ux)) .cbx-poster__ask { font-size: 18px; }
+  .cbx-points li, .cbx-resolve span, .cbx-poster__lead { font-size: 13.5px; }
+  .cbx-points li { padding-block: 2px 3px; font-size: 13.5px; }
+  .cbx-resolve li { padding-block: 4px; }
+  .cbx-ux__row { padding: 2px 8px 3px; }
+  .cbx-ux dt { font-size: 12.5px; }
+  .cbx-ux dd, .cbx-ux .is-system dd { font-size: 13px; line-height: 1.22; }
+  .cbx-scene__hook { font-size: 13px; }
+}
+
+/* A phone on its side: smaller words, and the page scrolls when it must. */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .cbx-deck { --gap: 7px; }
+  .cbx-scene, .cbx-stage, .cbx-cover { padding: 9px; }
+  .cbx-cover__type { padding-block: 34px 8px; }
+  .cbx-cover__meta { display: none; }
+  .cbx-cover__hook { margin-top: 0.5em; font-size: 15px; }
+  .cbx-cover__cue { margin-top: 0.6em; padding-block: 0.5em; font-size: 14px; }
+  .cbx-ux__row { padding-top: 28px; }
+}
+
+/* A phone on its side is very short: the labels sit in the line and the type steps down, so most pages need no scroll. */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+  .cbx-deck { --gap: 4px; }
+  .cbx-stage, .cbx-scene, .cbx-cover { padding: 6px 8px; }
+  .cbx-scene__body { gap: 4px; }
+  .cbx-scene__head { flex-grow: 0; padding: 4px 10px 5px; }
+  .cbx-scene__chap { margin-bottom: 3px; padding-block: 0.15em; font-size: 12px; box-shadow: 2px 2px 0 var(--pink); }
+  .cbx-scene[data-act="answers"] .cbx-scene__chap, .cbx-poster__worry { margin-bottom: 8px; padding: 0.1em 0.55em; font-size: 12px; }
+  .cbx-scene .cbx-poster__ask, .cbx-scene:not(:has(.cbx-ux)) .cbx-poster__ask { font-size: 16px; }
+  .cbx-progress { margin-top: 4px; font-size: 12px; }
+  .cbx-points, .cbx-resolve, .cbx-ux { gap: 4px; }
+  .cbx-points li, .cbx-resolve span, .cbx-poster__lead { font-size: 12.5px; }
+  .cbx-points li, .cbx-resolve li { padding-block: 2px 3px; line-height: 1.25; border-width: 2px; }
+  .cbx-resolve b { margin: 0; }
+  .cbx-ux { grid-template-columns: minmax(0, 1fr); }
+  .cbx-ux__row { display: block; padding: 2px 7px 3px; border-width: 2px; }
+  .cbx-ux dt { position: static; float: left; margin: -2px 6px 0 -7px; padding: 0.1em 0.45em; border: 0; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: 12px; }
+  .cbx-ux dd, .cbx-ux .is-system dd { font-size: 12px; line-height: 1.22; }
+  .cbx-scene__hook { padding-right: 30px; font-size: 12.5px; line-height: 1.2; }
+  .cbx-scene__head:has(> .cbx-scene__cameo) { padding-right: 56px; }
+  .cbx-scene__head > .cbx-scene__cameo { width: 48px; height: 48px; }
+}
+
+/* Sideways, a centerfold takes the whole height; its notes are a scroll below. */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+  .is-fold .cbx-scene__body { flex: 1 0 auto; }
+  .is-fold .cbx-fold { flex: none; height: max(215px, calc(100svh - 150px)); }
+  .cbx-road em { display: none; }
+  .cbx-map { gap: 18px; padding: 6px; }
+  .cbx-map li { padding: 6px 3px; font: 700 12px/1.2 Outfit, system-ui, sans-serif; box-shadow: 3px 3px 0 var(--ink); }
+  .cbx-map h3 { font-size: 12px; }
+  .cbx-map__col + .cbx-map__col::before { top: 11px; right: calc(100% + 9px); width: 20px; font: 700 12px/14px Outfit, sans-serif; }
+}
+
+/* Safari with its tab bar showing leaves a sideways phone about 280px. */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 320px) {
+  .cbx-deck .cbx-cover__type { padding: 40px 10px 4px; }
+  .cbx-deck .cbx-cover__heading { font-size: min(100cqi / (var(--letters) * 0.58), 10vh); }
+  .cbx-deck .cbx-cover__hook { margin-top: 5px; font-size: 12px; line-height: 1.25; }
+  .cbx-cover__cue { margin-top: 8px; padding: 6px 10px; font-size: 12px; }
+  .cbx-deck .cbx-progress, .cbx-deck .cbx-scene__hook { display: none; }
+  .cbx-deck .cbx-ux dd, .cbx-deck .cbx-points li { font-size: 11.5px; line-height: 1.18; }
+}
+
+/* Upright phones: screen pages give the pictures less than half, so the words below them fit too. */
+@media (max-width: 720px) and (max-aspect-ratio: 1/1) {
+  .cbx-deck[data-kind="grid"] .cbx-book > .cbx-stage { height: 40%; }
+  .cbx-deck[data-kind="grid"] .cbx-book > .cbx-scene { top: 40%; }
+}
+@media (max-width: 720px) and (max-height: 580px) and (max-aspect-ratio: 1/1) {
+  .cbx-deck[data-kind="grid"] .cbx-book > .cbx-stage { height: 38%; }
+  .cbx-deck[data-kind="grid"] .cbx-book > .cbx-scene { top: 38%; }
+  /* The banking figures need the height; those pages scroll here either way. */
+  .cbx-deck[data-book="sme"][data-kind="grid"] .cbx-book > .cbx-stage { height: 44%; }
+  .cbx-deck[data-book="sme"][data-kind="grid"] .cbx-book > .cbx-scene { top: 44%; }
+}
+
+/* Upright tablets have the same squeeze, only milder. Three in a column would zoom them, so they stand in a row. */
+@media (min-width: 721px) and (max-aspect-ratio: 1/1) {
+  .cbx-fold.cbx-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 420px; }
+  .cbx-deck[data-kind="grid"] .cbx-book > .cbx-stage { height: 44%; }
+  .cbx-deck[data-kind="grid"] .cbx-book > .cbx-scene { top: 44%; }
+}
+/* Upright phones: two lone parts under a header strip read bigger side by side than as two slivers. */
+@media (max-aspect-ratio: 1/1) {
+  .cbx-grid.is-stack:has(> .is-only ~ .is-only) { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .cbx-grid.is-stack:has(> .is-only ~ .is-only) > :is(:first-child, :nth-child(2):last-child) { grid-column: 1 / -1; }
+}
+
+/* The smallest phones: the screen gives up some height (Enlarge still shows it whole). */
+@media (max-width: 720px) and (max-height: 580px) and (max-aspect-ratio: 1/1) {
+  .cbx-deck .cbx-stage { height: 31%; }
+  .cbx-deck .cbx-scene:not(.is-fold) { inset: 31% 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbx-deck *, .cbx-deck *::before, .cbx-deck *::after { animation: none !important; transition: none !important; }
+}
+
+/* The end of a case: email and resume, beside the next one. */
+.cbx-reach { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0.6em 0 0; font: 600 calc(19 * var(--u))/1.2 Outfit, system-ui, sans-serif; }
+.cbx-reach a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.cbx-reach a:hover { background: #ffd84a; color: #10112a; }
+.cbx-reach a:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+@media (max-width: 720px) { .cbx-reach { font-size: 16px; } }
+.cbx-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* On a laptop an enlarged screen fits the window, so nothing is cut off at the bottom. */
+@media (min-width: 721px) and (min-aspect-ratio: 1/1) {
+  .cbx-zoom:not(.is-phone) img { width: auto; max-width: min(96vw, 1600px); max-height: calc(100dvh - 92px); }
+}
+
+.cbx-zoom__mag { right: calc(max(16px, 2vw) + 92px); background: #fff; }
+.cbx-zoom img { cursor: zoom-in; }
+.cbx-zoom.is-in img { width: min(2200px, max(150vw, 1248px)); height: auto; max-width: none; max-height: none; cursor: zoom-out; }
+.cbx-zoom.is-phone.is-in img { width: min(880px, 200vw); }
+.cbx-road .cbx-stem { stroke: #aab6d3; }   /* navy ink vanishes on these navy portraits */
+/* The centerfold levels take the height their words need on short screens, and scroll. */
+@media (max-height: 580px) {
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+}
+
+/* Upright phones, screen pages: tighter spacing so the question, pins and thinking fit with little or no scroll. */
+@media (max-width: 720px) and (max-aspect-ratio: 1/1) {
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) { gap: 5px; }
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) :is(.cbx-scene__body, .cbx-ux) { gap: 5px; }
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) .cbx-scene__head { padding-block: 6px 7px; }
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) .cbx-scene__tag { margin-bottom: 5px; font-size: 12.5px; }
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) .cbx-poster__ask { font-size: 19px; }
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) .cbx-shot__notes.is-scene { gap: 1px; padding-block: 3px; }
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) .cbx-shot__notes.is-scene li { font-size: 12px; line-height: 1.2; }
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) .cbx-ux__row { padding-block: 2px 3px; }
+  .cbx-deck .cbx-scene.is-noted:not(.is-fold) .cbx-ux dd { font-size: 13px; line-height: 1.22; }
+}
+
+/* Small or upright screens, a wide diagram on a two-page spread: the picture on top, its notes under it. */
+@media (max-width: 720px), (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .cbx-deck .cbx-notes.cbx-fold.is-web .cbx-shot:nth-child(n) { flex-direction: column; height: auto; }
+  .cbx-deck .cbx-notes.cbx-fold.is-web .cbx-shot__fit { flex: none; height: min(clamp(180px, 34vw, 340px), 55vh); }
+  .cbx-deck .cbx-notes.cbx-fold.is-web .cbx-shot__notes { flex: none; flex-direction: column; }
+  .cbx-deck .cbx-notes.cbx-fold.is-web .cbx-shot__in { flex: none; }   /* the shot's height is auto here: a zero basis folds it flat */
+}
+
+/* Phones: a long heading wraps clear of the cameo. */
+@media (max-width: 720px) { .cbx-deck .cbx-scene__head:has(> .cbx-scene__cameo) { padding-right: 72px; } }
+
+/* The progress row already names the chapter, so the tag above it goes. */
+.cbx-deck .cbx-scene__head:has(> .cbx-progress) > .cbx-scene__chap { display: none; }
+@media (max-width: 720px) and (max-aspect-ratio: 1/1) {
+  .cbx-deck .cbx-scene:has(.cbx-progress) .cbx-points li { line-height: 1.24; }
+  .cbx-deck .cbx-scene__head:has(> .cbx-scene__cameo) .cbx-poster__ask { font-size: 17.5px; }
+}
+
+/* One big screen and a close-up per choice. */
+.cbx-notes.is-panels { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1.15fr) minmax(0, 1fr); }
+.cbx-win { container-type: size; overflow: hidden; }
+/* Cover the focus: never narrower than the panel, never so wide that the focus is cut. */
+.cbx-crop { --w: max(100cqw, 100cqh * var(--a), min(100cqw / var(--fw), 100cqh * var(--a) / var(--fh))); position: absolute; width: var(--w); aspect-ratio: var(--a);
+  left: clamp(100cqw - var(--w), 50cqw - var(--cx) * var(--w), 0px); top: clamp(100cqh - var(--w) / var(--a), 50cqh - var(--cy) * var(--w) / var(--a), 0px); }
+.cbx-crop img { display: block; width: 100%; height: 100%; }
+.cbx-cells { display: flex; flex-direction: column; gap: inherit; min-width: 0; min-height: 0; margin: 0; padding: 0; list-style: none; }
+.cbx-cell { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; border: 3px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+.cbx-cell.is-from { flex-grow: 0.7; }
+.cbx-cell .cbx-win { flex: 1 1 0; border-width: 0 0 3px; box-shadow: none; }
+.cbx-cell .cbx-win::after { display: none; }
+.cbx-cell__cap { display: flex; flex: none; align-items: flex-start; gap: calc(9 * var(--u)); padding: calc(7 * var(--u)) calc(10 * var(--u)); color: var(--ink); font: 700 calc(15 * var(--u))/1.25 "Comic Neue", "Comic Sans MS", cursive; }
+.cbx-cell__cap b { flex: none; min-width: 1.5em; border-radius: 1em; background: var(--pink); text-align: center; }
+/* Comic page: no backing panel, the screen runs the full height, the close-ups are cut with slanted gutters. */
+.cbx-notes.is-panels { padding: 0; border: 0; background: none; gap: var(--gap); }
+.cbx-notes.is-panels .cbx-shot__screen { width: 100%; height: 100%; aspect-ratio: auto; }
+.is-panels:not(.is-wide) .cbx-shot__screen .cbx-crop { --w: max(100cqw, 100cqh * var(--a)); }
+/* The big phone's panel takes the phone's own shape, so its sides are never cut; the close-ups get the rest. */
+@media (min-width: 721px) and (min-aspect-ratio: 1001/1000) and (min-height: 501px) {
+  .cbx-notes.is-panels:not(.is-wide) { display: flex; }
+  .cbx-notes.is-panels:not(.is-wide) > .cbx-shot__fit { flex: none; height: 100%; aspect-ratio: 880 / 1912; max-width: 72%; }
+  .cbx-notes.is-panels:not(.is-wide) > .cbx-cells { flex: 1 1 0; }
+}
+.is-panels .cbx-cell { --s: clamp(12px, 1.6vw, 28px); --tl: 0px; --tr: 0px; --bl: 0px; --br: 0px; position: relative; padding: 3px; border: 0; background: var(--ink); box-shadow: none;
+  --cut: polygon(0 var(--tl), 100% var(--tr), 100% calc(100% - var(--br)), 0 calc(100% - var(--bl))); clip-path: var(--cut); }
+.is-panels .cbx-cell:nth-child(odd):not(:last-child) { --br: var(--s); }
+.is-panels .cbx-cell:nth-child(even):not(:last-child) { --bl: var(--s); }
+.is-panels .cbx-cell:nth-child(even) { --tl: var(--s); }
+.is-panels .cbx-cell:nth-child(odd):not(:first-child) { --tr: var(--s); }
+.is-panels .cbx-cell + .cbx-cell { margin-top: calc(-1 * var(--s)); }
+.is-panels .cbx-cell.is-from { flex-grow: 1; }   /* shorter, its caption covered the very thing it shows */
+.is-panels .cbx-cell .cbx-win { border: 0; clip-path: var(--cut); }
+/* The words sit on the art, in a yellow caption box inside the corner. */
+.is-panels .cbx-cell__cap { position: absolute; z-index: 3; left: 9px; bottom: calc(max(var(--bl), var(--br)) + 7px); max-width: calc(100% - 18px); border: 3px solid var(--ink); background: var(--yellow); box-shadow: 4px 4px 0 var(--ink); rotate: -1.2deg; }
+/* Web screens: the big one across the top; each close-up is a wide strip with its words beside it. */
+.cbx-notes.is-panels.is-wide.cbx-visual { grid-template: minmax(0, 1.15fr) minmax(0, 1fr) / minmax(0, 1fr); }
+@media (min-width: 721px) and (min-aspect-ratio: 1001/1000) and (min-height: 501px) {
+  /* The slant runs on across the words and the art: each takes its own stretch of the same line. */
+  .is-panels.is-wide .cbx-cell { flex-direction: row; --mt: calc(var(--tl) * 0.68 + var(--tr) * 0.32); --mb: calc(var(--bl) * 0.68 + var(--br) * 0.32); }
+  .is-panels.is-wide .cbx-cell .cbx-win { flex: 1 1 0; clip-path: polygon(0 var(--mt), 100% var(--tr), 100% calc(100% - var(--br)), 0 calc(100% - var(--mb))); }
+  .is-panels.is-wide .cbx-cell__cap { position: static; order: -1; flex: 0 0 32%; align-self: stretch; align-items: center; max-width: none; border: 0; border-right: 3px solid var(--ink); box-shadow: none; rotate: none; clip-path: polygon(0 var(--tl), 100% var(--mt), 100% calc(100% - var(--mb)), 0 calc(100% - var(--bl))); }
+}
+@media (max-width: 720px), (max-aspect-ratio: 1001/1000), (max-height: 500px) {
+  .is-wide .cbx-shot__screen .cbx-crop { --cx: var(--px) !important; --cy: var(--py) !important; }
+  .is-wide.cbx-visual .cbx-cells, .is-wide.cbx-fold .cbx-cells { flex-direction: row; }
+  /* A wide diagram across a phone: keep its own shape, so no pin falls outside it. */
+  .cbx-notes.is-panels.is-wide.cbx-fold { grid-template: auto 110px / minmax(0, 1fr); flex: none; min-height: 0; }
+  .is-wide.cbx-fold .cbx-shot__fit { flex: none; width: 100%; aspect-ratio: 1.6; }
+  .is-panels.is-wide.cbx-fold .cbx-cell { --s: 0px; margin-top: 0; }
+  .is-panels.is-wide.cbx-visual .cbx-cell { --s: 0px; margin-top: 0; }
+}
+
+/* A very wide, short panel would cut a web screen's top and bottom pins off: show the screen whole, on ink. */
+@container (min-aspect-ratio: 21/10) {
+  .is-wide .cbx-shot__screen .cbx-crop { --w: calc(100cqh * var(--a)); left: calc((100cqw - var(--w)) / 2); }
+}
+.cbx-notes.is-wide .cbx-shot__screen { background: var(--ink); }
+
+/* Several screens: every panel full-bleed, ink gutters, notes in a yellow box under the art. */
+.cbx-notes.is-comic { padding: 0; border: 0; background: none; gap: var(--gap); }
+.is-comic .cbx-shot { --s: clamp(12px, 1.6vw, 28px); --cut: polygon(var(--lt, 0px) 0, 100% 0, calc(100% - var(--rb, 0px)) 100%, var(--lb, 0px) 100%); gap: 0; padding: 3px; background: var(--ink); clip-path: var(--cut); }
+.cbx-shot__in { display: flex; flex: 1 1 0; flex-direction: inherit; min-width: 0; min-height: 0; overflow: hidden; background: #fff; clip-path: var(--cut); }
+.cbx-notes.is-comic .cbx-shot__screen { width: 100%; height: 100%; aspect-ratio: auto; border: 0; box-shadow: none; }
+.is-comic .cbx-shot__notes { gap: 4px; padding: 7px 9px 8px; border-top: 3px solid var(--ink); background: var(--yellow); }
+.is-comic .cbx-shot__notes li { flex: none; padding: 0; border: 0; background: none; box-shadow: none; }
+.is-comic .cbx-shot .cbx-pan::after { right: var(--rb, 0px); border-right-width: 2px; }   /* inside the slant, or the cut hides Enlarge */
+@media (min-width: 721px) and (min-aspect-ratio: 1001/1000) and (min-height: 501px) {
+  .cbx-notes.is-comic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  .cbx-notes.is-comic .cbx-shot { flex-direction: column; }
+  /* Three phones on one page: the first runs the full height, the gutter beside it slants. */
+  .cbx-notes.is-comic.is-phone.cbx-visual .cbx-shot:first-child:nth-last-child(3) { --rb: var(--s); grid-row: span 2; }
+  .cbx-notes.is-comic.is-phone.cbx-visual .cbx-shot:first-child:nth-last-child(3) ~ .cbx-shot { margin-left: calc(-1 * var(--s)); }
+  .cbx-notes.is-comic.is-phone.cbx-visual .cbx-shot:nth-child(2):nth-last-child(2) { --lt: var(--s); --lb: calc(var(--s) / 2); }
+  .cbx-notes.is-comic.is-phone.cbx-visual .cbx-shot:nth-child(3):last-child { --lt: calc(var(--s) / 2); }
+  .is-comic.is-phone.cbx-visual .cbx-shot:nth-child(n+2):nth-child(-n+3) .cbx-shot__notes { padding-left: calc(var(--s) + 4px); }
+  /* A centerfold of phones: columns, slanted like the home page strip. */
+  .cbx-notes.is-comic.is-phone.cbx-fold { grid-template: minmax(0, 1fr) / none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .cbx-notes.is-comic.is-phone.cbx-fold .cbx-shot:not(:first-child) { --lt: var(--s); margin-left: calc(-1 * var(--s)); }
+  .cbx-notes.is-comic.is-phone.cbx-fold .cbx-shot:not(:last-child) { --rb: var(--s); }
+  .is-comic.is-phone.cbx-fold .cbx-shot__notes { padding-inline: calc(var(--s) * 0.5 + 8px); }
+  /* A centerfold of web screens: two by two, notes beside each. */
+  .cbx-notes.is-comic.is-web.cbx-fold .cbx-shot { flex-direction: row; }
+  .cbx-notes.cbx-fold.is-comic.is-web .cbx-shot__notes { flex: 0 0 28%; justify-content: center; border-top: 0; border-left: 3px solid var(--ink); }
+  .cbx-notes.cbx-fold.is-comic.is-web .cbx-shot__fit { flex: 1 1 0; }
+  .is-comic.is-phone.cbx-visual .cbx-shot:first-child:nth-last-child(3) .cbx-shot__notes { padding-right: calc(var(--s) + 8px); }
+}
+
+/* Small screens list the notes under the question, so the close-ups carry only their number. */
+@media (max-width: 720px), (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .cbx-cells { gap: 6px; }
+  .cbx-cell { position: relative; box-shadow: 2px 2px 0 var(--ink); border-width: 2px; }
+  .cbx-cell.is-from { display: none; }
+  .cbx-cell .cbx-win { border: 0; }
+  .cbx-cell__cap, .is-panels .cbx-cell__cap { position: absolute; z-index: 3; top: var(--tr, 0px); right: 3px; bottom: auto; left: auto; padding: 2px; border: 0; box-shadow: none; rotate: none; font-size: 12px; background: #fff; }
+  .is-panels .cbx-cell { --s: 8px; }
+  .cbx-cell__cap > span { display: none; }
+  .is-panels .cbx-shot__screen .cbx-pin { width: 18px; height: 18px; min-width: 18px; min-height: 18px; font-size: 11px; }
+}
+
+/* The complexity map on a short wide screen (1280x720, 1366x768, 1470x830): tighter, so the questions and footnote stay on the page. */
+@media (min-width: 721px) and (max-height: 860px) and (min-aspect-ratio: 1001/1000) {
+  .cbx-map10__chart { grid-template-rows: calc(18 * var(--u)) repeat(3, calc(29 * var(--u))) calc(25 * var(--u)) auto; row-gap: calc(4 * var(--u)); }
+  .cbx-map10__levels li { gap: calc(4 * var(--u)); padding: calc(7 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.26; }
+  .cbx-map10__break { padding-top: calc(4 * var(--u)); font-size: calc(15.5 * var(--u)); }
+  .cbx-map10__ask div { padding-block: calc(5 * var(--u)); }
+  .cbx-map10__ask dd { font-size: calc(15 * var(--u)); line-height: 1.2; }
+}
+
+/* Short laptop windows: the cover headline keeps its size; the scroll hint makes room for it. */
+@media (min-width: 721px) and (min-height: 521px) and (max-height: 740px) and (min-aspect-ratio: 1001/1000) {
+  .cbx-cover__heading { font-size: min(100cqi / (var(--letters) * 0.58), 10.5vh, 17vh - 42px); }
+  .cbx-cover__cue { display: none; }
+}
+/* Short phones keep the cue by setting the title a size down; the very shortest give its room to the screens. */
+@media (max-width: 720px) and (min-height: 640px) and (max-height: 720px) and (max-aspect-ratio: 1/1) {
+  .cbx-cover__type { padding-block: 40px 10px; }
+  .cbx-cover__heading { font-size: min(100cqi / (var(--letters) * 0.58), 5.7vh); }
+  .cbx-deck .cbx-cover__hook { margin-top: 0.5em; font-size: 15px; line-height: 1.35; }
+  .cbx-cover__cue { margin-top: 8px; padding: 7px 12px; font-size: 14px; }
+}
+@media (max-width: 720px) and (max-height: 639px) and (max-aspect-ratio: 1/1) { .cbx-cover__cue { display: none; } }
+
+/* A diagram is never cut: as large as fits, centred, the rest of the panel in its own ground colour. */
+.cbx-deck .cbx-notes .cbx-shot__screen.is-whole { background: var(--ground); }
+.cbx-deck .cbx-shot__screen.is-whole .cbx-crop { --w: min(100cqw, 100cqh * var(--a)); left: calc((100cqw - var(--w)) / 2); top: calc((100cqh - var(--w) / var(--a)) / 2); }
+/* A phone screen in a panel taller than itself keeps its sides: full width, from the top. */
+.cbx-deck .is-many.is-phone .cbx-shot__screen:not(.is-whole) { background: #f3f5f7; }
+.cbx-deck .is-many.is-phone .cbx-shot__screen:not(.is-whole) .cbx-crop { --w: 100cqw; top: clamp(min(0px, 100cqh - var(--w) / var(--a)), 50cqh - var(--cy) * var(--w) / var(--a), 0px); }
+/* Wide boards stacked, each across the whole page, so no column is lost. */
+.cbx-deck .cbx-notes.is-many.is-web.is-rows { grid-template: none / minmax(0, 1fr); }
+@media (max-width: 720px), (max-aspect-ratio: 1001/1000), (max-height: 500px) {
+  /* A whole diagram is small here, so its numbers are too, or they cover what they point at. */
+  .cbx-deck .cbx-shot__screen.is-whole .cbx-pin { width: 18px; height: 18px; min-width: 18px; min-height: 18px; font-size: 11px; }
+  /* Under a whole diagram, its notes in words: a close-up this small would only slice it. */
+  .cbx-deck .cbx-notes.is-wide.cbx-fold:has(.is-whole) { grid-template: auto auto / minmax(0, 1fr); }
+  .cbx-deck .cbx-fold:has(.is-whole) .cbx-cells { flex-direction: column; gap: 0; border: 3px solid var(--ink); background: var(--yellow); }
+  .cbx-deck .cbx-fold:has(.is-whole) .cbx-cell { flex: none; padding: 0; background: none; clip-path: none; }
+  .cbx-deck .cbx-fold:has(.is-whole) .cbx-cell .cbx-win { display: none; }
+  .cbx-deck .cbx-fold:has(.is-whole) .cbx-cell__cap { position: static; padding: 4px 8px; background: none; font-size: 13px; }
+  .cbx-deck .cbx-fold:has(.is-whole) .cbx-cell__cap > span { display: inline; }
+}
+/* Sideways phones: the picture, then its notes under it; the page scrolls. */
+@media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
+  .cbx-deck .cbx-notes.is-wide.cbx-fold:has(.is-whole) { display: flex; flex-direction: column; flex: none; height: auto; }
+  .cbx-deck .cbx-fold:has(.is-whole) > * { flex: none; }
+}
+/* Upright tablets: the big phone's panel takes the phone's own shape here too, so no pin is cut off. */
+@media (min-width: 600px) and (max-aspect-ratio: 1001/1000) {
+  .cbx-deck .cbx-notes.is-panels:not(.is-wide) { display: flex; }
+  .cbx-deck .cbx-notes.is-panels:not(.is-wide) > .cbx-shot__fit { flex: none; height: 100%; aspect-ratio: 880 / 1912; }
+  .cbx-deck .cbx-notes.is-panels:not(.is-wide) > .cbx-cells { flex: 1 1 0; }
+}
