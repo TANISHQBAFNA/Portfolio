@@ -442,16 +442,18 @@ html .cbx-map10__levels li.is-excluded { border: 3px dashed #8a89a6; background:
 .cbx-road span { padding: 0.1em 0.5em; background: var(--ink); color: #fff; font: 700 calc(14.5 * var(--u))/1.4 "Comic Neue", "Comic Sans MS", cursive; }
 
 /* The system map: in, three lanes with the plugin in the middle, out. */
-.cbx-map { display: grid; grid-template-columns: 1.1fr 1fr 1.15fr 1fr 1.1fr; gap: calc(34 * var(--u)); margin: 0; padding: calc(14 * var(--u)); border: 3px solid var(--ink); background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 1.2px, transparent 1.7px) 0 0 / 10px 10px #3b1a8f; }
+.cbx-map { display: grid; grid-template-columns: 1fr 1.95fr 2.25fr 1fr; gap: calc(34 * var(--u)); margin: 0; padding: calc(14 * var(--u)); border: 3px solid var(--ink); background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 1.2px, transparent 1.7px) 0 0 / 10px 10px #3b1a8f; }
 .cbx-map__col { position: relative; display: flex; flex-direction: column; min-height: 0; }
 .cbx-map ol { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: calc(12 * var(--u)); margin: 0; padding: 0; list-style: none; }
 .cbx-map li { position: relative; padding: calc(12 * var(--u)) calc(8 * var(--u)); border: 3px solid var(--ink); background: #fff; box-shadow: 5px 5px 0 var(--ink); text-align: center; text-wrap: balance; font: 800 calc(19 * var(--u))/1.2 "Lilita One", sans-serif; }
+.cbx-map li small { display: block; margin-top: 0.4em; font: 500 calc(15.5 * var(--u))/1.3 Outfit, system-ui, sans-serif; }
+/* Step 3 shows the real SME screens, side by side. */
+.cbx-map .is-screen ol { flex-direction: row; align-items: center; gap: calc(6 * var(--u)); min-height: 0; padding: calc(6 * var(--u)); border: 3px solid var(--ink); background: #e6f4ea; }
+.cbx-map .is-screen li:not(#_) { flex: 1; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; color: #10112a; font-size: calc(17 * var(--u)); }
+.cbx-map .is-screen img { display: block; width: 100%; height: auto; margin-bottom: 0.4em; border: 2px solid #10112a; border-radius: 8px; }
 .cbx-map h3 { margin: 0; padding: 0.3em 0; border: 3px solid var(--ink); background: var(--ink); color: #fff; text-align: center; font: 700 calc(19 * var(--u))/1.2 "Comic Neue", "Comic Sans MS", cursive; letter-spacing: 0.06em; text-transform: uppercase; }
-.cbx-map .is-lane ol, .cbx-map .is-plugin ol { padding: calc(10 * var(--u)); border: 3px solid var(--ink); background: #fdf0d5; }
-.cbx-map .is-code ol { background: #dfeaff; }
-.cbx-map .is-plugin ol { background: #c9f5e4; }
-.cbx-map .is-plugin li { background: var(--yellow); }
-/* One way, step to step: an arrow in each gap, level with the step names. */
+/* Resolve is one step with two jobs: picks on the left, rules it enforces on the right. */
+.cbx-map .is-lane ol { display: grid; grid-template-columns: 1fr 1fr; align-content: space-evenly; padding: calc(10 * var(--u)); border: 3px solid var(--ink); background: #fdf0d5; }
 .cbx-map__col + .cbx-map__col::before { content: "\2192"; position: absolute; z-index: 1; top: calc(20 * var(--u)); right: calc(100% + 17 * var(--u)); translate: 50% -50%; width: 32px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); text-align: center; font: 700 16px/20px Outfit, sans-serif; }
 .cbx-map .is-out li:nth-child(1) { background: var(--cyan); }
 .cbx-map .is-out li:nth-child(2) { background: #ff2e88; color: var(--ink); rotate: -2deg; }
@@ -699,10 +701,13 @@ html .cbx-map10__levels li.is-excluded { border: 3px dashed #8a89a6; background:
   .cbx-road em { display: none; }   /* it would cover the face; the step already says Approval */
   /* Two steps to a row, read left to right like text; the fifth takes the last row. */
   .cbx-map { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; padding: 10px; }
-  .cbx-map__col.is-out { grid-column: 1 / -1; }
-  .cbx-map__col:is(.is-plugin, .is-out)::before { content: none; }
+  .cbx-map__col:is(.is-screen, .is-out) { grid-column: 1 / -1; }
+  .cbx-map__col:nth-child(n+3)::before { content: none; }
   .cbx-map__col + .cbx-map__col::before { right: calc(100% + 11px); width: 20px; font: 700 12px/14px Outfit, sans-serif; top: 11px; }
   .cbx-map li { padding: 8px 2px; font: 700 12px/1.2 Outfit, system-ui, sans-serif; }
+  .cbx-map li small { font-size: 11px; }
+  .cbx-map .is-lane ol { grid-template-columns: minmax(0, 1fr); }
+  .cbx-map .is-screen li:not(#_) { font-size: 12px; }
   .cbx-map h3 { font-size: 14px; }
   .cbx-chain { flex: none; grid-template-rows: auto 260px; }
   .cbx-chain ol { grid-template-columns: minmax(0, 1fr); gap: 6px; }
@@ -793,9 +798,15 @@ html .cbx-map10__levels li.is-excluded { border: 3px dashed #8a89a6; background:
   .is-fold .cbx-scene__body { flex: 1 0 auto; }
   .is-fold .cbx-fold { flex: none; height: max(215px, calc(100svh - 150px)); }
   .cbx-road em { display: none; }
-  .cbx-map { gap: 18px; padding: 6px; }
+  .cbx-map { grid-template-columns: 1fr 2.2fr 1.8fr 1fr; gap: 18px; padding: 6px; }
+  .cbx-map .is-lane ol { gap: 4px; padding: 4px; }
+  .cbx-map .is-lane li { padding-block: 3px; font-size: 11px; }
   .cbx-map li { padding: 6px 3px; font: 700 12px/1.2 Outfit, system-ui, sans-serif; box-shadow: 3px 3px 0 var(--ink); }
-  .cbx-map h3 { font-size: 12px; }
+  .cbx-map .is-screen ol { gap: 5px; padding: 5px; }
+  .cbx-map .is-screen img { width: auto; max-width: 100%; height: 140px; margin-inline: auto; }
+  .cbx-map .is-screen li:not(#_) { padding: 0; font-size: 10.5px; }
+  .cbx-map li small { display: none; }   /* no room on a short screen */
+  .cbx-map h3 { font-size: 11px; letter-spacing: 0; }
   .cbx-map__col + .cbx-map__col::before { top: 11px; right: calc(100% + 9px); width: 20px; font: 700 12px/14px Outfit, sans-serif; }
 }
 

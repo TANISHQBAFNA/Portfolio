@@ -121,6 +121,10 @@ html:not(.is-paged) .leaf-rail .folder-slot .comic-page { min-height: calc(100sv
 :is(.leaf-page, .chapter) .frame li + li { margin-top: 0.45em; }
 :is(.leaf-page, .chapter) .frame .where { font-weight: 600; }
 :is(.leaf-page, .chapter) .frame .project { color: #3b3f4a; }
+:is(.leaf-page, .chapter) .frame.is-how { display: flex; flex-direction: column; justify-content: center; gap: 0.35em; }
+:is(.leaf-page, .chapter) .how-art { margin: 0.85em 0 0; max-width: 380px; }
+:is(.leaf-page, .chapter) .how-art svg { display: block; width: 100%; height: auto; }
+:is(.leaf-page, .chapter) .how-art text { font-family: "Comic Neue", "Comic Sans MS", cursive; font-weight: 700; }
 :is(.leaf-page, .chapter) .tag { display: table; margin: 0 0 0.8em; padding: 0.42em 0.8em; border: 2px solid var(--ink); background: var(--yellow); box-shadow: 4px 4px 0 var(--pink); font: 700 0.95em/1.1 "Comic Neue", "Comic Sans MS", cursive; letter-spacing: 0.02em; rotate: -1.2deg; }
 :is(.leaf-page, .chapter) .frame:is(.is-head, .is-end) { background: var(--ground); overflow: hidden; }
 :is(.leaf-page, .chapter) .frame:is(.is-head, .is-end)::before { content: ""; position: absolute; inset: 0; background: var(--dot); -webkit-mask: var(--dots-tr) right top / auto 190% no-repeat; mask: var(--dots-tr) right top / auto 190% no-repeat; }

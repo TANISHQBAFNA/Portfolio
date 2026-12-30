@@ -376,7 +376,7 @@ window.SmeCase = (function () {
     kicker: 'Banking that',
     accent: 'Grows',
     word: 'with the\nBusiness',
-    hook: 'One SME banking app that grows with a business, from a solo owner to a team of 25.',
+    hook: 'Business banking that scales from a solo founder to a growing team.',
     meta: [
       ['Role', 'UI/UX Designer, since Oct\u00a02025'],
       ['Scope', 'Web and phone, used in bank presales demos'],

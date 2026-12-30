@@ -116,15 +116,15 @@ window.CaseBooks.aiworkflow = (function () {
     pan('rules', '0 0 240 250',
       tangle(120, 42, 0.52) + funnel('M44 90H196L136 142V160H104V142Z') +
       [[24, 170, CYAN], [126, 170, YELLOW], [24, 212, PINK], [126, 212, PAPER]].map(function (b) { return slab(b[0], b[1], 90, 32, b[2], '', 0); }).join(''),
-      'First Principles', 'Clear the noise') +
+      'First Principles', 'What we solve') +
     pan('map', '0 0 240 250',
       ['FACTS', 'DOMAIN', 'PROBLEM', 'SOLUTION'].map(function (level, i) { return slab(60 - i * 16, 8 + i * 60, 112 + i * 32, 48, i === 3 ? YELLOW : PAPER, level, 25); }).join(''),
-      'MDIL', 'Memory &amp; walls') +
+      'MDIL', 'Memory &amp; rules') +
     pan('parts', '0 0 240 250',
       slab(8, 8, 120, 54, PAPER, 'Task', 28) + arrow([[34, 68], [34, 118], [56, 118]]) +
       slab(62, 92, 170, 54, YELLOW, 'Matched part', 24) + arrow([[90, 152], [90, 204], [112, 204]]) +
       slab(118, 178, 114, 54, BUTTON, 'Checked', 26, '#fff'),
-      'Resolve', 'Pick &amp; enforce');
+      'Resolve', 'Resolve &amp; enforce');
 
   function card(x, y, w, text, fill, delay) { return node(x, y, w, 62, [text], fill, 28, delay); }
 
@@ -154,11 +154,11 @@ window.CaseBooks.aiworkflow = (function () {
       }
     },
     layer: {
-      label: 'Comic panel: three stacked bars. MDIL keeps memory and walls, Resolve picks and enforces, and the project library holds the real parts.',
+      label: 'Comic panel: three stacked bars. First Principles decides what we are solving, MDIL keeps memory and rules, and Resolve picks and enforces.',
       bg: '#5b2fd0',
       art: function () {
         return K.screen(360, 332, '#1d1466') +
-          [['MDIL', 'MEMORY &amp; WALLS', CYAN], ['RESOLVE', 'PICK &amp; ENFORCE', PINK, '#fff'], ['PROJECT LIBRARY', 'THE REAL PARTS', YELLOW]].map(function (l, i) {
+          [['FIRST PRINCIPLES', 'WHAT ARE WE SOLVING?', YELLOW], ['MDIL', 'MEMORY &amp; RULES', CYAN], ['RESOLVE', 'RESOLVER &amp; ENFORCER', PINK, '#fff']].map(function (l, i) {
             var y = 84 + i * 166;
             return prop(box(74, y, 572, 134, l[2], K.words(360, y + 62, [l[0]], 50, l[3]) + K.words(360, y + 106, [l[1]], 28, l[3])), 0.2 + i * 0.2);
           }).join('') +
@@ -198,19 +198,20 @@ window.CaseBooks.aiworkflow = (function () {
       }
     },
     link: {
-      label: 'Comic panel: Resolve matches a source on the left to a real part on the right, row by row: name, type, size and state.',
+      label: 'Comic panel: left to right, what the AI offers passes through Resolve. The real match is picked; a look-alike, a made-up name and a wrong setting are blocked.',
       bg: '#ff6b3d',
       art: function () {
+        function row(y, offer, ok, delay) {
+          return arrow([[266, y], [306, y]], delay) + arrow([[414, y], [454, y]], delay + 0.1) +
+            node(159, y, 206, 62, [offer], PAPER, 26, delay) +
+            node(561, y, 206, 62, [ok ? '\u2713 PICKED' : '\u2717 BLOCKED'], ok ? BUTTON : '#ff8fbd', 26, delay + 0.15, ok ? '#fff' : INK);
+        }
         return K.screen(360, 330, '#d91e63') +
-          lane(34, 62, 270, 450, '#fdf0d5', 'SOURCE / SPEC') + lane(416, 62, 270, 450, '#dfeaff', 'REAL PART') +
-          prop('<rect x="78" y="132" width="182" height="62" rx="8" fill="' + BUTTON + '" stroke="' + INK + '" stroke-width="5"/>' + K.words(169, 174, ['Pay now'], 30, '#fff'), 0.3) +
-          prop(K.words(551, 174, ['&lt;ds-button&gt;'], 28), 0.4) +
-          arrow([[268, 163], [452, 163]], 0.45) +
-          arrow([[304, 262], [416, 262]], 0.5) + arrow([[304, 352], [416, 352]], 0.6) + arrow([[304, 442], [416, 442]], 0.7) +
-          node(169, 262, 214, 62, ['type: primary'], PAPER, 24, 0.45) + node(551, 262, 214, 62, ['variant="primary"'], PAPER, 24, 0.55) +
-          node(169, 352, 214, 62, ['size: large'], PAPER, 24, 0.55) + node(551, 352, 214, 62, ['size="large"'], PAPER, 24, 0.65) +
-          node(169, 442, 214, 62, ['state: disabled'], PAPER, 24, 0.65) + node(551, 442, 214, 62, ['disabled'], PAPER, 24, 0.75) +
-          node(360, 572, 620, 70, ['PICKED, MATCHED &amp; ENFORCED'], YELLOW, 30, 0.9);
+          lane(34, 62, 250, 450, '#fdf0d5', 'AI OFFERS') + lane(436, 62, 250, 450, '#dfeaff', 'RESULT') +
+          prop(box(314, 62, 92, 450, YELLOW, '<g transform="rotate(-90 360 287)">' + K.words(360, 299, ['RESOLVE CHECKS'], 34) + '</g>'), 0.2) +
+          row(172, 'real match', true, 0.35) + row(262, 'look-alike', false, 0.45) +
+          row(352, 'made-up name', false, 0.55) + row(442, 'wrong setting', false, 0.65) +
+          node(360, 572, 620, 70, ['PICKED, CHECKED &amp; ENFORCED'], YELLOW, 30, 0.9);
       }
     },
     ask: {
@@ -345,22 +346,32 @@ window.CaseBooks.aiworkflow = (function () {
     return wrap;
   }
 
-  /* Centerfold: one task traced for Bank A (Issue LC), left to right. */
+  /* Centerfold: one task traced for Bank A (an SME payment), from what is known to the designed screen to handoff. */
   function systemMap(el) {
     var node = el('div', 'cbx-map');
     function column(kind, title, items) {
       var col = el('div', 'cbx-map__col is-' + kind);
       col.appendChild(el('h3', '', title));
       var list = el('ol');
-      items.forEach(function (text) { list.appendChild(el('li', '', text)); });
+      items.forEach(function (item) {
+        var li = el('li', '', item[0]);
+        if (item[1]) li.appendChild(el('small', '', item[1]));
+        if (item[2]) {
+          var img = li.insertBefore(el('img'), li.firstChild);
+          img.src = 'assets/img/sme/' + item[2] + '.webp';
+          img.alt = item[3];
+          img.width = 880; img.height = 1912;
+          img.loading = 'lazy';
+        }
+        list.appendChild(li);
+      });
       col.appendChild(list);
       node.appendChild(col);
     }
-    column('in', '1. MDIL', ['Core \u2192 Trade \u2192 Bank\u00a0A \u2192 Project', 'Design system v3.10.0', 'Shared and Bank\u00a0A recipes only']);
-    column('lane', '2. Resolve', ['Header \u2192 <ds\u2011header>', 'Amount \u2192 <ds\u2011amount>', 'Unmapped? Stop']);
-    column('plugin', '3. Manifest', ['Listed props only', 'Listed slots and events', 'Look goes in the bank\u2011a theme']);
-    column('lane is-code', '4. Enforce', ['Contract and tokens', 'Empty, loading, disabled, error', 'Nothing from Bank\u00a0B']);
-    column('out', 'Handoff', ['Worth sharing? Flag it', 'A person approves', 'HTML, React, Vue, Angular']);
+    column('in', '1. MDIL knows', [['SME Banking: pay someone', 'Pick who, amount, confirm'], ['Bank\u00a0A\u2019s look', 'A theme on top of the base look. Bank\u00a0B is walled off'], ['Design system v1.0.0', '56 coded components']]);
+    column('lane', '2. Resolve: resolver & enforcer', [['Header \u2192 <ds\u2011header>', 'The real part, not a look\u2011alike'], ['Listed settings only', 'No invented props, classes or colors'], ['Amount \u2192 <ds\u2011amount>', 'The amount field gets its matching part'], ['Empty, loading, disabled, error', 'All four states must be there'], ['Unmapped? Stop', 'It asks instead of faking one'], ['Nothing from Bank\u00a0B', 'No leaks before handoff']]);
+    column('screen', '3. Design: SME screens', [['Pick who', '', 'flow-salary-1-send', 'SME Banking phone screen: Send Money, with a list of people to pay'], ['Amount', '', 'flow-salary-2-amount', 'SME Banking phone screen: Domestic Payment, amount within the limit'], ['Confirm', '', 'flow-salary-3-review', 'SME Banking phone screen: review and Confirm Payment']]);
+    column('out', 'Handoff', [['Save it for reuse', 'Other teams can use it too'], ['You approve it', 'Nothing ships without a yes'], ['Hand to developers', 'As HTML, React, Vue or Angular']]);
     return node;
   }
 
@@ -391,8 +402,8 @@ window.CaseBooks.aiworkflow = (function () {
       ask: 'MDIL knows what is true. Resolve keeps AI on track.',
       ux: {
         problem: 'When rules, matching logic, and project parts sit in one folder, every new project copies old prompts and drifts apart.',
-        decision: 'Three jobs: MDIL remembers the rules, walls, and past decisions. Resolve picks the right real part and enforces the rules. The project library holds only the real parts.',
-        catch: 'There are three pieces to keep in step instead of one messy pile.'
+        decision: 'First Principles decides what we are actually solving. MDIL holds the memory and rules: facts, client walls, reuse history, and the saved \u201cwhy\u201d. Resolve picks the exact part and enforces.',
+        catch: 'There are three jobs to keep in step instead of one messy pile.'
       },
       hook: 'Each role stays the same across domains. Only the type of data inside each slot changes.'
     }),
@@ -421,8 +432,8 @@ window.CaseBooks.aiworkflow = (function () {
       ask: 'Resolve picks the right part and blocks drift.',
       ux: {
         problem: 'AI drifts easily: it picks a look-alike part, invents a class, or uses a setting that does not fit what we are solving.',
-        decision: 'Resolve sits between the rules and the build. It picks the real match, checks the output, and blocks broken links, missing parts, and invented code.',
-        catch: 'Its first live setup checks UI code and design-system rules. On another kind of project, you swap in that field\u2019s checker. The job stays the same.'
+        decision: 'Resolve is the resolver and enforcer. It picks the exact part for the task, blocks invented work, and checks that the output stays true to what we are solving.',
+        catch: 'Its live proof today is Figma-to-code. On another kind of project, you swap in that field\u2019s checker. The job stays the same.'
       },
       hook: 'MDIL answers \u201cwhat is true here?\u201d Resolve makes sure the AI doesn\u2019t wander away from it.'
     }),
@@ -488,13 +499,13 @@ window.CaseBooks.aiworkflow = (function () {
     },
     {
       act: 'trust', fold: { node: systemMap },
-      label: 'Example #1 \u00b7 Bank A handoff',
+      label: 'Example #1 \u00b7 Designing a Bank A payment',
       ask: 'One task, start to finish, with zero drift.',
       points: [
-        '*MDIL sets the scope:* Core \u2192 Trade \u2192 Bank A \u2192 Project, version 3.10.0, shared and Bank A recipes only.',
-        '*Resolve picks and maps:* Header \u2192 <ds-header>, Amount \u2192 <ds-amount>, and it stops if a part is unmapped.',
-        '*The library locks allowed settings:* listed props, slots, and events. Bank A\u2019s look goes in [data-theme="bank-a"].',
-        '*Resolve enforces before handoff:* contract, tokens, four states (empty, loading, disabled, error), and nothing from Bank B.'
+        '*MDIL knows the product and the bank:* SME Banking\u2019s payment journey, Bank A\u2019s theme ([data-theme="bank-a"]), and design system 1.0.0.',
+        '*Resolve, the resolver and enforcer:* real parts only, listed settings and tokens, four states, nothing from Bank B. Unmapped? It stops.',
+        '*Then the screens get designed:* pick who to pay, enter the amount within the limit, then confirm.',
+        '*A person approves the handoff:* nothing ships without a yes. QA can turn the plain HTML into React, Vue, or Angular.'
       ],
       hook: 'No invented classes, no hardcoded colors or corner sizes, and no !important.'
     },
@@ -543,14 +554,14 @@ window.CaseBooks.aiworkflow = (function () {
       kicker: 'AI Workflow',
       accent: 'Think first.',
       word: 'Enforce the rest.',
-      hook: 'A 7-step way to solve any technical problem with AI\u2014clear the noise with First Principles, keep facts and walls in MDIL, and let Resolve pick the right parts and enforce the rules so nothing drifts.',
+      hook: 'A 7-step way to solve any technical problem with AI\u2014decide what you are solving with First Principles, keep memory and rules in MDIL, and let Resolve pick the exact parts and enforce.',
       meta: [
         ['Role', 'Systems & UI/UX Designer, built both tools'],
         ['Method', 'First Principles + 7-step flow'],
-        ['Tools', 'MDIL (memory), Resolve (enforcer)'],
+        ['Tools', 'MDIL (memory & rules), Resolve (enforcer)'],
         ['Example #1', 'UI/UX (2 design systems, 4 projects)']
       ],
-      alt: 'Comic panels: the designer decides and the robot drafts a checked payment screen. Below, First Principles clears the noise, MDIL keeps memory and walls, and Resolve picks and enforces.',
+      alt: 'Comic panels: the designer decides and the robot drafts a checked payment screen. Below, First Principles decides what we solve, MDIL keeps memory and rules, and Resolve picks and enforces.',
       art: coverArt
     },
     art: C.make(PANELS, 'aiw'),

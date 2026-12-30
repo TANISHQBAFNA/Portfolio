@@ -33,7 +33,8 @@ Concise index: https://tanishqbafna.com/llms.txt
 - **Domain:** AI systems design & AI-driven product design practice
 - **Idea:** A 7-step way to solve any technical problem with AI: clear the noise with First Principles Thinking, keep facts and walls in MDIL, and let Resolve pick the right parts and enforce the rules so nothing drifts
 - **The 7 steps:** (1) clear the noise, (2) pull facts and rules, (3) pick the right part, (4) a person picks the smallest safe way, (5) draft with real parts, (6) enforce and check, (7) a person approves and saves what was learned back to step 2
-- **Tools built:** MDIL (Multidimensional Intelligence Layer) for memory and walls between problems (Core Facts → Domain Rules → Problem → Solution); Resolve to pick real parts and enforce the rules
+- **First Principles:** decide what we are actually solving, clearing the noise before AI touches anything
+- **Tools built:** MDIL (Multidimensional Intelligence Layer), the memory and rules: facts, layered client walls, reuse history, and saved "why" decisions (Core Facts → Domain Rules → Problem → Solution); Resolve, the resolver and enforcer: picks the exact part for the task, blocks invented work, and checks the output stays true to what is being solved, with Figma-to-code as its live proof today
 - **Live example #1, UI/UX:** 2 design systems and 4 projects scanned, with walls that keep each client’s rules separate. For another kind of work, MDIL holds that field's rules and Resolve swaps in its matcher and checker (not yet tested on non-UI work)
 - **Status:** MDIL passes 92/92 automated tests; Resolve: 1,192 of 1,193 checks pass (the 1 timing test passed 19/19 on rerun), plus 104/104 suggested snippets. No speed or quality savings have been measured yet
 

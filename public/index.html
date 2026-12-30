@@ -190,12 +190,12 @@
   <!-- Without scripts the book cannot be built: show the words and links, not an empty page over them. -->
   <noscript><style>.rail, .curtain, .atmosphere, .edge-dock, button, .skip-link, a[href^="#"] { display: none !important; } body { max-width: 40rem; margin: 0 auto; padding: 32px 20px; background: #10112a; color: #f6f2e6; font: 18px/1.55 Outfit, system-ui, sans-serif; } a { color: #2fe0f2; }</style></noscript>
   <link rel="stylesheet" href="assets/css/intro-v7.css?v=r43m-lil" />
-  <link rel="stylesheet" href="assets/css/sme-case.css?v=seven1" />
+  <link rel="stylesheet" href="assets/css/sme-case.css?v=map10" />
   <link rel="stylesheet" href="assets/css/comic-fx.css?v=r43e" />
   <link rel="stylesheet" href="assets/css/eggs.css?v=sfx5" />
   <link rel="stylesheet" href="assets/css/card-art.css?v=lap2" />
   <link rel="stylesheet" href="assets/css/pages.css?v=top1" />
-  <link rel="stylesheet" href="assets/css/cover.css?v=top1" />
+  <link rel="stylesheet" href="assets/css/cover.css?v=swap4" />
   <link rel="stylesheet" href="assets/css/dark-book.css?v=flow1" />
   <link rel="stylesheet" href="assets/css/page-rail.css?v=arrows2" />
   <style>html { font-synthesis: style small-caps; }</style>
@@ -548,26 +548,65 @@
       </li>
       <div class="leaf-flow" data-flow="about">
         <div data-open="spread" class="frame is-head"><h2 id="about-how">How I work</h2></div>
-        <p class="bubble">What did you come here to do?</p>
-        <article class="frame">
-          <p class="tag">Panel 01</p>
-          <h3>Understand the task.</h3>
-          <p>Start with what the user needs to finish, not the existing menu.</p>
+        <p class="bubble">What’s actually true here?</p>
+        <article class="frame is-how">
+          <h3>Think from first principles.</h3>
+          <p>Decide what we are actually solving, and clear the noise before AI touches anything.</p>
+          <figure class="how-art" aria-hidden="true">
+            <svg viewBox="0 0 360 116" focusable="false">
+              <path d="M18 32C36 10 54 62 72 34S102 18 118 46M16 68C38 96 62 42 84 74S112 86 126 60M28 50C44 26 78 90 108 52" fill="none" stroke="#ff2e88" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M138 58H186" stroke="#2fe0f2" stroke-width="8" stroke-linecap="round"/>
+              <path d="M174 42L198 58L174 74Z" fill="#2fe0f2" stroke="#10112a" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="218" y="22" width="130" height="72" rx="12" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="212" y="16" width="130" height="72" rx="12" fill="#ffd84a" stroke="#10112a" stroke-width="4"/>
+              <circle cx="244" cy="52" r="18" fill="#10112a"/>
+              <circle cx="244" cy="52" r="9" fill="#ffd84a"/>
+              <circle cx="244" cy="52" r="4" fill="#ff2e88"/>
+              <text x="272" y="61" font-size="25" fill="#10112a" text-anchor="start">Facts</text>
+            </svg>
+          </figure>
         </article>
-        <article data-open="leaf" class="frame">
-          <p class="tag">Panel 02</p>
-          <h3>Remove clutter.</h3>
-          <p>Strip out anything that slows down the main task.</p>
+        <article data-open="leaf" class="frame is-how">
+          <h3>Keep facts in their own box.</h3>
+          <p>MDIL is the memory and rules: facts, walled client layers, reuse history, and the saved “why”.</p>
+          <figure class="how-art" aria-hidden="true">
+            <svg viewBox="0 0 360 116" focusable="false">
+              <rect x="18" y="22" width="130" height="76" rx="12" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="12" y="16" width="130" height="76" rx="12" fill="#d9f2df" stroke="#10112a" stroke-width="4"/>
+              <text x="77" y="48" font-size="18" fill="#10112a" text-anchor="middle">Problem A</text>
+              <rect x="34" y="60" width="86" height="16" rx="6" fill="#17a34a" stroke="#10112a" stroke-width="3"/>
+              <rect x="168" y="10" width="24" height="96" rx="5" fill="#ff2e88" stroke="#10112a" stroke-width="4"/>
+              <path d="M168 34H192M168 58H192M168 82H192M180 10V34M180 58V82" stroke="#10112a" stroke-width="3"/>
+              <rect x="218" y="22" width="130" height="76" rx="12" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="212" y="16" width="130" height="76" rx="12" fill="#fff2b8" stroke="#10112a" stroke-width="4"/>
+              <text x="277" y="48" font-size="18" fill="#10112a" text-anchor="middle">Problem B</text>
+              <rect x="234" y="60" width="86" height="16" rx="6" fill="#2fe0f2" stroke="#10112a" stroke-width="3"/>
+            </svg>
+          </figure>
         </article>
-        <article class="frame">
-          <p class="tag">Panel 03</p>
-          <h3>Reuse shared components.</h3>
-          <p>Use shared components, tokens, and rules so every screen stays consistent.</p>
+        <article class="frame is-how">
+          <h3>Enforce the rules as you build.</h3>
+          <p>Resolve picks the exact part, blocks invented work, and checks it stays true to what you’re solving.</p>
+          <figure class="how-art" aria-hidden="true">
+            <svg viewBox="0 0 360 116" focusable="false">
+              <rect x="18" y="22" width="96" height="72" rx="10" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="12" y="16" width="96" height="72" rx="10" fill="#fff" stroke="#10112a" stroke-width="4"/>
+              <text x="60" y="48" font-size="19" fill="#10112a" text-anchor="middle">Drift</text>
+              <path d="M30 62L90 78M90 62L30 78" stroke="#ff2e88" stroke-width="6" stroke-linecap="round"/>
+              <path d="M124 54H162" stroke="#ffd84a" stroke-width="8" stroke-linecap="round"/>
+              <path d="M150 38L174 54L150 70Z" fill="#ffd84a" stroke="#10112a" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="192" y="22" width="156" height="72" rx="12" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="186" y="16" width="156" height="72" rx="12" fill="#1d1b52" stroke="#10112a" stroke-width="4"/>
+              <text x="206" y="61" font-size="25" fill="#2fe0f2" text-anchor="start">Resolve</text>
+              <circle cx="312" cy="52" r="19" fill="#ffd84a" stroke="#10112a" stroke-width="4"/>
+              <path d="M303 53L310 60L322 44" fill="none" stroke="#10112a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </figure>
         </article>
         <div data-open="spread" class="frame is-head"><h2 id="about-now">Experience</h2></div>
         <article class="frame">
           <p class="tag">Jun 2025 to now</p>
-          <h3>Banking</h3>
+          <h3>Intellect Design Arena</h3>
           <p>UX for wholesale and SME banking: cash management, payments, liquidity and trade finance, held together by a modular design system.</p>
         </article>
         <article data-open="leaf" class="frame">
@@ -767,7 +806,7 @@
                 <span class="toc__text"><span class="toc__name">Plootus.ai</span> <span class="toc__hook">An AI sales product, from brand guide to dashboards for four roles.</span> <span class="toc__read" data-read="1">16 pages</span></span>
               </a></li>
               <li><a class="toc__issue" href="#ai" data-go="ai">
-                <span class="toc__shot is-ai"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><rect x="28" y="30" width="226" height="112" rx="12" fill="#10112a" stroke="#10112a" stroke-width="6"/><rect x="22" y="24" width="226" height="112" rx="12" fill="#fff" stroke="#10112a" stroke-width="6"/><rect x="52" y="50" width="166" height="60" rx="12" fill="#1f7a3f"/><text x="135" y="92" font-size="37" fill="#fff" text-anchor="middle">Pay now</text><path d="M44 42H226V118H44Z" fill="none" stroke="#0d99ff" stroke-width="5"/><rect x="37" y="35" width="14" height="14" fill="#fff" stroke="#0d99ff" stroke-width="4"/><rect x="37" y="111" width="14" height="14" fill="#fff" stroke="#0d99ff" stroke-width="4"/><rect x="219" y="35" width="14" height="14" fill="#fff" stroke="#0d99ff" stroke-width="4"/><rect x="219" y="111" width="14" height="14" fill="#fff" stroke="#0d99ff" stroke-width="4"/><text x="270" y="74" font-size="36" fill="#fff" text-anchor="start">Rules</text><path d="M135 148V174" fill="none" stroke="#10112a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M135 148V174" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 164H158L135 188Z" fill="#fff" stroke="#10112a" stroke-width="5" stroke-linejoin="round"/><rect x="28" y="198" width="346" height="84" rx="12" fill="#10112a" stroke="#10112a" stroke-width="6"/><rect x="22" y="192" width="346" height="84" rx="12" fill="#1d1b52" stroke="#10112a" stroke-width="6"/><text x="42" y="247" font-size="42" fill="#2fe0f2" text-anchor="start">&lt;ds-button&gt;</text><circle cx="334" cy="234" r="22" fill="#ffd84a" stroke="#10112a" stroke-width="5"/><path d="M323 235L331 243L345 226" fill="none" stroke="#10112a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="270" y="178" font-size="36" fill="#fff" text-anchor="start">Code</text></svg></span>
+                <span class="toc__shot is-ai"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><rect x="28" y="30" width="286" height="68" rx="14" fill="#10112a" stroke="#10112a" stroke-width="6"/><rect x="22" y="24" width="286" height="68" rx="14" fill="#ffd84a" stroke="#10112a" stroke-width="6"/><circle cx="58" cy="58" r="20" fill="#10112a"/><text x="58" y="67" font-size="27" fill="#fff" text-anchor="middle">1</text><text x="92" y="69" font-size="33" fill="#10112a" text-anchor="start">Think first</text><path d="M118 98V110" fill="none" stroke="#10112a" stroke-width="7" stroke-linecap="round"/><path d="M107 104H129L118 117Z" fill="#10112a"/><rect x="52" y="122" width="300" height="68" rx="14" fill="#10112a" stroke="#10112a" stroke-width="6"/><rect x="46" y="116" width="300" height="68" rx="14" fill="#fff" stroke="#10112a" stroke-width="6"/><circle cx="82" cy="150" r="20" fill="#2fe0f2" stroke="#10112a" stroke-width="4"/><text x="82" y="159" font-size="27" fill="#10112a" text-anchor="middle">2</text><text x="116" y="161" font-size="33" fill="#10112a" text-anchor="start">MDIL</text><rect x="222" y="134" width="36" height="32" rx="6" fill="#d9f2df" stroke="#10112a" stroke-width="4"/><rect x="266" y="128" width="10" height="44" rx="2" fill="#ff2e88" stroke="#10112a" stroke-width="3.5"/><rect x="284" y="134" width="36" height="32" rx="6" fill="#fff2b8" stroke="#10112a" stroke-width="4"/><path d="M152 190V202" fill="none" stroke="#10112a" stroke-width="7" stroke-linecap="round"/><path d="M141 196H163L152 209Z" fill="#10112a"/><rect x="76" y="214" width="302" height="68" rx="14" fill="#10112a" stroke="#10112a" stroke-width="6"/><rect x="70" y="208" width="302" height="68" rx="14" fill="#1d1b52" stroke="#10112a" stroke-width="6"/><circle cx="106" cy="242" r="20" fill="#ff2e88" stroke="#fff" stroke-width="4"/><text x="106" y="251" font-size="27" fill="#fff" text-anchor="middle">3</text><text x="140" y="253" font-size="34" fill="#2fe0f2" text-anchor="start">Resolve</text><circle cx="334" cy="242" r="22" fill="#ffd84a" stroke="#10112a" stroke-width="5"/><path d="M323 243L331 251L346 233" fill="none" stroke="#10112a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(7 336 42)"><rect x="286" y="22" width="102" height="44" rx="8" fill="#10112a" stroke="#10112a" stroke-width="5"/><rect x="280" y="16" width="102" height="44" rx="8" fill="#2fe0f2" stroke="#10112a" stroke-width="5"/><text x="331" y="47" font-size="25" fill="#10112a" text-anchor="middle">7 steps</text></g></svg></span>
                 <span class="toc__text"><span class="toc__name">AI Workflow</span> <span class="toc__hook">Think first, then let two tools I built keep AI on track.</span> <span class="toc__read" data-read="2">17 pages</span></span>
               </a></li>
             </ol>
@@ -818,6 +857,8 @@
         <div class="splash__art">
           <img class="splash__city" src="assets/img/comic/cover-city.svg" width="1400" height="620" alt="" decoding="async" />
           <img class="splash__me" src="assets/img/comic/me-photo.webp" srcset="assets/img/comic/me-photo-480.webp 480w, assets/img/comic/me-photo-720.webp 720w, assets/img/comic/me-photo.webp 980w" sizes="(max-width: 767px) 72vw, 520px" width="980" height="1261" fetchpriority="high" alt="Tanishq Bafna, AI-first product and UX designer in Mumbai" />
+          <img class="splash__me splash__comic" src="assets/img/comic/me-photo-comic.webp" width="980" height="1261" alt="" decoding="async" />
+          <span class="splash__fx" aria-hidden="true"><b>ZAP!</b><b>SNAP!</b></span>
           <p class="book-cover__limited"><span>Limited edition</span> <strong>5 years</strong> <span>in UI/UX</span></p>
         </div>
         <button class="book-cover__open" type="button">Open portfolio →</button>
@@ -852,7 +893,7 @@
   <script src="assets/js/sme-answers.js?v=copy1" defer></script>
   <script src="assets/js/sme-finish.js?v=brand1" defer></script>
   <script src="assets/js/case-book-plootus.js?v=seven2" defer></script>
-  <script src="assets/js/case-book-aiworkflow.js?v=mdil3" defer></script>
+  <script src="assets/js/case-book-aiworkflow.js?v=mdil12" defer></script>
   <script src="assets/js/project-study.js?v=r50" defer></script>
   <script src="assets/js/intro-v7.js?v=r43m-lil" defer></script>
   <script src="assets/js/landing.js?v=r28mw-lil" defer></script>

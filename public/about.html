@@ -140,7 +140,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&amp;family=Outfit:wght@400;500;600&amp;family=Lilita+One&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/comic-fx.css?v=r43" />
   <link rel="stylesheet" href="assets/css/card-art.css?v=lap2" />
-  <link rel="stylesheet" href="assets/css/cover.css?v=top1" />
+  <link rel="stylesheet" href="assets/css/cover.css?v=swap4" />
   <link rel="stylesheet" href="assets/css/pages.css?v=top1" />
   <link rel="stylesheet" href="assets/css/dark-book.css?v=s2ptz" />
   <link rel="stylesheet" href="assets/css/eggs.css?v=sfx5" />
@@ -189,26 +189,65 @@
       </article>
       <div class="leaf-flow" data-flow>
         <div data-open="spread" class="frame is-head"><h2 id="how">How I work</h2></div>
-        <p class="bubble">What did you come here to do?</p>
-        <article class="frame">
-          <p class="tag">Panel 01</p>
-          <h3>Understand the task.</h3>
-          <p>Start with what the user needs to finish, not the existing menu.</p>
+        <p class="bubble">What’s actually true here?</p>
+        <article class="frame is-how">
+          <h3>Think from first principles.</h3>
+          <p>Decide what we are actually solving, and clear the noise before AI touches anything.</p>
+          <figure class="how-art" aria-hidden="true">
+            <svg viewBox="0 0 360 116" focusable="false">
+              <path d="M18 32C36 10 54 62 72 34S102 18 118 46M16 68C38 96 62 42 84 74S112 86 126 60M28 50C44 26 78 90 108 52" fill="none" stroke="#ff2e88" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M138 58H186" stroke="#2fe0f2" stroke-width="8" stroke-linecap="round"/>
+              <path d="M174 42L198 58L174 74Z" fill="#2fe0f2" stroke="#10112a" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="218" y="22" width="130" height="72" rx="12" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="212" y="16" width="130" height="72" rx="12" fill="#ffd84a" stroke="#10112a" stroke-width="4"/>
+              <circle cx="244" cy="52" r="18" fill="#10112a"/>
+              <circle cx="244" cy="52" r="9" fill="#ffd84a"/>
+              <circle cx="244" cy="52" r="4" fill="#ff2e88"/>
+              <text x="272" y="61" font-size="25" fill="#10112a" text-anchor="start">Facts</text>
+            </svg>
+          </figure>
         </article>
-        <article data-open="leaf" class="frame">
-          <p class="tag">Panel 02</p>
-          <h3>Remove clutter.</h3>
-          <p>Strip out anything that slows down the main task.</p>
+        <article data-open="leaf" class="frame is-how">
+          <h3>Keep facts in their own box.</h3>
+          <p>MDIL is the memory and rules: facts, walled client layers, reuse history, and the saved “why”.</p>
+          <figure class="how-art" aria-hidden="true">
+            <svg viewBox="0 0 360 116" focusable="false">
+              <rect x="18" y="22" width="130" height="76" rx="12" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="12" y="16" width="130" height="76" rx="12" fill="#d9f2df" stroke="#10112a" stroke-width="4"/>
+              <text x="77" y="48" font-size="18" fill="#10112a" text-anchor="middle">Problem A</text>
+              <rect x="34" y="60" width="86" height="16" rx="6" fill="#17a34a" stroke="#10112a" stroke-width="3"/>
+              <rect x="168" y="10" width="24" height="96" rx="5" fill="#ff2e88" stroke="#10112a" stroke-width="4"/>
+              <path d="M168 34H192M168 58H192M168 82H192M180 10V34M180 58V82" stroke="#10112a" stroke-width="3"/>
+              <rect x="218" y="22" width="130" height="76" rx="12" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="212" y="16" width="130" height="76" rx="12" fill="#fff2b8" stroke="#10112a" stroke-width="4"/>
+              <text x="277" y="48" font-size="18" fill="#10112a" text-anchor="middle">Problem B</text>
+              <rect x="234" y="60" width="86" height="16" rx="6" fill="#2fe0f2" stroke="#10112a" stroke-width="3"/>
+            </svg>
+          </figure>
         </article>
-        <article class="frame">
-          <p class="tag">Panel 03</p>
-          <h3>Reuse shared components.</h3>
-          <p>Use shared components, tokens, and rules so every screen stays consistent.</p>
+        <article class="frame is-how">
+          <h3>Enforce the rules as you build.</h3>
+          <p>Resolve picks the exact part, blocks invented work, and checks it stays true to what you’re solving.</p>
+          <figure class="how-art" aria-hidden="true">
+            <svg viewBox="0 0 360 116" focusable="false">
+              <rect x="18" y="22" width="96" height="72" rx="10" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="12" y="16" width="96" height="72" rx="10" fill="#fff" stroke="#10112a" stroke-width="4"/>
+              <text x="60" y="48" font-size="19" fill="#10112a" text-anchor="middle">Drift</text>
+              <path d="M30 62L90 78M90 62L30 78" stroke="#ff2e88" stroke-width="6" stroke-linecap="round"/>
+              <path d="M124 54H162" stroke="#ffd84a" stroke-width="8" stroke-linecap="round"/>
+              <path d="M150 38L174 54L150 70Z" fill="#ffd84a" stroke="#10112a" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="192" y="22" width="156" height="72" rx="12" fill="#10112a" stroke="#10112a" stroke-width="4"/>
+              <rect x="186" y="16" width="156" height="72" rx="12" fill="#1d1b52" stroke="#10112a" stroke-width="4"/>
+              <text x="206" y="61" font-size="25" fill="#2fe0f2" text-anchor="start">Resolve</text>
+              <circle cx="312" cy="52" r="19" fill="#ffd84a" stroke="#10112a" stroke-width="4"/>
+              <path d="M303 53L310 60L322 44" fill="none" stroke="#10112a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </figure>
         </article>
         <div data-open="spread" class="frame is-head"><h2 id="now">Experience</h2></div>
         <article class="frame">
           <p class="tag">Jun 2025 to now</p>
-          <h3>Banking</h3>
+          <h3>Intellect Design Arena</h3>
           <p>UX for wholesale and SME banking: cash management, payments, liquidity and trade finance, held together by a modular design system.</p>
         </article>
         <article data-open="leaf" class="frame">
