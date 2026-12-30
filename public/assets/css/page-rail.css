@@ -55,5 +55,6 @@ html.is-dark .page-no { border-color: #f3eee4; background: #1b1c39; color: #f3ee
   .page-turn { right: calc(var(--book-edge, var(--edge, 14px)) + 34px); bottom: calc(var(--foot, 0px) + 2px); gap: 14px; }
   .page-turn button { width: 30px; height: 30px; }
   .page-turn button::before { inset: -7px; }
+  .cbx-deck .cbx-scene__hook { padding-bottom: 12px; }   /* a story's last line ends above the arrows */
 }
 @media print { .page-turn { display: none; } }

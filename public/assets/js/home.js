@@ -18,7 +18,7 @@
   var WORK = [
     { re: /sme banking/i, slug: 'sme', address: 'sme-banking', pages: 26, cardTitle: 'SME Banking', cardCaption: 'Fintech · Web + mobile · Design system', cardImage: 'assets/img/sme/header-mvdark.webp', studyTemplate: 'sme' },
     { re: /plootus/i, slug: 'plootus', address: 'plootus-ai', pages: 16, cardTitle: 'Plootus.ai', cardCaption: 'AI sales · End-to-end design · 4 role views', cardImage: 'assets/img/work/cin-work-plootus-v2.webp' },
-    { re: /workflow/i, slug: 'workflow', address: 'ai-workflow', pages: 15, cardTitle: 'AI Workflow', cardCaption: 'Design system + AI · Figma to code', cardImage: 'assets/img/work/cin-work-aiflow-v2.webp' }
+    { re: /workflow/i, slug: 'workflow', address: 'ai-workflow', pages: 17, cardTitle: 'AI Workflow', cardCaption: '7-step AI method · UI/UX example', cardImage: 'assets/img/work/cin-work-aiflow-v2.webp' }
   ];
   var projects = WORK.map(function (spec) {
     var found = (window.PORTFOLIO_PROJECTS || []).filter(function (project) { return spec.re.test(project.title); })[0];

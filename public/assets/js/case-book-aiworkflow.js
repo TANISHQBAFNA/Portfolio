@@ -1,5 +1,5 @@
 /**
- * AI Workflow: two plugins (MDIL, Resolve) and a design system, one job each.
+ * AI Workflow: a 7-step way to solve a technical problem with AI, then UI/UX as live example #1.
  * Told on the same comic stage as SME Banking.
  * Needs sme-comic.js. The engine is sme-case.js (project.book = 'aiworkflow').
  */
@@ -12,13 +12,9 @@ window.CaseBooks.aiworkflow = (function () {
   var INK = K.INK, PINK = K.PINK, CYAN = K.CYAN, YELLOW = K.YELLOW;
   var RED = '#ff5a5a', BUTTON = '#22552f', PAPER = '#fff';
 
-  /* The designer (drawn like assets/img/comic/me.svg) and the AI helper: the two characters of this story. */
-  var ME = { skin: '#c98a62', shade: '#a66c48', hair: 'short', hairColor: '#1b1c39', top: '#2fbf9b', topShade: '#1c8a78' };
-
+  /* The designer (K.me in sme-comic.js) and the AI helper: the two characters of this story. */
   function me(mood, x, y, s, delay) {
-    var o = { mood: mood };
-    Object.keys(ME).forEach(function (key) { o[key] = ME[key]; });
-    return K.place('cbx-hero', x, y, s, K.person(o), delay);
+    return K.place('cbx-hero', x, y, s, K.me(mood), delay);
   }
 
   /* Head centred at 0,0, about 150 wide. */
@@ -89,6 +85,17 @@ window.CaseBooks.aiworkflow = (function () {
   }
   function slab(x, y, w, h, fill, text, size, color) { return box(x, y, w, h, fill, text ? K.words(x + w / 2, y + h / 2 + size * 0.34, [text], size, color) : ''); }
 
+  /* A cloud full of scribble: the fuzzy ask. */
+  function tangle(x, y, s) {
+    var puffs = [[-100, 10, 55], [-40, -30, 70], [50, -24, 64], [108, 16, 52], [0, 24, 80]]
+      .map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '"/>'; }).join('');
+    return prop('<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+      '<g fill="#fff" stroke="' + INK + '" stroke-width="12">' + puffs + '</g><g fill="#fff">' + puffs + '</g>' +
+      '<path d="M-110 16C-60 -70 40 60 -10 -40C-50 -90 -90 60 30 30C130 0 40 -90 10 10C-20 90 130 50 110 0C90 -40 -20 40 -70 20" ' + LINE + '/></g>', 0.15);
+  }
+
+  function funnel(pts) { return prop('<path d="' + pts + '" fill="' + YELLOW + '" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>', 0.3); }
+
   /* The screen being made: every piece is a real part, outlined as picked. */
   function draft() {
     var pick = 'fill="none" stroke="' + PINK + '" stroke-width="4" stroke-dasharray="9 6"';
@@ -104,96 +111,148 @@ window.CaseBooks.aiworkflow = (function () {
   var coverArt = pan('scene', '0 0 656 500',
       '<defs><pattern id="aiwcover-ben" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(17)"><circle cx="4" cy="4" r="2.1" fill="' + INK + '" opacity="0.22"/></pattern></defs>' +
       K.boom(328, 290, 206, 236, '#fff') + me('smile', 104, 336, 1).split('#cbx-ben').join('#aiwcover-ben') + bot(552, 346, 0.98) + draft() +
-      '<g transform="rotate(-9 328 452)">' + slab(222, 424, 212, 56, PINK, 'APPROVED', 34, '#fff') + '</g>' +
-      K.bubble(130, 84, 226, ['I APPROVE.'], [118, 218], 32) + K.bubble(536, 112, 190, ['I DRAFT.'], [548, 218], 32, 1, '#fff')) +
+      '<g transform="rotate(-9 328 452)">' + slab(222, 424, 212, 56, PINK, 'CHECKED', 34, '#fff') + '</g>' +
+      K.bubble(130, 84, 226, ['I DECIDE.'], [118, 218], 32) + K.bubble(536, 112, 190, ['I DRAFT.'], [548, 218], 32, 1, '#fff')) +
     pan('rules', '0 0 240 250',
-      ['CORE', 'PRODUCT', 'BANK', 'PROJECT'].map(function (level, i) { return slab(60 - i * 16, 8 + i * 60, 112 + i * 32, 48, i === 3 ? YELLOW : PAPER, level, 25); }).join(''), 'MDIL', 'The rules') +
+      tangle(120, 42, 0.52) + funnel('M44 90H196L136 142V160H104V142Z') +
+      [[24, 170, CYAN], [126, 170, YELLOW], [24, 212, PINK], [126, 212, PAPER]].map(function (b) { return slab(b[0], b[1], 90, 32, b[2], '', 0); }).join(''),
+      'First Principles', 'Clear the noise') +
     pan('map', '0 0 240 250',
-      slab(34, 10, 166, 66, BUTTON, 'Pay now', 30, '#fff') + arrow([[118, 88], [118, 144]]) + slab(10, 160, 216, 66, PAPER, '&lt;ds-button&gt;', 28), 'Resolve', 'Figma to code') +
+      ['FACTS', 'DOMAIN', 'PROBLEM', 'SOLUTION'].map(function (level, i) { return slab(60 - i * 16, 8 + i * 60, 112 + i * 32, 48, i === 3 ? YELLOW : PAPER, level, 25); }).join(''),
+      'MDIL', 'Memory &amp; walls') +
     pan('parts', '0 0 240 250',
-      slab(10, 10, 104, 60, BUTTON, 'Pay', 29, '#fff') + slab(136, 10, 90, 60, YELLOW, '', 0) +
-      '<path d="M160 41L176 56L204 26" ' + LINE + '/>' +
-      box(10, 90, 216, 56, PAPER, '<path d="M30 118H112" stroke="#aab1cf" stroke-width="9" stroke-linecap="round"/><path d="M190 110L200 122L210 110" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>') +
-      '<rect x="10" y="168" width="104" height="58" rx="29" fill="' + CYAN + '" stroke="' + INK + '" stroke-width="5"/><circle cx="85" cy="197" r="20" fill="#fff" stroke="' + INK + '" stroke-width="5"/>' +
-      slab(136, 168, 90, 56, PINK, 'New', 27, '#fff'), 'Design system', 'The real parts');
+      slab(8, 8, 120, 54, PAPER, 'Task', 28) + arrow([[34, 68], [34, 118], [56, 118]]) +
+      slab(62, 92, 170, 54, YELLOW, 'Matched part', 24) + arrow([[90, 152], [90, 204], [112, 204]]) +
+      slab(118, 178, 114, 54, BUTTON, 'Checked', 26, '#fff'),
+      'Resolve', 'Pick &amp; enforce');
 
   function card(x, y, w, text, fill, delay) { return node(x, y, w, 62, [text], fill, 28, delay); }
 
   var PANELS = {
     first: {
-      label: 'Comic panel: the robot says it can draw anything. Three questions wait: what exists, which rules, and who says yes.',
+      label: 'Comic panel: the robot, lost in a tangled cloud, says it can build anything. Three questions wait: what is true, which rules, and who checks it.',
       bg: '#e52682',
       art: function () {
         return K.screen(360, 350, '#5b1a9e') +
-          bot(548, 360, 1.25, 0.2) +
-          card(230, 262, 340, 'WHAT EXISTS?', PAPER, 0.35) +
-          card(230, 360, 340, 'WHICH RULES?', CYAN, 0.5) +
-          card(230, 458, 340, 'WHO SAYS YES?', YELLOW, 0.65) +
-          K.bubble(470, 126, 420, ['I CAN DRAW', 'ANYTHING!'], [540, 224], 38, 0.9) +
-          K.caption(34, 578, 'BEFORE DRAWING');
+          tangle(540, 320, 1.3) + bot(548, 360, 1.15, 0.2) +
+          card(220, 262, 330, 'WHAT IS TRUE?', PAPER, 0.35) +
+          card(220, 360, 330, 'WHICH RULES?', CYAN, 0.5) +
+          card(220, 458, 330, 'WHO CHECKS IT?', YELLOW, 0.65) +
+          K.bubble(400, 110, 420, ['I CAN BUILD', 'ANYTHING!'], [520, 222], 38, 0.9);
       }
     },
-    old: {
-      label: 'Comic panel: by hand, the traditional flow. Requirement, Figma, notes, code and review, then back to code again.',
-      bg: '#7a6f63',
+    noise: {
+      label: 'Comic panel: a tangled cloud pours through a First Principles funnel into four clean stones: real need, constraints, known facts and open questions.',
+      bg: '#0e9c9a',
       art: function () {
-        return K.screen(360, 330, '#3d352e') +
-          arrow([[264, 150], [404, 150]], 0.2) + arrow([[520, 190], [520, 262]], 0.3) +
-          arrow([[410, 308], [318, 308]], 0.4) + arrow([[200, 350], [200, 428]], 0.5) +
-          arrow([[96, 470], [50, 470], [50, 308], [82, 308]], 0.75) +
-          node(160, 150, 208, 74, ['REQUIREMENT'], PAPER, 26, 0.15) +
-          node(520, 150, 208, 74, ['FIGMA'], CYAN, 28, 0.25) +
-          node(520, 308, 208, 74, ['NOTES'], PAPER, 28, 0.35) +
-          node(200, 308, 236, 74, ['REDRAW IN CODE'], PAPER, 25, 0.45) +
-          node(200, 470, 208, 74, ['REVIEW'], PAPER, 28, 0.55) +
-          K.boom(512, 458, 108, 80, RED) + prop(K.words(512, 471, ['NO MATCH!'], 27, '#fff'), 0.8) +
-          K.bubble(330, 586, 220, ['AGAIN?'], [236, 512], 32, 1);
+        return K.screen(360, 330, '#0b4f8a') +
+          tangle(390, 128, 1.15) + funnel('M180 226H540L404 350V394H316V350Z') +
+          prop(K.words(360, 268, ['FIRST PRINCIPLES'], 28), 0.4) +
+          node(188, 466, 300, 74, ['REAL NEED'], PAPER, 30, 0.55) + node(532, 466, 300, 74, ['CONSTRAINTS'], CYAN, 30, 0.65) +
+          node(188, 560, 300, 74, ['KNOWN FACTS'], YELLOW, 30, 0.75) + node(532, 560, 300, 74, ['OPEN QUESTIONS'], PAPER, 28, 0.85) +
+          K.caption(34, 38, 'BEFORE AI');
       }
     },
     layer: {
-      label: 'Comic panel: three layers, one job each. MDIL holds the rules, Resolve maps Figma to code, and the design system holds the parts.',
+      label: 'Comic panel: three stacked bars. MDIL keeps memory and walls, Resolve picks and enforces, and the project library holds the real parts.',
       bg: '#5b2fd0',
       art: function () {
         return K.screen(360, 332, '#1d1466') +
-          [['MDIL', 'WHICH RULES APPLY?', CYAN], ['RESOLVE', 'WHICH PART IS IT?', PINK, '#fff'], ['DESIGN SYSTEM', 'HERE ARE THE PARTS', YELLOW]].map(function (l, i) {
+          [['MDIL', 'MEMORY &amp; WALLS', CYAN], ['RESOLVE', 'PICK &amp; ENFORCE', PINK, '#fff'], ['PROJECT LIBRARY', 'THE REAL PARTS', YELLOW]].map(function (l, i) {
             var y = 84 + i * 166;
             return prop(box(74, y, 572, 134, l[2], K.words(360, y + 62, [l[0]], 50, l[3]) + K.words(360, y + 106, [l[1]], 28, l[3])), 0.2 + i * 0.2);
           }).join('') +
-          arrow([[360, 226], [360, 246]], 0.5) + arrow([[360, 392], [360, 412]], 0.7) +
           K.caption(34, 588, 'ONE JOB EACH');
       }
     },
+    scale: {
+      label: 'Comic panel: core facts and domain rules are shared. Below them a brick wall separates Problem A and its solution from Problem B and its solution.',
+      bg: '#5b2fd0',
+      art: function () {
+        var bricks = '';
+        for (var i = 0; i < 8; i++) bricks += '<path d="M332 ' + (252 + i * 36) + 'H388M' + (i % 2 ? 350 : 370) + ' ' + (252 + i * 36) + 'v36"/>';
+        return K.screen(360, 380, '#1d1466') +
+          node(360, 100, 600, 66, ['CORE FACTS'], PAPER, 32, 0.15) + node(360, 186, 600, 66, ['DOMAIN RULES'], PAPER, 32, 0.25) +
+          prop('<g stroke="' + INK + '" stroke-width="5"><rect x="332" y="252" width="56" height="288" fill="' + RED + '"/><g fill="none">' + bricks + '</g></g>', 0.4) +
+          node(176, 318, 232, 110, ['PROBLEM A'], CYAN, 32, 0.45) + node(544, 318, 232, 110, ['PROBLEM B'], PINK, 32, 0.55, '#fff') +
+          node(176, 464, 232, 110, ['SOLUTION A'], CYAN, 30, 0.65) + node(544, 464, 232, 110, ['SOLUTION B'], PINK, 30, 0.75, '#fff') +
+          K.caption(34, 574, 'NO MIXED ANSWERS');
+      }
+    },
+    save: {
+      label: 'Comic panel: left to right, messy session prompts pass through a filter to a yes, edit or skip checklist, then into guidelines.md and intent.json.',
+      bg: '#2a63e8',
+      art: function () {
+        function step(x, text) { return prop(K.words(x, 486, [text], 24, '#fff'), 0.7); }
+        return K.screen(360, 330, '#3b1a8f') +
+          node(104, 244, 150, 62, ['fix typo'], '#c3c8dd', 24, 0.15) + node(104, 330, 150, 62, ['why this?'], YELLOW, 24, 0.25) +
+          node(104, 416, 150, 62, ['move 2px'], '#c3c8dd', 24, 0.35) +
+          arrow([[188, 330], [228, 330]], 0.4) + funnel('M234 244L296 306V354L234 416Z') + arrow([[302, 330], [340, 330]], 0.5) +
+          prop(box(346, 232, 146, 196, PAPER, K.words(419, 280, ['YES'], 30) + K.words(419, 342, ['EDIT'], 30) + K.words(419, 404, ['SKIP'], 30) +
+            '<path d="M346 300H492M346 362H492" stroke="' + INK + '" stroke-width="4"/>'), 0.55) +
+          arrow([[498, 330], [528, 330]], 0.6) +
+          node(613, 282, 164, 76, ['guidelines.md'], CYAN, 22, 0.65) + node(613, 378, 164, 76, ['intent.json'], CYAN, 23, 0.7) +
+          step(104, 'CHATS') + step(266, 'FILTER') + step(419, 'YOU CHECK') + step(613, 'SAVED') +
+          K.bubble(360, 118, 330, ['KEEP THE WHY.'], [418, 222], 36, 0.9) +
+          K.caption(34, 578, 'A PERSON SAYS YES');
+      }
+    },
     link: {
-      label: 'Comic panel: Resolve matches the green Pay now button in Figma to its code tag, with type, size and state matched one to one.',
+      label: 'Comic panel: Resolve matches a source on the left to a real part on the right, row by row: name, type, size and state.',
       bg: '#ff6b3d',
       art: function () {
         return K.screen(360, 330, '#d91e63') +
-          lane(34, 112, 270, 400, '#fdf0d5', 'FIGMA') + lane(416, 112, 270, 400, '#dfeaff', 'CODE') +
-          prop('<rect x="78" y="182" width="182" height="62" rx="8" fill="' + BUTTON + '" stroke="' + INK + '" stroke-width="5"/>' + K.words(169, 224, ['Pay now'], 30, '#fff'), 0.3) +
-          prop(K.words(551, 224, ['&lt;ds-button&gt;'], 28), 0.4) +
-          arrow([[304, 312], [416, 312]], 0.5) + arrow([[304, 392], [416, 392]], 0.6) + arrow([[304, 472], [416, 472]], 0.7) +
-          node(169, 312, 214, 58, ['type: primary'], PAPER, 24, 0.45) + node(551, 312, 214, 58, ['variant="primary"'], PAPER, 24, 0.55) +
-          node(169, 392, 214, 58, ['size: large'], PAPER, 24, 0.55) + node(551, 392, 214, 58, ['size="large"'], PAPER, 24, 0.65) +
-          node(169, 472, 214, 58, ['state: disabled'], PAPER, 24, 0.65) + node(551, 472, 214, 58, ['disabled'], PAPER, 24, 0.75) +
-          node(360, 566, 340, 66, ['SAME PART, BOTH SIDES'], YELLOW, 25, 0.9) +
-          K.caption(34, 54, 'RESOLVE KEEPS THE MAP');
+          lane(34, 62, 270, 450, '#fdf0d5', 'SOURCE / SPEC') + lane(416, 62, 270, 450, '#dfeaff', 'REAL PART') +
+          prop('<rect x="78" y="132" width="182" height="62" rx="8" fill="' + BUTTON + '" stroke="' + INK + '" stroke-width="5"/>' + K.words(169, 174, ['Pay now'], 30, '#fff'), 0.3) +
+          prop(K.words(551, 174, ['&lt;ds-button&gt;'], 28), 0.4) +
+          arrow([[268, 163], [452, 163]], 0.45) +
+          arrow([[304, 262], [416, 262]], 0.5) + arrow([[304, 352], [416, 352]], 0.6) + arrow([[304, 442], [416, 442]], 0.7) +
+          node(169, 262, 214, 62, ['type: primary'], PAPER, 24, 0.45) + node(551, 262, 214, 62, ['variant="primary"'], PAPER, 24, 0.55) +
+          node(169, 352, 214, 62, ['size: large'], PAPER, 24, 0.55) + node(551, 352, 214, 62, ['size="large"'], PAPER, 24, 0.65) +
+          node(169, 442, 214, 62, ['state: disabled'], PAPER, 24, 0.65) + node(551, 442, 214, 62, ['disabled'], PAPER, 24, 0.75) +
+          node(360, 572, 620, 70, ['PICKED, MATCHED &amp; ENFORCED'], YELLOW, 30, 0.9);
       }
     },
     ask: {
-      label: 'Comic panel: two robots, Prototype Builder and Prototype QA. Below them are the three things they read: MDIL, Resolve and the design system.',
+      label: 'Comic panel: two robots, Builder and QA, stand over a shared base of First Principles, MDIL and Resolve.',
       bg: '#2a63e8',
       art: function () {
         return K.screen(360, 330, '#3b1a8f') +
           bot(196, 306, 1.02, 0.2) + bot(524, 306, 1.02, 0.35) +
-          arrow([[276, 330], [440, 330]], 0.6) +
+          arrow([[290, 330], [430, 330]], 0.6) +
           K.bubble(170, 116, 256, ['I BUILD IT.'], [194, 194], 34, 0.7) + K.bubble(546, 116, 256, ['I CHECK IT.'], [526, 194], 34, 1, '#fff') +
-          node(196, 454, 236, 52, ['BUILDER'], CYAN, 28, 0.4) + node(524, 454, 236, 52, ['QA'], YELLOW, 28, 0.5) +
-          prop(box(34, 520, 644, 100, '#1b1c39'), 0.55) + arrow([[196, 520], [196, 486]], 0.9) + arrow([[524, 520], [524, 486]], 0.9) +
-          node(130, 568, 164, 58, ['MDIL'], PAPER, 27, 0.6) + node(326, 568, 184, 58, ['RESOLVE'], PAPER, 27, 0.7) + node(554, 568, 222, 58, ['DESIGN SYSTEM'], PAPER, 25, 0.8);
+          node(196, 454, 236, 56, ['BUILDER'], CYAN, 30, 0.4) + node(524, 454, 236, 56, ['QA'], YELLOW, 30, 0.5) +
+          prop(box(34, 516, 644, 104, '#1b1c39'), 0.55) +
+          node(184, 568, 270, 62, ['FIRST PRINCIPLES'], PAPER, 26, 0.6) + node(408, 568, 136, 62, ['MDIL'], PAPER, 28, 0.7) + node(576, 568, 164, 62, ['RESOLVE'], PAPER, 27, 0.8);
+      }
+    },
+    same: {
+      label: 'Comic panel: a comparison card. The same three roles, First Principles, MDIL and Resolve, with their UI and UX type beside their type for other technical work.',
+      bg: '#ff6b3d',
+      art: function () {
+        var rows = [
+          [['FIRST', 'PRINCIPLES'], ['User need,', 'screen limits'], ['Real need,', 'real limits']],
+          [['MDIL'], ['Themes and', 'UI guidelines'], ['Service and', 'schema rules']],
+          [['RESOLVE'], ['Part picker', '+ strict checker'], ['That field\u2019s', 'matcher + checker']]
+        ];
+        var cells = [[['SAME', 'ROLE'], ['UI/UX', 'EXAMPLE #1'], ['OTHER', 'TECHNICAL WORK']]].concat(rows).map(function (row, r) {
+          var y = r ? 164 + (r - 1) * 134 : 64;
+          return row.map(function (lines, c) {
+            var x = [119, 337, 578][c];
+            return K.words(x, y + (r ? 67 : 50) - (lines.length - 1) * 14 + 9, lines, 25, !r && c !== 1 ? '#fff' : INK);
+          }).join('');
+        }).join('');
+        return K.screen(360, 330, '#d91e63') +
+          prop(box(24, 64, 672, 502, PAPER,
+            '<rect x="24" y="64" width="672" height="100" rx="10" fill="#1b1c39"/>' +
+            '<rect x="214" y="69" width="246" height="492" fill="' + YELLOW + '"/>' +
+            '<path d="M214 64V566M460 64V566M24 164H696M24 298H696M24 432H696" stroke="' + INK + '" stroke-width="4" fill="none"/>' +
+            cells), 0.2) +
+          K.caption(34, 590, 'SAME JOBS');
       }
     },
     gates: {
-      label: 'Comic panel: four hard stops guard the handoff, and a person approves any new shared recipe.',
+      label: 'Comic panel: four hard stops guard the handoff, and a person decides what is worth sharing.',
       bg: '#0e9c9a',
       art: function () {
         return K.screen(360, 350, '#0b4f8a') +
@@ -204,7 +263,7 @@ window.CaseBooks.aiworkflow = (function () {
             '<g transform="rotate(-14 415 528)"><rect x="336" y="500" width="158" height="56" rx="8" fill="#fff" stroke="' + PINK + '" stroke-width="7"/>' +
             K.words(415, 539, ['4 STOPS'], 28, PINK) + '</g>'), 0.35) +
           K.bubble(246, 136, 330, ['STOP &amp; FLAG,', 'NEVER GUESS.'], [196, 268], 35) +
-          K.bubble(560, 182, 250, ['NEW RECIPE?'], [584, 280], 30, 1.1, '#fff');
+          K.bubble(548, 182, 280, ['WORTH SHARING?'], [584, 280], 28, 1.1, '#fff');
       }
     },
     impact: {
@@ -222,21 +281,6 @@ window.CaseBooks.aiworkflow = (function () {
           K.caption(34, 50, 'BEFORE A CHANGE');
       }
     },
-    scale: {
-      label: 'Comic panel: core and product rules are shared. Below them a brick wall separates Bank A and its project from Bank B and its project.',
-      bg: '#5b2fd0',
-      art: function () {
-        var bricks = '';
-        for (var i = 0; i < 8; i++) bricks += '<path d="M332 ' + (252 + i * 36) + 'H388M' + (i % 2 ? 350 : 370) + ' ' + (252 + i * 36) + 'v36"/>';
-        return K.screen(360, 380, '#1d1466') +
-          node(360, 100, 600, 66, ['CORE'], PAPER, 32, 0.15) + node(360, 186, 600, 66, ['PRODUCT'], PAPER, 32, 0.25) +
-          prop('<g stroke="' + INK + '" stroke-width="5"><rect x="332" y="252" width="56" height="288" fill="' + RED + '"/><g fill="none">' + bricks + '</g></g>', 0.4) +
-          arrow([[176, 226], [176, 278]], 0.5) + arrow([[544, 226], [544, 278]], 0.5) + arrow([[176, 368], [176, 416]], 0.7) + arrow([[544, 368], [544, 416]], 0.7) +
-          node(176, 322, 232, 84, ['BANK A'], CYAN, 36, 0.45) + node(544, 322, 232, 84, ['BANK B'], PINK, 36, 0.55, '#fff') +
-          node(176, 460, 232, 84, ['PROJECT'], CYAN, 32, 0.65) + node(544, 460, 232, 84, ['PROJECT'], PINK, 32, 0.75, '#fff') +
-          K.caption(34, 574, 'NOTHING LEAKS ACROSS');
-      }
-    },
     keep: {
       label: 'Comic panel: the designer and the robot side by side. The robot drafts and the designer decides.',
       bg: '#e52682',
@@ -249,11 +293,11 @@ window.CaseBooks.aiworkflow = (function () {
       }
     },
     next: {
-      label: 'Comic panel: the robot waves the reader on to volume one, SME Banking.',
+      label: 'Comic panel: the robot waves the reader on to the About pages.',
       bg: '#2a63e8',
       art: function () {
         return K.screen(360, 390, '#3b1a8f') + K.boom(360, 400, 260, 220, '#fff') + bot(360, 390, 1.4) +
-          K.bubble(360, 126, 440, ['SEE YOU IN', 'CHAPTER 1!'], [366, 226], 40);
+          K.bubble(360, 126, 440, ['SEE YOU IN', 'ABOUT ME!'], [366, 226], 40);
       }
     }
   };
@@ -268,220 +312,245 @@ window.CaseBooks.aiworkflow = (function () {
   /* Crops of the real screens with labels on top. Counts come from MDIL's scan. */
   var IMG = 'assets/img/aiworkflow/';
 
-  /* A small drawing of who does a step: the designer, the helper, or both. */
+  /* A small drawing of who does a step: the designer or the helper. */
   function who(draw) {
     var box = document.createElement('span');
     box.className = 'cbx-who';
     box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = draw === 'both' ? art(me('smile', 0, 0, 1)) + art(bot(0, 0, 1)) : art(draw === 'bot' ? bot(0, 0, 1) : me('smile', 0, 0, 1));
+    box.innerHTML = art(draw === 'bot' ? bot(0, 0, 1) : me('smile', 0, 0, 1));
     return box;
   }
   function art(body) { return '<svg viewBox="-95 -125 190 235" focusable="false">' + body + '</svg>'; }
 
-  /* Centerfold: seven steps across the spread. The sixth is the gate. */
+  /* Centerfold: seven steps across the spread. The last is the gate, and it loops back to the second. */
   function journey(el) {
-    var node = el('ol', 'cbx-road');
-    [['Requirement', 'Product owner', 'team'],
-      ['Rules', 'MDIL', 'bot'],
-      ['Parts', 'Resolve', 'bot'],
-      ['Coded prototype', 'Prototype Builder', 'bot'],
-      ['Check', 'Prototype QA', 'bot'],
-      ['Approval', 'Designer', 'me'],
-      ['Build the UI', 'Developers', 'team']].forEach(function (step, i) {
-      var li = el('li', 'is-' + step[2] + (i === 5 ? ' is-gate' : ''));
+    var wrap = el('div', 'cbx-loop');
+    var road = wrap.appendChild(el('ol', 'cbx-road'));
+    [['Clear the noise', 'First Principles', 'me'],
+      ['Pull facts & rules', 'MDIL', 'bot'],
+      ['Pick the right part', 'Resolve', 'bot'],
+      ['Pick smallest safe way', 'Human choice', 'me'],
+      ['Draft with real parts', 'AI builder', 'bot'],
+      ['Enforce & check', 'Resolve + tests', 'bot'],
+      ['Approve & save', 'Human sign-off', 'me']].forEach(function (step, i) {
+      var li = el('li', 'is-' + step[2] + (i === 6 ? ' is-gate' : ''));
       li.appendChild(el('b', '', String(i + 1)));
-      if (i === 5) li.appendChild(el('em', '', 'A person approves'));
-      if (step[2] !== 'team') li.appendChild(who(step[2]));
-      else li.appendChild(el('i', 'cbx-road__doc'));
+      if (i === 6) li.appendChild(el('em', '', 'A person approves'));
+      li.appendChild(who(step[2]));
       li.appendChild(el('strong', '', step[0]));
       li.appendChild(el('span', '', step[1]));
-      node.appendChild(li);
+      road.appendChild(li);
     });
-    return node;
+    wrap.appendChild(el('p', 'cbx-loop__back')).appendChild(el('span', '', 'Step 7 saves what you learned back to step 2'));
+    return wrap;
   }
 
-  /* Centerfold: the 4-step handoff contract for a single Figma frame (Issue LC, Bank A). */
+  /* Centerfold: one task traced for Bank A (Issue LC), left to right. */
   function systemMap(el) {
     var node = el('div', 'cbx-map');
     function column(kind, title, items) {
       var col = el('div', 'cbx-map__col is-' + kind);
-      if (title) col.appendChild(el('h3', '', title));
+      col.appendChild(el('h3', '', title));
       var list = el('ol');
       items.forEach(function (text) { list.appendChild(el('li', '', text)); });
       col.appendChild(list);
       node.appendChild(col);
     }
-    column('in', '1. MDIL', ['Core \u2192 Trade \u2192 Bank A \u2192 Project', 'Shared and Bank\u00a0A recipes only', 'Design system v3.10.0']);
-    column('lane', '2. Resolve', ['Header \u2192 <ds\u2011header>', 'Amount \u2192 <ds\u2011amount>', 'No match? Stop and ask']);
-    column('plugin', '3. Manifest', ['Is it version 3.10.0?', 'Listed props, slots, events', 'Bank look goes in the theme']);
-    column('lane is-code', '4. QA', ['Contract and tokens', 'Empty, loading, disabled, error', 'Nothing from Bank\u00a0B']);
-    column('out', 'Handoff', ['Worth sharing? Flag it', 'Designer approves', 'HTML, React, Vue, Angular']);
+    column('in', '1. MDIL', ['Core \u2192 Trade \u2192 Bank\u00a0A \u2192 Project', 'Design system v3.10.0', 'Shared and Bank\u00a0A recipes only']);
+    column('lane', '2. Resolve', ['Header \u2192 <ds\u2011header>', 'Amount \u2192 <ds\u2011amount>', 'Unmapped? Stop']);
+    column('plugin', '3. Manifest', ['Listed props only', 'Listed slots and events', 'Look goes in the bank\u2011a theme']);
+    column('lane is-code', '4. Enforce', ['Contract and tokens', 'Empty, loading, disabled, error', 'Nothing from Bank\u00a0B']);
+    column('out', 'Handoff', ['Worth sharing? Flag it', 'A person approves', 'HTML, React, Vue, Angular']);
     return node;
   }
 
   var scenes = [
     panel('story', 'first', {
       label: 'The problem',
-      ask: 'AI invents UI parts that do not exist.',
+      ask: 'AI answers fast, even when it drifts off track.',
       ux: {
-        problem: 'Asked for a screen, AI makes up components. It can also mix one bank\u2019s rules into another\u2019s.',
-        decision: 'Give it three answers before it draws: what exists, which rules apply and who approves.',
-        tradeoff: 'Someone has to keep those answers true as the product changes.'
+        problem: 'Give AI a fuzzy ask and it starts guessing. It forgets last week\u2019s decisions, mixes one problem\u2019s rules into another\u2019s, and builds pieces that do not exist.',
+        decision: 'Fix what happens before and after the draft: clarify the real problem first, feed AI verified facts, and enforce the rules before anything ships.',
+        catch: 'Someone still has to keep the facts honest as real projects change.'
       },
-      hook: 'So I worked on what the AI reads, not on longer prompts.'
+      hook: 'I spent less time writing longer prompts and more time building the system around the AI.'
     }),
-    panel('growth', 'layer', {
-      label: 'The architecture \u00b7 Three layers',
+    panel('story', 'noise', {
+      label: 'Step 1 \u00b7 First Principles',
+      ask: 'Separate what is actually true from habit.',
+      ux: {
+        problem: 'Teams jump straight to asking AI for code or screens before agreeing on what the problem actually needs.',
+        decision: 'Before opening an AI tool, sort the ask into two piles: what is proven and required, and what is a guess or \u201cwe always did it this way.\u201d',
+        catch: 'It feels slower in minute one, especially when everyone wants a quick answer.'
+      },
+      hook: 'A fast AI draft built on a fuzzy requirement just creates rework faster.'
+    }),
+    panel('story', 'layer', {
+      label: 'The system \u00b7 Three jobs',
       cameo: 'me',
-      ask: 'Three layers, one job each.',
+      ask: 'MDIL knows what is true. Resolve keeps AI on track.',
       ux: {
-        problem: 'Five AI agents used to sit inside the design system. They repeated what the two plugins already knew.',
-        decision: 'MDIL (Multidimensional Intelligence Layer) holds the rules. Resolve maps Figma to code. The design system holds only the parts.',
-        tradeoff: 'There are three things to keep in step instead of one.'
+        problem: 'When rules, matching logic, and project parts sit in one folder, every new project copies old prompts and drifts apart.',
+        decision: 'Three jobs: MDIL remembers the rules, walls, and past decisions. Resolve picks the right real part and enforces the rules. The project library holds only the real parts.',
+        catch: 'There are three pieces to keep in step instead of one messy pile.'
       },
-      hook: 'Each bank gets its own copy of the design system. With no agents inside, the copy stays light and carries no old prompts.'
+      hook: 'Each role stays the same across domains. Only the type of data inside each slot changes.'
     }),
-    panel('trust', 'ask', {
-      label: 'Two small agents',
-      ask: 'Two agents, both outside the design system.',
+    panel('growth', 'scale', {
+      label: 'Step 2 \u00b7 MDIL',
+      ask: 'Keep each problem\u2019s facts in its own box.',
       ux: {
-        problem: 'Agents stored with the components get copied to every bank, and each copy goes out of date.',
-        decision: 'Prototype Builder asks MDIL for the rules and Resolve for the parts, then writes the screen. Prototype QA checks it and adds missing states.',
-        tradeoff: 'Both agents are only as good as what MDIL and Resolve can tell them.'
+        problem: 'When you use AI across different problems, assumptions and answers from one problem spill into the next.',
+        decision: 'MDIL (Multidimensional Intelligence Layer) keeps knowledge in four layers: Core Facts \u2192 Domain Rules \u2192 Problem \u2192 Solution. Each problem sits behind a wall so only the facts that belong to it load.',
+        catch: 'When two rules could fit the same question, MDIL pauses and asks instead of guessing.'
       },
-      hook: 'Prototype QA can also turn the HTML into React, Vue or Angular.'
+      hook: 'When the same pattern solves multiple problems, MDIL marks it as proven instead of treating it as a random copy.'
+    }),
+    panel('growth', 'save', {
+      label: 'MDIL \u00b7 Saving decisions',
+      ask: 'Real decisions shouldn\u2019t die inside old chats.',
+      ux: {
+        problem: 'Code shows what exists, not why a team chose it. Without the reason, AI treats a temporary workaround like a permanent rule.',
+        decision: 'After a work session, drop one-off tweaks (\u201cfix typo,\u201d \u201cmove 2px\u201d). Pull out real decisions, let a person say yes or no, and save the keepers in guidelines.md and intent.json.',
+        catch: 'A person still spends a quick minute approving each new rule.'
+      },
+      hook: 'If the code changes later, MDIL flags the old note so stale advice never fools the AI.'
+    }),
+    panel('growth', 'link', {
+      label: 'Step 3 \u00b7 Resolve',
+      ask: 'Resolve picks the right part and blocks drift.',
+      ux: {
+        problem: 'AI drifts easily: it picks a look-alike part, invents a class, or uses a setting that does not fit what we are solving.',
+        decision: 'Resolve sits between the rules and the build. It picks the real match, checks the output, and blocks broken links, missing parts, and invented code.',
+        catch: 'Its first live setup checks UI code and design-system rules. On another kind of project, you swap in that field\u2019s checker. The job stays the same.'
+      },
+      hook: 'MDIL answers \u201cwhat is true here?\u201d Resolve makes sure the AI doesn\u2019t wander away from it.'
     }),
     {
-      act: 'trust', visual: 'panels', layout: 'stack', label: 'Real screen \u00b7 SME Banking',
+      act: 'growth', fold: { node: journey },
+      label: 'The full flow \u00b7 Any technical task',
+      ask: '7 steps from messy problem to checked work.',
+      ux: {
+        problem: 'AI drafts fast, which means a wrong assumption can reach production just as fast.',
+        decision: 'Follow the same 7 steps on any technical challenge, from First Principles up front to human sign-off and saving what you learned back into MDIL.',
+        catch: 'It starts slower than firing off one prompt, because facts and rules are confirmed before building.'
+      },
+      hook: 'The 7 steps stay identical. Only the type inside MDIL and Resolve changes.'
+    },
+    panel('growth', 'ask', {
+      label: 'Two small agents',
+      ask: 'Two thin helpers, kept outside the project copy.',
+      ux: {
+        problem: 'Helper prompts stored inside a shared library get copied into every project, and each copy goes out of date.',
+        decision: 'Keep two small helpers outside the library. Builder reads MDIL and Resolve and drafts with real parts. QA runs Resolve checks, catches missing states, and confirms zero leaks before handoff.',
+        catch: 'Both helpers are only as strong as what MDIL knows and what Resolve enforces.'
+      },
+      hook: 'For UI work, QA can also convert plain HTML into React, Vue, or Angular.'
+    }),
+    panel('trust', 'same', {
+      label: 'Live example #1 \u00b7 UI/UX',
+      ask: 'Same roles, applied to UI and design systems.',
+      points: [
+        '*First Principles (same role):* real user need and screen limits before drawing anything.',
+        '*MDIL (UI/UX type):* design-system versions, bank themes, and UI guidelines (guidelines.md, intent.json).',
+        '*Resolve (UI/UX type):* component picker plus strict HTML, CSS and token checker (code_brief, code_pick, code_configure, code_check).',
+        '*Swap the type:* for an API, data job, or internal tool, MDIL holds service and schema rules and Resolve swaps in that field\u2019s matcher and checker.'
+      ],
+      hook: 'UI/UX is the proof you can see on screen. The method doesn\u2019t stop there.'
+    }),
+    {
+      act: 'trust', visual: 'panels', layout: 'stack', label: 'Example #1 \u00b7 SME Banking',
       panels: [
         { src: IMG + 'real-sme-row.webp', label: 'One payment row', alt: 'SME Banking, Pending Approval: one payment row outlined', at: [0, 0, 100, 100] },
         { src: IMG + 'real-sme-parts.webp', label: 'Inside: 15 shared parts, 42 places', alt: 'Close-ups from that row: logo tile, status badge, amount and buttons', at: [2.5, 14, 95, 83] }
       ],
       ask: 'Detects 15 shared components across 42 places.',
       ux: {
-        problem: 'From a screenshot alone, AI has to guess which pieces are shared components.',
-        decision: 'MDIL read the screen\u2019s code. It found 15 shared components, used in 42 places.',
-        tradeoff: 'It reads code only. A screen that exists only in Figma is not in its answers.'
+        problem: 'From a picture alone, AI has to guess which pieces are shared components.',
+        decision: 'MDIL read the coded version of the screen directly and found 15 shared components used in 42 places.',
+        catch: 'It reads code only. Anything that exists only as a static drawing is not in its answers.'
       },
-      hook: 'The picture is the design. MDIL read a coded version of the same screen.'
+      hook: 'The picture shows the design. MDIL read the real code behind it.'
     },
     {
-      act: 'trust', visual: 'panels', layout: 'stack', label: 'Real example \u00b7 Two products',
+      act: 'trust', visual: 'panels', layout: 'stack', label: 'Example #1 \u00b7 Two products',
       panels: [
         { src: IMG + 'real-two-products.webp', label: 'SME Banking', alt: 'SME Banking, scanned: an orange Pending Approval pill with tick and cross buttons', at: [2.5, 5, 95, 42] },
         { src: IMG + 'real-two-products.webp', label: 'Plootus.ai', alt: 'Plootus.ai, not scanned: a yellow Pending Approval tag with Accept and Reject buttons', at: [2.5, 53, 95, 42] }
       ],
-      ask: 'Same label, different styles across two products.',
+      ask: 'Same label, different rules across two products.',
       ux: {
-        problem: 'Both apps say Pending Approval. Copying the style from one to the other gets it wrong.',
-        decision: 'For SME Banking, MDIL holds the rule: the status word picks the badge color.',
-        tradeoff: 'Plootus.ai is not scanned yet, because its UI is not a shared component library yet.'
+        problem: 'Both apps say Pending Approval. Copying styles or logic from one to the other gets it wrong.',
+        decision: 'For SME Banking, MDIL holds the exact rule: the status word picks the badge color. Plootus.ai stays separate and marked as not scanned yet.',
+        catch: 'Until a project uses a shared library, MDIL says it has no rule for it.'
       },
-      hook: 'So AI gets exact rules for SME Banking, but not for Plootus.ai yet.'
-    },
-    panel('growth', 'link', {
-      label: 'Resolve \u00b7 Design \u2194 code',
-      ask: 'Resolve matches Figma parts to coded parts.',
-      ux: {
-        problem: 'A Figma button and a coded button can look alike and still have different settings.',
-        decision: 'Resolve keeps a map of both sides, so each Figma part points to one exact code tag.',
-        tradeoff: 'The map has to be checked again each time the design system changes.'
-      },
-      hook: 'Resolve only matches parts. Bank rules stay in MDIL.'
-    }),
-    panel('story', 'old', {
-      label: 'The usual flow \u00b7 No AI',
-      ask: 'Manual handoff causes rework and drift.',
-      points: [
-        'Designers draw in Figma and write handoff notes.',
-        'Developers rebuild the screen from scratch in code.',
-        'Reviews send it round again, and design and code slowly stop matching.'
-      ],
-      hook: 'Everything stays aligned only through manual checks.'
-    }),
-    {
-      act: 'story', fold: { node: journey },
-      label: 'The flow with AI',
-      ask: '7-step workflow with designer sign-off before build.',
-      ux: {
-        problem: 'AI builds screens fast, so a wrong screen can reach developers just as fast.',
-        decision: 'AI does steps 2 to 5: rules, parts, prototype and check. The designer approves in step 6.',
-        tradeoff: 'It starts slower, because bank rules and states are checked first.'
-      },
-      hook: 'This is how the work is meant to run, from requirement to build.'
+      hook: 'Knowing what is not mapped yet stops AI from guessing.'
     },
     {
       act: 'trust', fold: { node: systemMap },
-      label: 'The handoff \u00b7 Issue LC screen, Bank A',
-      ask: '4 steps from Figma frame to checked prototype.',
+      label: 'Example #1 \u00b7 Bank A handoff',
+      ask: 'One task, start to finish, with zero drift.',
       points: [
-        'MDIL sets the scope: which levels apply, which recipes may load, and which version to use.',
-        'Resolve\u2019s map gives each Figma part its code tag. It is rechecked after any change.',
-        'The manifest lists every allowed setting. Bank A\u2019s look goes in [data-theme="bank-a"].',
-        'QA checks the code, the four states, and that nothing from Bank B got in.'
+        '*MDIL sets the scope:* Core \u2192 Trade \u2192 Bank A \u2192 Project, version 3.10.0, shared and Bank A recipes only.',
+        '*Resolve picks and maps:* Header \u2192 <ds-header>, Amount \u2192 <ds-amount>, and it stops if a part is unmapped.',
+        '*The library locks allowed settings:* listed props, slots, and events. Bank A\u2019s look goes in [data-theme="bank-a"].',
+        '*Resolve enforces before handoff:* contract, tokens, four states (empty, loading, disabled, error), and nothing from Bank B.'
       ],
-      hook: 'No hardcoded colors or corner sizes, and no !important.'
+      hook: 'No invented classes, no hardcoded colors or corner sizes, and no !important.'
     },
     panel('trust', 'gates', {
-      label: 'When to stop',
-      ask: 'Four stops catch a mistake before handoff.',
+      label: 'When Resolve stops',
+      ask: 'Four stops catch drift before it ships.',
       answers: [
-        { num: '01 Wrong version', text: 'The design system version does not match. It says so before writing any code.' },
-        { num: '02 No match', text: 'A Figma part has no coded twin. It stops and asks instead of faking one.' },
-        { num: '03 Only a new look', text: 'One bank wants its own style. It goes in that bank\u2019s theme, not the component.' },
-        { num: '04 Worth sharing', text: 'Several banks need the same pattern. It is flagged, and a person decides.' }
+        { num: '01 Wrong version', text: 'The library version does not match. It flags the mismatch before writing code.' },
+        { num: '02 No match', text: 'A part has no real twin. It stops and asks instead of faking one.' },
+        { num: '03 Style-only change', text: 'One client wants a new look. It goes in that client\u2019s theme, never the shared part.' },
+        { num: '04 Worth sharing', text: 'Multiple teams need the same pattern. It gets flagged, and a person decides.' }
       ]
     }),
-    panel('growth', 'impact', {
+    panel('trust', 'impact', {
       label: 'Before a change',
-      ask: 'See every screen affected before editing a component.',
+      ask: 'See what breaks before editing one shared part.',
       ux: {
-        problem: 'Changing one component can affect screens you did not open.',
-        decision: 'For SME Banking, MDIL found 60 uses of the status badge across 14 screens and shared pages.',
-        tradeoff: 'It lists where a component was used at the last scan. It does not run visual tests.'
+        problem: 'Changing one component or module can silently break places you never opened.',
+        decision: 'For SME Banking, MDIL traced 60 uses of the status badge across 14 screens and shared pages, including nested payment rows and tables.',
+        catch: 'It lists every place found at the last scan. It does not run visual pixel tests yet.'
       },
-      hook: 'It also shows that payment rows and tables have the badge inside, so a change reaches them too.'
-    }),
-    panel('growth', 'scale', {
-      label: 'MDIL \u00b7 More than one bank',
-      ask: 'Bank A never sees Bank B\u2019s rules.',
-      ux: {
-        problem: 'When banks share one setup, one bank\u2019s styles can end up in another bank\u2019s screens.',
-        decision: 'Rules stack in four levels: core, product, bank, project. The closest one wins. Bank A loads only shared and Bank A recipes.',
-        tradeoff: 'When several versions fit, it asks instead of guessing.'
-      },
-      hook: 'A recipe is a reusable set of parts. Its name says who owns it: recipes\u2011trade\u2011amount\u2011002.'
+      hook: 'A quick check up front beats chasing broken pages after release.'
     }),
     panel('close', 'keep', {
       label: 'Where it stands',
-      ask: 'Current status: what works, what is untested, what is next.',
+      ask: 'What works, what is untested, and what is next.',
       answers: [
-        { num: '01 Works', text: 'Two design systems and four projects are scanned, and AI tools can ask about them.' },
-        { num: '02 Not tested', text: 'No effect on speed or quality has been measured yet.' },
-        { num: '03 Next', text: 'Measure how far design and code move apart.' }
+        { num: '01 Works today', text: '2 design systems and 4 projects scanned. MDIL passes 92/92 automated tests. Resolve: 1,192 of 1,193 checks pass (the 1 timing test passed 19/19 on rerun), plus 104/104 suggested snippets.' },
+        { num: '02 Not measured yet', text: 'No speed or quality savings over manual work have been measured yet.' },
+        { num: '03 Next', text: 'Run the controlled A/B test on real screens, capture the \u201cwhy\u201d rules automatically, and test the same MDIL and Resolve roles with non-UI types.' }
       ]
     }),
     panel('close', 'next', {
-      label: 'Next project',
-      ask: 'SME Banking',
-      next: 'Banking app for balances, payments, approvals, and team access.'
+      label: 'Next up',
+      ask: 'About me',
+      next: 'Who made these three projects, and how I work.'
     })
   ];
+
+  /* The label rides in the yellow caption box, so the step numbers stay readable beside each question. */
+  scenes.forEach(function (scene) { scene.tagged = true; });
 
   return {
     cover: {
       title: 'AI Workflow',
       kicker: 'AI Workflow',
-      accent: 'AI drafts.',
-      word: 'Designers\napprove.',
-      hook: 'Two plugins (MDIL and Resolve) and a design system give AI the real parts and the right bank\u2019s rules, so it stops inventing UI.',
+      accent: 'Think first.',
+      word: 'Enforce the rest.',
+      hook: 'A 7-step way to solve any technical problem with AI\u2014clear the noise with First Principles, keep facts and walls in MDIL, and let Resolve pick the right parts and enforce the rules so nothing drifts.',
       meta: [
-        ['Role', 'UI/UX Designer, built both plugins'],
-        ['Layers', 'MDIL, Resolve, design system'],
-        ['Agents', 'Prototype Builder, Prototype QA'],
-        ['Inside', '3 layers, 4-step handoff, 4 stops']
+        ['Role', 'Systems & UI/UX Designer, built both tools'],
+        ['Method', 'First Principles + 7-step flow'],
+        ['Tools', 'MDIL (memory), Resolve (enforcer)'],
+        ['Example #1', 'UI/UX (2 design systems, 4 projects)']
       ],
-      alt: 'Comic panels: the robot drafts a payment screen and the designer approves it. Below, the three layers: MDIL has the rules, Resolve links Figma to code, the design system has the real parts.',
+      alt: 'Comic panels: the designer decides and the robot drafts a checked payment screen. Below, First Principles clears the noise, MDIL keeps memory and walls, and Resolve picks and enforces.',
       art: coverArt
     },
     art: C.make(PANELS, 'aiw'),

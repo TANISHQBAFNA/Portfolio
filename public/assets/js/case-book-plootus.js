@@ -318,7 +318,7 @@ window.CaseBooks.plootus = (function () {
     {
       act: 'close', visual: 'illo', stage: 'next', label: 'Next project',
       ask: 'AI Workflow',
-      next: 'Two plugins and a design system that give AI tools real components, rules, and code.'
+      next: 'A 7-step way to solve technical problems with AI, with UI/UX as the first example.'
     }
   ];
 

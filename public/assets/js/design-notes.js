@@ -6,19 +6,21 @@
  */
 window.DesignNotes = {
   /* AI Workflow: the question only, the page keeps its drawing. */
-  'AI invents UI parts that do not exist.': { q: 'Is that button even real?' },
-  'Three layers, one job each.': { q: 'Why not put it in one plugin?' },
-  'Two agents, both outside the design system.': { q: 'Where do the AI agents live?' },
+  'AI answers fast, even when it drifts off track.': { q: 'Why does AI go off track?' },
+  'Separate what is actually true from habit.': { q: 'What do we really know?' },
+  'MDIL knows what is true. Resolve keeps AI on track.': { q: 'Who does which job?' },
+  'Keep each problem\u2019s facts in its own box.': { q: 'Can one problem pollute another?' },
+  'Real decisions shouldn\u2019t die inside old chats.': { q: 'Where did the \u201cwhy\u201d go?' },
+  'Resolve picks the right part and blocks drift.': { q: 'What stops the AI drifting?' },
+  '7 steps from messy problem to checked work.': { q: 'What happens, in what order?' },
+  'Two thin helpers, kept outside the project copy.': { q: 'Where do the helpers live?' },
+  'Same roles, applied to UI and design systems.': { q: 'Does this work for design?' },
   'Detects 15 shared components across 42 places.': { q: 'Is this row already built?' },
-  'Same label, different styles across two products.': { q: 'Which \u201cPending Approval\u201d is ours?' },
-  'Resolve matches Figma parts to coded parts.': { q: 'Does my design match the code?' },
-  'Manual handoff causes rework and drift.': { q: 'Why are we redrawing this again?' },
-  '7-step workflow with designer sign-off before build.': { q: 'Who signs off before build?' },
-  '4 steps from Figma frame to checked prototype.': { q: 'How does one frame become code?' },
-  'Four stops catch a mistake before handoff.': { q: 'What if the AI guesses wrong?' },
-  'See every screen affected before editing a component.': { q: 'What will this edit break?' },
-  'Bank A never sees Bank B\u2019s rules.': { q: 'Can Bank A leak into Bank B?' },
-  'Current status: what works, what is untested, what is next.': { q: 'So who has the last word?' },
+  'Same label, different rules across two products.': { q: 'Which \u201cPending Approval\u201d is ours?' },
+  'One task, start to finish, with zero drift.': { q: 'How does one task get done?' },
+  'Four stops catch drift before it ships.': { q: 'What if the AI guesses wrong?' },
+  'See what breaks before editing one shared part.': { q: 'What will this edit break?' },
+  'What works, what is untested, and what is next.': { q: 'So what works today?' },
 
   'See balance, income, and spending.': {
     q: 'Can I last until the client pays?',

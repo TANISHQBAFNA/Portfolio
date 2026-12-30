@@ -22,7 +22,7 @@ Case studies on this site:
 
 - SME Banking: SME and wholesale banking. Payments, approvals, and a shared 56-component design system that holds web and mobile together. Current work, not a lane lock.
 - Plootus.ai: An AI sales platform (AI SDR) for automated calling, emails, agent setup, and role-based dashboards (CSO, director, manager, rep).
-- AI Workflow: AI systems design in practice—two plugins that give AI tools real design system components, rules, and code, with designer approval before build.
+- AI Workflow: a 7-step way to solve technical problems with AI—First Principles, MDIL for facts and walls, Resolve to enforce the rules; UI/UX design systems are the first live example.
 
 Past work, named on the About and resume pages (no case study on this site): Daughters, a consumer app for Android, iOS and web, August 2023 to December 2024.
 

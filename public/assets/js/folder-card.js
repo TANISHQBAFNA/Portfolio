@@ -14,7 +14,7 @@ window.FolderCard = (function () {
   var ART = {
     sme: { says: ['Look how this', 'banking app adapts', 'as my business', 'grows.'], devices: true, shots: [['sme/open-dashboard-3.webp', '', '', 'is-laptop'], ['sme/s04-grow-1-home-3.webp', '', '', 'is-phone'], ['sme/s03-ch3-phone-slide-to-approve.webp', '', '', 'is-phone is-foot']] },
     plootus: { says: ['Look how I set', 'the rules and', 'the agent books', 'the meetings.'], devices: true, shots: [['plootus/d-cso.webp', '', '', 'is-laptop'], ['plootus/m-setup.webp', '', '', 'is-phone'], ['plootus/m-funnel.webp', '', '', 'is-phone is-foot']] },
-    workflow: { says: ['Look how AI builds', 'with our real', 'parts, and a', 'person approves.'], shots: [['aiworkflow/real-sme-row.webp', '0 78%', 'linear-gradient(90deg, #87908d 15.6%, #909399 0)'], ['aiworkflow/real-sme-parts.webp', '50% 50%', '', 'is-whole']] }
+    workflow: { says: ['Look how AI', 'solves a problem', 'in 7 steps, and', 'a person approves.'], shots: [['aiworkflow/real-sme-row.webp', '0 78%', 'linear-gradient(90deg, #87908d 15.6%, #909399 0)'], ['aiworkflow/real-sme-parts.webp', '50% 50%', '', 'is-whole']] }
   };
 
   function part(className, host) {

@@ -193,13 +193,14 @@ window.SmePoster = (function () {
     /* cameo: the designer looks in, once per case, on the page that says what they did. */
     if (p.cameo) {
       var me = el('img', 'cbx-scene__cameo');
-      me.src = 'assets/img/comic/' + p.cameo + '.svg';
+      me.src = 'assets/img/comic/' + p.cameo + '.svg?v=me3';
       me.alt = '';
       head.appendChild(me);
     }
     var note = window.DesignNotes && window.DesignNotes[p.ask];
     if (note) {   // the person's question leads; what the page is about sits in the caption above it
-      head.appendChild(el('p', 'cbx-scene__tag', p.ask));
+      var tag = head.appendChild(el('p', 'cbx-scene__tag', p.ask));
+      if (p.tagged) tag.insertBefore(el('b', 'cbx-scene__step', p.label), tag.firstChild);
       head.appendChild(el('h2', 'cbx-poster__ask', note.q));   // one question per page: p.label repeats across a chapter
       node.classList.add('is-noted');
     } else {
@@ -231,7 +232,7 @@ window.SmePoster = (function () {
     /* The thinking behind a beat: ux: { problem, decision, tradeoff, system }. Any subset. */
     if (p.ux) {
       var ux = el('dl', 'cbx-ux');
-      [['problem', 'Problem'], ['decision', 'Decision'], ['tradeoff', 'Trade-off'], ['system', 'System']].forEach(function (row) {
+      [['problem', 'Problem'], ['decision', 'Decision'], ['tradeoff', 'Trade-off'], ['catch', 'Catch'], ['system', 'System']].forEach(function (row) {
         if (!p.ux[row[0]]) return;
         var pair = el('div', 'cbx-ux__row is-' + row[0]);
         pair.appendChild(el('dt', '', row[1]));
