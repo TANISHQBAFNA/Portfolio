@@ -1,0 +1,69 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Adjust root-relative links for the Pages address
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          base = urlparse(os.environ["BASE_URL"]).path.rstrip("/") + "/"
+          root = Path("dist")
+          if base != "/":
+              # The 404 page is shown at any missing address, so its links are root-relative.
+              p = root / "404.html"
+              s = p.read_text()
+              s = re.sub(r"""((?:href|src)=["'])/(?!/)""", lambda m: m.group(1) + base, s)
+              p.write_text(s)
+              for p in (root / "assets").rglob("*.js"):
+                  s = p.read_text()
+                  n = re.sub(r"""(===?["']missing["']\?["'])/(["'])""", lambda m: m.group(1) + base + m.group(2), s)
+                  if n != s:
+                      p.write_text(n)
+          (root / ".nojekyll").touch()
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
