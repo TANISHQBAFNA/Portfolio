@@ -1,21 +1,7 @@
-# Tanishq Bafna
+<a href="https://tanishqbafna.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-comic/header-dark.svg"><img src="docs/readme-comic/header-light.svg" alt="Tanishq Bafna — AI-First Product &amp; UX Designer. Banking products, AI experiences and design systems. Visit tanishqbafna.com." width="100%"></picture></a>
 
-AI-First Product &amp; UX Designer · [tanishqbafna.com](https://tanishqbafna.com)
+<a href="https://tanishqbafna.com/#sme-banking"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-comic/sme-banking-dark.svg"><img src="docs/readme-comic/sme-banking-light.svg" alt="SME Banking — Fintech · Web + mobile. Business banking flows for web and phone, plus a 56-component design system. Open case study." width="100%"></picture></a>
 
-## [SME Banking](https://tanishqbafna.com/#sme-banking)
+<a href="https://tanishqbafna.com/#plootus-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-comic/plootus-ai-dark.svg"><img src="docs/readme-comic/plootus-ai-light.svg" alt="Plootus.ai — AI sales · End-to-end design. An AI sales product, from brand guide to dashboards for four roles. Open case study." width="100%"></picture></a>
 
-<a href="https://tanishqbafna.com/#sme-banking"><img src="public/assets/img/sme/header-mvdark.webp" width="480" alt="SME Banking app on a laptop and a phone"></a>
-
-Business banking flows for web and phone, plus a 56-component design system.
-
-## [Plootus.ai](https://tanishqbafna.com/#plootus-ai)
-
-<a href="https://tanishqbafna.com/#plootus-ai"><img src="public/assets/img/plootus/d-cso.webp" width="480" alt="Plootus.ai revenue and growth dashboard"></a>
-
-An AI sales product, from brand guide to dashboards for four roles.
-
-## [AI Workflow](https://tanishqbafna.com/#ai-workflow)
-
-<a href="https://tanishqbafna.com/#ai-workflow"><img src="public/assets/img/work/cin-work-aiflow-v2.webp" width="480" alt="AI Workflow illustration connecting Figma and code through one layer of rules"></a>
-
-Think first, then let two tools I built keep AI on track.
+<a href="https://tanishqbafna.com/#ai-workflow"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-comic/ai-workflow-dark.svg"><img src="docs/readme-comic/ai-workflow-light.svg" alt="AI Workflow — 7-step AI method. Think first, then let two tools I built keep AI on track. Open case study." width="100%"></picture></a>
