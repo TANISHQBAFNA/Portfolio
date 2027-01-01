@@ -97,7 +97,7 @@ window.CaseBooks.plootus = (function () {
       art: function () {
         return k.screen(360, 390, '#b5235c') + k.boom(360, 400, 260, 220, '#fff') +
           k.place('cbx-hero', 360, 384, 1.24, bot()) +
-          k.bubble(360, 118, 440, ['SEE YOU IN', 'CHAPTER 3!'], [366, 226], 40);
+          k.bubble(360, 118, 440, ['SEE YOU IN', 'AI WORKFLOW!'], [366, 226], 40);
       }
     }
   };

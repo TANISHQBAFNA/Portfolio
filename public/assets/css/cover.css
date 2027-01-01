@@ -208,6 +208,7 @@ html.is-multiverse .comic-page.is-index .comic-page__leaf.is-right { container-t
 .toc__read { padding: 0.15em 0.6em; border: 2px solid var(--ink); background: #ffd84a; font: 700 clamp(12px, 1.9cqh, 14px)/1.2 "Comic Neue", "Comic Sans MS", cursive; white-space: nowrap; }
 .toc__more { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(10px, 3cqh, 26px) 0 0; }
 .toc__more a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); background: #fff; box-shadow: 3px 3px 0 #2fe0f2; font: 600 15px/1 Outfit, system-ui, sans-serif; }
+.toc__proof { margin: clamp(8px, 2cqh, 18px) 0 0; font: 500 clamp(12.5px, min(3.3cqi, 2.3cqh), 16px)/1.35 Outfit, system-ui, sans-serif; text-wrap: pretty; }
 .toc a:is(:hover, :focus-visible) .toc__name { color: #00706f; }
 .toc__issue:hover .toc__shot { box-shadow: 4px 4px 0 #ff2e88; }
 .toc a:focus-visible { outline: 4px solid #ff2e88; outline-offset: 3px; }

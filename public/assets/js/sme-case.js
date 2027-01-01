@@ -75,6 +75,7 @@ window.SmePoster = (function () {
     }
     frame.appendChild(canvas);
     pan.appendChild(frame);
+    if (spec.note) pan.appendChild(el('span', 'cbx-pan__note', spec.note));   /* a fact in the blank space under the crop */
     return pan;
   }
 
@@ -193,7 +194,7 @@ window.SmePoster = (function () {
     /* cameo: the designer looks in, once per case, on the page that says what they did. */
     if (p.cameo) {
       var me = el('img', 'cbx-scene__cameo');
-      me.src = 'assets/img/comic/' + p.cameo + '.svg?v=me3';
+      me.src = 'assets/img/comic/' + p.cameo + '.svg?v=me7';
       me.alt = '';
       head.appendChild(me);
     }
@@ -665,6 +666,7 @@ window.SmeCase = (function () {
     });
     motion.deck.setAttribute('data-act', p.act);
     motion.said.textContent = 'Page ' + (i + 1) + ' of ' + motion.scenes.length + ': ' + (p.ask || '');
+    document.dispatchEvent(new CustomEvent('cbx:page', { detail: { book: motion.deck.getAttribute('data-book'), page: i, of: motion.scenes.length } }));   // tracking.js listens
     /* A centerfold covers both pages. The cover has no left visual of its own; keep the drawing ready underneath. */
     var drawn = !p.fold && (p.visual === 'illo' || !p.visual);
     motion.deck.setAttribute('data-kind', p.fold ? 'fold' : drawn ? 'illo' : 'grid');

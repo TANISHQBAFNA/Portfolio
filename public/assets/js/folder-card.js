@@ -54,7 +54,7 @@ window.FolderCard = (function () {
     slot.querySelector('.comic-page__line').textContent = project.blurb;
 
     var story = slot.querySelector('.comic-page__story');
-    picture(IMG + 'comic/story-' + project.slug + '.svg?v=r61', part('story__art', story), later);
+    picture(IMG + 'comic/story-' + project.slug + '.svg?v=skin3', part('story__art', story), later);
     var says = part('scene__says', story);
     art.says.forEach(function (line) { part('scene__line', says).textContent = line; });
     part('comic-shot__cap', story).textContent = 'Chapter ' + (position + 1) + ' \u00b7 ' + project.cardCaption.split(' \u00b7 ')[0];

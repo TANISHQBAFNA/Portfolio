@@ -35,7 +35,7 @@
       re: /workflow/i,
       slug: 'workflow',
       cardTitle: 'AI Workflow',
-      cardCaption: 'Design system + AI · Figma to code',
+      cardCaption: '7-step AI method · UI/UX example',
       cardImage: 'assets/img/work/cin-work-aiflow-v2.webp',
       tone: 'cream'
     }

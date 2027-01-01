@@ -2,7 +2,7 @@
 
 > AI-first product and UX designer based in Mumbai, India. Specializes in AI-driven product design, AI systems design, scalable design systems, and complex software where clarity and trust matter. Open across product domains.
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 Canonical site: https://tanishqbafna.com/
 Concise index: https://tanishqbafna.com/llms.txt
 
@@ -34,9 +34,9 @@ Concise index: https://tanishqbafna.com/llms.txt
 - **Idea:** A 7-step way to solve any technical problem with AI: clear the noise with First Principles Thinking, keep facts and walls in MDIL, and let Resolve pick the right parts and enforce the rules so nothing drifts
 - **The 7 steps:** (1) clear the noise, (2) pull facts and rules, (3) pick the right part, (4) a person picks the smallest safe way, (5) draft with real parts, (6) enforce and check, (7) a person approves and saves what was learned back to step 2
 - **First Principles:** decide what we are actually solving, clearing the noise before AI touches anything
-- **Tools built:** MDIL (Multidimensional Intelligence Layer), the memory and rules: facts, layered client walls, reuse history, and saved "why" decisions (Core Facts → Domain Rules → Problem → Solution); Resolve, the resolver and enforcer: picks the exact part for the task, blocks invented work, and checks the output stays true to what is being solved, with Figma-to-code as its live proof today
-- **Live example #1, UI/UX:** 2 design systems and 4 projects scanned, with walls that keep each client’s rules separate. For another kind of work, MDIL holds that field's rules and Resolve swaps in its matcher and checker (not yet tested on non-UI work)
-- **Status:** MDIL passes 92/92 automated tests; Resolve: 1,192 of 1,193 checks pass (the 1 timing test passed 19/19 on rerun), plus 104/104 suggested snippets. No speed or quality savings have been measured yet
+- **Tools built:** MDIL (Multidimensional Intelligence Layer), the memory and rules: facts, a wall around each problem, reuse history, and saved "why" decisions (Core Facts → Domain Rules → Problem → Solution); Resolve, the resolver and enforcer: picks the exact part for the task, blocks invented work, and checks the output stays true to what is being solved, with UI/UX as its live proof today
+- **Live example #1, UI/UX:** 2 design systems and 4 projects scanned, with walls that keep each problem's rules separate. For another kind of work, MDIL holds that field's rules and Resolve swaps in its matcher and checker (not yet tested on non-UI work)
+- **Status:** MDIL passes 92/92 automated tests; Resolve passes 1,192 of 1,193 checks (the 1 check sensitive to timing passed 19/19 on rerun), plus 104/104 generated code examples. No speed or quality savings have been measured yet
 
 *(Note on metrics: Do not invent case-study metrics. Numbers appearing inside product screenshots on the portfolio are sample data.)*
 

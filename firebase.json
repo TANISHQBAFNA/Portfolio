@@ -64,8 +64,23 @@
         "type": 301
       },
       {
-        "source": "/@(CXStudios|Daughters|Fruitful|Collaperture|Real-estate-brand|faq|testimonials)?(.html)",
+        "source": "/@(CXStudios|Daughters|Fruitful|Collaperture|Real-estate-brand|faq|testimonials|Aqua-Beauty)?(.html)",
         "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/about",
+        "destination": "/about.html",
+        "type": 301
+      },
+      {
+        "source": "/resume",
+        "destination": "/resume.html",
+        "type": 301
+      },
+      {
+        "source": "/contact",
+        "destination": "/contact.html",
         "type": 301
       }
     ]

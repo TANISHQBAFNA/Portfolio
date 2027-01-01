@@ -82,63 +82,49 @@ html.is-multiverse .study__veil-hitch {
   .landing .hero__role { padding: 5px 10px; }
 }
 
-/* ── Comic-matched skeleton loading for lazy/pending mockup images ── */
+/* ── Skeletons: a sharp shimmer while something is still loading, never a blurred preview ── */
 @keyframes comic-skel-shimmer {
   0% { background-position: 100% 0; }
   100% { background-position: -100% 0; }
 }
+@keyframes comic-skel-in { to { opacity: 1; } }
 
-.cbx-shot__screen[data-img-state="loading"],
-.study-mock__media[data-img-state="loading"],
-.work-card__media[data-img-state="loading"],
-.comic-shot__frame[data-img-state="loading"] {
-  background-image: linear-gradient(
-    110deg,
-    #eae2d3 25%,
-    #f7f2e8 45%,
-    #eae2d3 65%
-  );
-  background-size: 240% 100%;
+img[data-img-pending] {
+  color: transparent; /* no alt text over the skeleton */
+  background: linear-gradient(110deg, #eae2d3 25%, #f7f2e8 45%, #eae2d3 65%) 0 0 / 240% 100%;
   animation: comic-skel-shimmer 1.35s ease-in-out infinite;
 }
-
-html.is-dark .cbx-shot__screen[data-img-state="loading"],
-html.is-dark .study-mock__media[data-img-state="loading"],
-html.is-dark .work-card__media[data-img-state="loading"],
-html.is-dark .comic-shot__frame[data-img-state="loading"] {
-  background-image: linear-gradient(
-    110deg,
-    #181a3d 25%,
-    #25285a 45%,
-    #181a3d 65%
-  );
+html.is-dark img[data-img-pending] {
+  background-image: linear-gradient(110deg, #181a3d 25%, #25285a 45%, #181a3d 65%);
 }
 
-.cbx-shot__screen img,
-.study-mock__media img,
-.work-card__media img,
-.comic-shot__frame img {
-  transition: opacity 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
+/* Device mock-ups carry no width or height: hold their shape until the screenshot arrives. */
+.is-laptop .device img { aspect-ratio: auto 16 / 10; }
+.is-phone .device img { aspect-ratio: auto 880 / 1912; }
 
-.cbx-shot__screen img[data-img-pending],
-.study-mock__media img[data-img-pending],
-.work-card__media img[data-img-pending],
-.comic-shot__frame img[data-img-pending] {
+/* Slow network: while the book is held back for the scripts, show the shape of its cover. */
+html.is-naming:not(:has(.name-intro))::after {
+  content: "";
+  position: fixed;
+  z-index: 2147483000;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  height: min(92vh, 118vw);
+  aspect-ratio: 3 / 4;
   opacity: 0;
+  background: linear-gradient(110deg, #181a3d 25%, #2d3170 45%, #181a3d 65%) 0 0 / 240% 100%;
+  /* two title bars, a line of text, the art, the button */
+  mask:
+    linear-gradient(#10112a 0 0) 20% 5% / 80% 11% no-repeat,
+    linear-gradient(#10112a 0 0) 20% 18% / 66% 11% no-repeat,
+    linear-gradient(#10112a 0 0) 20% 32% / 72% 2.5% no-repeat,
+    linear-gradient(#10112a 0 0) 50% 72% / 90% 48% no-repeat,
+    linear-gradient(#10112a 0 0) 9% 96% / 38% 6% no-repeat;
+  animation: comic-skel-shimmer 1.35s ease-in-out infinite, comic-skel-in 0.3s 0.8s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cbx-shot__screen[data-img-state="loading"],
-  .study-mock__media[data-img-state="loading"],
-  .work-card__media[data-img-state="loading"],
-  .comic-shot__frame[data-img-state="loading"] {
-    animation: none;
-  }
-  .cbx-shot__screen img,
-  .study-mock__media img,
-  .work-card__media img,
-  .comic-shot__frame img {
-    transition: none;
-  }
+  img[data-img-pending] { animation: none; }
+  html.is-naming::after { animation: comic-skel-in 0s 0.8s forwards !important; }
 }

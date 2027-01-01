@@ -240,6 +240,7 @@ html.is-print.is-study-page :is(body, .study[data-template="sme"]) { background:
 .cbx-visual.is-on { visibility: inherit; }
 .cbx-visual.cbx-illo:has(~ .cbx-notes.is-on) { visibility: hidden; }   /* or the drawing shows through the gaps between the panels */
 .cbx-illo { width: min(100cqw, 100cqh * 720 / 660); aspect-ratio: 720 / 660; }
+.cbx-illo:has(> svg[viewBox="0 0 720 860"]) { width: min(100cqw, 100cqh * 720 / 860); aspect-ratio: 720 / 860; }   /* a drawing with a second strip */
 /* A turning page's copy borrows the dot pattern from the hidden drawing: keep it painting. */
 .cbx-illo defs, .cbx-illo defs * { visibility: visible; }
 /* Safari only: a layer for the drawing, or it is redrawn on every frame of a turn. Chrome is fast without it, and sharper. */
@@ -1079,3 +1080,9 @@ html.is-dark .cbx-loop__back::after { border-bottom-color: #aab6d3; }
   .cbx-deck .cbx-notes.is-panels:not(.is-wide) > .cbx-shot__fit { flex: none; height: 100%; aspect-ratio: 880 / 1912; }
   .cbx-deck .cbx-notes.is-panels:not(.is-wide) > .cbx-cells { flex: 1 1 0; }
 }
+
+/* What each of the seven steps hands on, in the space above its character. */
+.cbx-road__out { width: 100%; margin: calc(52 * var(--u)) 0 auto; padding: 0.5em 0.4em; border: 2px solid #10112a; background: #fff; box-shadow: 3px 3px 0 #10112a; color: #10112a; font: 700 calc(15 * var(--u))/1.25 "Comic Neue", "Comic Sans MS", cursive; text-align: center; }
+@media (max-width: 720px), (max-aspect-ratio: 1/1), (max-height: 500px) { .cbx-road__out { display: none; } }
+.cbx-pan__note { position: absolute; z-index: 2; left: 50%; bottom: 7%; width: max-content; max-width: 88%; translate: -50% 0; padding: 0.5em 0.8em; border: 3px solid #10112a; background: #fff; box-shadow: 4px 4px 0 #10112a; color: #10112a; font: 700 calc(16 * var(--u))/1.25 "Comic Neue", "Comic Sans MS", cursive; text-align: center; }
+@media (max-width: 720px), (max-aspect-ratio: 1/1), (max-height: 500px) { .cbx-pan__note { display: none; } }

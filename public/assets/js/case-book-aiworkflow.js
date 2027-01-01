@@ -56,13 +56,17 @@ window.CaseBooks.aiworkflow = (function () {
   }
 
   /* An arrow through the given points, with a white keyline so it reads on any colour. */
+  /* White outline first, ink on top, so shaft and head read as one shape. The shaft stops inside the head. */
   function arrow(pts, delay) {
-    var d = 'M' + pts.map(function (p) { return p.join(' '); }).join('L');
     var a = pts[pts.length - 2], b = pts[pts.length - 1];
-    var angle = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
-    return prop('<path d="' + d + '" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>' +
+    var rad = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    var end = [b[0] - 14 * Math.cos(rad), b[1] - 14 * Math.sin(rad)];
+    var d = 'M' + pts.slice(0, -1).concat([end]).map(function (p) { return p.join(' '); }).join('L');
+    var head = '<path d="M0 0L-18 -11V11Z" transform="translate(' + b.join(' ') + ') rotate(' + rad * 180 / Math.PI + ')" stroke-linejoin="round" ';
+    return prop('<path d="' + d + '" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>' +
+      head + 'fill="#fff" stroke="#fff" stroke-width="6"/>' +
       '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>' +
-      '<path d="M0 0L-18 -11V11Z" transform="translate(' + b.join(' ') + ') rotate(' + angle + ')" fill="' + INK + '" stroke="#fff" stroke-width="3"/>', delay);
+      head + 'fill="' + INK + '"/>', delay);
   }
 
   function lane(x, y, w, h, fill, title) {
@@ -303,6 +307,37 @@ window.CaseBooks.aiworkflow = (function () {
     }
   };
 
+  /* A second strip under each drawing: a title and three short facts. Phones stack the page, so they skip it.
+     ponytail: screen size is read once at load; rebuild the drawing on resize if that ever matters. */
+  var TALL = !window.matchMedia('(max-width: 720px), (max-aspect-ratio: 1/1), (max-height: 500px)').matches;
+  var STRIPS = {
+    first: ['ASK FOR \u201cA PAYMENT SCREEN\u201d', ['IT GUESSES', 'how much you', 'can pay'], ['IT INVENTS', 'a new button', 'style'], ['IT FORGETS', 'what we chose', 'last week']],
+    noise: ['SORT IT BEFORE YOU ASK', ['WE KNOW', 'you pick who,', 'then how much'], ['OLD HABIT', '\u201cwe always did', 'it this way\u201d'], ['NOT SURE', 'what if the', 'payment fails?']],
+    layer: ['WHAT YOU GET FROM EACH', ['THE GOAL', 'what we are', 'solving'], ['THE FACTS', 'only the ones', 'for this job'], ['A CHECK', 'real parts only,', 'or it stops']],
+    scale: ['WHAT IF IT IS NOT CLEAR?', ['2 RULES FIT', 'MDIL asks you', 'which one'], ['WORKS TWICE', 'MDIL marks it', 'as proven'], ['NO RULE', 'MDIL tells you', 'it has none']],
+    save: ['WHICH CHAT NOTES GET SAVED?', ['SMALL FIX', 'like a typo:', 'not saved'], ['REAL CHOICE', 'saved, with the', 'reason why'], ['OLD NOTE', 'code changed?', 'you get warned']],
+    link: ['ON A SCREEN, IT ALSO CHECKS', ['REAL PARTS', 'no made-up', 'buttons'], ['COLORS', 'only the design', 'system\u2019s own'], ['ALL STATES', 'loading, empty,', 'error, disabled']],
+    ask: ['BEFORE THE WORK IS HANDED OVER', ['RULES', 'every check', 'has passed'], ['STATES', 'loading, empty,', 'error are there'], ['NO MIX-UPS', 'each problem stays', 'in its own box']],
+    same: ['WHAT HAS BEEN SCANNED', ['2', 'design', 'systems'], ['4', 'projects', 'in total'], ['56', 'coded parts in', 'SME Banking']],
+    gates: ['WHEN RESOLVE STOPS', ['IT TELLS', 'you what', 'is wrong'], ['IT ASKS', 'instead of', 'faking a part'], ['YOU DECIDE', 'a person says', 'yes or no']],
+    impact: ['THE STATUS BADGE IN SME BANKING', ['60', 'places', 'use it'], ['14', 'screens and', 'shared pages'], ['NOT YET', 'no tests of how', 'screens look']],
+    keep: ['WHO DOES WHAT', ['YOU', 'make the final', 'call'], ['AI', 'drafts with', 'real parts'], ['RESOLVE', 'blocks made-up', 'work']],
+    next: ['THE THREE PROJECTS', ['SME', 'banking for', 'small firms'], ['PLOOTUS.AI', 'AI that helps', 'sales teams'], ['THIS ONE', 'how I work', 'with AI']]
+  };
+  function strip(s) {
+    var gutter = '<path d="M0 636H720" stroke="' + INK + '" stroke-width="16"/><path d="M0 636H720" stroke="#fff" stroke-width="6"/>';
+    return '<rect y="636" width="720" height="224" fill="#fdf0d5"/>' + gutter + prop(K.words(360, 684, [s[0]], 27), 0.5) +
+      s.slice(1).map(function (card, i) {
+        var x = 36 + i * 220;
+        return prop(box(x, 704, 208, 118, [PAPER, CYAN, YELLOW][i], K.words(x + 104, 745, [card[0]], 28) + K.words(x + 104, 778, card.slice(1), 21)), 0.6 + i * 0.15);
+      }).join('');
+  }
+  if (TALL) Object.keys(STRIPS).forEach(function (id) {
+    var spec = PANELS[id], art = spec.art, s = STRIPS[id];
+    spec.art = function () { return art() + strip(s); };
+    spec.label += ' Below it, ' + s[0].toLowerCase() + ': ' + s.slice(1).map(function (card) { return card.join(' '); }).join('; ') + '.';
+  });
+
   function panel(act, stage, spec) {
     spec.act = act;
     spec.visual = 'illo';
@@ -327,16 +362,17 @@ window.CaseBooks.aiworkflow = (function () {
   function journey(el) {
     var wrap = el('div', 'cbx-loop');
     var road = wrap.appendChild(el('ol', 'cbx-road'));
-    [['Clear the noise', 'First Principles', 'me'],
-      ['Pull facts & rules', 'MDIL', 'bot'],
-      ['Pick the right part', 'Resolve', 'bot'],
-      ['Pick smallest safe way', 'Human choice', 'me'],
-      ['Draft with real parts', 'AI builder', 'bot'],
-      ['Enforce & check', 'Resolve + tests', 'bot'],
+    [['Clear the noise', 'First Principles', 'me', 'A clear need and its limits'],
+      ['Pull facts & rules', 'MDIL', 'bot', 'Only the facts that fit'],
+      ['Pick the right part', 'Resolve', 'bot', 'A real part, or a stop'],
+      ['Pick smallest safe way', 'Human choice', 'me', 'One approach, chosen by a person'],
+      ['Draft with real parts', 'AI builder', 'bot', 'A draft with no made-up parts'],
+      ['Enforce & check', 'Resolve + tests', 'bot', 'A pass, or back to fix'],
       ['Approve & save', 'Human sign-off', 'me']].forEach(function (step, i) {
       var li = el('li', 'is-' + step[2] + (i === 6 ? ' is-gate' : ''));
       li.appendChild(el('b', '', String(i + 1)));
       if (i === 6) li.appendChild(el('em', '', 'A person approves'));
+      if (step[3]) li.appendChild(el('p', 'cbx-road__out', step[3]));
       li.appendChild(who(step[2]));
       li.appendChild(el('strong', '', step[0]));
       li.appendChild(el('span', '', step[1]));
@@ -402,7 +438,7 @@ window.CaseBooks.aiworkflow = (function () {
       ask: 'MDIL knows what is true. Resolve keeps AI on track.',
       ux: {
         problem: 'When rules, matching logic, and project parts sit in one folder, every new project copies old prompts and drifts apart.',
-        decision: 'First Principles decides what we are actually solving. MDIL holds the memory and rules: facts, client walls, reuse history, and the saved \u201cwhy\u201d. Resolve picks the exact part and enforces.',
+        decision: 'First Principles decides what we are actually solving. MDIL (Multidimensional Intelligence Layer) holds the memory and rules: facts, a wall around each problem, reuse history, and the saved \u201cwhy\u201d. Resolve picks the exact part and enforces.',
         catch: 'There are three jobs to keep in step instead of one messy pile.'
       },
       hook: 'Each role stays the same across domains. Only the type of data inside each slot changes.'
@@ -412,7 +448,7 @@ window.CaseBooks.aiworkflow = (function () {
       ask: 'Keep each problem\u2019s facts in its own box.',
       ux: {
         problem: 'When you use AI across different problems, assumptions and answers from one problem spill into the next.',
-        decision: 'MDIL (Multidimensional Intelligence Layer) keeps knowledge in four layers: Core Facts \u2192 Domain Rules \u2192 Problem \u2192 Solution. Each problem sits behind a wall so only the facts that belong to it load.',
+        decision: 'MDIL keeps knowledge in four layers: Core Facts \u2192 Domain Rules \u2192 Problem \u2192 Solution. Each problem sits behind a wall so only the facts that belong to it load.',
         catch: 'When two rules could fit the same question, MDIL pauses and asks instead of guessing.'
       },
       hook: 'When the same pattern solves multiple problems, MDIL marks it as proven instead of treating it as a random copy.'
@@ -422,10 +458,10 @@ window.CaseBooks.aiworkflow = (function () {
       ask: 'Real decisions shouldn\u2019t die inside old chats.',
       ux: {
         problem: 'Code shows what exists, not why a team chose it. Without the reason, AI treats a temporary workaround like a permanent rule.',
-        decision: 'After a work session, drop one-off tweaks (\u201cfix typo,\u201d \u201cmove 2px\u201d). Pull out real decisions, let a person say yes or no, and save the keepers in guidelines.md and intent.json.',
+        decision: 'After a work session, drop one-off tweaks (\u201cfix typo,\u201d \u201cmove 2px\u201d). Pull out real decisions, let a person say yes or no, and save the keepers in guidelines.md (readable rules for people) and intent.json (structured rules the AI reads).',
         catch: 'A person still spends a quick minute approving each new rule.'
       },
-      hook: 'If the code changes later, MDIL flags the old note so stale advice never fools the AI.'
+      hook: 'If the code changes later, MDIL warns you that the old note may be out of date so you can re-check it before AI uses it.'
     }),
     panel('growth', 'link', {
       label: 'Step 3 \u00b7 Resolve',
@@ -433,7 +469,7 @@ window.CaseBooks.aiworkflow = (function () {
       ux: {
         problem: 'AI drifts easily: it picks a look-alike part, invents a class, or uses a setting that does not fit what we are solving.',
         decision: 'Resolve is the resolver and enforcer. It picks the exact part for the task, blocks invented work, and checks that the output stays true to what we are solving.',
-        catch: 'Its live proof today is Figma-to-code. On another kind of project, you swap in that field\u2019s checker. The job stays the same.'
+        catch: 'Its live proof today is UI/UX: real parts picked, then the finished screen checked. On another kind of project, you swap in that field\u2019s checker. The job stays the same.'
       },
       hook: 'MDIL answers \u201cwhat is true here?\u201d Resolve makes sure the AI doesn\u2019t wander away from it.'
     }),
@@ -453,7 +489,7 @@ window.CaseBooks.aiworkflow = (function () {
       ask: 'Two thin helpers, kept outside the project copy.',
       ux: {
         problem: 'Helper prompts stored inside a shared library get copied into every project, and each copy goes out of date.',
-        decision: 'Keep two small helpers outside the library. Builder reads MDIL and Resolve and drafts with real parts. QA runs Resolve checks, catches missing states, and confirms zero leaks before handoff.',
+        decision: 'Keep two small helpers outside the library so you update them in one place. Builder runs Step 5: it reads MDIL and Resolve and drafts with real parts. QA runs Step 6: it runs Resolve checks, catches missing states, and confirms zero leaks before handoff.',
         catch: 'Both helpers are only as strong as what MDIL knows and what Resolve enforces.'
       },
       hook: 'For UI work, QA can also convert plain HTML into React, Vue, or Angular.'
@@ -463,8 +499,8 @@ window.CaseBooks.aiworkflow = (function () {
       ask: 'Same roles, applied to UI and design systems.',
       points: [
         '*First Principles (same role):* real user need and screen limits before drawing anything.',
-        '*MDIL (UI/UX type):* design-system versions, bank themes, and UI guidelines (guidelines.md, intent.json).',
-        '*Resolve (UI/UX type):* component picker plus strict HTML, CSS and token checker (code_brief, code_pick, code_configure, code_check).',
+        '*MDIL (UI/UX type):* design-system versions, bank themes, and UI guidelines (human-readable notes and structured AI rules).',
+        '*Resolve (UI/UX type):* component picker plus strict HTML, CSS and token checker (reads the brief, picks the real part, fills its settings, and checks the finished code).',
         '*Swap the type:* for an API, data job, or internal tool, MDIL holds service and schema rules and Resolve swaps in that field\u2019s matcher and checker.'
       ],
       hook: 'UI/UX is the proof you can see on screen. The method doesn\u2019t stop there.'
@@ -478,7 +514,7 @@ window.CaseBooks.aiworkflow = (function () {
       ask: 'Detects 15 shared components across 42 places.',
       ux: {
         problem: 'From a picture alone, AI has to guess which pieces are shared components.',
-        decision: 'MDIL read the coded version of the screen directly and found 15 shared components used in 42 places.',
+        decision: 'MDIL read the coded version directly and found 15 unique shared components reused in 42 places across that payment row and its nested parts.',
         catch: 'It reads code only. Anything that exists only as a static drawing is not in its answers.'
       },
       hook: 'The picture shows the design. MDIL read the real code behind it.'
@@ -486,8 +522,8 @@ window.CaseBooks.aiworkflow = (function () {
     {
       act: 'trust', visual: 'panels', layout: 'stack', label: 'Example #1 \u00b7 Two products',
       panels: [
-        { src: IMG + 'real-two-products.webp', label: 'SME Banking', alt: 'SME Banking, scanned: an orange Pending Approval pill with tick and cross buttons', at: [2.5, 5, 95, 42] },
-        { src: IMG + 'real-two-products.webp', label: 'Plootus.ai', alt: 'Plootus.ai, not scanned: a yellow Pending Approval tag with Accept and Reject buttons', at: [2.5, 53, 95, 42] }
+        { src: IMG + 'real-two-products.webp', label: 'SME Banking', alt: 'SME Banking, scanned: an orange Pending Approval pill with tick and cross buttons', at: [2.5, 5, 95, 42], note: 'MDIL holds the rule: the status word picks the badge color.' },
+        { src: IMG + 'real-two-products.webp', label: 'Plootus.ai', alt: 'Plootus.ai, not scanned: a yellow Pending Approval tag with Accept and Reject buttons', at: [2.5, 53, 95, 42], note: 'No rule yet, so MDIL says so instead of copying SME\u2019s.' }
       ],
       ask: 'Same label, different rules across two products.',
       ux: {
@@ -502,12 +538,12 @@ window.CaseBooks.aiworkflow = (function () {
       label: 'Example #1 \u00b7 Designing a Bank A payment',
       ask: 'One task, start to finish, with zero drift.',
       points: [
-        '*MDIL knows the product and the bank:* SME Banking\u2019s payment journey, Bank A\u2019s theme ([data-theme="bank-a"]), and design system 1.0.0.',
+        '*MDIL knows the product and the bank:* SME Banking\u2019s payment journey, design system 1.0.0, and Bank A\u2019s theme inside it (keeping Bank B, a separate client theme, walled off).',
         '*Resolve, the resolver and enforcer:* real parts only, listed settings and tokens, four states, nothing from Bank B. Unmapped? It stops.',
         '*Then the screens get designed:* pick who to pay, enter the amount within the limit, then confirm.',
         '*A person approves the handoff:* nothing ships without a yes. QA can turn the plain HTML into React, Vue, or Angular.'
       ],
-      hook: 'No invented classes, no hardcoded colors or corner sizes, and no !important.'
+      hook: 'No invented classes, no hardcoded colors or corner sizes, and no forced style overrides (!important).'
     },
     panel('trust', 'gates', {
       label: 'When Resolve stops',
@@ -515,8 +551,8 @@ window.CaseBooks.aiworkflow = (function () {
       answers: [
         { num: '01 Wrong version', text: 'The library version does not match. It flags the mismatch before writing code.' },
         { num: '02 No match', text: 'A part has no real twin. It stops and asks instead of faking one.' },
-        { num: '03 Style-only change', text: 'One client wants a new look. It goes in that client\u2019s theme, never the shared part.' },
-        { num: '04 Worth sharing', text: 'Multiple teams need the same pattern. It gets flagged, and a person decides.' }
+        { num: '03 Style-only change', text: 'One client wants a new look. It flags it so the change goes in that client\u2019s theme, never the shared part.' },
+        { num: '04 Worth sharing', text: 'Multiple teams need the same pattern. Resolve flags it, and a person decides whether to add it to the shared library.' }
       ]
     }),
     panel('trust', 'impact', {
@@ -533,7 +569,7 @@ window.CaseBooks.aiworkflow = (function () {
       label: 'Where it stands',
       ask: 'What works, what is untested, and what is next.',
       answers: [
-        { num: '01 Works today', text: '2 design systems and 4 projects scanned. MDIL passes 92/92 automated tests. Resolve: 1,192 of 1,193 checks pass (the 1 timing test passed 19/19 on rerun), plus 104/104 suggested snippets.' },
+        { num: '01 Works today', text: '2 design systems and 4 projects scanned. MDIL passes 92/92 automated tests. Resolve passes 1,192 of 1,193 checks (the 1 check sensitive to timing passed 19/19 on rerun), plus 104/104 generated code examples.' },
         { num: '02 Not measured yet', text: 'No speed or quality savings over manual work have been measured yet.' },
         { num: '03 Next', text: 'Run the controlled A/B test on real screens, capture the \u201cwhy\u201d rules automatically, and test the same MDIL and Resolve roles with non-UI types.' }
       ]
@@ -564,7 +600,7 @@ window.CaseBooks.aiworkflow = (function () {
       alt: 'Comic panels: the designer decides and the robot drafts a checked payment screen. Below, First Principles decides what we solve, MDIL keeps memory and rules, and Resolve picks and enforces.',
       art: coverArt
     },
-    art: C.make(PANELS, 'aiw'),
+    art: C.make(PANELS, 'aiw', TALL ? 860 : 660),
     scenes: scenes
   };
 })();

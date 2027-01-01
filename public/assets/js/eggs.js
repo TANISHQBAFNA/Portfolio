@@ -209,55 +209,32 @@
     new MutationObserver(function () { printIssue(study); }).observe(study, { childList: true, subtree: true });
   }
 
-  /* ── Smooth comic-matched skeleton fade-in for pending mockup images ── */
-  var IMG_CONTAINERS = '.cbx-shot__screen, .study-mock__media, .work-card__media, .comic-shot__frame';
+  /* ── Skeleton for any screenshot still loading (styles in comic-fx.css) ── */
+  var SHOTS = /assets\/img\/(sme|plootus|aiworkflow|work|panels|covers)\//;
 
   function trackImage(img) {
-    if (!img || img.dataset.imgTracked) return;
-    if (!img.getAttribute('src')) return;
+    var src = img.getAttribute('src') || '';
+    if (img.dataset.imgTracked || !SHOTS.test(src)) return;
     img.dataset.imgTracked = '1';
     if (img.complete && img.naturalWidth > 0) return;
 
-    var host = img.closest(IMG_CONTAINERS);
-    var done = false;
-    // Only show the skeleton if loading actually takes longer than 150ms.
-    var delayTimer = window.setTimeout(function () {
-      if (done) return;
-      img.setAttribute('data-img-pending', '');
-      if (host) host.setAttribute('data-img-state', 'loading');
-    }, 150);
-
+    // Only show it if loading takes longer than 150ms.
+    var timer = window.setTimeout(function () { img.setAttribute('data-img-pending', ''); }, 150);
     function reveal() {
-      done = true;
-      window.clearTimeout(delayTimer);
+      window.clearTimeout(timer);
       img.removeAttribute('data-img-pending');
-      if (host && !host.querySelector('img[data-img-pending]')) {
-        host.removeAttribute('data-img-state');
-      }
     }
-
-    img.addEventListener('load', function () {
-      if (img.decode) img.decode().then(reveal, reveal);
-      else reveal();
-    }, { once: true });
+    img.addEventListener('load', reveal, { once: true });
     img.addEventListener('error', reveal, { once: true });
   }
 
   function scanImages(scope) {
-    if (!scope || !scope.querySelectorAll) return;
-    scope.querySelectorAll('.cbx-shot__screen img, .study-mock__media img, .work-card__media img, .comic-shot__frame img').forEach(trackImage);
+    if (scope.tagName === 'IMG') trackImage(scope);
+    else if (scope.querySelectorAll) scope.querySelectorAll('img').forEach(trackImage);
   }
 
   scanImages(document);
-  if (document.body) {
-    new MutationObserver(function (records) {
-      records.forEach(function (rec) {
-        rec.addedNodes.forEach(function (node) {
-          if (node.nodeType !== 1) return;
-          if (node.tagName === 'IMG' && node.closest(IMG_CONTAINERS)) trackImage(node);
-          else scanImages(node);
-        });
-      });
-    }).observe(document.body, { childList: true, subtree: true });
-  }
+  new MutationObserver(function (records) {
+    records.forEach(function (rec) { rec.addedNodes.forEach(scanImages); });
+  }).observe(document.body, { childList: true, subtree: true });
 })();
